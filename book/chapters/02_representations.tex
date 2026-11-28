@@ -1,0 +1,270 @@
+\chapter{Representations and interchange}\label{ch:repr}
+\begin{roadmap}
+A hypergraph can be stored, drawn, and computed with in many forms: as an incidence matrix, as a bipartite graph, as a graph of co-occurring vertices, as a graph of overlapping hyperedges, as a tensor, or as a file in one of several exchange formats. This chapter defines these representations in one notation, states which of them are lossless and what the others forget, introduces the variants of the basic model (weighted, fuzzy, directed, and temporal hypergraphs), and describes how \code{hatvis} reads, writes, and converts all of them. Every later chapter names the representation it works on, so this chapter is the reference for the rest of the book.
+\end{roadmap}
+
+\section{Problem and idea}\label{sec:repr:problem}
+
+The same family of groups admits very different encodings, and each encoding makes some questions easy and others impossible. The incidence matrix answers ``which groups contain this vertex'' with a row lookup and supports seriation, biclustering, and every linear-algebraic method; the bipartite graph makes a hypergraph accessible to graph drawing and to partitioning software; the graph of co-occurring vertices makes spectral clustering and diffusion straightforward; the graph of overlapping groups lets one walk from group to group; the adjacency tensor keeps every group as a single multilinear term. \Cref{fig:repr:views} shows several of them for the small example of \cref{sec:intro:first}.
+
+The difficulty is that some of these encodings are not invertible. Two hypergraphs with the same clique expansion are indistinguishable to any method that uses only that expansion (\cref{fig:intro:loss}); two vertices with the same memberships are indistinguishable to any method that uses only the incidences; the line graph forgets which vertices produced an overlap. The idea of this chapter is to keep a single lossless object, the incidence matrix with its attributes, to compute every other representation from it on demand, and to state for each representation exactly what it forgets. A method whose answer differs between two hypergraphs that share a representation cannot be computed from that representation, and a method that uses a lossy representation must be read with its loss in mind.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=1.0, every node/.style={font=\footnotesize}]
+  \tikzset{vx/.style={circle, fill=hvink, inner sep=1.5pt}, ed/.style={rectangle, fill=hvbrand, inner sep=2.2pt}}
+  \def\placev{
+    \coordinate (v1) at (0,0); \coordinate (v2) at (0,1.2); \coordinate (v3) at (1.1,1.55);
+    \coordinate (v4) at (1.1,-0.35); \coordinate (v5) at (2.1,0.6);}
+  \def\vlabels{\foreach \v/\n/\a in {v1/1/left, v2/2/left, v3/3/above, v4/4/below, v5/5/right} { \node[vx, label={[font=\scriptsize, inner sep=1pt]\a:$v_{\n}$}] at (\v) {}; }}
+  % (a) hull drawing
+  \begin{scope}
+    \placev
+    \node[note, anchor=south] at (1.05,2.1) {(a) hypergraph};
+    \filldraw[hvblue, fill opacity=0.18, draw opacity=0.45, line width=11pt, line join=round] (v1)--(v2)--(v3)--cycle;
+    \filldraw[hvorange, fill opacity=0.18, draw opacity=0.45, line width=7pt, line join=round] (v1)--(v2)--(v4)--cycle;
+    \filldraw[hvgreen, fill opacity=0.18, draw opacity=0.45, line width=11pt, line join=round] (v3)--(v4)--(v5)--cycle;
+    \vlabels
+    \node[text=hvblue!80!black] at (0.36,0.98) {$e_1$};
+    \node[text=hvorange!80!black] at (0.36,0.22) {$e_2$};
+    \node[text=hvgreen!70!black] at (1.42,0.6) {$e_3$};
+  \end{scope}
+  % (b) incidence matrix
+  \begin{scope}[shift={(4.3,0)}]
+    \node[note, anchor=south] at (0,2.1) {(b) incidence matrix $\Bm$};
+    \matrix[matrix of math nodes, nodes={minimum width=4.6mm, minimum height=3.7mm, inner sep=0pt, font=\scriptsize}, column sep=0pt, row sep=0pt] (B) at (0,0.62) {
+      & e_1 & e_2 & e_3 \\
+      v_1 & 1 & 1 & 0 \\
+      v_2 & 1 & 1 & 0 \\
+      v_3 & 1 & 0 & 1 \\
+      v_4 & 0 & 1 & 1 \\
+      v_5 & 0 & 0 & 1 \\};
+    \draw[hvgray] (B-2-2.north west) rectangle (B-6-4.south east);
+  \end{scope}
+  % (c) star expansion
+  \begin{scope}[shift={(7.6,0)}]
+    \node[note, anchor=south] at (0.95,2.1) {(c) star expansion};
+    \foreach \i/\y in {1/1.65,2/1.15,3/0.65,4/0.15,5/-0.35} { \coordinate (s\i) at (0,\y); }
+    \foreach \e/\y in {1/1.4,2/0.65,3/-0.1} { \coordinate (t\e) at (1.9,\y); }
+    \foreach \a/\b in {1/1,2/1,3/1,1/2,2/2,4/2,3/3,4/3,5/3} { \draw[hvgray!80] (s\a) -- (t\b); }
+    \foreach \i in {1,...,5} { \node[vx, label={[font=\scriptsize, inner sep=1pt]left:$v_{\i}$}] at (s\i) {}; }
+    \foreach \e in {1,2,3} { \node[ed, label={[font=\scriptsize, inner sep=1pt]right:$e_{\e}$}] at (t\e) {}; }
+  \end{scope}
+  % (d) clique expansion
+  \begin{scope}[shift={(0,-3.6)}]
+    \placev
+    \node[note, anchor=south] at (1.05,2.1) {(d) clique expansion};
+    \draw[hvgray, line width=2pt] (v1) -- (v2) node[midway, right, font=\scriptsize, text=hvink] {2};
+    \foreach \a/\b in {v1/v3, v2/v3, v1/v4, v2/v4, v3/v4, v3/v5, v4/v5} { \draw[hvgray, thick] (\a) -- (\b); }
+    \vlabels
+  \end{scope}
+  % (e) line graph L1
+  \begin{scope}[shift={(4.0,-3.6)}]
+    \node[note, anchor=south] at (0.7,2.1) {(e) line graph $L_1$};
+    \coordinate (e1) at (0,1.4); \coordinate (e2) at (0,0); \coordinate (e3) at (1.4,0.7);
+    \draw[hvgray, line width=2pt] (e1) -- (e2) node[midway, left, font=\scriptsize, text=hvink] {2};
+    \draw[hvgray, thick] (e1) -- (e3) node[midway, above, font=\scriptsize, text=hvink] {1};
+    \draw[hvgray, thick] (e2) -- (e3) node[midway, below, font=\scriptsize, text=hvink] {1};
+    \node[ed, fill=hvblue, label={[font=\scriptsize]left:$e_1$}] at (e1) {};
+    \node[ed, fill=hvorange, label={[font=\scriptsize]left:$e_2$}] at (e2) {};
+    \node[ed, fill=hvgreen, label={[font=\scriptsize]right:$e_3$}] at (e3) {};
+  \end{scope}
+  % (f) line graph L2
+  \begin{scope}[shift={(7.9,-3.6)}]
+    \node[note, anchor=south] at (0.7,2.1) {(f) 2-line graph $L_2$};
+    \coordinate (e1) at (0,1.4); \coordinate (e2) at (0,0); \coordinate (e3) at (1.4,0.7);
+    \draw[hvgray, line width=2pt] (e1) -- (e2) node[midway, left, font=\scriptsize, text=hvink] {2};
+    \node[ed, fill=hvblue, label={[font=\scriptsize]left:$e_1$}] at (e1) {};
+    \node[ed, fill=hvorange, label={[font=\scriptsize]left:$e_2$}] at (e2) {};
+    \node[ed, fill=hvgreen, label={[font=\scriptsize]right:$e_3$}] at (e3) {};
+  \end{scope}
+\end{tikzpicture}
+\caption[Representations of the same hypergraph.]{Representations of the same hypergraph. The drawing (a), the incidence matrix (b), and the star expansion (c) are lossless: each can be converted into the others. The clique expansion (d) records only which pairs of vertices meet, with the number of shared hyperedges as weight ($v_1v_2$ meet twice); the line graph (e) records only which hyperedges overlap and by how much. Raising the overlap threshold to $s=2$ (f) keeps only the pair $e_1e_2$, which share $v_1$ and $v_2$.}
+\label{fig:repr:views}
+\end{figure}
+
+\section{Theory}\label{sec:repr:theory}
+
+\subsection{Hypergraphs and their variants}\label{sec:repr:variants}
+
+A \emph{hypergraph}\index{hypergraph} $H=(V,E)$ consists of a finite vertex set $V=\{v_1,\dots,v_n\}$ and a family $E=(e_1,\dots,e_m)$ of subsets of $V$, the \emph{hyperedges} \cite{berge:1989}. The word family matters: the same subset may occur more than once (a multi-hypergraph), and hyperedges may be empty. The \emph{size} of a hyperedge is $|e|$, the \emph{degree} of a vertex is the number of hyperedges that contain it, the \emph{rank} and \emph{co-rank} of $H$ are the largest and smallest hyperedge sizes, and $H$ is \emph{$k$-uniform} when all hyperedges have size $k$; a graph is a 2-uniform hypergraph. A hypergraph is \emph{simple} (a clutter, or Sperner family) when no hyperedge is contained in another; the maximal hyperedges of any hypergraph, its \emph{toplexes}, form a simple hypergraph.
+
+The \emph{incidence matrix}\index{incidence matrix} $\Bm\in\R^{n\times m}$ has $b_{ie}=1$ if $v_i\in e$ and $0$ otherwise. Everything else can be added to this matrix without changing its shape:
+\begin{itemize}
+  \item \emph{hyperedge weights} $w_e>0$, collected in $\Wm=\diag(w_e)$, express the duration, cost, frequency, or importance of a group; the weighted degree is $d_i=\sum_e w_e b_{ie}$;
+  \item \emph{real-valued incidences} $b_{ie}\in(0,1]$ express graded membership. Lee-Kwang and Lee \cite{leekwang:1995} call such an object a \emph{fuzzy hypergraph}\index{fuzzy hypergraph} and define its crisp $\alpha$-cut $H_\alpha$ by keeping the incidences with $b_{ie}\ge\alpha$; the family $\{H_\alpha\}$ is nested and shows which groups persist as the membership requirement is tightened. The same real-valued matrix also encodes a vertex-weighted incidence, as in the quality-function-deployment hypergraphs of \cref{sec:problems:qfd}, where $b_{ie}$ is the strength of the relationship between a requirement and a solution;
+  \item \emph{attributes} of vertices and hyperedges (a type, a group, a time stamp, a name) are kept in two tables indexed by the labels.
+\end{itemize}
+
+Three further variants are needed in the applications. A \emph{directed hypergraph}\index{directed hypergraph} \cite{gallo:1993,ausiello:2017} has hyperarcs $e=(T(e),H(e))$ with a tail set and a head set; it represents AND-type dependencies, such as an assembly step that needs all its inputs, a chemical reaction, a Horn clause, or an association rule $X\Rightarrow Y$. It is stored as two incidence matrices $\Bm^{\mathrm{tail}},\Bm^{\mathrm{head}}$ of the same shape. A \emph{temporal hypergraph} attaches a time stamp $t_e$ to every hyperedge; its snapshots $H_t=(V,\{e:t_e=t\})$ and windows $H_{[t_0,t_1)}$ are ordinary hypergraphs (\cref{ch:temporal}). Finally the \emph{dual hypergraph}\index{dual hypergraph} $\Hd$ exchanges the roles of vertices and hyperedges: its incidence matrix is $\Bm\T$, so the hyperedge of $\Hd$ belonging to $v_i$ is the set of hyperedges of $H$ that contain $v_i$, and $(\Hd)^*=H$. The dual is lossless; every vertex-level method becomes a hyperedge-level method when applied to $\Hd$, which is how \code{hatvis} computes most hyperedge centralities and similarities.
+
+Two subhypergraphs are used constantly. The \emph{partial hypergraph} on a subset $F\subseteq E$ keeps those hyperedges and all vertices; the \emph{induced subhypergraph} on $U\subseteq V$ cuts every hyperedge to $e\cap U$. Restricting to a production line, to a time window, or to the hyperedges of one automation group are examples of the first; restricting to the resources of one cell is an example of the second.
+
+\subsection{Matrices derived from the incidence matrix}\label{sec:repr:matrices}
+
+Two products of the incidence matrix with its transpose count overlaps:
+\begin{equation}
+  \mathbf{C}=\Bm\Bm\T,\quad c_{ij}=|\{e: v_i,v_j\in e\}|,
+  \qquad
+  \mathbf{K}=\Bm\T\Bm,\quad k_{ef}=|e\cap f|,
+  \label{eq:repr:products}
+\end{equation}
+for a 0/1 matrix $\Bm$. The \emph{co-occurrence matrix} $\mathbf{C}$ has the degrees on its diagonal and the number of shared hyperedges off it; the \emph{intersection matrix} $\mathbf{K}$ has the sizes on its diagonal and the overlaps off it. Both are the basis of the similarity measures of \cref{ch:similarity}, of the line graphs below, and of the pattern statistics of \cref{ch:patterns}.
+
+The weighted adjacency of the clique expansion generalizes $\mathbf{C}$:
+\begin{equation}
+  a_{ij}=\sum_{e\ni v_i,v_j} w_e\, c(e)\quad(i\ne j),\qquad
+  c(e)\in\Big\{1,\ \tfrac{1}{|e|},\ \tfrac{1}{|e|-1}\Big\},
+  \label{eq:repr:clique}
+\end{equation}
+and $a_{ii}=0$. With $c(e)=1$ the weight counts the shared hyperedges (or sums their weights), so $\Am=\Bm\Wm\Bm\T-\Dv$ for a 0/1 incidence; with $c(e)=1/|e|$ large groups contribute less per pair, the normalization underlying the Laplacian of Zhou et al.\ \cite{zhou:2006:nips}; with $c(e)=1/(|e|-1)$ every vertex receives exactly $w_e$ in total from each of its hyperedges, so the weighted degree of the expansion equals the weighted hypergraph degree. Agarwal et al.\ \cite{agarwal:2006} showed that many Laplacians proposed for hypergraph learning reduce to Laplacians of the clique or the star expansion with one of these weightings, which is why the choice of $c(e)$ matters more than the name of the method.
+
+\subsection{Expansions and line graphs}\label{sec:repr:expansions}
+
+The \emph{clique expansion}\index{clique expansion} (or 2-section, primal graph) $[H]_2$ has the vertex set $V$ and an edge between two vertices whenever they share a hyperedge, weighted by \eqref{eq:repr:clique}. The \emph{star expansion}\index{star expansion} (incidence graph, Levi graph, or König representation) is the bipartite graph with vertex set $V\cup E$ and an edge $\{v_i,e\}$ for every incidence $b_{ie}\ne0$, weighted by $b_{ie}$ \cite{bretto:2013}. It is lossless, and every graph algorithm that respects the bipartition (drawing in two layers, bipartite matching, bipartite community detection, minimum cuts that may separate a vertex from a hyperedge) applies to it directly.
+
+Aksoy et al.\ \cite{aksoy:2020:epj} introduced a family of graphs that interpolate between ``any contact'' and ``strong contact''. The \emph{$s$-line graph}\index{s-line graph@$s$-line graph} $\Ls{s}$ has the hyperedges of size at least $s$ as its vertices and an edge between $e$ and $f$ whenever
+\begin{equation}
+  |e\cap f|\ \ge\ s,
+  \label{eq:repr:sline}
+\end{equation}
+with weight $|e\cap f|=k_{ef}$. For $s=1$ it is the ordinary line graph (the intersection graph of the hyperedges); as $s$ grows, only hyperedges with substantial overlap remain connected, and the components of $\Ls{s}$ split. The vertex version is the $s$-line graph of the dual: two vertices are adjacent when they share at least $s$ hyperedges, i.e.\ when $c_{ij}\ge s$. A walk in $\Ls{s}$ is an \emph{$s$-walk} of the hypergraph, a sequence of hyperedges in which consecutive ones share at least $s$ vertices; distances, components, and centralities defined on $s$-walks are the subject of \cref{ch:structure}. \Cref{fig:repr:views}(e) and (f) show $L_1$ and $L_2$ of the small example.
+
+\subsection{What is lost}\label{sec:repr:loss}
+
+Three kinds of loss occur.
+
+\paragraph{Clique expansion.} The clique expansion cannot distinguish a hyperedge from the set of all pairs inside it, nor a hyperedge from several smaller hyperedges that cover the same pairs (\cref{fig:intro:loss}). The cases in which it loses nothing essential are characterized by \emph{conformality}\index{conformal hypergraph}. A hypergraph is conformal when every maximal clique of its clique expansion is contained in some hyperedge \cite{berge:1989}. For a simple conformal hypergraph the maximal cliques of $[H]_2$ are exactly the hyperedges, so $H$ is recovered from $[H]_2$ by listing its maximal cliques; for a conformal hypergraph that is not simple, the toplexes are recovered and the hyperedges contained in others are lost; for a non-conformal hypergraph some maximal clique of $[H]_2$ (in \cref{fig:intro:loss}, the triangle $\{a,b,c\}$ of the three pairs) is not a group at all, and the expansion suggests an interaction that never happened. Gilmore's criterion gives a direct test: $H$ is conformal if and only if for any three hyperedges $e,f,g$ the set $(e\cap f)\cup(f\cap g)\cup(e\cap g)$ is contained in some hyperedge \cite{berge:1989}. \code{hatvis} tests conformality by enumerating the maximal cliques of the expansion (\cref{alg:repr:conformal}), which is fast for the sparse expansions met in practice.
+
+\paragraph{Line graphs.} The $s$-line graph keeps the overlaps but forgets the vertices that produced them: in \cref{fig:repr:views}(e) one cannot tell which two vertices $e_1$ and $e_2$ share, or whether $e_3$ meets them in the same vertex. A single line graph also forgets the hyperedges smaller than $s$. The family $\{\Ls{s}\}_{s\ge1}$ together with the sizes carries much more information, and it is this family, not a single member, that the analysis of \cref{ch:structure} uses.
+
+\paragraph{Incidences.} Even the lossless incidence matrix cannot distinguish two vertices with identical rows, i.e.\ with the same memberships. Such vertices are \emph{equivalent}: every method that is a function of $\Bm$ treats them identically, every similarity between them is maximal, and a similarity-based layout places them on top of each other. \code{H.collapse\_nodes()} merges each class into one representative and records the class sizes, and \code{H.collapse()} merges identical hyperedges and adds their multiplicities to the weights. Both reductions are lossless for methods that take weights into account and simplify the drawings considerably.
+
+\begin{algobox}{Conformality test}{repr:conformal}\index{conformal hypergraph!test}
+\begin{algorithm}[H]
+\KwIn{hypergraph $H$}
+\KwOut{whether $H$ is conformal}
+build the clique expansion $[H]_2$ \eqref{eq:repr:clique}\;
+\ForEach{maximal clique $Q$ of $[H]_2$ (Bron--Kerbosch enumeration)}{
+  \lIf{$|Q|>1$ and no hyperedge $e$ satisfies $Q\subseteq e$}{\Return{false}}
+}
+\Return{true}
+\end{algorithm}
+\end{algobox}
+
+\subsection{Laplacians}\label{sec:repr:laplacians}
+
+Spectral methods (clustering, embedding, diffusion, consensus, label spreading) need a Laplacian, and the hypergraph literature offers several. With $\Dv=\diag(d_i)$ and $\De=\diag(|e|)$, \code{hatvis} provides
+\begin{align}
+  \Lm_{\mathrm{Zhou}} &= \Id-\Dv^{-1/2}\,\Bm\Wm\De^{-1}\Bm\T\,\Dv^{-1/2}, \label{eq:repr:zhou}\\
+  \Lm_{\mathrm{rw}} &= \Id-\Dv^{-1}\,\Bm\Wm\De^{-1}\Bm\T, \label{eq:repr:rw}\\
+  \Lm_{\mathrm{Bolla}} &= \Dv-\Bm\Wm\De^{-1}\Bm\T, \label{eq:repr:bolla}\\
+  \Lm_{\mathrm{clique}} &= \diag(\Am\one)-\Am,\qquad \Am \text{ from \eqref{eq:repr:clique} with } c(e)=1. \label{eq:repr:cliquelap}
+\end{align}
+The normalized Laplacian \eqref{eq:repr:zhou} was introduced by Zhou, Huang, and Schölkopf \cite{zhou:2006:nips}; \eqref{eq:repr:rw} is its random-walk form, $\Id-\Pm$ with the transition matrix $\Pm$ of the walk that leaves a vertex through one of its hyperedges chosen with probability proportional to $w_e$ and then moves to a uniformly chosen member of that hyperedge (\cref{sec:structure:walks}); \eqref{eq:repr:bolla} is the combinatorial Laplacian of Bolla \cite{bolla:1993}; and \eqref{eq:repr:cliquelap} is the Laplacian of the clique expansion weighted by the number of shared hyperedges, studied by Rodríguez \cite{rodriguez:2002}.
+
+All four are symmetric positive semidefinite (the random-walk form is similar to the normalized one) and have a zero eigenvalue for every connected component of the hypergraph, so the number of zero eigenvalues counts the components and the second smallest eigenvalue, the \emph{algebraic connectivity}, is positive exactly when the hypergraph is connected. Their spectra nevertheless differ in a way that is worth knowing. Writing $\Lm_{\mathrm{Zhou}}=\Id-\mathbf{X}\mathbf{X}\T$ with $\mathbf{X}=\Dv^{-1/2}\Bm\Wm^{1/2}\De^{-1/2}\in\R^{n\times m}$ shows that its eigenvalues lie in $[0,1]$ and that the matrix $\mathbf{X}\mathbf{X}\T$ has rank at most $m$, so \emph{at least $n-m$ eigenvalues are exactly 1}: when there are more vertices than hyperedges, a large part of the spectrum carries no structural information at all. The combinatorial Laplacians \eqref{eq:repr:bolla} and \eqref{eq:repr:cliquelap} have no such plateau, and their largest eigenvalues grow with the degrees. Agarwal et al.\ \cite{agarwal:2006} discuss the equivalence of these operators with Laplacians of the expansions; Hayashi et al.\ \cite{hayashi:2020} and Chitra and Raphael \cite{chitra:2019} generalize the random walk to edge-dependent vertex weights, and Lucas et al.\ \cite{lucas:2020} combine the Laplacians of the uniform layers into a multiorder Laplacian.
+
+\subsection{Tensors and layers}\label{sec:repr:tensors}
+
+A $k$-uniform hypergraph is naturally a symmetric tensor of order $k$. The \emph{adjacency tensor} of Cooper and Dutle \cite{cooper:2012} is
+\begin{equation}
+  \mathcal{A}_{i_1 i_2\dots i_k}=\frac{w_e}{(k-1)!}\quad\text{if }\{v_{i_1},\dots,v_{i_k}\}=e\in E,\qquad 0\ \text{otherwise},
+  \label{eq:repr:tensor}
+\end{equation}
+and the tensor--vector product
+\begin{equation}
+  (\mathcal{A}\mathbf{x}^{k-1})_i=\sum_{e\ni v_i} w_e\prod_{v_j\in e\setminus\{v_i\}} x_j
+  \label{eq:repr:tensorapply}
+\end{equation}
+is the building block of the tensor eigenvector centralities of \cref{sec:structure:eigen}. The right-hand side of \eqref{eq:repr:tensorapply} is defined for any hypergraph, uniform or not, and \code{hatvis} evaluates it from the incidence lists without ever forming the $n^k$ entries of the tensor; the product over the other members is what makes these methods group-aware, since a vertex receives credit from a hyperedge only if \emph{all} its co-members are important. HAT \cite{pickard:2023:hat} builds its analysis on this representation, including the Laplacian tensor $\mathcal{L}=\mathcal{D}-\mathcal{A}$, which \code{hatvis} also provides for small uniform hypergraphs.
+
+A non-uniform hypergraph can be split into its \emph{uniform layers} $H^{(k)}=(V,\{e:|e|=k\})$, a multilayer view in which pairwise and higher-order interactions are kept apart. Its opposite is the \emph{simplicial closure}, which adds every non-empty subset of every hyperedge and turns $H$ into an abstract simplicial complex; it is exponential in the hyperedge size and is used here only to construct examples and to measure how far a hypergraph is from a simplicial complex (\cref{sec:higherorder:simpliciality}).
+
+\begin{summarybox}{Representations}
+\begin{itemize}
+  \item Lossless: incidence matrix $\Bm$ (with weights $\Wm$, incidence values, and attribute tables), star expansion, dual $\Hd$. \code{hatvis} stores $\Bm$ as a sparse matrix and computes every other form from it.
+  \item Lossy: clique expansion (recovers the toplexes only if $H$ is conformal), $s$-line graphs (forget the vertices of the overlaps), any statistic of the incidences (cannot separate vertices with equal memberships).
+  \item Overlap counts: $\Bm\Bm\T$ (shared hyperedges) and $\Bm\T\Bm$ (shared vertices) underlie similarities, line graphs, and pattern statistics.
+  \item Laplacians: Zhou normalized and random walk (eigenvalues in $[0,1]$, at least $n-m$ equal to 1), Bolla, clique (Rodríguez); zero eigenvalues count components.
+  \item Tensors: adjacency tensor of uniform hypergraphs and the tensor--vector product \eqref{eq:repr:tensorapply}, valid for any hypergraph.
+  \item Variants: multi-, weighted, fuzzy ($\alpha$-cuts), directed (tail/head), temporal (snapshots, windows).
+\end{itemize}
+\end{summarybox}
+
+\section{Interchange}\label{sec:repr:interchange}
+
+A representation is only useful if the data can get into it. \code{hatvis} reads and writes five families of formats and converts directly to and from three Python packages; \cref{tab:repr:formats} lists what each of them preserves.
+
+\paragraph{Hypergraph Interchange Format.} HIF \cite{coll:2025:hif} is a JSON schema agreed by maintainers of HyperNetX, XGI, Hypergraphx, HAT, and other packages. A HIF document has a list of \code{incidences}, each a record with an \code{edge} and a \code{node} identifier and optional \code{weight}, \code{direction}, and \code{attrs}; optional lists of \code{nodes} and \code{edges} carry their own weights and attributes; the field \code{network-type} distinguishes undirected and directed hypergraphs and abstract simplicial complexes. \code{hatvis} writes hyperedge weights to the edge records, incidence values to the incidence records, the attribute tables to \code{attrs}, and the tail/head sets of a directed hypergraph to the \code{direction} field, so a round trip through HIF gives back an identical object.
+
+\paragraph{HyperGodot text format.} HyperGodot \cite{ficsor:2025:hypergodot} reads one hyperedge per line, the vertex labels separated by spaces, followed by optional tags such as \code{\#WEIGHT: 15} and \code{\#GROUP: H}. The weight becomes the hyperedge weight; every other tag becomes a column of the hyperedge attribute table, which is how the comparative views of \cref{sec:nodelink:groups} find their groups. Files written by \code{hatvis} open in HyperGodot unchanged.
+
+\paragraph{Pattern-mining output.} The SPMF library \cite{fournierviger:2016:spmf} writes frequent itemsets as lines \code{1 4 7 \#SUP: 25} and association rules as \code{1 2 ==> 5 \#SUP: 3 \#CONF: 0.75}. \code{hatvis} reads the first as a hypergraph whose hyperedges are the itemsets weighted by their support and the second as a directed hypergraph whose hyperarcs are the rules, so the output of any external miner can be visualized and analyzed with the methods of \cref{ch:patterns}.
+
+\paragraph{Tables.} Incidence data usually arrive as a long table with one row per membership (a person and a project, an item and a basket, a resource and an activity) or as a wide matrix in a spreadsheet. \code{Hypergraph.from\_dataframe} reads the first, \code{read\_incidence\_csv} and \code{read\_incidence\_excel} the second; the house-of-quality matrix of \cref{sec:similarity:qfd} was read from the Excel file of the HAT-VIS distribution in this way.
+
+\paragraph{Python packages.} The converters \code{to\_hypernetx}/\code{from\_hypernetx}, \code{to\_xgi}/\code{from\_xgi}, and \code{to\_hypergraphx}/\code{from\_hypergraphx} create the native objects of HyperNetX \cite{praggastis:2024:hnx}, XGI \cite{landry:2023:xgi}, and Hypergraphx \cite{lotito:2023:hgx} with the hyperedge weights as attributes, so a method that exists only in one of these packages can be applied to a \code{hatvis} hypergraph and its result brought back by label. The packages are optional dependencies and are imported only when a converter is called.
+
+\begin{table}[htbp]\centering\small
+\caption[Interchange formats and what they preserve.]{Interchange formats and what they preserve in \code{hatvis}. ``Labels'' means hyperedge labels; vertex labels are preserved by all.}
+\label{tab:repr:formats}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Format & Labels & Weights & Incidence values & Attributes & Directed \\ \midrule
+HIF JSON & yes & yes & yes & yes & yes \\
+HyperGodot text & generated & yes & no & tags & no \\
+SPMF itemsets / rules & generated & support & no & confidence & rules \\
+CSV / Excel incidence & yes & column & yes & no & no \\
+HyperNetX / XGI & yes & yes & no & partly & no \\
+Hypergraphx & no & yes & no & no & no \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Using it in \texttt{hatvis}}\label{sec:repr:api}
+
+\begin{apibox}{Hypergraph(edges, *, nodes=None, weights=None, edge\_labels=None, node\_data=None, edge\_data=None, name=None)}
+\begin{description}
+  \item[\code{edges}] a list of member lists (labelled \code{e0}, \code{e1}, \dots), a dictionary \code{label -> members}, or a dictionary \code{label -> \{vertex: value\}} for real-valued incidences.
+  \item[\code{nodes}] vertex order; vertices listed here but in no hyperedge are kept as isolated vertices.
+  \item[\code{weights}] hyperedge weights $w_e$ (default 1).
+  \item[\code{node\_data}, \code{edge\_data}] attribute tables indexed by the labels.
+  \item[Constructors] \code{Hypergraph.from\_incidence(B, nodes, edges)} (array, sparse matrix, or labelled data frame), \code{Hypergraph.from\_dataframe(df, node\_col, edge\_col, value\_col)}, \code{DirectedHypergraph(arcs)}, \code{TemporalHypergraph(edges, times)}.
+  \item[Access] \code{incidence}, \code{nodes}, \code{edges}, \code{weights}, \code{members(e)}, \code{memberships(v)}, \code{edge\_dict()}, \code{node\_dict()}, \code{to\_dataframe()}, \code{summary()}.
+  \item[Transformations] \code{dual()}, \code{restrict\_nodes}, \code{restrict\_edges}, \code{filter\_edges(min\_size, max\_size, min\_weight, predicate)}, \code{alpha\_cut(alpha)}, \code{collapse()}, \code{collapse\_nodes()}, \code{toplexes()}, \code{relabel}, \code{add\_edges}; all return new objects.
+\end{description}
+\end{apibox}
+
+The representations of \cref{sec:repr:theory} are plain functions of the hypergraph: \code{clique\_adjacency(H, weighting)} and \code{clique\_expansion}, \code{star\_expansion}, \code{line\_graph(H, s)} and \code{s\_line\_graph(H, s, edges=False)} for the vertex version, \code{intersection\_matrix}, \code{cooccurrence\_matrix}, \code{laplacian(H, kind)} with \code{kind} one of \code{"normalized"}, \code{"randomwalk"}, \code{"bolla"}, \code{"clique"}, \code{adjacency\_tensor}, \code{tensor\_apply}, \code{uniform\_layers}, and \code{simplicial\_closure}. The inverse direction is covered by \code{from\_cliques} (maximal cliques of a graph), \code{from\_graph\_edges} (a graph as a 2-uniform hypergraph), and \code{io.from\_bipartite}. The readers, writers, and converters of \cref{sec:repr:interchange} are in \code{hatvis.io}.
+
+\section{Examples}\label{sec:repr:examples}
+
+\paragraph{What the clique expansion forgets.} The script of \cref{fig:repr:loss} builds the two hypergraphs of \cref{fig:intro:loss} and compares their representations.
+
+\pysnippet{examples/01_representations/plot_02_projection_loss.py}{compare}
+
+The clique expansions are equal, the star expansions are not isomorphic, and the conformality test separates the two: the single group is conformal, the three pairs are not, because the maximal clique $\{a,b,c\}$ of their common expansion is not contained in any of them.
+
+\exfig{01_representations/plot_02_projection_loss_1}[What the clique expansion forgets.]{What the clique expansion forgets. Top: one interaction of three vertices; bottom: three pairwise interactions. The clique expansions (middle) are identical; the star expansions (right) differ, with one hyperedge node of degree three in the first case and three of degree two in the second.}{repr:loss}
+
+\paragraph{A production system seen through four graphs.} The cyber-physical production example of HyperGodot \cite{ficsor:2025:hypergodot} has fifteen entities (four workers, two robots, five materials, a simulation software, and three machines) and seven tasks, from the 3D design of a component to the final inspection. \Cref{fig:repr:cps} shows its clique expansion, star expansion, and two line graphs. The clique expansion is dense around the components $C_2$ and $C_3$, which take part in most tasks, and it hides which entities act together: the five members of the assembly task $E_5$ form a 5-clique that is indistinguishable from five overlapping triangles. The star expansion shows the tasks explicitly, as square nodes, and reveals the chain from design ($E_1$, $E_2$) through machining and welding ($E_3$, $E_4$) to assembly, quality control, and inspection ($E_5$--$E_7$). The 1-line graph connects the tasks that share any entity. In the 2-line graph only the tasks that share at least two entities remain linked, and the process falls apart into three parts: the two design tasks $E_1$ and $E_2$, which share the component $C_1$ and the simulation software; the CNC milling task $E_3$, now isolated; and the four downstream tasks $E_4$--$E_7$. The three parts are connected to each other through single components only, which is exactly the kind of weak link that the $s$-walk analysis of \cref{ch:structure} is designed to expose.
+
+\exfig{01_representations/plot_03_expansions_and_spectra_1}[Expansions and line graphs of the production example.]{Expansions and line graphs of the cyber-physical production example of HyperGodot: clique expansion (top left), star expansion with the seven tasks as squares (top right), 1-line graph (bottom left) and 2-line graph (bottom right) of the tasks. The edge widths of the line graphs are the overlap sizes $|e\cap f|$.}{repr:cps}
+
+\pysnippet{examples/01_representations/plot_03_expansions_and_spectra.py}{spectra}
+
+The three Laplacian spectra of \cref{fig:repr:spectra} each have exactly one zero eigenvalue, so the system is connected. The normalized Laplacian has its largest eigenvalue at 1 and a plateau of eight eigenvalues equal to 1, as predicted by the rank argument of \cref{sec:repr:laplacians} ($n-m=15-7=8$); its algebraic connectivity is 0.1009. The combinatorial Laplacians have no plateau and much larger spectral radii (73.5 for Bolla's and 314.0 for the clique Laplacian, which counts every shared task of every pair), but after normalization by the largest eigenvalue their shapes almost coincide. For clustering and embedding the normalized operator is usually preferable, because its eigenvalues are comparable across hypergraphs; for diffusion with a physical time scale the combinatorial ones are the natural choice (\cref{ch:dynamics}).
+
+\exfig[0.62\textwidth]{01_representations/plot_03_expansions_and_spectra_2}[Laplacian spectra of the production example.]{Spectra of three Laplacians of the production example, each divided by its largest eigenvalue. The normalized Laplacian of Zhou et al.\ has eight eigenvalues equal to its maximum 1, because its non-trivial part has rank at most $m=7$.}{repr:spectra}
+
+\paragraph{Interchange.} The last script writes the production example to HIF and to the HyperGodot format, reads both back, and converts it to the three Python packages and back again.
+
+\pysnippet{examples/01_representations/plot_04_interchange.py}{roundtrip}
+
+The HIF round trip returns an identical object, including the weights (processing times) and the task attributes; the HyperGodot file reproduces the hyperedges, weights, and groups, with the first line \code{W1 C1 SW \#WEIGHT: 15 \#GROUP: H}. The conversions to HyperNetX, XGI, and Hypergraphx and back return the same vertex sets. \Cref{fig:repr:distributions} shows the degree and size distributions computed after the round trip: nine of the fifteen entities take part in a single task, and the component $C_3$ in four; three tasks have three members, three have four, and the assembly has five.
+
+\exfig[0.75\textwidth]{01_representations/plot_04_interchange_1}[Degree and size distributions of the production example.]{Vertex degree (left) and hyperedge size (right) distributions of the production example after a round trip through HIF.}{repr:distributions}
+
+\section{Further reading}\label{sec:repr:further}
+
+Berge \cite{berge:1989} treats conformality, the Helly property, and duality, and Bretto \cite{bretto:2013} the incidence graph and the 2-section. The $s$-walk framework and its line graphs are developed by Aksoy et al.\ \cite{aksoy:2020:epj}. Agarwal et al.\ \cite{agarwal:2006} compare hypergraph Laplacians with those of the expansions, and Torres et al.\ \cite{torres:2021:siam} discuss the choice between graphs, hypergraphs, and simplicial complexes for a given system. Lee-Kwang and Lee \cite{leekwang:1995} define fuzzy hypergraphs and their $\alpha$-cuts; Gallo et al.\ \cite{gallo:1993} and Ausiello and Laura \cite{ausiello:2017} cover directed hypergraphs. The HIF paper \cite{coll:2025:hif} describes the schema and its integration in the major packages.

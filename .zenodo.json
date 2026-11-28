@@ -1,0 +1,40 @@
+{
+  "title": "hatvis: hypergraph analysis and visualization toolbox for Python",
+  "upload_type": "software",
+  "description": "<p>hatvis is a Python toolbox for the analysis and visualization of hypergraphs. It succeeds the MATLAB-based HAT-VIS tool (Czvetkó and Abonyi, SoftwareX 2024) and the HyperGodot viewer (Ficsor et al., SoftwareX 2025), and contains the hypergraph methods of hypergraph and network-flow based quality function deployment (Heliyon 2022) and of the analysis of collaborative manufacturing spaces (Journal of Manufacturing Systems 2022). It covers weighted, fuzzy, directed and temporal hypergraphs, expansions, line graphs, Laplacians and tensors; HIF, HyperGodot and SPMF interchange and converters to HyperNetX, XGI and Hypergraphx; seriated incidence matrices, PAOH and UpSet views, similarity-based, force-directed and membership-aware layouts with seven hyperedge styles and an interactive HTML viewer; s-walk and eigenvector centralities and hyper-cores; hypergraph modularity, Louvain, spectral clustering and Fiduccia–Mattheyses partitioning; frequent itemsets, association-rule hyperarcs and validated hyperedges; h-motifs, simpliciality and null models; covering, transversal, acyclicity and hyperpath problems; dynamics, label spreading, hypergraph neural network features and hyperedge prediction; and temporal comparison.</p><p>The archive contains the source code, the tests, the 39 gallery examples, the Sphinx documentation and the LaTeX source of the companion book <em>Hypergraph Analysis and Visualization in Python: The hatvis toolbox</em>.</p>",
+  "notes": "Code: MIT License. Book (book/ directory): CC BY 4.0. Documentation: https://complexsystemsintelligence.github.io/hatvis. Supported by the National Research, Development and Innovation Office of Hungary (NKFIH) through the OTKA K 143482 project.",
+  "creators": [
+    {
+      "name": "Abonyi, János",
+      "affiliation": "University of Pannonia, Veszprém, Hungary",
+      "orcid": "0000-0001-8593-1493"
+    },
+    {
+      "name": "Czvetkó, Tímea",
+      "affiliation": "University of Pannonia, Veszprém, Hungary"
+    }
+  ],
+  "language": "eng",
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "hypergraph",
+    "higher-order networks",
+    "hypergraph visualization",
+    "s-walks",
+    "hypergraph modularity",
+    "frequent itemsets",
+    "h-motifs",
+    "quality function deployment",
+    "HIF",
+    "Python"
+  ],
+  "related_identifiers": [
+    {"identifier": "https://complexsystemsintelligence.github.io/hatvis", "relation": "isDocumentedBy"},
+    {"identifier": "https://github.com/ComplexSystemsIntelligence/hatvis", "relation": "isSupplementTo"},
+    {"identifier": "10.1016/j.softx.2024.101963", "relation": "isDerivedFrom", "scheme": "doi"},
+    {"identifier": "10.1016/j.softx.2025.102315", "relation": "isDerivedFrom", "scheme": "doi"},
+    {"identifier": "10.1016/j.heliyon.2022.e12263", "relation": "references", "scheme": "doi"},
+    {"identifier": "10.1016/j.jmsy.2022.08.001", "relation": "references", "scheme": "doi"}
+  ]
+}

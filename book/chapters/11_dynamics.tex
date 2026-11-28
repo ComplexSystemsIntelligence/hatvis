@@ -1,0 +1,149 @@
+\chapter{Dynamics and learning}\label{ch:dynamics}
+\begin{roadmap}
+A hypergraph is often the substrate of a process: opinions are averaged in groups, infections and innovations spread through teams and households, and labels propagate from a few known vertices to the rest. This chapter shows how the group structure changes such processes. Linear diffusion and consensus can be written with the Laplacians of \cref{ch:repr} and are equivalent to processes on a weighted graph; nonlinear group consensus and threshold contagion are not, and produce effects without a pairwise counterpart, such as accelerated or delayed agreement and an abrupt, seed-dependent transition to a spreading state. The second half treats learning on hypergraphs: label spreading, a simplified hypergraph neural network, and the prediction of missing hyperedges.
+\end{roadmap}
+
+\section{Problem and idea}\label{sec:dynamics:problem}
+
+A process on a network is defined by how the state of a node changes as a function of the states of its neighbors. In a pairwise model the influence of a neighbor does not depend on the other neighbors: an infected contact transmits with the same probability whether or not the other members of the household are infected, and the pull of a friend's opinion is the same whether or not the friend agrees with the rest of the group. Many social, biological, and technical processes violate this assumption. People adopt a behavior when a sufficient fraction of a group has adopted it; a group with a coherent opinion is more persuasive than a divided one; a reaction proceeds only when all reactants are present. The interaction is a function of the whole group.
+
+The idea of this chapter is to separate the two cases precisely (\cref{fig:dynamics:idea}). When the influence of a group is a sum of pairwise influences, the hypergraph process is a graph process on a suitably weighted clique expansion, and the tools of \cref{ch:repr} (Laplacians and their spectra) describe it completely. When the influence depends nonlinearly on the joint state of the group, the process is genuinely higher-order and must be simulated or analyzed on the hypergraph itself \cite{battiston:2020:physrep,battiston:2021:natphys}. The same distinction applies to learning: a classifier that smooths labels over the clique expansion uses the hypergraph only through pairwise similarities, while edge-dependent weights and nonlinear aggregations use the groups.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=1.0, every node/.style={font=\footnotesize}]
+  \tikzset{vx/.style={circle, draw=hvink, inner sep=2.2pt}, inf/.style={circle, fill=hvverm, draw=hvverm, inner sep=2.2pt}, sus/.style={circle, fill=white, draw=hvink, inner sep=2.2pt}}
+  \begin{scope}
+    \node[note, anchor=south] at (1.1,1.45) {pairwise: each infected contact acts alone};
+    \filldraw[hvgray, fill opacity=0.08, line width=11pt, draw opacity=0.25, line join=round] (0,0)--(1.1,1.0)--(2.2,0)--cycle;
+    \node[sus, label={[font=\scriptsize]below:$i$}] (i) at (1.1,0.35) {};
+    \node[inf] (a) at (0,0) {}; \node[sus] (b) at (1.1,1.0) {}; \node[inf] (c) at (2.2,0) {};
+    \draw[hvverm, thick, ->] (a) -- (i); \draw[hvverm, thick, ->] (c) -- (i);
+    \node[note, text width=4.6cm] at (1.1,-0.85) {infection pressure $\propto$ number of infected neighbors (2)};
+  \end{scope}
+  \begin{scope}[shift={(6.0,0)}]
+    \node[note, anchor=south] at (1.1,1.45) {group threshold: the group acts as a whole};
+    \filldraw[hvverm, fill opacity=0.08, line width=11pt, draw opacity=0.25, line join=round] (0,0)--(1.1,1.0)--(2.2,0)--cycle;
+    \node[sus, label={[font=\scriptsize]below:$i$}] (i) at (1.1,0.35) {};
+    \node[inf] (a) at (0,0) {}; \node[sus] (b) at (1.1,1.0) {}; \node[inf] (c) at (2.2,0) {};
+    \node[note, text width=4.6cm] at (1.1,-0.85) {transmits only if a fraction $\ge\theta$ of the other members is infected: here $2/3$};
+  \end{scope}
+\end{tikzpicture}
+\caption[Pairwise and group-threshold transmission.]{Pairwise and group-threshold transmission to a susceptible vertex $i$ in a group of four. In the pairwise model every infected contact transmits independently; in the threshold model the group transmits only when a sufficient fraction $\theta$ of the other members is infected. With $\theta=1$ (simplicial contagion) the group above would not transmit, because one other member is susceptible.}
+\label{fig:dynamics:idea}
+\end{figure}
+
+\section{Theory}\label{sec:dynamics:theory}
+
+\subsection{Linear diffusion and consensus}\label{sec:dynamics:diffusion}
+
+Let $x_i(t)$ be the state of vertex $i$ (an opinion, a concentration, a temperature). In linear \emph{averaging dynamics} every vertex moves toward the mean of each of its hyperedges, weighted as in the random walk of \eqref{eq:structure:zhouwalk}:
+\begin{equation}
+  \dot{\mathbf{x}}=-\Lm_{\mathrm{rw}}\mathbf{x}=-\big(\Id-\Dv^{-1}\Bm\Wm\De^{-1}\Bm\T\big)\mathbf{x}.
+  \label{eq:dynamics:diffusion}
+\end{equation}
+The solution is $\mathbf{x}(t)=e^{-t\Lm_{\mathrm{rw}}}\mathbf{x}(0)$, which \code{hatvis} evaluates with the action of the matrix exponential on a vector \cite{almohy:2011} without forming the exponential. On a connected hypergraph all states converge to a common value, the average $\boldsymbol{\pi}\T\mathbf{x}(0)$ weighted by the stationary distribution of the walk ($\pi_i\propto d_i$), and the rate of convergence is the smallest non-zero eigenvalue of $\Lm_{\mathrm{rw}}$, the algebraic connectivity of \cref{sec:repr:laplacians}. With Bolla's Laplacian \eqref{eq:repr:bolla} the dynamics conserve the total $\sum_ix_i$ instead and describe the diffusion of a quantity. Because $\Bm\Wm\De^{-1}\Bm\T$ is the adjacency of a weighted clique expansion (with self-loops), both are graph processes in disguise: the hypergraph enters only through the weights $\sum_{e\ni i,j}w_e/|e|$ of the pairs.
+
+\subsection{Nonlinear group consensus}\label{sec:dynamics:consensus}
+
+Neuhäuser, Mellor, and Lambiotte \cite{neuhauser:2020} showed that consensus dynamics become genuinely higher-order when the influence of a group on a member depends on the agreement of the other members. In their three-body model the pull exerted by a pair of neighbors is modulated by a function of their opinion difference. \code{hatvis} implements a generalization to hyperedges of any size,
+\begin{equation}
+  \dot x_i=\sum_{e\ni i}w_e\,\exp\!\big(\lambda\,\sigma_{e\setminus i}\big)\,\big(\bar x_{e\setminus i}-x_i\big),
+  \label{eq:dynamics:consensus}
+\end{equation}
+where $\bar x_{e\setminus i}$ and $\sigma_{e\setminus i}$ are the mean and the standard deviation of the opinions of the \emph{other} members of $e$. For $\lambda=0$ the model is linear consensus on the clique expansion with pair weights $w_e/(|e|-1)$. For $\lambda<0$ a coherent group (small $\sigma$) exerts more influence than a divided one, a form of peer pressure; for $\lambda>0$ divided groups pull harder. The model is integrated with the explicit Euler method. Neuhäuser et al.\ showed for the three-body case that such nonlinearities can speed up or slow down the approach to consensus and shift the final consensus value away from the linear average, depending on the initial distribution of opinions and on the structure of the groups.
+
+\subsection{Threshold contagion}\label{sec:dynamics:contagion}
+
+In a discrete-time susceptible--infected--susceptible (SIS) process, every infected vertex recovers with probability $\mu$ in each step, and susceptible vertices become infected through their contacts. de Arruda, Petri, and Moreno \cite{dearruda:2020} proposed a threshold rule for hypergraphs: a hyperedge $e$ can transmit to a susceptible member $i$ only if at least a fraction $\theta$ of the other members of $e$ are infected, and then it transmits with probability $\beta$. With $\theta=1$ a group transmits only when all other members are infected, the rule of the simplicial contagion model of Iacopini et al.\ \cite{iacopini:2019}; small $\theta$ approaches pairwise spreading. The stationary prevalence $\rho^*$ as a function of $\beta$ distinguishes the two regimes:\index{threshold contagion}
+\begin{itemize}
+  \item with pairwise-like transmission, $\rho^*$ rises continuously from zero above an epidemic threshold, and the final state does not depend on the initial fraction of infected vertices;
+  \item with strong group reinforcement, the transition becomes discontinuous and \emph{bistable}: for an intermediate range of $\beta$ the infection dies out from a small seed but persists from a large one, so the process shows hysteresis.
+\end{itemize}
+Iacopini et al.\ derived this behavior in a mean-field approximation for simplicial complexes, and de Arruda et al.\ for threshold models on hypergraphs; it means that the outcome of an intervention can depend on the initial condition, not only on the parameters, and that a small increase of transmissibility can cause a sudden jump in prevalence. Mancastroppa et al.\ \cite{mancastroppa:2023} showed that such processes localize in the hyper-cores of \cref{sec:structure:cores}.
+
+\subsection{Semi-supervised learning}\label{sec:dynamics:ssl}
+
+When the classes of a few vertices are known, the others can be classified by assuming that vertices in the same hyperedges tend to have the same class. Zhou, Huang, and Schölkopf \cite{zhou:2006:nips} extended the label spreading of Zhou et al.\ \cite{zhou:2004:consistency} to hypergraphs. With the propagation operator $\boldsymbol\Theta=\Dv^{-1/2}\Bm\Wm\De^{-1}\Bm\T\Dv^{-1/2}$ and the indicator matrix $\Ym\in\{0,1\}^{n\times c}$ of the known labels, the class scores
+\begin{equation}
+  \mathbf{F}=(1-\alpha)\,(\Id-\alpha\boldsymbol\Theta)^{-1}\Ym
+  \label{eq:dynamics:labelspreading}
+\end{equation}
+minimize a smoothness term $\sum_e\frac{w_e}{|e|}\sum_{i,j\in e}\norm{\mathbf{f}_i/\sqrt{d_i}-\mathbf{f}_j/\sqrt{d_j}}^2$ plus a fit term $\frac{1-\alpha}{\alpha}\norm{\mathbf{F}-\Ym}^2$, and every vertex is assigned to the class of its largest score. The scores of a class grow with the number of its labeled vertices, so an unbalanced labeled set biases the prediction toward the larger class. Zhu, Ghahramani, and Lafferty \cite{zhu:2003} proposed \emph{class mass normalization} to correct for this: each column of $\mathbf{F}$ is rescaled to a prescribed class mass before the maximum is taken. \code{hatvis} offers the normalization with uniform class priors as an option.
+
+Hypergraph neural networks \cite{feng:2019:hgnn,gao:2023:hgnnplus} stack layers $\mathbf{X}^{(l+1)}=\varphi\big(\boldsymbol\Theta\mathbf{X}^{(l)}\boldsymbol\Psi^{(l)}\big)$ of propagation with $\boldsymbol\Theta$ (with self-loops), a learned linear map $\boldsymbol\Psi^{(l)}$, and a nonlinearity $\varphi$. Wu et al.\ \cite{wu:2019:sgc} showed for graphs that much of the accuracy of such networks is retained when the nonlinearities between layers are dropped: the features are propagated $K$ times, $\boldsymbol\Theta^K\mathbf{X}$, and a single linear classifier is trained. \code{hatvis} implements this simplified HGNN with multinomial logistic regression on standardized propagated features; it needs no deep-learning framework and serves as a strong baseline. Surveys of hypergraph neural networks and representation learning are given by Kim et al.\ \cite{kim:2024:hnnsurvey} and Antelmi et al.\ \cite{antelmi:2023}.
+
+\subsection{Hyperedge prediction}\label{sec:dynamics:prediction}
+
+Hyperedge prediction asks whether a candidate set of vertices is likely to form a group \cite{benson:2018:closure,yadati:2020:nhp}. \code{hatvis} evaluates simple, interpretable scores of a candidate $S$: the mean Jaccard similarity of the members' hyperedge sets, the smallest number of hyperedges shared by a pair of members, and the mean Adamic--Adar index \cite{adamic:2003} of the member pairs on the clique expansion. To measure predictability, a fraction of the hyperedges is hidden, the scores are computed on the rest, and the hidden hyperedges (positives) are compared with random vertex sets of the same sizes (negatives) by the area under the ROC curve (AUC) and the average precision. Benson et al.\ \cite{benson:2018:closure} showed that groups in temporal data often close over pairs that have already interacted, so that pairwise co-occurrence is a strong predictor; Yadati et al.\ \cite{yadati:2020:nhp} learn the scores with neural networks.
+
+\begin{summarybox}{Dynamics and learning}
+\begin{itemize}
+  \item Linear diffusion and consensus \eqref{eq:dynamics:diffusion} are graph processes on a weighted clique expansion; consensus value $\boldsymbol\pi\T\mathbf{x}(0)$, rate given by the algebraic connectivity.
+  \item Nonlinear group consensus \eqref{eq:dynamics:consensus}: the pull of a group depends on the agreement of its other members; $\lambda<0$ peer pressure, $\lambda>0$ the reverse.
+  \item Threshold SIS contagion: a group transmits only if a fraction $\theta$ of the other members is infected; $\theta=1$ is simplicial contagion; discontinuous, bistable transitions with hysteresis.
+  \item Label spreading \eqref{eq:dynamics:labelspreading} with optional class mass normalization; simplified HGNN ($\boldsymbol\Theta^K\mathbf{X}$ + logistic regression).
+  \item Hyperedge prediction: Jaccard, co-occurrence, and Adamic--Adar scores; AUC and average precision against size-matched random sets.
+\end{itemize}
+\end{summarybox}
+
+\section{Using it in \texttt{hatvis}}\label{sec:dynamics:api}
+
+\begin{apibox}{dynamics.threshold\_contagion(H, beta, mu, theta=0.5, initial=0.05, n\_steps=100, n\_runs=1, random\_state=None)}
+\begin{description}
+  \item[\code{theta}] fraction of the other members that must be infected for a hyperedge to transmit.
+  \item[\code{initial}] fraction of initially infected vertices or a list of seed vertices.
+  \item[Returns] the prevalence per step for every run (a \code{DataFrame}).
+  \item[Related] \code{dynamics.diffusion(H, x0, times, kind)}, \code{dynamics.group\_consensus(H, x0, t\_max, dt, lam)}, \code{dynamics.random\_walk\_trajectory}; \code{learning.label\_spreading(H, labels, alpha, class\_mass\_normalization)}, \code{learning.hgnn\_features}, \code{learning.hgnn\_classifier(H, X, labels, n\_layers)}, \code{learning.propagation\_operator}, \code{learning.hyperedge\_score}, \code{learning.hyperedge\_prediction(H, test\_fraction, method, negative)}.
+\end{description}
+\end{apibox}
+
+\section{Examples}\label{sec:dynamics:examples}
+
+\paragraph{Diffusion and group consensus.} A planted-partition hypergraph with 60 vertices in three communities and 120 hyperedges of three or four members ($p_{\mathrm{in}}=0.85$) carries random initial opinions in $[0,1]$.
+
+\pysnippet{examples/10_dynamics_learning/plot_35_diffusion_consensus.py}{dynamics}
+
+Under linear diffusion all opinions converge to a common value, the degree-weighted average of the initial opinions (\cref{fig:dynamics:consensus}, left). The right panel compares the decay of the spread of opinions in the nonlinear model \eqref{eq:dynamics:consensus} for three values of $\lambda$. With $\lambda=+10$ the spread first falls fastest, because the initially divided groups pull strongly, but the decay then slows down; with $\lambda=-10$ the decay starts slowly, because divided groups have little influence while opinions are diverse, and accelerates as the groups become coherent. At $t=3$ the spread is 0.0043 for $\lambda=-10$, 0.0051 for the linear model, and 0.0072 for $\lambda=+10$. The same hypergraph and the same initial condition thus give a different time course of agreement depending only on how groups aggregate the opinions of their members, an effect that no reweighting of pairs can reproduce.
+
+\exfig{10_dynamics_learning/plot_35_diffusion_consensus_1}[Linear diffusion and nonlinear group consensus.]{Left: linear diffusion of opinions on a planted-partition hypergraph (colors: communities). Right: standard deviation of the opinions over time in the nonlinear group consensus model for $\lambda=-10$, $0$, and $+10$.}{dynamics:consensus}
+
+\paragraph{Threshold contagion.} A random hypergraph with 150 vertices, 500 hyperedges of size three, and 150 of size two carries an SIS process with recovery probability $\mu=0.2$, for a range of transmission probabilities $\beta$, two thresholds, and two initial seeds (5\% and 40\% of the vertices).
+
+\pysnippet{examples/10_dynamics_learning/plot_36_contagion.py}{contagion}
+
+With $\theta=0.5$ a group of three transmits as soon as one of the two other members is infected, the process behaves like pairwise spreading, and the stationary prevalence is the same for both seeds at every $\beta$ (0.43 already at $\beta=0.02$, rising smoothly to 0.83). With $\theta=1$ a group of three transmits only when both other members are infected. At $\beta\approx0.06$ the infection dies out from the 5\% seed but reaches a prevalence of 0.42 from the 40\% seed; at $\beta\approx0.10$ the two seeds give 0.48 and 0.71 (\cref{fig:dynamics:contagion}). The region of bistability is the hysteresis predicted for simplicial and threshold contagion \cite{iacopini:2019,dearruda:2020}: whether a behavior spreads depends on how many adopt it initially, not only on how contagious it is.
+
+\exfig[0.62\textwidth]{10_dynamics_learning/plot_36_contagion_1}[Threshold contagion with two thresholds and two seeds.]{Stationary prevalence of threshold SIS contagion as a function of the transmission probability per group, for thresholds $\theta=0.5$ (blue) and $\theta=1$ (orange) and initial seeds of 5\% (solid) and 40\% (dashed).}{dynamics:contagion}
+
+\paragraph{Learning from few labels.} A planted-partition hypergraph with 150 vertices in three classes and 400 hyperedges of two to four members ($p_{\mathrm{in}}=0.75$) is classified from a random fraction of labeled vertices, five repetitions per fraction, with label spreading, label spreading with class mass normalization, and the simplified HGNN with identity input features.
+
+\pysnippet{examples/10_dynamics_learning/plot_37_learning.py}{ssl}
+
+\begin{table}[htbp]\centering\small
+\caption[Accuracy of semi-supervised classification.]{Mean accuracy of semi-supervised classification on a planted-partition hypergraph against the fraction of labeled vertices (five repetitions).}
+\label{tab:dynamics:ssl}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+labeled & label spreading & \makecell[r]{label spreading,\\ class mass norm.} & simplified HGNN \\ \midrule
+2\% & 0.778 & 0.929 & 0.669 \\
+5\% & 0.836 & 0.927 & 0.851 \\
+10\% & 0.713 & 0.965 & 0.911 \\
+20\% & 0.912 & 0.971 & 0.976 \\
+40\% & 0.975 & 0.989 & 0.991 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:dynamics:ssl} and \cref{fig:dynamics:learning} show that plain label spreading is unstable: its accuracy drops to 0.713 at 10\% labels. The drop comes from unbalanced labeled sets; in one repetition nine vertices of one class and three of each of the others were labeled, and label spreading assigned 130 of the 150 vertices to the overrepresented class. Class mass normalization removes the bias and gives the best accuracy at low label rates (0.93 with 2\% labels, i.e.\ three or four labeled vertices). The simplified HGNN needs more labels, because its logistic regression has to be trained on the labeled vertices, but it is the most accurate from 20\% on (0.976 and 0.991).
+
+\exfig[0.62\textwidth]{10_dynamics_learning/plot_37_learning_1}[Accuracy of semi-supervised classification.]{Accuracy of label spreading, label spreading with class mass normalization, and the simplified HGNN against the fraction of labeled vertices (logarithmic axis).}{dynamics:learning}
+
+\paragraph{Predicting hyperedges.} Twenty percent of the hyperedges of the same hypergraph are hidden and scored against size-matched random vertex sets.
+
+\pysnippet{examples/10_dynamics_learning/plot_37_learning.py}{prediction}
+
+The Adamic--Adar score reaches an AUC of 0.655, the mean Jaccard score 0.593, and the minimum co-occurrence 0.525, barely above chance. The planted partition has a weak signal for hyperedge prediction: a hidden hyperedge is internal to a community with probability 0.75, but a random set of two to four of 150 vertices is often internal to one of three communities as well. Scores based on shared neighbors (Adamic--Adar) capture the community signal best; the minimum co-occurrence is too strict, since in a sparse hypergraph most member pairs of a hidden hyperedge never met elsewhere.
+
+\section{Further reading}\label{sec:dynamics:further}
+
+Battiston et al.\ \cite{battiston:2020:physrep} review dynamics on higher-order networks, including diffusion, synchronization, contagion, and evolutionary games. Neuhäuser et al.\ \cite{neuhauser:2020} analyze nonlinear consensus, Iacopini et al.\ \cite{iacopini:2019} simplicial contagion, and de Arruda et al.\ \cite{dearruda:2020} threshold contagion on hypergraphs; Lucas et al.\ \cite{lucas:2020} treat synchronization with a multiorder Laplacian. Zhou et al.\ \cite{zhou:2006:nips} introduce spectral learning on hypergraphs; Feng et al.\ \cite{feng:2019:hgnn} and Gao et al.\ \cite{gao:2023:hgnnplus} hypergraph neural networks; Kim et al.\ \cite{kim:2024:hnnsurvey} and Antelmi et al.\ \cite{antelmi:2023} survey the field. Benson et al.\ \cite{benson:2018:closure} study simplicial closure and higher-order link prediction.

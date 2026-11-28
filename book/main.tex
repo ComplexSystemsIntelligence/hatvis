@@ -1,0 +1,46 @@
+\documentclass[11pt,a4paper,twoside,openright]{book}
+\input{preamble}
+\newcommand{\hvversion}{1.0}
+\newcommand{\hvdate}{November 2026}
+\addbibresource{references.bib}
+\hypersetup{pdftitle={Hypergraph Analysis and Visualization in Python},pdfauthor={J\'anos Abonyi, T\'imea Czvetk\'o},pdfsubject={The hatvis toolbox},pdfkeywords={hypergraph, hypergraph visualization, higher-order networks, s-walks, hypergraph clustering, frequent itemsets, quality function deployment, Python}}
+\begin{document}
+\pagenumbering{alph}
+\includepdf[pages=1,pagecommand={\thispagestyle{empty}}]{cover/cover.pdf}
+\cleardoublepage
+\frontmatter
+\input{titlepage}
+\cleardoublepage
+\input{chapters/00_preface}
+\cleardoublepage
+\tableofcontents
+\cleardoublepage
+\listoffigures
+\cleardoublepage
+\listoftables
+\mainmatter
+\input{chapters/01_introduction}
+\input{chapters/02_representations}
+\input{chapters/03_matrix_views}
+\input{chapters/04_node_link}
+\input{chapters/05_similarity}
+\input{chapters/06_structure}
+\input{chapters/07_clustering}
+\input{chapters/08_patterns}
+\input{chapters/09_higher_order}
+\input{chapters/10_problems}
+\input{chapters/11_dynamics}
+\input{chapters/12_temporal}
+\input{chapters/13_synthesis}
+\appendix
+\input{chapters/A_api}
+\input{chapters/B_migration}
+\input{chapters/C_examples}
+\backmatter
+\printbibliography[heading=bibintoc]
+\printindex
+% the back cover goes on a left-hand (even) page
+\clearpage
+\ifodd\value{page}\null\thispagestyle{empty}\newpage\fi
+\includepdf[pages=2,pagecommand={\thispagestyle{empty}}]{cover/cover.pdf}
+\end{document}

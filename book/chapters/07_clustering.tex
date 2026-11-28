@@ -1,0 +1,213 @@
+\chapter{Clustering and partitioning}\label{ch:clustering}
+\begin{roadmap}
+Grouping the vertices of a hypergraph, its hyperedges, or both at once is the most common analysis after centrality: communities of co-authors, cells of a manufacturing system, narratives of a news collection, blocks of a circuit to be placed on separate chips. This chapter explains why a hypergraph objective counts a split group differently from a graph objective, defines the strict and all-or-nothing hypergraph modularities and a Louvain-type heuristic that maximizes them, and presents the alternatives available in \code{hatvis}: Louvain on projections, label propagation through the incidences, spectral clustering with the hypergraph Laplacian, and spectral co-clustering of vertices and hyperedges. The second half treats balanced partitioning with the cut-net and connectivity objectives and the Fiduccia--Mattheyses refinement. The examples recover planted communities, form manufacturing cells, and separate the narratives of the news data.
+\end{roadmap}
+
+\section{Problem and idea}\label{sec:clustering:problem}
+
+A community is a set of vertices that interact more among themselves than with the rest. For a graph, ``interact'' means ``share an edge''; for a hypergraph, it means ``share a hyperedge'', and the question is how a hyperedge that is split between two communities should be counted. Consider a meeting of four people, two from each of two departments (\cref{fig:clustering:cut}). In the clique expansion the meeting becomes six pairs, four of which cross the department boundary, so the split costs four. As a hyperedge it is one meeting that involves both departments, so the split costs one. Larger groups make the difference larger: a hyperedge of size $k$ split evenly contributes $k^2/4$ crossing pairs but one crossing hyperedge. A graph objective therefore penalizes splitting a large group much more than splitting a small one, while a hypergraph objective treats every group as a unit, whatever its size.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=1.0, every node/.style={font=\footnotesize}]
+  \tikzset{vx/.style={circle, inner sep=1.8pt}}
+  % left: hypergraph view
+  \begin{scope}
+    \node[note, anchor=south] at (1.2,2.0) {hypergraph: one cut hyperedge};
+    \fill[hvblue!10] (-0.4,-0.8) rectangle (1.15,1.8); \fill[hvorange!12] (1.25,-0.8) rectangle (2.8,1.8);
+    \node[text=hvblue!80!black] at (0.35,-0.6) {community $A$}; \node[text=hvorange!80!black] at (2.05,-0.6) {community $B$};
+    \filldraw[hvgreen, fill opacity=0.15, line width=12pt, draw opacity=0.4, line join=round] (0.3,0.2)--(0.5,1.2)--(1.9,1.25)--(2.1,0.25)--cycle;
+    \foreach \p/\c in {{(0.3,0.2)}/hvblue, {(0.5,1.2)}/hvblue, {(1.9,1.25)}/hvorange, {(2.1,0.25)}/hvorange} { \node[vx, fill=\c] at \p {}; }
+    \node[note, text width=4cm] at (1.2,-1.25) {cut-net $=1$, connectivity$-1=1$};
+  \end{scope}
+  % right: clique expansion
+  \begin{scope}[shift={(5.2,0)}]
+    \node[note, anchor=south] at (1.2,2.0) {clique expansion: four cut pairs};
+    \fill[hvblue!10] (-0.4,-0.8) rectangle (1.15,1.8); \fill[hvorange!12] (1.25,-0.8) rectangle (2.8,1.8);
+    \coordinate (a) at (0.3,0.2); \coordinate (b) at (0.5,1.2); \coordinate (c) at (1.9,1.25); \coordinate (d) at (2.1,0.25);
+    \draw[hvgray, thick] (a) -- (b); \draw[hvgray, thick] (c) -- (d);
+    \foreach \x/\y in {a/c, a/d, b/c, b/d} { \draw[hvverm, very thick, dashed] (\x) -- (\y); }
+    \node[vx, fill=hvblue] at (a) {}; \node[vx, fill=hvblue] at (b) {};
+    \node[vx, fill=hvorange] at (c) {}; \node[vx, fill=hvorange] at (d) {};
+    \node[note, text width=4cm] at (1.2,-1.25) {cut $=4$ pairs; a split group of size $k$ costs up to $k^2/4$};
+  \end{scope}
+\end{tikzpicture}
+\caption[A split group counted as a hyperedge and as pairs.]{A group of four vertices split evenly between two communities. As a hyperedge it is one crossing interaction (left); in the clique expansion it becomes four crossing pairs (right, dashed). Graph objectives therefore weight the splitting of large groups quadratically, hypergraph objectives linearly or not at all.}
+\label{fig:clustering:cut}
+\end{figure}
+
+Neither convention is right in general. If the cost of a split is a communication cost per pair (every pair of people who must coordinate across a department boundary), the clique expansion is the correct model; if the cost is per group (a meeting that needs a room in both buildings, a net that must be routed between two chips, a task that requires resources of two cells), the hypergraph objective is. The idea of this chapter is to make the choice explicit: every method below states which representation and which counting it uses, and \code{hatvis} provides methods of both kinds so that the reader can choose by the cost model rather than by the software at hand \cite{veldt:2022}.
+
+\section{Theory}\label{sec:clustering:theory}
+
+\subsection{Modularity}\label{sec:clustering:modularity}
+
+The modularity of a partition $\boldsymbol\sigma$ of a graph compares the weight of the edges inside the communities with the weight expected in a random graph with the same degrees \cite{newman:2006}:
+\begin{equation}
+  Q_G=\frac{1}{2M}\sum_{i,j}\Big(a_{ij}-\gamma\frac{k_ik_j}{2M}\Big)\,[\sigma_i=\sigma_j],
+  \label{eq:clustering:graphq}
+\end{equation}
+with degrees $k_i$, total weight $M$, and resolution $\gamma$. Applied to the clique expansion \eqref{eq:repr:clique}, it is the standard way of clustering a hypergraph with graph tools, and it inherits the quadratic weighting of large hyperedges described above.
+
+Kamiński et al.\ \cite{kaminski:2019} defined modularity directly on the hypergraph. In their \emph{strict} version a hyperedge counts as internal only if all its vertices are in the same community, and the expected number of internal hyperedges of size $k$ is computed from a random hypergraph that preserves the degrees, in which the probability that a hyperedge of size $k$ falls entirely into community $A_c$ is $(\vol A_c/\vol V)^k$, with $\vol A=\sum_{i\in A}d_i$:
+\begin{equation}
+  Q_H=\frac{1}{W}\sum_{k\ge2}\Big[\sum_{e\in E_k}w_e\,[e\subseteq A_{\sigma}]\;-\;\gamma\,W_k\sum_{c}\Big(\frac{\vol A_c}{\vol V}\Big)^{k}\Big],
+  \label{eq:clustering:strictq}
+\end{equation}
+where $E_k$ are the hyperedges of size $k$, $W_k$ their total weight, $W=\sum_kW_k$, and $[e\subseteq A_\sigma]$ indicates that $e$ lies inside one community.\index{hypergraph modularity} For a graph ($k=2$ only) the expression reduces to the usual modularity up to the treatment of self-loops. Chodrow, Veldt, and Benson \cite{chodrow:2021:sciadv} derived an \emph{all-or-nothing} modularity of the same structure as the maximum-likelihood objective of a degree-corrected hypergraph stochastic block model in which a hyperedge is more likely when all its members are in one community; in their objective each size $k$ has its own weight, estimated from the data, which lets the model learn whether large groups tend to be homogeneous. Both objectives are \emph{all-or-nothing}: a hyperedge with one member outside the community earns nothing. This is the right model for interactions that require the whole group, and it is the reason why these objectives prefer coarse partitions that keep large hyperedges intact.
+
+\subsection{Maximizing hypergraph modularity}\label{sec:clustering:louvain}
+
+The Louvain method \cite{blondel:2008} maximizes graph modularity by moving single vertices to the neighboring community with the largest gain and then aggregating communities into super-vertices. Under the strict objective \eqref{eq:clustering:strictq} single-vertex moves from a singleton start rarely pay off, because a hyperedge becomes internal only when its last member joins, so a naive transfer of the method stalls near the singleton partition. The heuristic of \code{hatvis} (\cref{alg:clustering:louvain}) therefore starts from the Louvain partition of the clique expansion, which already groups vertices that share many hyperedges, then alternates exact local moves and greedy merges of communities, both evaluated with the hypergraph objective, until neither improves it. The merge step follows the agglomerative scheme considered for hypergraph modularity by Kamiński et al.\ \cite{kaminski:2019}; Kumar et al.\ \cite{kumar:2020:irmm} proposed a different route, iteratively reweighting the clique expansion so that graph Louvain approximates the hypergraph objective.
+
+\begin{algobox}{Hypergraph Louvain (strict modularity)}{clustering:louvain}\index{hypergraph Louvain}\index{hypergraph\_louvain@\code{hypergraph\_louvain}}
+\begin{algorithm}[H]
+\KwIn{hypergraph $H$; resolution $\gamma$; initialization (clique Louvain or singletons)}
+\KwOut{partition $\boldsymbol\sigma$}
+$\boldsymbol\sigma\leftarrow$ Louvain partition of the clique expansion (or singletons)\;
+\Repeat{$\boldsymbol\sigma$ does not change}{
+  \tcp{local moving}
+  \ForEach{vertex $v$ in random order}{
+    for every community $c$ of a neighbor of $v$, compute the exact change $\Delta Q_H$ of \eqref{eq:clustering:strictq} if $v$ moves to $c$\;
+    \lIf{the best $\Delta Q_H>0$}{move $v$}
+  }
+  \tcp{greedy merging}
+  \Repeat{no merge increases $Q_H$}{
+    merge the pair of communities sharing a hyperedge whose union increases $Q_H$ most\;
+  }
+}
+\end{algorithm}
+\end{algobox}
+
+\subsection{Other community methods}\label{sec:clustering:other}
+
+\paragraph{Louvain on projections.} Louvain on the clique expansion groups vertices; Louvain on the weighted $s$-line graph groups hyperedges, which is how Nagy et al.\ \cite{nagy:2022:jms} found activity-based modules of a manufacturing space in addition to resource-based ones. Both are fast and robust; they optimize graph modularity of the chosen projection, not \eqref{eq:clustering:strictq}.
+
+\paragraph{Label propagation.} The label propagation algorithm of Raghavan et al.\ \cite{raghavan:2007} lets every vertex adopt the most frequent label among its neighbors. On a hypergraph \code{hatvis} propagates through the incidences: every hyperedge adopts the weighted majority label of its members, then every vertex adopts the weighted majority label of its hyperedges, with weights $w_eb_{ie}$ and random tie-breaking, until the labels are stable. It needs no parameter and runs in linear time per sweep, but it is sensitive to noise and tends to merge communities when many hyperedges cross them.
+
+\paragraph{Spectral clustering.} Zhou et al.\ \cite{zhou:2006:nips} generalized the normalized cut to hypergraphs. For a vertex set $S$ with complement $S^c$,
+\begin{equation}
+  \mathrm{Ncut}(S)=\vol\partial S\Big(\frac{1}{\vol S}+\frac{1}{\vol S^c}\Big),\qquad
+  \vol\partial S=\sum_e w_e\frac{|e\cap S|\,|e\cap S^c|}{|e|},
+  \label{eq:clustering:ncut}
+\end{equation}
+where a hyperedge contributes in proportion to the number of member pairs it splits, normalized by its size. The relaxed problem is solved by the eigenvectors of the normalized Laplacian \eqref{eq:repr:zhou}; for $k$ communities the rows of the $k$ leading eigenvectors of $\Dv^{-1/2}\Bm\Wm\De^{-1}\Bm\T\Dv^{-1/2}$ are normalized to unit length and clustered with $k$-means \cite{ng:2002:spectral}. Spectral clustering needs the number of communities and fails on disconnected hypergraphs (each component produces a zero eigenvalue), but it is deterministic up to the $k$-means start and uses global information.
+
+\paragraph{Co-clustering of vertices and hyperedges.}\label{sec:clustering:cocluster} Spectral co-clustering \cite{dhillon:2001} (\cref{sec:matrix:biclusters}) assigns vertices and hyperedges jointly to $k$ groups by bipartite spectral partitioning of the incidence matrix \eqref{eq:matrix:coclust}. It answers a different question from the vertex methods: not only which vertices belong together, but also which hyperedges define each group. For a document collection the co-clusters are topics with their documents, for a manufacturing space resource cells with their activities.
+
+\paragraph{Statistical models.} Generative models infer communities with uncertainty and allow overlapping memberships. Beyond the stochastic block model behind the all-or-nothing modularity \cite{chodrow:2021:sciadv}, Contisciani, Battiston, and De Bacco \cite{contisciani:2022} and Ruggeri et al.\ \cite{ruggeri:2023} fit mixed-membership models that scale to very large hypergraphs; Hypergraphx \cite{lotito:2023:hgx} implements several of them, and the converters of \cref{sec:repr:interchange} make them available for \code{hatvis} hypergraphs.
+
+\subsection{Balanced partitioning}\label{sec:clustering:partition}
+
+Partitioning asks for $k$ blocks of nearly equal size that cut as little as possible. It is the classical hypergraph problem of VLSI design, where vertices are cells, hyperedges are nets, and blocks are chips or regions, and it is used in parallel computing to distribute data with little communication \cite{karypis:1999,schlag:2023}. For a partition into blocks $V_1,\dots,V_k$, let $\lambda_e$ be the number of blocks that hyperedge $e$ touches. Three cost functions are standard:
+\begin{equation}
+  \text{cut-net}=\sum_{e:\lambda_e>1}w_e,\qquad
+  \text{connectivity}-1=\sum_e w_e(\lambda_e-1),\qquad
+  \text{SOED}=\sum_{e:\lambda_e>1}w_e\lambda_e .
+  \label{eq:clustering:cuts}
+\end{equation}
+The cut-net counts every split hyperedge once; the connectivity metric counts how many additional blocks each hyperedge reaches, which is the communication volume when every block holding a member must receive the data of the net; the sum of external degrees (SOED) is the sum of the two. For $k=2$ all three coincide up to a factor. The balance constraint requires $|V_j|\le(1+\varepsilon)\lceil n/k\rceil$. Finding an optimal balanced partition is NP-hard \cite{karp:1972}.
+
+The \emph{Fiduccia--Mattheyses} (FM) heuristic \cite{fiduccia:1982} improves a bisection by moving single vertices between the two blocks. In each pass every vertex is moved exactly once, always the vertex whose move gives the largest decrease of the cut among those allowed by the balance constraint, even if the gain is negative; the gains are updated incrementally from the number of members each hyperedge has in each block. At the end of the pass the sequence of moves is rolled back to the prefix with the smallest cut. Accepting negative gains inside a pass lets FM escape local minima, and the gain buckets make a pass run in time linear in the number of incidences. Multilevel partitioners such as hMETIS \cite{karypis:1999} and KaHyPar \cite{schlag:2023} coarsen the hypergraph, partition the coarsest level, and refine with FM on the way back; \code{hatvis} implements the flat multi-start FM (\cref{alg:clustering:fm}), sufficient for hypergraphs up to tens of thousands of incidences, and obtains $k$-way partitions by recursive bisection.
+
+\begin{algobox}{Fiduccia--Mattheyses bisection}{clustering:fm}\index{Fiduccia--Mattheyses}\index{hypergraph partitioning}
+\begin{algorithm}[H]
+\KwIn{hypergraph $H$; imbalance $\varepsilon$; number of random starts}
+\KwOut{balanced bisection with the smallest cut-net found}
+\ForEach{random start}{
+  draw a random balanced bisection; for every hyperedge count its members in each block\;
+  \Repeat{a pass does not improve the cut}{
+    unlock all vertices; compute the gain of moving each vertex (cut hyperedges that become uncut minus uncut hyperedges that become cut)\;
+    \While{an unlocked vertex can move without violating the balance}{
+      move the unlocked vertex of largest gain; lock it; update the gains of the vertices of its hyperedges\;
+    }
+    roll back to the prefix of moves with the smallest cut (among balanced states)\;
+  }
+}
+\Return{the best bisection over all starts}
+\end{algorithm}
+\end{algobox}
+
+The normalized cut \eqref{eq:clustering:ncut} offers a different balance: it does not fix the block sizes but divides the cut by the volumes, so that cutting off a small piece is expensive. The sign of the Fiedler vector of the normalized Laplacian is its spectral relaxation for $k=2$ \cite{zhou:2006:nips}.
+
+\subsection{Comparing partitions}\label{sec:clustering:ari}
+
+When a ground truth is known, as in the synthetic examples, partitions are compared with the \emph{adjusted Rand index} (ARI) of Hubert and Arabie \cite{hubert:1985}: the fraction of vertex pairs on which two partitions agree (together in both or apart in both), corrected for the agreement expected by chance. It is 1 for identical partitions, close to 0 for independent ones, and does not depend on the labels or the number of communities.
+
+\begin{summarybox}{Clustering and partitioning}
+\begin{itemize}
+  \item A split hyperedge of size $k$ costs one unit in a hypergraph objective and up to $k^2/4$ pairs in the clique expansion; choose by the cost model.
+  \item Strict hypergraph modularity \eqref{eq:clustering:strictq} (Kamiński et al.) and all-or-nothing modularity (Chodrow et al.): a hyperedge is internal only if all members are in one community; hypergraph Louvain: clique-Louvain start, exact local moves, greedy merges.
+  \item Alternatives: Louvain on the clique expansion (vertices) or line graph (hyperedges), label propagation through incidences, spectral clustering with the normalized hypergraph cut \eqref{eq:clustering:ncut}, spectral co-clustering of vertices and hyperedges.
+  \item Partitioning: cut-net, connectivity$-1$, SOED \eqref{eq:clustering:cuts} under a balance constraint; multi-start Fiduccia--Mattheyses, recursive bisection; remove isolated vertices before spectral bisection.
+  \item Evaluation: modularity, cut metrics, adjusted Rand index.
+\end{itemize}
+\end{summarybox}
+
+\section{Using it in \texttt{hatvis}}\label{sec:clustering:api}
+
+\begin{apibox}{hypergraph\_louvain(H, resolution=1.0, init="clique", random\_state=None, max\_rounds=20)}
+\begin{description}
+  \item[Returns] a partition (\code{Series} of community labels $0,\dots,k-1$).
+  \item[Related] \code{modularity(H, partition, resolution)} (strict hypergraph modularity), \code{graph\_modularity(H, partition)}, \code{louvain(H, target="nodes"|"edges", weighting, resolution, s)}, \code{label\_propagation(H)}, \code{spectral\_clustering(H, n\_clusters)}, \code{spectral\_coclustering(H, n\_clusters)}, \code{communities(partition)}, \code{partition\_sizes(partition)}.
+\end{description}
+\end{apibox}
+
+\begin{apibox}{partition.fm\_bisection(H, imbalance=0.03, n\_starts=10, max\_passes=20, random\_state=None)}
+\begin{description}
+  \item[Returns] a two-block partition.
+  \item[Related] \code{partition.recursive\_bisection(H, n\_blocks)}, \code{partition.cut\_metrics(H, partition)} (cut-net, connectivity$-1$, SOED, number of blocks, imbalance), \code{partition.normalized\_cut(H, subset)}, \code{spectral.fiedler\_vector(H)}.
+\end{description}
+\end{apibox}
+
+\section{Examples}\label{sec:clustering:examples}
+
+\paragraph{Planted communities.} A hypergraph stochastic block model (\cref{sec:higherorder:models}) with 120 vertices in four equal communities and 300 hyperedges of sizes 2 to 5 is generated for decreasing shares $p_{\mathrm{in}}$ of intra-community hyperedges; the remaining hyperedges draw their members from the whole vertex set. Four methods are compared by the ARI against the planted partition.
+
+\pysnippet{examples/06_clustering/plot_21_planted_communities.py}{methods}
+
+\begin{table}[htbp]\centering\small
+\caption[Recovery of planted communities.]{Adjusted Rand index of four community detection methods on a planted-partition hypergraph (120 vertices, four communities, 300 hyperedges of sizes 2--5) as the share of intra-community hyperedges $p_{\mathrm{in}}$ decreases.}
+\label{tab:clustering:planted}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$p_{\mathrm{in}}$ & hypergraph Louvain & clique Louvain & spectral (Zhou) & label propagation \\ \midrule
+0.90 & 1.000 & 1.000 & 1.000 & 1.000 \\
+0.75 & 1.000 & 1.000 & 1.000 & 0.978 \\
+0.60 & 1.000 & 1.000 & 0.978 & 0.548 \\
+0.45 & 0.956 & 0.872 & 0.869 & 0.380 \\
+0.30 & 0.144 & 0.206 & 0.190 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All methods recover the communities when most hyperedges are internal (\cref{tab:clustering:planted}, \cref{fig:clustering:planted}). Label propagation degrades first: at $p_{\mathrm{in}}=0.6$ it has merged communities, and at 0.3 it returns a single one. The interesting regime is $p_{\mathrm{in}}=0.45$, where more than half of the hyperedges are random: hypergraph Louvain still reaches an ARI of 0.956, while clique Louvain and spectral clustering fall to about 0.87. In this model the planted structure is defined by whole hyperedges being internal, which is exactly what the strict modularity counts, whereas the clique expansion dilutes it with the many crossing pairs of the large random hyperedges. At $p_{\mathrm{in}}=0.3$ no method finds the structure; the three modularity- and spectrum-based methods are equally weak there, and the strict objective, which needs internal hyperedges to reward a community, is slightly worse than the clique expansion.
+
+\exfig[0.7\textwidth]{06_clustering/plot_21_planted_communities_1}[Recovery of planted communities as noise increases.]{Adjusted Rand index of four community detection methods against the planted partition as the share of intra-community hyperedges decreases (values in \cref{tab:clustering:planted}).}{clustering:planted}
+
+\paragraph{Forming manufacturing cells.} Following Nagy et al.\ \cite{nagy:2022:jms}, the activities of the wire-harness space are grouped by Louvain on their line graph and the resources by hypergraph Louvain.
+
+\pysnippet{examples/06_clustering/plot_22_cell_formation.py}{cells}
+
+The activities fall into three communities of 24, 24, and 22. The first contains all transport and handling between stations (buffer handling, hand-overs, and most AGV loading); the second the twenty crimping activities together with four assembly activities; the third the remaining sixteen assembly activities with six AGV loading steps. Each community contains activities of both lines in equal numbers, so the modules are functional, not line-based: the two lines are copies of each other, and what distinguishes activities is the kind of work, not where it happens. The resources form three communities: the transport pair $\{O_1,C_8\}$ (the operator and the competence of AGV loading); a community of fifteen resources with all four crimping machines, the crimping competence $C_7$, the robots $R_2$ and $R_5$, the operators $O_2$ and $O_5$, the three screwdrivers with the screw-fastening competence $C_6$, and the sensors $S_1$ and $S_3$; and a community of fourteen resources with the other operators and robots, the AGV, the tools $E_1$ and $E_6$, the competences $C_1$ and $C_3$, and the sensor $S_2$. The strict modularity of the hypergraph Louvain partition is 0.419, higher than the 0.394 of the clique Louvain partition evaluated with the same objective. \Cref{fig:clustering:cells} shows the incidence matrix ordered by the two partitions, in which the cells appear as blocks, and the clique expansion colored by the resource communities. The AGV itself does not stay with the transport pair: it takes part in more activities than any operator, and the objective places it with the resources with which it shares the largest volume of activities. The partition is a proposal, not a design; it shows which groupings keep the most activities inside one cell and which resources (here the sensors and the screwdrivers) would have to be shared between cells in any division.
+
+\exfig{06_clustering/plot_22_cell_formation_1}[Manufacturing cells of the wire-harness space.]{Manufacturing cells of the wire-harness space. Left: the incidence matrix with resources and activities ordered by their communities (orange lines separate the communities). Right: the clique expansion of the resources colored by the hypergraph Louvain communities.}{clustering:cells}
+
+\paragraph{Balanced partitioning.} A planted two-block hypergraph with 80 vertices and 200 hyperedges of sizes 2 to 4 ($p_{\mathrm{in}}=0.85$) is bisected by multi-start FM, by the sign of the Fiedler vector, and at random.
+
+\pysnippet{examples/06_clustering/plot_23_partitioning.py}{fm}
+
+FM and the Fiedler bisection both find the planted partition exactly: cut-net and connectivity$-1$ of 25, normalized cut 0.121, perfect balance; the random bisection cuts 146 hyperedges. The hypergraph has one isolated vertex, and the script removes it before computing the Fiedler vector. Without that step the normalized Laplacian has a second zero eigenvalue, its eigenvector is concentrated on the isolated vertex, and the sign split puts one vertex in one block and the other 79 in the other: a cut of zero with an imbalance of 0.975, a degenerate solution that the normalized cut avoids only when the hypergraph is connected. FM, which enforces the balance explicitly, is immune to this. Recursive bisection into four blocks cuts 108 hyperedges with connectivity$-1$ of 115 at 5\% imbalance; since only two blocks are planted, the second level has to cut through communities, and the cost rises accordingly.
+
+\exfig[0.62\textwidth]{06_clustering/plot_23_partitioning_1}[Cut values of four bisections.]{Cut-net and connectivity$-1$ of four bisections of a planted two-block hypergraph: multi-start Fiduccia--Mattheyses, the sign of the Fiedler vector, a random balanced bisection, and the planted partition.}{clustering:fm}
+
+\paragraph{Co-clustering the news data.} Spectral co-clustering of the incidence matrix of 180 synthetic articles (60 per period) into six co-clusters groups themes with the articles that use them.
+
+\pysnippet{examples/06_clustering/plot_24_coclustering.py}{cocluster}
+
+The cross-tabulation of the theme co-clusters against the planted narratives is a near-permutation: climate science, policy, society, and energy each form a co-cluster of exactly their four themes, and the finance and impacts themes share one co-cluster. The sixth co-cluster has no themes of its own; its 24 articles are mostly mixtures of the climate narrative with another one, which the method sets apart from the single-narrative articles. Ordering the incidence matrix by the co-clusters (\cref{fig:clustering:cocluster}) shows the narratives as dense blocks, with the two-narrative articles as the off-diagonal entries.
+
+\exfig{06_clustering/plot_24_coclustering_1}[Co-clusters of themes and articles.]{The incidence matrix of 180 synthetic news articles (columns) and 24 themes (rows) ordered by spectral co-clustering; orange lines separate the theme co-clusters.}{clustering:cocluster}
+
+\section{Further reading}\label{sec:clustering:further}
+
+Kamiński et al.\ \cite{kaminski:2019} define hypergraph modularity and discuss its strict and weaker variants; Chodrow, Veldt, and Benson \cite{chodrow:2021:sciadv} derive the all-or-nothing modularity from a stochastic block model and give a Louvain algorithm for it; Kumar et al.\ \cite{kumar:2020:irmm} approximate it by reweighting the clique expansion. Veldt, Benson, and Kleinberg \cite{veldt:2022} unify hypergraph cut objectives through splitting functions and show when they can be reduced to graph cuts. Contisciani et al.\ \cite{contisciani:2022} and Ruggeri et al.\ \cite{ruggeri:2023} develop scalable mixed-membership models. For partitioning, Karypis et al.\ \cite{karypis:1999} describe the multilevel paradigm of hMETIS and Schlag et al.\ \cite{schlag:2023} the state-of-the-art KaHyPar framework.

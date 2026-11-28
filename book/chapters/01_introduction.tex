@@ -1,0 +1,167 @@
+\chapter{Introduction}\label{ch:intro}
+\begin{roadmap}
+This chapter explains why group interactions call for a representation of their own, shows on a four-vertex example how much a graph forgets, and maps the rest of the book onto the questions a hypergraph helps to answer. It then places \code{hatvis} among the existing hypergraph software, fixes the notation used in every chapter, describes the conventions shared by all functions of the package, and ends with a first session that builds, prints, and draws a hypergraph.
+\end{roadmap}
+
+\section{Problem and idea}\label{sec:intro:problem}
+
+Network science describes a system by its parts and by the pairs of parts that interact. The description is powerful because the pair is the simplest relation that still has structure: from pairs one obtains paths, distances, degrees, clusters, flows, and the whole apparatus of graph algorithms. Many relations, however, are not pairs. A machining step needs an operator, a machine, and a fixture at the same time; a scientific paper has a set of authors; a chemical reaction consumes a set of reactants; a customer requirement of a product is satisfied by a combination of engineering solutions; a news article mentions a set of themes; a shopping basket holds a set of items. The natural object in each case is a \emph{set} of parts, and the system is a family of such sets. Recent reviews have argued in detail that these higher-order interactions change the structure and the dynamics of complex systems, not only their bookkeeping \cite{battiston:2020:physrep,battiston:2021:natphys,bick:2023:siam,torres:2021:siam}.
+
+A family of subsets of a vertex set is a \emph{hypergraph} \cite{berge:1973,berge:1989,bretto:2013}. The usual way to analyze it with graph tools is to project it: either onto a graph on the vertices, linking two vertices whenever they appear together in some set (the clique expansion), or onto a bipartite graph whose two kinds of nodes are the vertices and the sets (the star expansion). Both projections are useful, and much of this book uses them, but the first one loses information that cannot be recovered. \Cref{fig:intro:loss} shows the simplest case. A team of three people $\{a,b,c\}$ and three separate pairs $\{a,b\},\{b,c\},\{a,c\}$ have the same clique expansion, a triangle; so do a team of four and the six pairs inside it, or a team of four and four teams of three. Whether the three people ever worked together, whether a requirement needs all three solutions or any two of them, whether a basket contained the three items at once or never more than two, is exactly the information the projection discards.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=1.0, every node/.style={font=\small}]
+  \tikzset{vx/.style={circle, fill=hvink, inner sep=1.8pt}}
+  % ---------- left: one 3-hyperedge ----------
+  \begin{scope}
+    \node[note, anchor=south] at (1,2.45) {one group of three};
+    \coordinate (a) at (0,0); \coordinate (b) at (2,0); \coordinate (c) at (1,1.75);
+    \fill[hvblue!18, draw=hvblue, thick, rounded corners=9pt] ($(a)+(-0.35,-0.25)$) -- ($(b)+(0.35,-0.25)$) -- ($(c)+(0,0.42)$) -- cycle;
+    \foreach \p/\l/\d in {a/a/below left, b/b/below right, c/c/above} { \node[vx, label={[font=\small]\d:$\l$}] at (\p) {}; }
+    \node[note] at (1,-0.95) {$E_1=\{\{a,b,c\}\}$};
+  \end{scope}
+  % ---------- middle: three 2-hyperedges ----------
+  \begin{scope}[shift={(3.6,0)}]
+    \node[note, anchor=south] at (1,2.45) {three separate pairs};
+    \coordinate (a) at (0,0); \coordinate (b) at (2,0); \coordinate (c) at (1,1.75);
+    \draw[hvorange, line width=6pt, line cap=round, opacity=0.35] (a) -- (b);
+    \draw[hvgreen, line width=6pt, line cap=round, opacity=0.35] (b) -- (c);
+    \draw[hvverm, line width=6pt, line cap=round, opacity=0.35] (a) -- (c);
+    \foreach \p/\l/\d in {a/a/below left, b/b/below right, c/c/above} { \node[vx, label={[font=\small]\d:$\l$}] at (\p) {}; }
+    \node[note] at (1,-0.95) {$E_2=\{\{a,b\},\{b,c\},\{a,c\}\}$};
+  \end{scope}
+  % ---------- arrows ----------
+  \draw[arrow] (2.55,0.9) -- (8.0,0.9);
+  \draw[arrow] (6.0,0.6) -- (8.0,0.75);
+  \node[note, fill=white, inner sep=1pt] at (7.2,1.3) {clique expansion};
+  % ---------- right: the common projection ----------
+  \begin{scope}[shift={(8.4,0)}]
+    \node[note, anchor=south] at (1,2.45) {the same graph for both};
+    \coordinate (a) at (0,0); \coordinate (b) at (2,0); \coordinate (c) at (1,1.75);
+    \draw[hvgray, thick] (a) -- (b) -- (c) -- cycle;
+    \foreach \p/\l/\d in {a/a/below left, b/b/below right, c/c/above} { \node[vx, label={[font=\small]\d:$\l$}] at (\p) {}; }
+    \node[note, text width=3.4cm] at (1,-1.05) {adjacency $a_{ab}=a_{bc}=a_{ac}=1$ in both cases};
+  \end{scope}
+\end{tikzpicture}
+\caption[Two hypergraphs with the same clique expansion.]{Two hypergraphs with the same clique expansion. A single group of three (left) and three separate pairs (middle) produce the same triangle when every hyperedge is replaced by the clique of its members (right). Every pairwise statistic computed on the triangle (degree, clustering coefficient, shortest paths, modularity) is therefore the same for the two systems, although in the first the three vertices always act together and in the second never. \Cref{sec:repr:loss} gives a general characterization of when a projection loses information.}
+\label{fig:intro:loss}
+\end{figure}
+
+The idea of the book follows from this example. Instead of choosing one projection and forgetting the hypergraph, we keep the hypergraph as the primary object and derive from it, explicitly and with known losses, whatever representation a question needs: the incidence matrix for seriation and biclustering, the bipartite graph for drawing and for partitioning, the clique expansion for spectral methods, the $s$-line graphs for walks that require a minimum overlap, the adjacency tensor for centralities that respect the group, the transaction database for pattern mining. Each of these is a view of the same data, and the analysis is honest when the reader knows which view produced which number.
+
+\section{What the hypergraph view buys}\label{sec:intro:buys}
+
+The chapters of the book are organized by the question asked, not by the mathematical object. \Cref{fig:intro:map} shows the flow: data become a hypergraph, the hypergraph is represented in several ways, the representations feed the views and the analyses, and the analyses feed decisions. Five advantages of the hypergraph view recur throughout and are summarized in \cref{ch:synthesis}.
+
+\begin{description}
+  \item[Lossless storage.] The incidence matrix $\Bm$ stores the groups exactly, with weights, multiplicities, and attributes. Every other representation is computed from it, and the losses of each are known (\cref{ch:repr}).
+  \item[Group-aware distances.] Two hyperedges are adjacent in the $s$-line graph only if they share at least $s$ vertices. Walks and centralities parametrized by $s$ distinguish a strongly connected cell from a chain of weak contacts, which no pairwise distance can do (\cref{ch:structure}).
+  \item[Group-aware objectives.] Hypergraph modularity, cut, and covering objectives count a group once, as a whole, rather than once per pair; a graph objective over-weights large groups quadratically (\cref{ch:clustering,ch:problems}).
+  \item[Patterns as hyperedges.] A frequent itemset, a validated group, or a motif is a hyperedge of a derived hypergraph; mining, validation, and visualization therefore use the same machinery (\cref{ch:patterns,ch:higherorder}).
+  \item[Nonlinear group effects.] Contagion that requires a critical mass in a group, and consensus that depends on the agreement within a group, produce phenomena (hysteresis, bistability, accelerated or slowed convergence) that have no pairwise analogue (\cref{ch:dynamics}).
+\end{description}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=4mm and 6mm, >={Latex[length=2mm]}]
+  \node[data, text width=18mm, font=\footnotesize] (data) {records, tables,\\ transactions,\\ HIF files};
+  \node[block, right=5mm of data, text width=20mm, minimum width=20mm, fill=hvbrand!14, font=\footnotesize] (H) {hypergraph\\ $H=(V,E,w)$\\ incidence $\Bm$};
+  \node[block, right=7mm of H, yshift=17mm, text width=28mm] (r1) {expansions, line graphs,\\ Laplacians, tensors\\ \footnotesize Ch.~\ref{ch:repr}};
+  \node[block, below=3mm of r1, text width=28mm] (r2) {matrix, node-link,\\ similarity views\\ \footnotesize Ch.~\ref{ch:matrix}--\ref{ch:similarity}};
+  \node[block, below=3mm of r2, text width=28mm] (r3) {walks, centrality,\\ communities, patterns\\ \footnotesize Ch.~\ref{ch:structure}--\ref{ch:higherorder}};
+  \node[block, below=3mm of r3, text width=28mm] (r4) {problems, dynamics,\\ learning, time\\ \footnotesize Ch.~\ref{ch:problems}--\ref{ch:temporal}};
+  \node[result, right=7mm of r2, yshift=-9mm, text width=19mm, font=\footnotesize] (dec) {interpretation\\ and decisions\\ \footnotesize Ch.~\ref{ch:synthesis}};
+  \draw[arrow] (data) -- (H);
+  \foreach \r in {r1,r2,r3,r4} { \draw[arrow] (H.east) -- (\r.west); \draw[arrow] (\r.east) -- (dec.west); }
+  \node[note, below=2mm of H, text width=22mm] {converters to HyperNetX, XGI, Hypergraphx};
+\end{tikzpicture}
+\caption[The organization of the book.]{The organization of the book. The hypergraph is the primary object; the representations of \cref{ch:repr} are derived from it with known losses, and every view and analysis states which representation it uses. Interchange with other packages goes through the Hypergraph Interchange Format and direct converters.}
+\label{fig:intro:map}
+\end{figure}
+
+\section{The software landscape}\label{sec:intro:software}
+
+Hypergraph software has grown quickly in the last five years, and the packages differ more in their purpose than in their data structures. \Cref{tab:intro:software} lists the packages that \code{hatvis} interoperates with or builds upon.
+
+The \emph{Hypergraph Analysis Toolbox} (HAT) \cite{pickard:2023:hat}, available for MATLAB and Python, was the first general package to base hypergraph analysis on tensor algebra; it contains the hypergraph similarity measures of Surana, Chen, and Rajapakse \cite{surana:2023} and methods for controllability and dynamics. \emph{HyperNetX} \cite{praggastis:2024:hnx}, developed at the Pacific Northwest National Laboratory, implements the $s$-walk framework of Aksoy et al.\ \cite{aksoy:2020:epj} and draws hypergraphs as Euler-type diagrams in Matplotlib and in an interactive widget. \emph{XGI} \cite{landry:2023:xgi} represents higher-order interaction networks with a rich statistics interface, a collection of empirical data sets, and drawing functions for hypergraphs and simplicial complexes. \emph{Hypergraphx} \cite{lotito:2023:hgx} gathers many recent methods of the network-physics community, among them higher-order motifs, statistically validated hyperedges, community models, and dynamical processes. \emph{EasyHypergraph} \cite{ye:2025:easyhypergraph}, a module of the EasyGraph framework, aims at speed and memory efficiency for both analysis and hypergraph neural networks, and the DeepHypergraph library accompanies the HGNN$^+$ family of neural models \cite{gao:2023:hgnnplus}. The Hypergraph Interchange Format (HIF) \cite{coll:2025:hif}, written jointly by maintainers of several of these packages, defines a JSON schema for undirected and directed hypergraphs and simplicial complexes with attributes on vertices, hyperedges, and incidences; it is the natural way to move data between them.
+
+Two tools of the authors' group are the direct ancestors of \code{hatvis}. \emph{HAT-VIS} \cite{czvetko:2024:hatvis} is a MATLAB tool for the similarity-based visualization of hypergraphs; its pipeline (weighted Jaccard similarity, transitive closure, multidimensional scaling, minimal-spanning-tree hyperedges, seriated incidence matrix) is the subject of \cref{ch:similarity}. \emph{HyperGodot} \cite{ficsor:2025:hypergodot} is an interactive viewer built on the Godot engine with force-directed and circular layouts, padded convex hulls, and comparative views of several system variants; its layout and drawing model is the subject of \cref{ch:nodelink}.
+
+\begin{table}[htbp]\centering\small
+\caption[Hypergraph software related to \code{hatvis}.]{Hypergraph software related to \code{hatvis}. ``Interop'' lists how \code{hatvis} exchanges data with the package.}
+\label{tab:intro:software}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}@{}}
+\toprule
+Package & Language & Main focus & Interop \\ \midrule
+HAT \cite{pickard:2023:hat} & MATLAB, Python & tensor methods, similarity, controllability & HIF \\
+HyperNetX \cite{praggastis:2024:hnx} & Python & $s$-walks, Euler-type drawings, widget & converter, HIF \\
+XGI \cite{landry:2023:xgi} & Python & statistics, data sets, drawing & converter, HIF \\
+Hypergraphx \cite{lotito:2023:hgx} & Python & motifs, validation, communities, dynamics & converter, HIF \\
+EasyHypergraph \cite{ye:2025:easyhypergraph} & Python & fast analysis and learning & incidence / edge list \\
+HAT-VIS \cite{czvetko:2024:hatvis} & MATLAB & similarity-based visualization & reimplemented \\
+HyperGodot \cite{ficsor:2025:hypergodot} & Godot (GDScript) & interactive layouts and comparison & text format, reimplemented \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\code{hatvis} does not try to replace these packages. Its aims are narrower and complementary: to put the visualization methods of HAT-VIS and HyperGodot, the manufacturing and quality-engineering applications of the group, and the most useful analysis methods of the literature into one consistent, documented, and tested Python API; to make every representation explicit; and to give each method a worked example and a chapter that explains when it should be used.
+
+\section{Notation}\label{sec:intro:notation}
+
+The notation of \cref{tab:intro:notation} is used in every chapter, in the docstrings of the package, and in the online documentation. Index $i,j$ always runs over vertices and $e,f,g$ over hyperedges. A vertex is also called a node; the book says \emph{vertex}, the code says \code{node}, as in NetworkX, HyperNetX, and XGI.
+
+\begin{table}[htbp]\centering\small
+\caption[Notation.]{Notation used throughout the book and in the docstrings of \code{hatvis}.}
+\label{tab:intro:notation}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}@{}}
+\toprule
+Symbol & Meaning & Code \\ \midrule
+$H=(V,E,w)$ & hypergraph: vertices, hyperedges, weights & \code{Hypergraph} \\
+$n=|V|$, $m=|E|$ & numbers of vertices and hyperedges & \code{H.n\_nodes}, \code{H.n\_edges} \\
+$\Bm=[b_{ie}]\in\R^{n\times m}$ & incidence matrix, $b_{ie}>0$ iff $v_i\in e$ & \code{H.incidence} \\
+$w_e$, $\Wm=\diag(w_e)$ & hyperedge weights & \code{H.weights} \\
+$|e|$ & size (cardinality) of hyperedge $e$ & \code{H.edge\_sizes()} \\
+$d_i=\sum_e w_e b_{ie}$ & (weighted) degree of vertex $i$ & \code{H.degrees()} \\
+$\Dv$, $\De$ & diagonal degree and size matrices & \\
+$\Hd$ & dual hypergraph, incidence $\Bm\T$ & \code{H.dual()} \\
+$\Ls{s}$ & $s$-line graph: $e\sim f\iff|e\cap f|\ge s$ & \code{s\_line\_graph(H, s)} \\
+$\Am=\Bm\Wm\Bm\T-\Dv$ & clique-expansion adjacency & \code{clique\_adjacency(H)} \\
+$\Lm$ & a hypergraph Laplacian & \code{laplacian(H, kind)} \\
+$\Sm=[s_{ij}]$, $\Dl=\one-\Sm$ & vertex similarity and dissimilarity & \code{vertex\_similarity(H)} \\
+$\mathbf{y}_i\in\R^2$, $\Ym$ & layout coordinates & dict \code{label -> (x, y)} \\
+$\mathcal{T}=\{T_1,\dots,T_N\}$ & transaction database & \code{hypergraph\_to\_transactions} \\
+$\supp(X)$ & relative support of itemset $X$ & \code{frequent\_itemsets} \\
+$\boldsymbol{\sigma}$ & partition (community labels) & \code{pandas.Series} of \code{int} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conventions of the package}\label{sec:intro:api}
+
+Every function of \code{hatvis} follows the same small set of rules, so that the results of one method can be passed to another without conversion.
+
+\begin{itemize}
+  \item Functions take the hypergraph as their first argument: \py{hv.s_betweenness(H, s=2)}, \py{hv.modularity(H, partition)}.
+  \item Results at the level of vertices or hyperedges are \code{pandas.Series} indexed by the labels; tables are \code{pandas.DataFrame}; matrices are NumPy arrays aligned with \code{H.nodes} and \code{H.edges}, or SciPy sparse arrays where this is stated.
+  \item Partitions are \code{pandas.Series} of consecutive integers $0,\dots,k-1$ indexed by the vertex labels.
+  \item Randomness is controlled by a \code{random\_state} argument (\code{None}, an integer, or a NumPy \code{Generator}); all examples use \code{random\_state=0}.
+  \item Layout functions are called \code{layout\_*} and return a dictionary from vertex label to a NumPy array of two coordinates; every drawing function accepts such a dictionary as \code{pos}.
+  \item Plotting functions are called \code{plot\_*} or, for node-link drawings, \code{draw\_*}; they take an optional Matplotlib \code{ax}, return it, and never call \code{plt.show()}. Categorical colors come from the Okabe--Ito palette \cite{okabe:2008:cud}, which remains distinguishable for the common forms of color-vision deficiency.
+  \item Optional dependencies (HyperNetX, XGI, Hypergraphx, openpyxl) are imported only inside the functions that need them.
+  \item Hypergraphs are immutable in spirit: every transformation (restriction, dual, collapse, filtering, $\alpha$-cut) returns a new object and leaves the original unchanged.
+\end{itemize}
+
+The package depends on NumPy, SciPy, pandas, NetworkX, scikit-learn, and Matplotlib. The integer programs of \cref{ch:problems} use the HiGHS solver \cite{huangfu:2018:highs} through \code{scipy.optimize.milp}.
+
+\section{A first session}\label{sec:intro:first}
+
+The smallest example of the HAT-VIS paper \cite{czvetko:2024:hatvis} has five vertices and three hyperedges of three vertices each. It is built from a dictionary that maps hyperedge labels to member lists; lists of member sets, incidence matrices, and long-format data frames are accepted as well (\cref{sec:repr:api}).
+
+\pysnippet{examples/01_representations/plot_01_quickstart.py}{build}
+
+The incidence matrix has a row per vertex and a column per hyperedge. The degrees are $d_{v_1}=\dots=d_{v_4}=2$ and $d_{v_5}=1$; all three hyperedges have size 3. The dual hypergraph exchanges the two roles: its vertices are $e_1,e_2,e_3$, and every original vertex becomes a hyperedge listing the hyperedges that contain it, so $v_1$ becomes $\{e_1,e_2\}$ and $v_5$ the singleton $\{e_3\}$. The two views of \cref{fig:intro:first} are complete descriptions of the same object: the matrix shows every incidence explicitly and scales to thousands of rows, while the drawing shows at a glance which groups overlap. Neither is a projection; both can be computed back into the other. Already this small example has a feature that the following chapters return to: $v_1$ and $v_2$ belong to exactly the same hyperedges, so no analysis based on incidences alone can tell them apart, and a similarity-based layout places them on top of each other (\cref{ch:similarity}).
+
+\exfig{01_representations/plot_01_quickstart_1}[A first hypergraph and its dual.]{A first hypergraph and its dual. Left: the incidence matrix of the five-vertex example of HAT-VIS. Middle: the hypergraph drawn with padded convex hulls on the force-directed layout of HyperGodot. Right: the dual hypergraph, whose vertices are the original hyperedges; $v_1$ and $v_2$ become two identical hyperedges $\{e_1,e_2\}$ and $v_5$ a singleton.}{intro:first}
+
+\section{Further reading}\label{sec:intro:further}
+
+Berge's monographs \cite{berge:1973,berge:1989} remain the standard reference for the combinatorics of hypergraphs, and Bretto \cite{bretto:2013} gives a modern introduction. The review of Battiston et al.\ \cite{battiston:2020:physrep} surveys the structure and dynamics of networks beyond pairwise interactions; Bick et al.\ \cite{bick:2023:siam} compare hypergraphs, simplicial complexes, and other higher-order models from a mathematical viewpoint, and Torres et al.\ \cite{torres:2021:siam} discuss when each representation of a complex system is appropriate. Lee et al.\ \cite{lee:2025:survey} survey the structural patterns observed in real-world hypergraphs and the tools and generators used to find them. For visualization, the surveys of Alsallakh et al.\ on set visualization \cite{alsallakh:2016} and of Fischer et al.\ on hypergraph visualization \cite{fischer:2021} are the best starting points.

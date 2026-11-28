@@ -1,0 +1,201 @@
+\chapter{Node-link and set views}\label{ch:nodelink}
+\begin{roadmap}
+A node-link drawing of a hypergraph has two independent parts: the positions of the vertices (the layout) and the shapes that show the hyperedges around them. This chapter treats them separately. It presents the force-directed and circular layouts of HyperGodot together with the classical spectral, radial, and bipartite layouts, defines two measures that make layouts comparable for hypergraph drawing (stress and intrusions), and then discusses seven ways to draw a hyperedge, from the padded convex hull to implicit isocontours, ellipses, stars, and minimum spanning trees. Comparative views by groups and line styles, linked primal and dual views, a circular hub drawing, and an interactive HTML viewer complete the toolkit. The similarity-based layouts of HAT-VIS and the membership-aware layout are the subject of \cref{ch:similarity}.
+\end{roadmap}
+
+\section{Problem and idea}\label{sec:nodelink:problem}
+
+Drawing a graph means placing vertices and drawing line segments between them; the segments are unambiguous because each connects exactly two points. A hyperedge connects an arbitrary number of points, and every way of drawing it is a compromise. A closed curve around the members (the \emph{subset standard} of Euler-type diagrams \cite{makinen:1990,bertault:2000}) is the most direct encoding, but it can enclose vertices that do not belong to the hyperedge, and with many overlapping hyperedges the curves become hard to follow. Johnson and Pollak \cite{johnson:1987} showed that deciding whether a hypergraph admits a planar drawing of this kind is NP-complete, so perfect drawings cannot be expected in general. An extra node per hyperedge with spokes to the members (the drawing of the star expansion) avoids false enclosures but turns a hypergraph into a graph again and doubles the number of nodes. Trees or polygons through the members are light but suggest an internal structure that the hyperedge does not have.
+
+The idea of this chapter, inherited from HyperGodot \cite{ficsor:2025:hypergodot}, is to decouple the two decisions. The layout is computed from the hypergraph alone and evaluated by explicit measures; the hyperedge style is chosen afterwards for the question at hand and can be changed without moving a single vertex (\cref{fig:nodelink:idea}). Attributes enter through visual variables that do not interfere with the layout: line style for a group, line width for a weight, vertex size for a degree or a centrality, color for a category.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=0.95, every node/.style={font=\footnotesize}]
+  \tikzset{vx/.style={circle, fill=hvink, inner sep=1.4pt}}
+  \def\pts{\coordinate (a) at (0,0); \coordinate (b) at (1.0,0.9); \coordinate (c) at (1.9,0.1); \coordinate (d) at (1.1,-0.3); \coordinate (x) at (1.0,0.3);}
+  % (a) hull
+  \begin{scope}
+    \pts \node[note, anchor=south] at (0.95,1.35) {padded hull};
+    \filldraw[hvblue, fill opacity=0.15, line width=10pt, draw opacity=0.45, line join=round] (a)--(b)--(c)--(d)--cycle;
+    \foreach \p in {a,b,c,d} \node[vx] at (\p) {};
+    \node[circle, fill=hvverm, inner sep=1.6pt, label={[font=\scriptsize, text=hvverm]right:$x$}] at (x) {};
+    \node[note, text width=2.3cm] at (0.95,-1.0) {non-member $x$ is enclosed: an \emph{intrusion}};
+  \end{scope}
+  % (b) bubble
+  \begin{scope}[shift={(3.1,0)}]
+    \pts \node[note, anchor=south] at (0.95,1.35) {isocontour};
+    \draw[hvblue, thick, fill=hvblue, fill opacity=0.15] plot[smooth cycle, tension=0.8] coordinates {(-0.25,0.05) (0.35,0.45) (0.75,1.15) (1.25,1.05) (1.05,0.62) (0.55,0.25) (0.85,-0.05) (1.4,-0.1) (2.15,0.15) (1.95,-0.25) (1.15,-0.55) (0.2,-0.3)};
+    \foreach \p in {a,b,c,d} \node[vx] at (\p) {};
+    \node[circle, fill=hvverm, inner sep=1.6pt] at (x) {};
+    \node[note, text width=2.3cm] at (0.95,-1.0) {the outline bends around $x$};
+  \end{scope}
+  % (c) star
+  \begin{scope}[shift={(6.2,0)}]
+    \pts \node[note, anchor=south] at (0.95,1.35) {star};
+    \coordinate (h) at (0.95,0.18);
+    \foreach \p in {a,b,c,d} \draw[hvblue, thick] (h) -- (\p);
+    \node[rectangle, fill=hvblue, inner sep=2pt] at (h) {};
+    \foreach \p in {a,b,c,d} \node[vx] at (\p) {};
+    \node[circle, fill=hvverm, inner sep=1.6pt] at (1.25,0.65) {};
+    \node[note, text width=2.3cm] at (0.95,-1.0) {an extra hub node per hyperedge};
+  \end{scope}
+  % (d) mst
+  \begin{scope}[shift={(9.3,0)}]
+    \pts \node[note, anchor=south] at (0.95,1.35) {spanning tree};
+    \draw[hvblue, thick] (a) -- (d) -- (c); \draw[hvblue, thick] (d) -- (b);
+    \foreach \p in {a,b,c,d} \node[vx] at (\p) {};
+    \node[circle, fill=hvverm, inner sep=1.6pt] at (x) {};
+    \node[note, text width=2.3cm] at (0.95,-1.0) {light, but suggests an internal structure};
+  \end{scope}
+\end{tikzpicture}
+\caption[Four ways to draw the same hyperedge.]{Four ways to draw the same four-vertex hyperedge on the same layout. The padded convex hull (HyperGodot) encloses the non-member $x$; an implicit isocontour (Bubble Sets) bends around it; the star with a hub node never encloses anything but adds a node; the minimum spanning tree of the members (HAT-VIS) is the lightest mark but looks like a path structure inside the group.}
+\label{fig:nodelink:idea}
+\end{figure}
+
+\section{Theory}\label{sec:nodelink:theory}
+
+\subsection{Force-directed layout}\label{sec:nodelink:force}
+
+Force-directed layouts treat the drawing as a physical system whose equilibrium is a good picture \cite{fruchterman:1991}. For hypergraphs the attraction has to act on groups, not on pairs; one option is to run a graph layout on the star expansion, where every hyperedge node pulls its members together \cite{arafat:2017}, another is to attract every vertex to the centroid of each of its hyperedges. HyperGodot \cite{ficsor:2025:hypergodot} uses the second. With $\mathbf{p}_i$ the position of vertex $i$ and $\mathbf{c}_e=\frac{1}{|e|}\sum_{j\in e}\mathbf{p}_j$ the centroid of hyperedge $e$, the force on vertex $i$ is
+\begin{equation}
+  \mathbf{F}_i=\sum_{e\ni i} k_s\big(\norm{\mathbf{c}_e-\mathbf{p}_i}-l_0\big)\,\frac{\mathbf{c}_e-\mathbf{p}_i}{\norm{\mathbf{c}_e-\mathbf{p}_i}}
+  \;+\;\sum_{j\ne i}\frac{k_r}{\norm{\mathbf{p}_i-\mathbf{p}_j}^2}\,\frac{\mathbf{p}_i-\mathbf{p}_j}{\norm{\mathbf{p}_i-\mathbf{p}_j}},
+  \label{eq:nodelink:force}
+\end{equation}
+a Hooke spring of constant $k_s$ and rest length $l_0$ toward every centroid and an inverse-square repulsion of strength $k_r$ from every other vertex. Each iteration moves every vertex by the damped force, $\mathbf{p}_i\leftarrow\mathbf{p}_i+\gamma\mathbf{F}_i$, and \code{hatvis} caps a single displacement for numerical safety. The defaults are those of HyperGodot (500 iterations, $k_r=250$, $l_0=30$ in pixel units, $k_s=0.1$, $\gamma=0.9$). The paper states the repulsion with an inverse-distance magnitude, while its source code uses the inverse square; \code{hatvis} follows the code, which yields the published pictures. Because the spring acts on the centroid, a vertex of many hyperedges is pulled toward the middle of all of them and ends up at their junction, which is where a reader expects a shared resource; vertices of a single hyperedge orbit its centroid at roughly the rest length.
+
+\subsection{Other layouts}\label{sec:nodelink:other}
+
+Four classical layouts complete the set. The \emph{circular} layout places the vertices evenly on a circle. In arbitrary order the hyperedges then cut across the disc; in the barycentric order of \cref{sec:matrix:barycentric} the members of a hyperedge tend to be neighbors on the circle and the hyperedges stay short. The \emph{radial} layout of HyperGodot places the vertex of largest degree at the center and the others on rings by their breadth-first distance in the clique expansion, which shows how far each entity is from the most involved one. The \emph{spectral} layout uses the two leading non-trivial eigenvectors of the normalized Laplacian \eqref{eq:repr:zhou} \cite{zhou:2006:nips} as coordinates; it is deterministic and reveals the coarse partition, but vertices of the same hyperedges collapse onto each other. The \emph{bipartite} layout runs a spring embedder on the star expansion and draws only the vertices, using the hyperedge nodes as hidden attractors.
+
+\subsection{Measuring a layout}\label{sec:nodelink:quality}
+
+Aesthetic criteria for graph drawings (few crossings, uniform edge lengths, symmetry) do not transfer directly to hypergraphs. Two properties matter most for the drawings in this book and can be measured.
+
+The first is \emph{faithfulness}: vertices that are similar in the hypergraph should be close in the plane. With the dissimilarities $\delta_{ij}$ of \cref{ch:similarity} (by default one minus the transitive weighted Jaccard similarity) and the Euclidean distances $d_{ij}$ of the layout, the normalized \emph{stress} after optimal scaling is
+\begin{equation}
+  \text{stress}=\min_{\alpha>0}\frac{\sum_{i<j}(d_{ij}-\alpha\,\delta_{ij})^2}{\sum_{i<j}d_{ij}^2},
+  \label{eq:nodelink:stress}
+\end{equation}
+a scale-free version of Kruskal's stress \cite{kruskal:1964}; it is zero when the layout reproduces the dissimilarities up to scale.
+
+The second is \emph{legibility of the hyperedges}: a hull should contain its members and nothing else. An \emph{intrusion}\index{intrusion} is a pair $(j,e)$ with $j\notin e$ such that vertex $j$ lies inside the padded convex hull of $e$. The number of intrusions, the number of hyperedges with at least one intrusion, and the mean hull area summarize how readable the hull drawing of a layout will be. A layout with zero intrusions can be drawn with convex hulls without any false enclosure; a layout with many intrusions needs non-convex outlines (isocontours) or a different hyperedge style. The two measures pull in different directions, since a faithful layout may place a non-member between two members it resembles, and \cref{sec:similarity:membership} presents a layout that trades a little stress for fewer intrusions.
+
+\subsection{Drawing a hyperedge}\label{sec:nodelink:styles}
+
+\code{hatvis} offers seven hyperedge styles on any layout.
+
+\paragraph{Padded convex hull.} HyperGodot draws a hyperedge as the convex hull of discs around its members, computed with Andrew's monotone-chain algorithm \cite{andrew:1979}. Where several hyperedges share a vertex, their hulls would coincide at that vertex; HyperGodot therefore gives each successive hyperedge a slightly larger disc at a shared vertex, so that the outlines form concentric rings and every hyperedge remains traceable through the junction. In \code{hatvis} the hyperedges are drawn smallest first, and the disc of vertex $i$ in hyperedge $e$ has radius
+\begin{equation}
+  r_{ie}=p\,\big(1+\eta\,\ell_i(e)\big),
+  \label{eq:nodelink:pad}
+\end{equation}
+where $p$ is the base padding (3\% of the layout extent by default), $\eta$ the padding step (0.45), and $\ell_i(e)$ the number of hyperedges containing $i$ that were drawn before $e$. The \emph{smooth} variant rounds the hull corners by Chaikin's corner cutting \cite{chaikin:1974}.
+
+\paragraph{Implicit isocontour.} Bubble Sets \cite{collins:2009:bubblesets} draw a set as an isocontour of a potential field that is positive near the members and negative near the non-members, so that the outline bends around intruders. \code{hatvis} uses the field
+\begin{equation}
+  f_e(\mathbf{x})=\sum_{j\in e}k_\sigma(\mathbf{x}-\mathbf{y}_j)\;-\;\eta\sum_{j\notin e}k_\sigma(\mathbf{x}-\mathbf{y}_j),
+  \qquad k_\sigma(\mathbf{u})=\exp\!\big(-\norm{\mathbf{u}}^2/2\sigma^2\big),
+  \label{eq:nodelink:bubble}
+\end{equation}
+thresholded at half the kernel peak, and keeps the contour pieces that contain a member. The outline may split into several pieces when the members are far apart, which is itself informative: the layout does not support the hyperedge.
+
+\paragraph{Minimum-volume ellipse.} The HAT-VIS scripts outline a hyperedge by the smallest ellipse that contains its members. The minimum-volume enclosing ellipse is computed by Khachiyan's algorithm \cite{khachiyan:1996,todd:2007}, slightly inflated, and for two members replaced by an elongated ellipse around the segment. Ellipses are smooth and easy to follow but enclose more area than hulls and therefore more intruders.
+
+\paragraph{Polygon, star, and tree.} A filled convex polygon of the members (the style of XGI and of the polygon layouts of Qu et al.\ \cite{qu:2022:polygon}) is the most compact mark. The star style places a hub at the centroid and draws spokes to the members, the drawing of the star expansion. The tree style draws the Euclidean minimum spanning tree of the members \cite{kruskal:1956}, as HAT-VIS does; it connects the members with the least ink. Each of these three can be combined with line widths that encode weights.
+
+\subsection{Comparative, linked, and interactive views}\label{sec:nodelink:groups}
+
+\paragraph{Groups and line styles.} HyperGodot introduced group tags to overlay several hypergraphs, or several versions of one system, in the same drawing: every hyperedge carries a tag, and the tag selects the line style (solid, dashed, dotted). In \code{hatvis} any hyperedge attribute can serve as the group, and line widths (weights), vertex sizes (degrees or centralities), and colors remain free for other variables. The vertex filter of HyperGodot, called the ego view in HAT-VIS, draws the hyperedges of one chosen vertex in color and all others in light gray.
+
+\paragraph{Linked primal and dual views.} A vertex of $H$ is a hyperedge of $\Hd$ and vice versa. Qu et al.\ \cite{qu:2022:polygon} showed that drawing the two side by side, with the color of a hyperedge in one view equal to the color of the corresponding vertex in the other, helps users switch between the entity-centered and the relation-centered reading. \code{draw\_primal\_dual} computes both layouts and links the colors.
+
+\paragraph{Circular hub drawing.} For hypergraphs with up to a few dozen vertices, a circular drawing in which every hyperedge is a hub inside the circle with curved spokes to its members on the circle gives a compact overview that never encloses a vertex. With the seriated vertex order the spokes are short.
+
+\paragraph{Interactive viewer.} \code{to\_html} writes a single self-contained HTML file with a vector drawing of the hypergraph: vertices can be dragged and the hulls follow, the view zooms and pans, a vertex filter highlights the hyperedges of one entity, group tags can be switched on and off, the precomputed layouts can be exchanged, the padding and the smoothness of the hulls can be adjusted with sliders, and the current view can be exported as an SVG file. The file needs no server and no installation and can be sent to colleagues who do not use Python; it is the browser successor of the HyperGodot interface.
+
+\begin{summarybox}{Node-link drawing}
+\begin{itemize}
+  \item Layout and hyperedge style are independent; choose the layout by its measures and the style by the question.
+  \item Force-directed (HyperGodot): springs toward hyperedge centroids, inverse-square repulsion \eqref{eq:nodelink:force}; shared vertices end up at junctions.
+  \item Measures: stress against the similarity dissimilarities \eqref{eq:nodelink:stress} and intrusions (non-members inside a padded hull).
+  \item Styles: padded hull with concentric padding \eqref{eq:nodelink:pad}, smooth hull, isocontour \eqref{eq:nodelink:bubble}, minimum-volume ellipse, polygon, star, spanning tree.
+  \item Attributes: line style for groups, line width for weights, vertex size for degrees or centralities; vertex filter for one entity.
+  \item Linked primal--dual views, circular hub drawing, interactive HTML viewer.
+\end{itemize}
+\end{summarybox}
+
+\section{Using it in \texttt{hatvis}}\label{sec:nodelink:api}
+
+\begin{apibox}{draw\_hypergraph(H, pos=None, *, layout="similarity", style="hull", ax=None, node\_color=None, size\_by="degree", edge\_color=None, width\_by="weight", group=None, pad=0.03, pad\_step=0.45, labels=True, edge\_labels=False, edges=None, highlight=None)}
+\begin{description}
+  \item[\code{pos}, \code{layout}] a position dictionary, or the name of a layout: \code{"similarity"}, \code{"force"}, \code{"membership"}, \code{"circular"}, \code{"spectral"}, \code{"radial"}, \code{"bipartite"}, \code{"grid"}.
+  \item[\code{style}] \code{"hull"}, \code{"smooth"}, \code{"bubble"}, \code{"ellipse"}, \code{"polygon"}, \code{"star"}, \code{"mst"}.
+  \item[\code{group}] an \code{edge\_data} column whose values select line styles.
+  \item[\code{size\_by}, \code{width\_by}] \code{"degree"}, \code{"weight"}, a \code{Series}, or a column name.
+  \item[\code{highlight}] a vertex whose hyperedges are drawn in color and all others in gray.
+  \item[Related] \code{layout\_force}, \code{layout\_circular}, \code{layout\_radial}, \code{layout\_spectral}, \code{layout\_bipartite}, \code{layout\_quality(H, pos)}, \code{draw\_primal\_dual}, \code{draw\_circular}, \code{draw\_bipartite}, \code{draw\_clique}, \code{draw\_line\_graph}, \code{to\_html(H, path, layouts, group)}.
+\end{description}
+\end{apibox}
+
+\section{Examples}\label{sec:nodelink:examples}
+
+\paragraph{Six layouts.} The production example of \cref{sec:repr:examples} is laid out in six ways and each layout is evaluated.
+
+\pysnippet{examples/03_node_link/plot_09_layouts.py}{layouts}
+
+\begin{table}[htbp]\centering\small
+\caption[Quality of six layouts of the production example.]{Quality of six layouts of the production example (15 entities, 7 tasks). Stress is measured against the transitive weighted Jaccard dissimilarities; an intrusion is a non-member inside a padded hull.}
+\label{tab:nodelink:quality}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Layout & Stress & Intrusions & \makecell[r]{Hyperedges with\\ intrusions} & \makecell[r]{Mean\\ hull area} \\ \midrule
+similarity (HAT-VIS) & 0.080 & 2 & 2 & 0.034 \\
+force (HyperGodot) & 0.126 & 1 & 1 & 0.091 \\
+membership-aware & 0.051 & 0 & 0 & 0.049 \\
+circular & 0.084 & 0 & 0 & 0.089 \\
+spectral & 0.100 & 6 & 5 & 0.037 \\
+bipartite & 0.137 & 0 & 0 & 0.026 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:nodelink:quality} and \cref{fig:nodelink:layouts} show that no classical layout wins on both measures. The similarity layout of HAT-VIS is faithful (stress 0.080) but places the robot $R_2$ and the inspection system $I$ on the same point and produces two intrusions. The force-directed layout of HyperGodot spreads the vertices evenly, with larger hulls and one intrusion. The spectral layout is compact but collapses vertices of the same tasks and has six intrusions in five hyperedges. The circular and bipartite layouts have no intrusions, the first because convex hulls of points on a circle never contain another point of the circle (they may contain parts of other hulls), the second because the hidden hyperedge nodes keep the members together, but both are less faithful. The membership-aware layout of \cref{sec:similarity:membership} has both the lowest stress and no intrusions on this example.
+
+\exfig{03_node_link/plot_09_layouts_1}[Six layouts of the production example.]{Six layouts of the production example drawn with padded convex hulls. The number of intrusions (non-members inside a hull) is given in each title; \cref{tab:nodelink:quality} lists all measures.}{nodelink:layouts}
+
+\paragraph{Seven styles.} With the vertex positions fixed (the membership-aware layout), each hyperedge style is a single argument.
+
+\pysnippet{examples/03_node_link/plot_10_hyperedge_styles.py}{style}
+
+\Cref{fig:nodelink:styles} compares the styles. The padded and smooth hulls show the concentric rings at the shared components $C_2$ and $C_3$, so that the four tasks meeting at $C_3$ can be told apart. The isocontours are tighter than the hulls and separate the long, thin hyperedges better; the ellipses are easy to follow but overlap more. Polygons and trees use the least ink and are suitable when the hyperedges are small and numerous; the star style makes the tasks visible as nodes, which helps when the tasks themselves carry attributes. The last panel applies the vertex filter to the component $C_3$: its four tasks (assembly, robotic welding, quality control, inspection) are drawn in color, the rest in gray.
+
+\exfig{03_node_link/plot_10_hyperedge_styles_1}[Seven hyperedge styles and the vertex filter.]{The production example drawn with seven hyperedge styles on the same membership-aware layout, and with the vertex filter of HyperGodot applied to the component $C_3$ (bottom right).}{nodelink:styles}
+
+\paragraph{Human and machine work.} In the production example every task is tagged as human (H) or machine (M) work, following the publication, and carries a processing time. The script summarizes the two groups and draws them with different line styles, line widths proportional to the processing times, and vertex sizes proportional to the number of tasks.
+
+\pysnippet{examples/03_node_link/plot_11_groups.py}{groups}
+
+The human group has five tasks with a total of 85 minutes and the machine group two tasks with 45 minutes, which are the totals reported in \cite{ficsor:2025:hypergodot}; only the assembly time (30 minutes) is given individually in the paper, and the other individual times in the data set are illustrative values that respect the totals. The component $C_3$ is involved in the largest number of tasks (four). In \cref{fig:nodelink:groups} the dashed machine tasks (CNC milling and robotic welding) sit between the design tasks and the assembly-and-inspection cluster, so the drawing shows that the automated steps are the bridge between the two human-dominated phases of the process. \Cref{sec:temporal:examples} compares this process with a redesigned version in the same way.
+
+\exfig[0.62\textwidth]{03_node_link/plot_11_groups_1}[Human and machine tasks of the production example.]{Human (solid) and machine (dashed) tasks of the production example on the force-directed layout of HyperGodot. Line widths are processing times, vertex sizes the number of tasks of each entity.}{nodelink:groups}
+
+\paragraph{Primal and dual.} \Cref{fig:nodelink:primaldual} shows the production example and its dual side by side with linked colors.
+
+\pysnippet{examples/03_node_link/plot_12_primal_dual.py}{pd}
+
+In the dual view the seven tasks are the vertices and every entity is a hyperedge around the tasks it takes part in. Entities that take part in a single task become singleton hyperedges (small rings around one task), and the components $C_2$ and $C_3$, which connect several tasks, become the large hyperedges that hold the process together. The dual makes the question ``which tasks would be affected if this entity failed'' immediate.
+
+\exfig{03_node_link/plot_12_primal_dual_1}[Linked primal and dual views.]{Linked primal (left) and dual (right) views of the production example. In the dual the tasks are vertices and every entity is the hyperedge of its tasks; the color of a task hyperedge on the left is the color of the task vertex on the right.}{nodelink:primaldual}
+
+\paragraph{Circular drawing and the interactive viewer.} The circular hub drawing of \cref{fig:nodelink:circular} shows the effect of the vertex order: with the seriated order, the members of every task are neighbors on the circle and the hubs sit close to the rim; in the original order (workers, robots, components, software, machines) every task spans the whole circle. The same script writes the interactive viewer.
+
+\pysnippet{examples/03_node_link/plot_13_circular_and_interactive.py}{html}
+
+The resulting file of about 13~kB contains the data, four precomputed layouts, and the viewer code; it opens in any browser.
+
+\exfig{03_node_link/plot_13_circular_and_interactive_1}[Circular hub drawings.]{Circular hub drawings of the production example with the seriated vertex order (left) and the original order (right). Each task is a hub with curved spokes to its members.}{nodelink:circular}
+
+\section{Further reading}\label{sec:nodelink:further}
+
+Mäkinen \cite{makinen:1990} and Bertault and Eades \cite{bertault:2000} define the subset and edge standards for drawing hypergraphs, and Johnson and Pollak \cite{johnson:1987} prove the hardness of planar Venn-type drawings. Rodgers \cite{rodgers:2014} surveys Euler diagrams, Alsallakh et al.\ \cite{alsallakh:2016} set visualization in general, and Fischer et al.\ \cite{fischer:2021} the hypergraph-specific literature. Qu et al.\ \cite{qu:2022:polygon} optimize polygon layouts jointly for the primal and the dual; Oliver et al.\ extend them to large hypergraphs by simplification \cite{oliver:2024:scalable} and preserve cycles, bridges, and branches during simplification \cite{oliver:2025:structure}; Zhou et al.\ \cite{zhou:2023:topological} simplify hypergraphs with tools of topological data analysis before drawing them. Bubble Sets are described by Collins et al.\ \cite{collins:2009:bubblesets}, and force-directed drawing of hypergraphs through the star expansion by Arafat and Bressan \cite{arafat:2017}.

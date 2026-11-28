@@ -1,0 +1,83 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hatvis"
+version = "1.0"
+description = "Hypergraph analysis and visualization toolbox: representations, interchange (HIF), similarity-based (HAT-VIS) and force-directed (HyperGodot) layouts, matrix and set views, s-walk centralities, clustering, frequent patterns, motifs, null models, combinatorial problems, dynamics and learning on hypergraphs."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+  { name = "János Abonyi", email = "janos@abonyilab.com" },
+  { name = "Tímea Czvetkó" },
+]
+keywords = ["hypergraph", "higher-order networks", "hypergraph visualization", "set visualization",
+            "s-walks", "hypergraph clustering", "frequent itemsets", "HAT-VIS", "HyperGodot", "HIF"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+  "Topic :: Scientific/Engineering :: Mathematics",
+  "Topic :: Scientific/Engineering :: Visualization",
+  "Operating System :: OS Independent",
+]
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.11",
+  "pandas>=2.0",
+  "networkx>=3.0",
+  "matplotlib>=3.7",
+  "scikit-learn>=1.3",
+]
+
+[project.optional-dependencies]
+interop = ["hypernetx>=2.3", "xgi>=0.8", "hypergraphx>=1.7", "openpyxl>=3.1"]
+docs = [
+  "sphinx>=7", "pydata-sphinx-theme", "sphinx-gallery>=0.15", "numpydoc",
+  "myst-parser", "sphinx-copybutton", "sphinx-design", "openpyxl>=3.1",
+]
+test = ["pytest>=7", "pytest-cov", "openpyxl>=3.1"]
+dev = ["hatvis[interop,docs,test]", "ruff", "build", "twine"]
+
+[project.urls]
+Homepage = "https://github.com/ComplexSystemsIntelligence/hatvis"
+Documentation = "https://complexsystemsintelligence.github.io/hatvis"
+Repository = "https://github.com/ComplexSystemsIntelligence/hatvis"
+Issues = "https://github.com/ComplexSystemsIntelligence/hatvis/issues"
+Changelog = "https://github.com/ComplexSystemsIntelligence/hatvis/blob/main/CHANGELOG.md"
+"Book (PDF)" = "https://complexsystemsintelligence.github.io/hatvis/hatvis-book.pdf"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hatvis"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/hatvis", "tests", "examples", "README.md", "LICENSE", "CITATION.cff", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "src/hatvis"]
+addopts = "-q --doctest-modules --ignore=examples --ignore=docs --ignore=book"
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+src = ["src", "tests", "examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "NPY"]
+ignore = ["E741", "B028", "B023"]
+
+[tool.ruff.lint.per-file-ignores]
+"examples/**" = ["E402", "E501"]
+"src/hatvis/interactive.py" = ["E501"]
+"book/**" = ["E501"]

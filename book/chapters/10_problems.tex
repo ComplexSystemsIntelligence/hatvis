@@ -1,0 +1,176 @@
+\chapter{Combinatorial problem solving}\label{ch:problems}
+\begin{roadmap}
+Many planning and design questions are classical problems on hypergraphs in disguise: which resources must be monitored so that every activity is observed (a hitting set), which activities cover all resources (a set cover), which groups can run in parallel (a matching), which tables can be joined efficiently (acyclicity and join trees), which products can be made from the available parts and at what cost (reachability and shortest paths in a directed hypergraph), and which engineering specifications should be developed to satisfy the customers (quality function deployment). This chapter states these problems, their integer-programming formulations, the greedy and exact algorithms of \code{hatvis}, and the structural results (duality, Berge's transversal theorem, the join-tree characterization) that make them tractable or explain why they are hard. The examples come from the manufacturing space, a database schema, a wire-harness assembly, and the electric-car house of quality.
+\end{roadmap}
+
+\section{Problem and idea}\label{sec:problems:problem}
+
+A graph models a requirement on pairs: an edge must be covered by one of its endpoints, two adjacent vertices must get different colors, a path passes through pairs. Real requirements often involve groups. An activity is observed if \emph{any one} of its resources carries a sensor; an assembly step can start only when \emph{all} its parts are available; a requirement of a product is met by \emph{some combination} of specifications; a database query joins \emph{several} tables that share attributes. Encoding these as graphs either loses the group (a set cover becomes a vertex cover of the clique expansion, which is a different and usually larger problem) or needs auxiliary constructions that hide the structure.
+
+The idea of this chapter is to formulate the problems directly on the hypergraph, where they have short integer programs and well-understood theory. Two dualities run through the chapter (\cref{fig:problems:duality}). The hitting set of $H$ is the set cover of its dual $\Hd$, so every covering algorithm solves both; and for a simple hypergraph the family of minimal transversals determines the hypergraph again, $Tr(Tr(H))=H$ \cite{berge:1989}, so the ``what must I monitor'' and ``what can fail'' questions are two views of one object.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=0.92, every node/.style={font=\footnotesize}]
+  \tikzset{vx/.style={circle, fill=hvink, inner sep=1.6pt}, hit/.style={circle, fill=hvverm, inner sep=2.2pt}}
+  \def\pts{\coordinate (a) at (0,0); \coordinate (b) at (1.1,0.9); \coordinate (c) at (2.2,0); \coordinate (d) at (1.1,-0.9); \coordinate (x) at (3.2,0.6);}
+  \begin{scope}
+    \pts \node[note, anchor=south] at (1.5,1.45) {hitting set: vertices meeting every hyperedge};
+    \filldraw[hvblue, fill opacity=0.12, line width=9pt, draw opacity=0.35, line join=round] (a)--(b)--(c)--cycle;
+    \filldraw[hvgreen, fill opacity=0.12, line width=9pt, draw opacity=0.35, line join=round] (a)--(d)--(c)--cycle;
+    \filldraw[hvorange, fill opacity=0.12, line width=9pt, draw opacity=0.35, line join=round] (c)--(x);
+    \foreach \p in {a,b,d,x} \node[vx] at (\p) {};
+    \node[hit, label={[font=\scriptsize, text=hvverm]below right:$c$}] at (c) {};
+    \node[note, text width=4.5cm] at (1.5,-1.55) {$\{c\}$ meets all three hyperedges};
+  \end{scope}
+  \begin{scope}[shift={(6.3,0)}]
+    \pts \node[note, anchor=south] at (1.5,1.45) {set cover: hyperedges covering every vertex};
+    \filldraw[hvblue, fill opacity=0.25, line width=9pt, draw opacity=0.7, line join=round] (a)--(b)--(c)--cycle;
+    \filldraw[hvgreen, fill opacity=0.25, line width=9pt, draw opacity=0.7, line join=round] (a)--(d)--(c)--cycle;
+    \filldraw[hvorange, fill opacity=0.25, line width=9pt, draw opacity=0.7, line join=round] (c)--(x);
+    \foreach \p in {a,b,c,d,x} \node[vx] at (\p) {};
+    \node[note, text width=4.5cm] at (1.5,-1.55) {all three are needed: $b$, $d$, $x$ lie in one hyperedge each};
+  \end{scope}
+  \draw[arrow, <->] (3.75,-0.2) -- (5.95,-0.2) node[midway, above, note] {dual $H^*$};
+\end{tikzpicture}
+\caption[Hitting set and set cover.]{Hitting set and set cover are dual problems. Left: a single vertex $c$ meets every hyperedge, so the minimum hitting set has size one. Right: covering all vertices by hyperedges needs all three. A hitting set of $H$ is a set cover of the dual hypergraph $H^*$, whose hyperedges are the vertex memberships.}
+\label{fig:problems:duality}
+\end{figure}
+
+\section{Theory}\label{sec:problems:theory}
+
+\subsection{Covering and hitting}\label{sec:problems:cover}
+
+A \emph{set cover}\index{set cover} of $H$ is a family of hyperedges whose union contains every vertex (of a given universe $U$, by default all non-isolated vertices); a \emph{hitting set}\index{hitting set} or \emph{transversal} is a set of vertices that meets every hyperedge. With costs $c_e$ and $c_i$, the minimum-cost versions are the integer programs
+\begin{align}
+  \text{set cover:}\quad&\min\sum_e c_e x_e \quad\text{s.t.}\quad \sum_{e\ni i}x_e\ge1\ \ \forall i\in U,\quad x_e\in\{0,1\}, \label{eq:problems:setcover}\\
+  \text{hitting set:}\quad&\min\sum_i c_i y_i \quad\text{s.t.}\quad \sum_{i\in e}y_i\ge1\ \ \forall e\in E,\quad y_i\in\{0,1\}. \label{eq:problems:hitting}
+\end{align}
+The constraint matrix of one is the transpose of the other, which is the duality of \cref{fig:problems:duality}. Both are NP-hard \cite{karp:1972}, but integer programs of a few thousand variables are solved to optimality in seconds by branch and bound; \code{hatvis} passes them to the HiGHS solver \cite{huangfu:2018:highs} through \code{scipy.optimize.milp}. The greedy algorithm repeatedly takes the hyperedge with the smallest cost per newly covered vertex, $c_e/|e\cap U|$, until everything is covered; Chvátal \cite{chvatal:1979} proved that its cost is at most $H(\max_e|e|)\le1+\ln\max_e|e|$ times the optimum, where $H(k)=\sum_{j\le k}1/j$. The greedy hitting set is the greedy set cover of the dual.
+
+\paragraph{Minimal transversals.} A transversal is \emph{minimal} if no proper subset is a transversal. The family of all minimal transversals is the \emph{transversal} (or blocker) hypergraph $Tr(H)$, and for a simple hypergraph $Tr(Tr(H))=H$ \cite{berge:1989}. Minimal transversals answer ``what are all the irredundant ways to monitor the system'' and, read the other way, ``what are all the minimal sets of failures that disable every activity''. Berge's sequential algorithm processes the hyperedges one at a time,
+\begin{equation}
+  Tr(e_1,\dots,e_k)=\min\big\{T\cup\{v\}:\ T\in Tr(e_1,\dots,e_{k-1}),\ v\in e_k\big\},
+  \label{eq:problems:berge}
+\end{equation}
+where $\min$ keeps the inclusion-minimal sets. The output can be exponential in the input, so the right measure of efficiency is the time per output set; Eiter and Gottlob \cite{eiter:1995} showed that enumerating minimal transversals is equivalent to a family of problems in logic, databases, and artificial intelligence, and Fredman and Khachiyan \cite{fredman:1996} gave an algorithm that is quasi-polynomial in the combined size of input and output. \code{hatvis} implements Berge's method with an optional size limit, adequate for subsystems of moderate size.
+
+\subsection{Matching and coloring}\label{sec:problems:coloring}
+
+A \emph{matching} is a set of pairwise disjoint hyperedges; a maximum-weight matching, $\max\sum_e w_ex_e$ subject to $\sum_{e\ni i}x_e\le1$, selects the largest set of groups that can act simultaneously when every vertex can take part in only one group, such as a schedule of activities that do not share resources. A \emph{weak} (proper) coloring assigns colors to vertices so that no hyperedge of size at least two is monochromatic; a \emph{strong} coloring requires all members of every hyperedge to have different colors, which is a proper coloring of the clique expansion. A hypergraph with a weak 2-coloring has \emph{Property~B}; deciding Property~B is the NP-complete \textsc{set splitting} problem \cite{garey:1979}. Strong colorings assign time slots to the vertices so that no group has two members in the same slot; weak 2-colorings split a set of items into two parts so that every group is represented in both. \code{hatvis} provides greedy colorings of both kinds and a backtracking decision procedure for Property~B on small hypergraphs.
+
+\subsection{Acyclicity and join trees}\label{sec:problems:acyclic}
+
+A hypergraph is \emph{$\alpha$-acyclic}\index{acyclic hypergraph} if it can be reduced to nothing (or to a single hyperedge) by the \emph{GYO reduction} \cite{yu:1979:gyo}: repeatedly delete a vertex that belongs to exactly one hyperedge (an \emph{ear vertex}), and delete a hyperedge that is empty or contained in another hyperedge. The order of the deletions does not affect the outcome, and Tarjan and Yannakakis \cite{tarjan:1984} gave a linear-time test. Acyclicity has an equivalent characterization by \emph{join trees}: a tree on the hyperedges is a join tree if, for every vertex, the hyperedges that contain it form a connected subtree (the running intersection property). A hypergraph has a join tree if and only if it is $\alpha$-acyclic, and the join trees are exactly the maximum-weight spanning trees of the intersection graph of the hyperedges with weights $|e\cap f|$ \cite{bernstein:1981,maier:1983}. \code{hatvis} computes a join tree in this way and rejects cyclic inputs.
+
+Acyclicity was identified in database theory as the property of a relational schema that makes queries efficient \cite{beeri:1983}: the tables are the hyperedges, the attributes the vertices, and for an acyclic schema a join of all tables can be computed by semijoins along the join tree in time polynomial in the size of input and output \cite{yannakakis:1981}, while for cyclic schemas the intermediate results can blow up. Fagin \cite{fagin:1983} defined a hierarchy of stronger notions ($\beta$-, $\gamma$-, and Berge-acyclicity). The same structure appears in probabilistic inference, where junction trees of graphical models are join trees of the hypergraph of cliques, and in constraint satisfaction.
+
+Two further properties are tested by \code{hatvis}: \emph{conformality} (\cref{sec:repr:loss}) and the \emph{Helly property}, which holds when every pairwise intersecting family of hyperedges has a common vertex. A hypergraph is conformal exactly when its dual has the Helly property, and the Helly property can be tested with the triangle criterion of Berge and Duchet in $O(n^3m)$ time \cite{berge:1989}.
+
+\subsection{Directed hypergraphs: reachability and hyperpaths}\label{sec:problems:directed}
+
+A directed hypergraph whose hyperarcs have a single head vertex is a set of \emph{B-arcs}, and it models AND-dependencies: the head can be produced only when every tail vertex is available \cite{gallo:1993,ausiello:2017}. A vertex is \emph{B-reachable} from a set $S$ of sources if it is in $S$ or is the head of a hyperarc all of whose tail vertices are B-reachable. The \emph{B-visit} computes the reachable set in linear time by keeping, for every hyperarc, the number of tail vertices not yet reached and firing the hyperarc when the counter drops to zero. A \emph{B-hyperpath} to a vertex is the set of hyperarcs used to reach it.
+
+With a weight $w_e$ on every hyperarc, Gallo et al.\ \cite{gallo:1993} define the cost of reaching a head vertex $v$ through hyperarc $e$ as
+\begin{equation}
+  d(v)=\min_{e:\,v\in H(e)}\Big(w_e+F\big(\{d(t):t\in T(e)\}\big)\Big),\qquad d(s)=0\ \ (s\in S),
+  \label{eq:problems:sbt}
+\end{equation}
+with $F=\sum$ (the total effort of all steps needed, counting every sub-assembly) or $F=\max$ (the completion time when independent preparations run in parallel, the makespan). Both are computed by a Dijkstra-like procedure (the SBT procedure of Gallo et al.) that settles the vertices in order of increasing $d$ and evaluates a hyperarc once all its tail vertices are settled. The additive cost counts a sub-assembly once for every use, so it is exact for tree-shaped assemblies and an upper bound when a part feeds several branches. Directed hypergraphs of this kind describe assembly and disassembly sequences, chemical reaction networks \cite{klamt:2009}, Horn-clause inference, and the association rules of \cref{sec:patterns:rules}.
+
+\subsection{Quality function deployment}\label{sec:problems:qfd}
+
+The house of quality of \cref{sec:similarity:qfd} relates customer requirements $i$ with importances $\lambda_i$ to design parameters (engineering specifications) $k$ by relationship scores $a_{ik}\in\{0,1,3,9\}$, and its roof records correlations $c_{kl}$ between parameters \cite{hauser:1988,akao:1990}. The classical evaluation computes the \emph{technical importance}
+\begin{equation}
+  t_k=\sum_i\lambda_i\,a_{ik}
+  \label{eq:problems:techimp}
+\end{equation}
+and develops the parameters in decreasing order of $t_k$. Abonyi and Czvetkó \cite{abonyi:2022:qfd} pointed out that this ranking ignores costs and the fact that parameters act in combination, and proposed three complementary formulations.\index{quality function deployment}
+
+\paragraph{Mixed-integer selection.} With a binary decision $u_k$ for every parameter, the roof spreads the effect of a developed parameter to its correlated ones, $\tilde u_l=\sum_k c_{lk}u_k$ (with $c_{kk}=1$), and the satisfaction of requirement $i$ is $y_i=\sum_l a_{il}\tilde u_l$. The selection maximizes the total satisfaction under a budget $C$ and a limit $K$ on the number of parameters,
+\begin{equation}
+  \max_{u\in\{0,1\}^m}\ \sum_i y_i\quad\text{s.t.}\quad \sum_k c_k u_k\le C,\quad \sum_k u_k\le K,\quad y_i\ge\lambda_i\ \text{(optional)},
+  \label{eq:problems:qfdlp}
+\end{equation}
+or minimizes the cost subject to minimum satisfaction levels.
+
+\paragraph{Minimum-cost assignment.} A flow network source $\to$ parameters $\to$ requirements $\to$ sink, with capacity 1 and cost $c_k$ on the arc into parameter $k$, an arc from $k$ to $i$ whenever $a_{ik}>0$, and demand $d_i$ (default 1) at requirement $i$, selects the cheapest set of parameters that serves every requirement, each parameter serving one requirement. The model guarantees coverage but treats requirement and parameter in pairs: it cannot reward a parameter that serves several requirements at once.
+
+\paragraph{The hypergraph view.} With the requirements as vertices and the parameters as hyperedges (\cref{eq:similarity:qfd}), the parameters can be ranked by a hyperedge centrality such as the node--edge eigenvector centrality of \cref{sec:structure:eigen}, which rewards a parameter for serving important requirements that are also served by other important parameters, i.e.\ for its role in the group structure of the house of quality. Abonyi and Czvetkó also defined a \emph{generalized hypergraph} whose hyperedges may contain other hyperedges: the hyperedge of parameter $k$ contains the requirements it influences and the parameters it is correlated with, so that direct and indirect effects can be analyzed in one incidence matrix of size $(|V|+|E|)\times|E|$.
+
+\begin{summarybox}{Combinatorial problems on hypergraphs}
+\begin{itemize}
+  \item Set cover \eqref{eq:problems:setcover} and hitting set \eqref{eq:problems:hitting} are dual (hitting set of $H$ = set cover of $H^*$); exact by integer programming (HiGHS), greedy within $1+\ln\max|e|$ of the optimum.
+  \item Minimal transversals by Berge's algorithm \eqref{eq:problems:berge}; $Tr(Tr(H))=H$ for simple $H$; output-sensitive complexity.
+  \item Matching (disjoint groups), weak and strong coloring, Property~B (NP-complete).
+  \item $\alpha$-acyclicity by GYO reduction; join tree = maximum spanning tree of the intersection graph iff acyclic; efficient joins; conformality and Helly property.
+  \item Directed hypergraphs: B-reachability (linear), minimum hyperpaths with sum or max cost \eqref{eq:problems:sbt}.
+  \item QFD: technical importance \eqref{eq:problems:techimp}, MILP selection \eqref{eq:problems:qfdlp}, min-cost assignment, hypergraph centrality, generalized hypergraph with correlations.
+\end{itemize}
+\end{summarybox}
+
+\section{Using it in \texttt{hatvis}}\label{sec:problems:api}
+
+\begin{apibox}{problems.hitting\_set(H, costs=None)}
+\begin{description}
+  \item[Returns] a minimum-cost hitting set (list of vertices) by integer programming.
+  \item[Related] \code{greedy\_hitting\_set}, \code{set\_cover(H, universe, costs)}, \code{greedy\_set\_cover}, \code{minimal\_transversals(H, max\_size)}, \code{transversal\_hypergraph}, \code{maximum\_matching(H, weighted)}, \code{greedy\_coloring(H, strong)}, \code{is\_two\_colorable}, \code{gyo\_reduction}, \code{is\_alpha\_acyclic}, \code{join\_tree}, \code{is\_conformal}, \code{has\_helly\_property}, \code{b\_reachable(D, sources)}, \code{shortest\_hyperpaths(D, sources, cost="sum"|"max")}.
+\end{description}
+\end{apibox}
+
+\begin{apibox}{qfd.qfd\_select(relationship, costs, correlation=None, requirement=None, budget=None, max\_actions=None, objective="max\_satisfaction")}
+\begin{description}
+  \item[Returns] a table with the decision, cost, and contribution of every parameter; \code{.attrs} holds the total satisfaction, the total cost, and the satisfaction vector.
+  \item[Related] \code{qfd\_min\_cost\_assignment(relationship, costs, demand)}, \code{technical\_importance}, \code{qfd\_hypergraph}, \code{correlation\_hypergraph}, \code{generalized\_qfd\_hypergraph}, \code{plot\_house\_of\_quality}.
+\end{description}
+\end{apibox}
+
+\section{Examples}\label{sec:problems:examples}
+
+\paragraph{Minimal monitoring sets.} The physical resources of the wire-harness space (operators, robots, the AGV, and the crimping machines) are restricted to the activities in which they take part, and two questions are asked: which resources must carry a sensor so that every activity involves a monitored resource (a hitting set), and which activities must be observed so that every resource is seen (a set cover).
+
+\pysnippet{examples/09_problems/plot_31_sensor_placement.py}{cover}
+
+The minimum hitting set has nine resources: six operators ($O_2$--$O_7$), the robots $R_2$ and $R_5$, and the AGV (\cref{fig:problems:hitting}); the greedy rule also finds nine. Every member of this set is forced: each of them is the only physical resource of at least one activity (the AGV of the six transport steps, each operator of a manual handling or assembly step, and $R_2$ and $R_5$ of the handling steps into the stations they operate), so any hitting set must contain them, and together they already meet every activity. The operator $O_1$ is not needed, because every activity of $O_1$ also involves the AGV. The minimum set cover needs nine activities, the greedy one ten, within Chvátal's bound. Restricted to the first crimping and assembly stations of line 1, the subsystem has exactly two minimal transversals, $\{M_1,O_3\}$ and $\{O_2,O_3\}$: the assembly operator $O_3$ must be monitored in any case, and the crimping station can be monitored either at its machine or at its operator. Read as failure sets, these are also the two minimal combinations of failures that would stop every activity of the subsystem.
+
+\exfig[0.66\textwidth]{09_problems/plot_31_sensor_placement_1}[A minimum hitting set of the manufacturing activities.]{A minimum hitting set of the activities of the physical resources of the wire-harness space: the nine resources in orange meet every activity.}{problems:hitting}
+
+\paragraph{Acyclic schemas and join trees.} A small order-processing schema with four tables is a hypergraph whose hyperedges are the tables and whose vertices are the attributes.
+
+\pysnippet{examples/09_problems/plot_32_acyclicity.py}{gyo}
+
+The GYO reduction starts by deleting the ear attributes \code{date}, \code{qty}, \code{supplier}, and \code{price}, each of which occurs in a single table, then removes the tables that have become subsets of others, and continues until nothing is left: the schema is $\alpha$-acyclic. The join tree links \code{Customers}--\code{Orders} through \code{customer}, \code{Orders}--\code{Lines} through \code{order}, and \code{Lines}--\code{Items} through \code{item} (\cref{fig:problems:jointree}); every attribute occurs in a connected part of the tree, so the four tables can be joined by three semijoin passes along it. The three tables $R(a,b)$, $S(b,c)$, $T(a,c)$, in contrast, have no ear vertex and no contained table; the reduction stops immediately, and the 3-cycle is the smallest cyclic schema.
+
+\exfig{09_problems/plot_32_acyclicity_1}[A database schema and its join tree.]{A database schema as a hypergraph (left) and its join tree (right), with the shared attributes on the links.}{problems:jointree}
+
+\paragraph{Assembly feasibility and cost.} The wire-harness process is reduced to eight steps, each a hyperarc from its input parts to its output: cutting wires, crimping a cut wire with a terminal, mounting a seal in a housing to obtain a connector, inserting the crimped wire into the connector, taping, routing on a jig, and testing; the finished harness can alternatively be bought from a supplier. The weights are the step durations.
+
+\pysnippet{examples/09_problems/plot_33_directed_assembly.py}{assembly}
+
+From the available parts all intermediate and final products are B-reachable, but the supplier is not available, so the purchase arc never fires. The minimum hyperpath costs of \cref{fig:problems:assembly} distinguish total effort and makespan. The sub-harness needs 12 time units of work in total (cutting 2, crimping 3, mounting 3, inserting 4), but only 9 if the connector is mounted while the wire is cut and crimped; the tested harness needs 22 units of work and can be completed in 19. The difference is exactly the parallelism of the AND-dependency, which a path in a graph cannot express: in a graph, reaching the sub-harness through the crimped wire would ignore that the connector must also be there.
+
+\exfig[0.62\textwidth]{09_problems/plot_33_directed_assembly_1}[Minimum hyperpath costs of an assembly.]{Minimum B-hyperpath costs of the products of a simplified wire-harness assembly: total effort (sum over all steps) and makespan with parallel preparation (max over the inputs).}{problems:assembly}
+
+\paragraph{Which specifications should be developed?} The three QFD formulations are applied to the electric-car house of quality of \cref{sec:similarity:examples} with illustrative development costs (4, 3, 3, 2, 3, 4, 1, 1, 2, 1, 1 for ES1--ES11); the satisfaction of a selection is measured, for comparability, as the sum of its relationship scores.
+
+\pysnippet{examples/09_problems/plot_34_qfd_optimization.py}{qfd}
+
+\begin{table}[htbp]\centering\small
+\caption[Three readings of the electric-car house of quality.]{Three readings of the electric-car house of quality with illustrative costs: the selected specifications, their total cost, and their total relationship score.}
+\label{tab:problems:qfd}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.36\textwidth}rr@{}}
+\toprule
+Model & selected specifications & cost & score \\ \midrule
+MILP, budget 12, at most 6 & ES4, ES5, ES6, ES7, ES10, ES11 & 12 & 101 \\
+min-cost assignment & ES1, ES4, ES5, ES7, ES8, ES9, ES10, ES11 & 15 & 117 \\
+hypergraph centrality (top 6) & ES1, ES5, ES6, ES7, ES10, ES11 & 14 & 111 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:problems:qfd} shows how the models answer different questions. The technical importance \eqref{eq:problems:techimp} ranks sensors and algorithms first (103 each), followed by LiDAR (95) and GPS navigation (72), without regard to cost. The MILP spends the budget of 12 on the cheap and broadly useful specifications: the vehicle classification, airbags, and the restraint system cost 1 each, grid charging 2, and sensors and algorithms take the rest; LiDAR does not fit. The min-cost assignment must give every requirement its own specification and therefore buys eight, including the number of seats for boot space and the brakes for the braking requirement, at cost 15; it covers every requirement with a dedicated specification, which the MILP does not guarantee. The hypergraph centrality ranks LiDAR, sensors, and algorithms highest because they jointly serve the two most important requirements, and its top six reach a score of 111 at cost 14, more than the MILP but over its budget. None of the three is ``the'' answer: the MILP is the right tool when the budget is fixed, the assignment when every requirement must have an owner, and the hypergraph view when the question is which specifications form the core of the design. \Cref{fig:problems:hoq} shows the house of quality drawn by \code{hatvis} with an illustrative roof.
+
+\exfig[0.8\textwidth]{09_problems/plot_34_qfd_optimization_1}[The electric-car house of quality.]{The electric-car house of quality drawn by \code{plot\_house\_of\_quality}: relationship symbols (filled circle 9, circle 3, triangle 1), importance ratings, technical importances, and an illustrative correlation roof.}{problems:hoq}
+
+\section{Further reading}\label{sec:problems:further}
+
+Berge \cite{berge:1989} covers transversals, matchings, colorings, and the Helly property; Chvátal \cite{chvatal:1979} analyzes the greedy set cover, and Eiter and Gottlob \cite{eiter:1995} and Fredman and Khachiyan \cite{fredman:1996} the enumeration of minimal transversals. Beeri et al.\ \cite{beeri:1983}, Fagin \cite{fagin:1983}, and Tarjan and Yannakakis \cite{tarjan:1984} are the classical references on acyclic hypergraphs, and Maier \cite{maier:1983} treats join trees in the context of relational databases. Gallo et al.\ \cite{gallo:1993} introduce directed hypergraphs, B-reachability, and hyperpaths, and Ausiello and Laura \cite{ausiello:2017} survey the algorithms. The hypergraph and network-flow formulations of QFD are developed in \cite{abonyi:2022:qfd}; Chan and Wu \cite{chan:2002} review the QFD literature.

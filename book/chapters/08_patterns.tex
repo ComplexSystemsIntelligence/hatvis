@@ -1,0 +1,147 @@
+\chapter{Frequent patterns and association rules}\label{ch:patterns}
+\begin{roadmap}
+A transaction database and a hypergraph are the same object seen from two sides: every transaction is a set of items, every hyperedge a set of vertices. This chapter uses the correspondence in both directions. Frequent itemsets mined from the hyperedges are themselves the hyperedges of a weighted pattern hypergraph, closed and maximal itemsets compress it, and the inclusion lattice orders it; association rules become hyperarcs of a directed hypergraph, and the weights of association-rule hypergraph partitioning turn the patterns into clusters of mutually predictive items. Because frequent is not the same as significant, the chapter ends with a statistical test that keeps only the groups that occur more often than the activity of their members explains. The examples use the synthetic news data with planted narratives and a hypergraph with planted repeated groups.
+\end{roadmap}
+
+\section{Problem and idea}\label{sec:patterns:problem}
+
+Market-basket analysis, the mining of co-occurring symptoms, the search for recurring teams, and the analysis of themes in news articles share one question: which combinations of items occur together often, and which items predict others? The classical answer is frequent-itemset mining \cite{agrawal:1994}: count the transactions that contain each candidate set and keep the sets whose relative frequency exceeds a threshold. The result is a list, often thousands of sets long, sorted by support. It is hard to read because the sets overlap and nest: if $\{a,b,c\}$ is frequent, so are $\{a,b\}$, $\{a,c\}$, $\{b,c\}$, and the three singletons.
+
+The idea of this chapter is to treat the patterns as a hypergraph and to apply the tools of the previous chapters to it (\cref{fig:patterns:idea}). Every frequent itemset is a hyperedge weighted by its support; the drawings of \cref{ch:nodelink}, the UpSet view of \cref{sec:matrix:setviews}, and the clustering methods of \cref{ch:clustering} then show and group the patterns. Association rules $A\Rightarrow C$ are naturally directed hyperarcs from the antecedent set to the consequent set. In the other direction, any hypergraph can be mined: its hyperedges are the transactions, and its frequent itemsets are the vertex groups that recur across hyperedges, the higher-order counterpart of a pair of vertices with a large co-occurrence count. Since the most active vertices co-occur often by chance alone, a frequent group must be tested against a null model before it is interpreted.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=5mm, >={Latex[length=2mm]}, every node/.style={font=\small}]
+  \node[data, text width=26mm, align=left] (T) {\footnotesize $T_1=\{a,b,c\}$\\ $T_2=\{a,b,c,d\}$\\ $T_3=\{a,b\}$\\ $T_4=\{c,d\}$\\ $T_5=\{a,b,d\}$};
+  \node[note, above=1mm of T] {transactions = hyperedges};
+  \node[block, right=8mm of T, text width=27mm, minimum width=27mm] (F) {frequent itemsets\\ $\supp\ge0.4$:\\ $\{a,b\}$ 0.8, $\{a,b,c\}$ 0.4,\\ $\{a,b,d\}$ 0.4, $\{c,d\}$ 0.4, \dots};
+  \node[result, right=8mm of F, yshift=9mm, text width=28mm] (IH) {pattern hypergraph:\\ itemsets as hyperedges,\\ support as weight};
+  \node[result, right=8mm of F, yshift=-9mm, text width=28mm] (R) {rule hyperarcs:\\ $\{a,c\}\Rightarrow\{b\}$\\ conf.\ 1.0, lift 1.25};
+  \draw[arrow] (T) -- (F); \draw[arrow] (F.east) -- (IH.west); \draw[arrow] (F.east) -- (R.west);
+  \node[note, below=2mm of F, text width=30mm] {closed, maximal, lattice, validation};
+\end{tikzpicture}
+\caption[Patterns as hypergraphs.]{Patterns as hypergraphs. Five transactions (equivalently, five hyperedges) yield frequent itemsets with their supports; the itemsets are the hyperedges of a weighted pattern hypergraph, and association rules are hyperarcs from an antecedent set to a consequent set. In the example $\{a,b,c\}$ occurs in two of five transactions and $\{a,c\}$ in two, so the rule $\{a,c\}\Rightarrow\{b\}$ has confidence $1$, and since $\supp\{b\}=0.8$ its lift is $1.25$.}
+\label{fig:patterns:idea}
+\end{figure}
+
+\section{Theory}\label{sec:patterns:theory}
+
+\subsection{Support and the itemset lattice}\label{sec:patterns:support}
+
+Let $\mathcal{T}=(T_1,\dots,T_N)$ be a database of transactions over an item set $V$, with optional weights $w_T$; for a hypergraph, the transactions are the hyperedges and the weights the hyperedge weights, so that a collapsed multi-hyperedge counts with its multiplicity. The \emph{support} of an itemset $X\subseteq V$ is
+\begin{equation}
+  \supp(X)=\frac{\sum_{T\supseteq X}w_T}{\sum_T w_T},
+  \label{eq:patterns:support}
+\end{equation}
+and $X$ is \emph{frequent} if $\supp(X)\ge\sigma_{\min}$. Support is anti-monotone: $X\subseteq Y$ implies $\supp(X)\ge\supp(Y)$, so every subset of a frequent itemset is frequent, and every superset of an infrequent itemset is infrequent. This \emph{downward closure} property makes the search over the $2^{|V|}$ subsets feasible.
+
+\paragraph{Apriori.} Agrawal and Srikant \cite{agrawal:1994} generate the frequent itemsets level by level: the candidates of size $k+1$ are the unions of two frequent $k$-itemsets that share $k-1$ items, a candidate is pruned if any of its $k$-subsets is infrequent, and the survivors are counted in one pass over the database.
+
+\paragraph{Eclat.} Zaki \cite{zaki:2000} stores for every itemset its \emph{tid-list}, the set of transactions that contain it, and explores the lattice depth first: the tid-list of $X\cup\{i\}$ is the intersection of the tid-lists of $X$ and $\{i\}$, and its size is the support. Eclat needs no candidate counting passes and is usually faster than Apriori on dense data; both produce the same itemsets (\cref{alg:patterns:eclat}).
+
+\begin{algobox}{Eclat (depth-first frequent itemset mining)}{patterns:eclat}\index{Eclat}\index{frequent itemsets}
+\begin{algorithm}[H]
+\KwIn{transactions with weights; minimum support $\sigma_{\min}$; maximum size}
+\KwOut{all frequent itemsets with their supports}
+\SetKwFunction{Ext}{Extend}
+\SetKwProg{Fn}{procedure}{}{}
+\Fn{\Ext{$X$, $t(X)$, candidates $C$}}{
+  \ForEach{item $i\in C$ in a fixed order}{
+    $t\leftarrow t(X)\cap t(\{i\})$; $s\leftarrow\sum_{T\in t}w_T/\sum_T w_T$\;
+    \If{$s\ge\sigma_{\min}$}{
+      output $X\cup\{i\}$ with support $s$\;
+      \Ext{$X\cup\{i\}$, $t$, items of $C$ after $i$}\;
+    }
+  }
+}
+\Ext{$\emptyset$, all transactions, frequent single items}\;
+\end{algorithm}
+\end{algobox}
+
+\paragraph{Closed and maximal itemsets.} The frequent itemsets are redundant. An itemset is \emph{closed} if no proper superset has the same support, and \emph{maximal} if no proper superset is frequent \cite{pasquier:1999}. The closed itemsets determine the supports of all frequent itemsets (the support of $X$ is the largest support of a closed superset), so they are a lossless compression; the maximal itemsets determine only which sets are frequent. The closed itemsets have a second meaning: they are the \emph{intents} of the formal concepts of the incidence relation \cite{ganter:1999}. A formal concept is a pair (extent, intent) of a set of hyperedges and a set of vertices such that the intent is the set of vertices shared by all hyperedges of the extent and the extent is the set of all hyperedges that contain the intent. The concepts, ordered by inclusion of their extents, form the concept lattice, and the frequent closed itemsets are the intents of the concepts with large extents.
+
+\paragraph{The inclusion lattice.} The itemsets, ordered by inclusion, form a partially ordered set. Its Hasse diagram has an arc from every set to each of its covers (minimal proper supersets) and is drawn in levels by size. Drawn for the frequent itemsets of one group of items, it shows at a glance how the support decays as items are added and which combinations are missing.
+
+\subsection{Association rules as hyperarcs}\label{sec:patterns:rules}
+
+An association rule $A\Rightarrow C$ with disjoint itemsets $A$ (antecedent) and $C$ (consequent) states that transactions containing $A$ tend to contain $C$. Its support is $\supp(A\cup C)$ and its strength is measured by several interestingness measures \cite{tan:2004}:
+\begin{align}
+  \text{conf}&=\frac{\supp(A\cup C)}{\supp(A)}, \quad
+  \text{lift}=\frac{\text{conf}}{\supp(C)}, \quad
+  \text{conviction}=\frac{1-\supp(C)}{1-\text{conf}}, \nonumber\\
+  \text{leverage}&=\supp(A\cup C)-\supp(A)\,\supp(C), \label{eq:patterns:measures}\\
+  \text{Zhang}&=\frac{\text{leverage}}{\max\big\{\supp(AC)(1-\supp(A)),\,\supp(A)\big(\supp(C)-\supp(AC)\big)\big\}}, \nonumber
+\end{align}
+with $\supp(AC)=\supp(A\cup C)$. Confidence is the conditional probability of $C$ given $A$; lift compares it with the unconditional probability, so lift above 1 means a positive association; leverage is the difference between the observed and the expected joint support; conviction is large when the rule rarely fails. Zhang's measure \cite{zhang:2000} lies in $[-1,1]$, is positive for association and negative for dissociation, and is less sensitive than lift to the support of the consequent. A rule is a \emph{hyperarc} from the tail $A$ to the head $C$, so a set of rules is a directed hypergraph (\cref{sec:repr:variants}); its weights can be any of the measures above, and its drawings and walks follow the general machinery of directed hypergraphs, including the reachability analysis of \cref{sec:problems:directed}.
+
+\subsection{Association-rule hypergraph partitioning}\label{sec:patterns:arhp}
+
+Han, Karypis, Kumar, and Mobasher \cite{han:1997:arhp,han:1998:arhp} proposed to cluster items through their association rules. Every frequent itemset $X$ of size at least two becomes a hyperedge whose weight is the average confidence of the rules that predict one of its items from the others,
+\begin{equation}
+  w(X)=\frac{1}{|X|}\sum_{i\in X}\text{conf}\big(X\setminus\{i\}\Rightarrow\{i\}\big),
+  \label{eq:patterns:arhp}
+\end{equation}
+and the weighted hypergraph is partitioned so that the cut weight is small. Items in the same part predict each other strongly; items in different parts are associated only weakly. The original work used the multilevel partitioner hMETIS; \code{hatvis} computes the weights with \code{arhp\_weights} and clusters the weighted itemset hypergraph with the hypergraph Louvain method of \cref{sec:clustering:louvain}, which does not need the number of clusters.
+
+\subsection{Statistically validated hyperedges}\label{sec:patterns:validation}
+
+A frequent group may simply consist of very active vertices. Musciotto, Battiston, and Mantegna \cite{musciotto:2021} test every observed group against a null model that preserves the activity of each vertex and destroys everything else. The hyperedges of each size $k$ are treated separately: among the $N_k$ hyperedges of size $k$, vertex $i$ appears $d_i^{(k)}$ times. Under the null hypothesis each vertex chooses its $d_i^{(k)}$ hyperedges uniformly at random among the $N_k$, independently of the other vertices. For a group $g=\{i_1,\dots,i_k\}$ the number $X_g$ of hyperedges that contain all its members is then the size of the intersection of $k$ independent random subsets of sizes $d_{i_1}^{(k)},\dots,d_{i_k}^{(k)}$ of an $N_k$-element set. Its distribution is computed iteratively: the intersection of the first two subsets is hypergeometric, and each further subset intersects the current intersection hypergeometrically,
+\begin{equation}
+  P\big(X^{(r+1)}=x\big)=\sum_{y}P\big(X^{(r)}=y\big)\,\frac{\binom{y}{x}\binom{N_k-y}{d_{i_{r+1}}-x}}{\binom{N_k}{d_{i_{r+1}}}},
+  \label{eq:patterns:hypergeometric}
+\end{equation}
+starting from $X^{(1)}=d_{i_1}$. A group observed $n_{\mathrm{obs}}$ times receives the $p$-value $P(X_g\ge n_{\mathrm{obs}})$ and is \emph{validated} if the $p$-value is below the significance level after correction for multiple testing. The conservative Bonferroni correction divides the level by the number of groups that could have been tested, $\binom{n_k}{k}$ for the $n_k$ vertices active at size $k$; the Benjamini--Hochberg procedure \cite{benjamini:1995} controls the false discovery rate over the observed groups instead and is less strict. Validation separates two situations that frequency confounds: a group of very active vertices that meets a few times by chance, and a group of moderately active vertices that meets more often than their activity explains.
+
+\begin{summarybox}{Patterns as hypergraphs}
+\begin{itemize}
+  \item Hyperedges are transactions and transactions are hyperedges; support \eqref{eq:patterns:support} is anti-monotone.
+  \item Apriori (level-wise) and Eclat (depth-first, tid-lists) give the same frequent itemsets; closed itemsets compress losslessly and are the intents of formal concepts; maximal itemsets bound the frequent family; the inclusion lattice orders it.
+  \item Rules $A\Rightarrow C$ are hyperarcs; confidence, lift, leverage, conviction, Zhang \eqref{eq:patterns:measures}.
+  \item ARHP: weight frequent itemsets by mean rule confidence \eqref{eq:patterns:arhp}, cluster the weighted hypergraph.
+  \item Validation: iterated hypergeometric null \eqref{eq:patterns:hypergeometric} per hyperedge size, Bonferroni or FDR; frequent is not significant.
+\end{itemize}
+\end{summarybox}
+
+\section{Using it in \texttt{hatvis}}\label{sec:patterns:api}
+
+\begin{apibox}{frequent\_itemsets(data, min\_support=0.1, max\_size=None, algorithm="eclat", weights=None, min\_size=1)}
+\begin{description}
+  \item[\code{data}] a hypergraph (its hyperedges are the transactions) or a list of transactions.
+  \item[\code{min\_support}] relative if at most 1, otherwise an absolute (weighted) count.
+  \item[Returns] a \code{DataFrame} with columns \code{itemset} (frozenset), \code{size}, \code{count}, \code{support}, sorted by decreasing support.
+  \item[Related] \code{closed\_itemsets}, \code{maximal\_itemsets}, \code{association\_rules(itemsets, min\_confidence)}, \code{itemset\_hypergraph(itemsets, min\_size)}, \code{patterns.rule\_hypergraph(rules)}, \code{patterns.arhp\_weights(itemsets)}, \code{patterns.inclusion\_lattice(sets)}, \code{patterns.formal\_concepts(H)}, \code{patterns.validated\_hyperedges(H, alpha, correction)}, \code{transactions\_to\_hypergraph}, \code{hypergraph\_to\_transactions}; plots \code{plot\_upset}, \code{plot\_lattice}; SPMF input and output in \code{hatvis.io}.
+\end{description}
+\end{apibox}
+
+\section{Examples}\label{sec:patterns:examples}
+
+\paragraph{Frequent theme combinations.} With 150 synthetic articles per period (450 in total; the data are described in \cref{sec:matrix:examples}), all theme combinations with a support of at least 5\% are mined.
+
+\pysnippet{examples/07_patterns/plot_25_itemset_hypergraph.py}{mine}
+
+There are 88 frequent itemsets, Eclat and Apriori agree, and all 88 are closed: in these data no frequent combination always occurs together with an additional theme, so closure does not compress. The eight maximal itemsets are much more informative. The five largest are exactly the four-theme cores of five planted narratives (climate science with support 0.096, finance and impacts with 0.082 each, policy with 0.080, and energy with 0.073), and the sixth is a three-theme subset of the society narrative (\textsc{youth}, \textsc{migration}, \textsc{protest}, 0.056), whose fourth theme does not reach the threshold together with the other three. The pattern hypergraph of the closed itemsets with support of at least 8\% (\cref{fig:patterns:itemsets}) shows each narrative as a nest of overlapping hyperedges, the four-theme itemset enclosing its triples and pairs; the absence of hyperedges between the nests is the visual signature of themes that rarely combine across narratives at this support level.
+
+\exfig[0.75\textwidth]{07_patterns/plot_25_itemset_hypergraph_1}[The pattern hypergraph of frequent theme combinations.]{The pattern hypergraph of the synthetic news data: closed itemsets with support of at least 8\% drawn as rounded hulls on the force-directed layout, line widths by support. Each narrative appears as a nest of itemsets.}{patterns:itemsets}
+
+The inclusion lattice of the frequent itemsets of the climate narrative (\cref{fig:patterns:lattice}) has all four singletons, all six pairs, all four triples, and the full set, which means that every combination of the four themes is frequent; the vertex sizes show how the support decreases level by level.
+
+\exfig{07_patterns/plot_25_itemset_hypergraph_2}[Inclusion lattice of the climate-science itemsets.]{Inclusion lattice (Hasse diagram) of the frequent itemsets of the climate-science narrative, levels by size, vertex sizes by support.}{patterns:lattice}
+
+\paragraph{Rules and clusters.} The rules with confidence at least 0.6 are mined from the itemsets with support of at least 4\%, the top thirty become a directed hypergraph, and the ARHP weights are used to cluster the itemset hypergraph.
+
+\pysnippet{examples/07_patterns/plot_26_association_rules.py}{rules}
+
+The strongest rule is $\{\textsc{finance},\textsc{loss\_damage},\textsc{aid}\}\Rightarrow\{\textsc{developing}\}$ with confidence 0.925 and lift 5.34: articles that discuss finance, loss and damage, and aid almost always mention developing countries, and they do so 5.3 times more often than articles in general. The following rules predict the fourth theme of a narrative from the other three (drought from wildfire and heatwave, confidence 0.90; summit from agreement, negotiation, and pledge, 0.88; coal from energy, oil and gas, and renewables, 0.87). The thirty strongest rules form a directed hypergraph with 30 hyperarcs on the 24 themes. The scatter plot of \cref{fig:patterns:rules} shows the usual trade-off: the rules with the highest lift have small support, because they involve three-theme antecedents. ARHP clustering of the itemset hypergraph returns six clusters that coincide exactly with the six planted narratives, including the society narrative, which the maximal itemsets had captured only partially: the clustering uses the pairwise and triple associations of the fourth theme even where the full four-theme combination is not frequent.
+
+\exfig[0.62\textwidth]{07_patterns/plot_26_association_rules_1}[Support, confidence, and lift of association rules.]{Support and confidence of the association rules of the news data with confidence at least 0.6, colored by lift.}{patterns:rules}
+
+\paragraph{Frequent versus significant.} The last example plants four groups, $\{n_1,n_2,n_3\}$, $\{n_4,n_5,n_6\}$, $\{n_7,n_8\}$, and $\{n_1,n_9,n_{10},n_{11}\}$, each repeated six times, among 300 random hyperedges of two to four of forty vertices, and validates every observed vertex set.
+
+\pysnippet{examples/07_patterns/plot_27_validated_hyperedges.py}{validate}
+
+Exactly the four planted groups are validated (\cref{fig:patterns:validated}). The four-vertex group $\{n_1,n_9,n_{10},n_{11}\}$ has the smallest $p$-value ($8.7\times10^{-14}$; its expected multiplicity under the null is 0.042, and Bonferroni counts $\binom{40}{4}=91\,390$ possible tests), followed by the two triples and the pair ($9.0\times10^{-6}$ against an expected multiplicity of 0.88 and $\binom{39}{2}=741$ tests). Groups that occur twice by chance have $p$-values around $10^{-3}$, far above the Bonferroni threshold. The order of significance is not the order of frequency, since all planted groups occur six times: a repeated pair is much less surprising than a repeated quadruple, and the test accounts for this. The vertex $n_1$ belongs to two planted groups and is therefore very active; a frequency-based method would rank many of its chance co-occurrences highly, while the validation discounts them.
+
+\exfig[0.62\textwidth]{07_patterns/plot_27_validated_hyperedges_1}[Statistically validated hyperedges.]{Multiplicity and significance ($-\log_{10}p$) of every distinct vertex set of a hypergraph with four planted groups among random hyperedges; the validated sets (orange) are exactly the planted ones.}{patterns:validated}
+
+\section{Further reading}\label{sec:patterns:further}
+
+Agrawal and Srikant \cite{agrawal:1994} and Zaki \cite{zaki:2000} are the classical references for Apriori and Eclat, Pasquier et al.\ \cite{pasquier:1999} for closed itemsets, and Ganter and Wille \cite{ganter:1999} for formal concept analysis. Tan, Kumar, and Srivastava \cite{tan:2004} compare the interestingness measures of rules. The association-rule hypergraph of Han et al.\ \cite{han:1997:arhp,han:1998:arhp} is the earliest systematic use of hypergraphs for pattern clustering. Musciotto et al.\ \cite{musciotto:2021} introduce statistically validated hypergraphs and apply them to social and biological data. The SPMF library \cite{fournierviger:2016:spmf} implements more than two hundred pattern-mining algorithms whose output \code{hatvis} reads directly.

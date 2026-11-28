@@ -1,0 +1,194 @@
+\chapter{Similarity-based visualization}\label{ch:similarity}
+\begin{roadmap}
+HAT-VIS draws a hypergraph by placing vertices according to how similar their memberships are, so that the distance in the picture carries meaning. This chapter develops the pipeline step by step: the weighted Jaccard similarity of incidence profiles, its max-product transitive closure, the embedding of the dissimilarities by classical multidimensional scaling or Sammon mapping, and the drawing of hyperedges as minimum spanning trees. It then introduces the membership-aware layout of \code{hatvis}, which keeps the similarity geometry while pushing non-members out of the hyperedges, and applies the pipeline to the house of quality of an autonomous electric car, the case study of the HAT-VIS paper.
+\end{roadmap}
+
+\section{Problem and idea}\label{sec:similarity:problem}
+
+A force-directed layout places vertices so that the drawing looks balanced; the distance between two vertices has no direct meaning. For many questions, however, the distance is exactly what one wants to read: two customer requirements that are served by the same engineering solutions should appear close, two resources that are always used together should overlap, and a resource that links two otherwise separate groups should sit between them. HAT-VIS \cite{czvetko:2024:hatvis} achieves this by deriving a similarity between vertices from their incidence profiles and placing the vertices so that their planar distances approximate the dissimilarities (\cref{fig:similarity:pipeline}). The layout is then a map of the similarity structure, and the hyperedges are drawn on top of it.
+
+The approach has two consequences that this chapter addresses. Vertices with identical memberships become identical points (\cref{sec:repr:loss}), which is correct but needs care in the drawing. And a layout that is faithful to similarities can still place a non-member inside the outline of a hyperedge, because the non-member may resemble the members without belonging to the group; the membership-aware layout of \cref{sec:similarity:membership} reduces such intrusions without giving up the meaning of the distances.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=5mm, >={Latex[length=2mm]}, every node/.style={font=\small}]
+  \node[data, text width=19mm] (B) {incidence\\ $\Bm$, weights $\Wm$};
+  \node[block, right=of B, text width=21mm, minimum width=21mm] (S) {similarity\\ $s_{ik}$ \eqref{eq:similarity:jaccard}};
+  \node[block, right=of S, text width=21mm, minimum width=21mm] (T) {transitive\\ closure $s^\star_{ik}$};
+  \node[block, right=of T, text width=18mm, minimum width=18mm] (M) {MDS of\\ $\Dl=\one-\Sm^\star$};
+  \node[block, below=8mm of M, text width=18mm, minimum width=18mm] (Mem) {membership\\ projection};
+  \node[result, below=8mm of T, text width=21mm] (D) {drawing:\\ trees, hulls, ego};
+  \node[result, below=8mm of S, text width=21mm] (O) {seriated\\ similarity matrix};
+  \draw[arrow] (B) -- (S); \draw[arrow] (S) -- (T); \draw[arrow] (T) -- (M);
+  \draw[arrow] (M) -- (Mem); \draw[arrow] (Mem) -- (D);
+  \draw[arrow, dashed] (M.south west) -- (D.north east);
+  \draw[arrow] (T.south west) -- (O.north east);
+  \node[note, below=1mm of Mem, text width=26mm] {optional (new in \code{hatvis})};
+\end{tikzpicture}
+\caption[The similarity-based visualization pipeline.]{The similarity-based visualization pipeline of HAT-VIS with the membership-aware extension of \code{hatvis}. The weighted Jaccard similarity of the incidence rows is closed transitively, turned into a dissimilarity, and embedded in the plane; the hyperedges are drawn on the resulting positions. The optional projection step moves non-members out of the hyperedges while keeping the similarity geometry.}
+\label{fig:similarity:pipeline}
+\end{figure}
+
+\section{Theory}\label{sec:similarity:theory}
+
+\subsection{Similarity of incidence profiles}\label{sec:similarity:measures}
+
+A vertex $v_i$ is described by its row of the incidence matrix, scaled by the hyperedge weights: the \emph{profile} $\mathbf{a}_i=(w_e b_{ie})_{e\in E}$. For a plain hypergraph the profile is the indicator vector of the hyperedges that contain $v_i$; for the house of quality below it is the vector of weighted relationship scores. HAT-VIS compares profiles with the \emph{weighted Jaccard} (Ruzicka) similarity\index{Jaccard similarity!weighted}
+\begin{equation}
+  s_{ik}=\frac{\sum_{e}\min(a_{ie},a_{ke})}{\sum_e\max(a_{ie},a_{ke})},
+  \label{eq:similarity:jaccard}
+\end{equation}
+which for 0/1 profiles reduces to Jaccard's coefficient \cite{jaccard:1901} $|E_i\cap E_k|/|E_i\cup E_k|$, the number of shared hyperedges divided by the number of hyperedges of either vertex. The similarity is 1 for identical profiles and 0 for vertices without a common hyperedge. \code{hatvis} offers the alternatives that the literature uses most often: the Dice coefficient $2\sum\min/(\sum a_{ie}+\sum a_{ke})$, the overlap coefficient (normalized by the smaller profile, so that a vertex whose hyperedges are a subset of another's has similarity 1 with it), the cosine of the profiles, the asymmetric inclusion $\sum\min/\sum a_{ie}$, the Hamming similarity of the 0/1 patterns, and the plain count of shared hyperedges. Applied to the dual hypergraph, the same measures compare hyperedges by their members.
+
+\subsection{Transitive closure}\label{sec:similarity:transitive}
+
+Jaccard similarity is local: two vertices that never share a hyperedge have similarity zero, however strongly they are linked through others. In the small example of \cref{sec:intro:first}, $v_1$ and $v_5$ share no hyperedge, so $s_{15}=0$, although $v_1$ is similar to $v_3$ ($s_{13}=1/3$) and $v_3$ to $v_5$ ($s_{35}=1/2$). HAT-VIS replaces $\Sm$ by its \emph{max-product transitive closure}\index{transitive closure}
+\begin{equation}
+  s^\star_{ik}=\max_{P:\,i\to k}\ \prod_{(u,v)\in P}s_{uv},
+  \label{eq:similarity:maxprod}
+\end{equation}
+the similarity of the strongest chain of pairwise similarities from $v_i$ to $v_k$. In the example $s^\star_{15}=s_{13}s_{35}=1/6\approx0.167$. Taking logarithms turns \eqref{eq:similarity:maxprod} into a shortest-path problem with edge lengths $-\log s_{uv}\ge0$, so $\Sm^\star$ is computed by the Floyd--Warshall recursion \cite{floyd:1962} in $O(n^3)$ time. The result is symmetric, never smaller than $\Sm$, keeps the unit diagonal, and is max-product transitive: $s^\star_{ik}\ge s^\star_{ij}s^\star_{jk}$ for all $i,j,k$. The classical alternative of fuzzy set theory is the max-min closure $\max_P\min_{(u,v)\in P}s_{uv}$ of Zadeh's similarity relations \cite{zadeh:1971}, which makes $1-\Sm^\star$ an ultrametric and is therefore suited to hierarchical clustering rather than to embedding; it is available as \code{transitive\_closure(S, "max-min")}.
+
+The closure changes the picture in a specific way. Without it, all pairs without a common hyperedge are equally dissimilar (distance 1) and the embedding has to place them at the same distance, which is impossible in two dimensions for more than three such vertices and produces a crowded center. With it, distances grow with the number and weakness of the links in between, and the layout spreads the vertices along the chains of the hypergraph.
+
+\subsection{Embedding the dissimilarities}\label{sec:similarity:mds}
+
+The dissimilarity matrix $\Dl=\one-\Sm^\star$ (with zero diagonal) is embedded in the plane by \emph{classical multidimensional scaling}\index{multidimensional scaling} \cite{torgerson:1952}. With the matrix of squared dissimilarities $\Dl^{(2)}=[\delta_{ik}^2]$ and the centering matrix $\mathbf{J}=\Id-\frac1n\one\one\T$, the doubly centered matrix
+\begin{equation}
+  \mathbf{G}=-\tfrac12\,\mathbf{J}\,\Dl^{(2)}\,\mathbf{J}
+  \label{eq:similarity:cmds}
+\end{equation}
+is the Gram matrix of a configuration that reproduces $\Dl$ exactly whenever $\Dl$ is Euclidean. Its two largest eigenpairs $(\lambda_1,\mathbf{u}_1),(\lambda_2,\mathbf{u}_2)$ give the coordinates $\Ym=[\sqrt{\lambda_1}\mathbf{u}_1,\sqrt{\lambda_2}\mathbf{u}_2]$; negative eigenvalues, which occur for non-Euclidean dissimilarities, are discarded. Classical MDS is deterministic and fast, but it fits the large dissimilarities best and tends to compress the small ones, so groups of similar vertices may collapse.
+
+\emph{Sammon mapping} \cite{sammon:1969} weights each pair by the inverse of its dissimilarity and minimizes
+\begin{equation}
+  E_{\text{Sammon}}=\frac{1}{\sum_{i<k}\delta_{ik}}\sum_{i<k}\frac{(\delta_{ik}-d_{ik})^2}{\delta_{ik}},
+  \label{eq:similarity:sammon}
+\end{equation}
+where $d_{ik}=\norm{\mathbf{y}_i-\mathbf{y}_k}$; small dissimilarities are therefore preserved more faithfully, and local neighborhoods are easier to read. \code{hatvis} minimizes \eqref{eq:similarity:sammon} with Sammon's diagonal Newton step and step halving, starting from the classical MDS configuration; pairs with $\delta_{ik}=0$ (equivalent vertices) are excluded from the sum and stay together.
+
+\subsection{Drawing on the similarity map}\label{sec:similarity:drawing}
+
+HAT-VIS draws every hyperedge as the \emph{minimum spanning tree} of its members with respect to the dissimilarities $1-s_{ik}$ of \eqref{eq:similarity:jaccard}, i.e.\ along the strongest similarity links inside the group, colored per hyperedge and with a line width proportional to the hyperedge weight or to a hyperedge centrality; vertex sizes can show a vertex centrality. The trees use little ink and stay readable when many hyperedges overlap, which is typical of similarity maps, where the members of a hyperedge are by construction close together. An \emph{ego view} draws only the hyperedges of one chosen vertex, and the \emph{seriated similarity matrix}, $\Sm^\star$ with rows and columns in the barycentric order of \cref{sec:matrix:barycentric}, complements the map with a view in which every pairwise value can be read. Any style of \cref{sec:nodelink:styles} can be used instead of the trees.
+
+Equivalent vertices are placed on the same point. HAT-VIS writes their labels together, which \code{hatvis} reproduces (``$v_1$, $v_2$'' in \cref{fig:similarity:steps}); alternatively a small jitter separates them, or \code{H.collapse\_nodes()} replaces each class by one vertex whose size shows the class size.
+
+\subsection{The membership-aware layout}\label{sec:similarity:membership}
+
+A similarity layout is faithful, not legible: a vertex that resembles the members of a hyperedge without belonging to it may land inside the hull of that hyperedge. On the wire-harness space of \cref{sec:matrix:examples}, classical MDS produces 290 intrusions in 60 of the 70 hyperedges (\cref{tab:similarity:membership}). The \emph{membership-aware layout}\index{membership-aware layout} of \code{hatvis} combines the stress of the similarity embedding with a geometric constraint derived from the hyperedges. It alternates two steps (\cref{alg:similarity:membership}).
+
+The first is one iteration of \emph{stress majorization} (SMACOF) \cite{deleeuw:2009:smacof,gansner:2005:stress} toward the dissimilarities: with the current configuration $\Ym$ and $d_{ik}=\norm{\mathbf{y}_i-\mathbf{y}_k}$, the Guttman transform
+\begin{equation}
+  \mathbf{y}_i\leftarrow\frac1n\sum_{k\ne i}\frac{\delta_{ik}}{d_{ik}}\big(\mathbf{y}_i-\mathbf{y}_k\big)+\frac1n\sum_{k}\mathbf{y}_k
+  \label{eq:similarity:guttman}
+\end{equation}
+decreases the raw stress $\sum_{i<k}(d_{ik}-\delta_{ik})^2$ monotonically. The second is a \emph{projection}: every hyperedge $e$ defines a disc with center $\mathbf{c}_e$, the centroid of its members, and radius $\rho_e=\max_{j\in e}\norm{\mathbf{y}_j-\mathbf{c}_e}+\mu$ with a small margin $\mu$; every non-member inside the disc is moved a fraction $\kappa$ of the way toward its boundary along the ray from the center. The projection is the separation-constraint idea of constrained stress layouts \cite{dwyer:2006:ipsep} applied to the discs of the hyperedges. Neither step alone solves the problem: the majorization step pulls similar non-members back in, and the projection alone destroys the geometry. Alternating them, and keeping the iterate with the fewest intrusions counted on the actual padded hulls, yields a layout with nearly the stress of the similarity embedding and far fewer false enclosures. The fraction $\kappa$ (\code{strength}, 0.25 by default) controls the trade-off.
+
+\begin{algobox}{Membership-aware layout}{similarity:membership}\index{membership-aware layout!algorithm}\index{layout\_membership@\code{layout\_membership}}
+\begin{algorithm}[H]
+\KwIn{hypergraph $H$; dissimilarities $\Dl$ (default: one minus the transitive weighted Jaccard similarity); initial layout $\Ym^{(0)}$ (classical MDS or Sammon); strength $\kappa$, margin $\mu$, number of iterations $T$, check interval $c$}
+\KwOut{layout $\Ym^{\text{best}}$}
+$\Ym\leftarrow\Ym^{(0)}$; $\Ym^{\text{best}}\leftarrow\Ym$; $I^{\text{best}}\leftarrow$ intrusions of $\Ym$\;
+\For{$t=1,\dots,T$}{
+  SMACOF step \eqref{eq:similarity:guttman}\;
+  \ForEach{hyperedge $e$}{
+    $\mathbf{c}_e\leftarrow$ centroid of the members; $\rho_e\leftarrow\max_{j\in e}\norm{\mathbf{y}_j-\mathbf{c}_e}+\mu$\;
+    \ForEach{non-member $j$ with $\norm{\mathbf{y}_j-\mathbf{c}_e}<\rho_e$}{
+      move $\mathbf{y}_j$ by $\kappa\,(\rho_e-\norm{\mathbf{y}_j-\mathbf{c}_e})$ along $(\mathbf{y}_j-\mathbf{c}_e)/\norm{\mathbf{y}_j-\mathbf{c}_e}$\;
+    }
+  }
+  \If{$t$ is a multiple of $c$}{
+    $I\leftarrow$ number of (non-member, hyperedge) pairs inside the padded hulls\;
+    \lIf{$I\le I^{\text{best}}$}{$\Ym^{\text{best}}\leftarrow\Ym$, $I^{\text{best}}\leftarrow I$}
+  }
+}
+\end{algorithm}
+\end{algobox}
+
+\subsection{Quality function deployment as a hypergraph}\label{sec:similarity:qfd}
+
+Quality function deployment (QFD) translates the \emph{voice of the customer} into engineering specifications \cite{akao:1990,chan:2002}. Its central tool, the \emph{house of quality} \cite{hauser:1988}, is a matrix whose rows are customer requirements with importance ratings, whose columns are engineering specifications, and whose cells are relationship strengths on a 9/3/1 scale; a triangular roof records the correlations between specifications. Abonyi and Czvetkó \cite{abonyi:2022:qfd} observed that this matrix is the incidence matrix of a hypergraph: every specification is a hyperedge that joins the requirements it affects, the incidence value is the relationship strength, and the importance of a requirement can be multiplied into its row. The HAT-VIS case study \cite{czvetko:2024:hatvis} uses exactly this construction, with
+\begin{equation}
+  b_{ie}=r_{ie}\cdot u_i,
+  \label{eq:similarity:qfd}
+\end{equation}
+where $r_{ie}\in\{0,1,3,9\}$ is the relationship between requirement $i$ and specification $e$ and $u_i$ the importance of the requirement. The similarity map then shows which requirements are served by the same specifications, the dual map shows which specifications serve the same requirements (and are therefore candidates for integration or substitution), and centralities rank both. The optimization problems built on the same hypergraph, selecting a set of specifications under a budget and assigning specifications to requirements by network flow, are the subject of \cref{sec:problems:qfd}.
+
+\begin{summarybox}{Similarity-based visualization (HAT-VIS)}
+\begin{itemize}
+  \item Profiles: weighted incidence rows $a_{ie}=w_eb_{ie}$; similarity: weighted Jaccard \eqref{eq:similarity:jaccard} (Dice, overlap, cosine, inclusion, Hamming available).
+  \item Max-product transitive closure \eqref{eq:similarity:maxprod}: strongest chain, Floyd--Warshall, $O(n^3)$.
+  \item Embedding of $\Dl=\one-\Sm^\star$: classical MDS \eqref{eq:similarity:cmds} (global, deterministic) or Sammon mapping \eqref{eq:similarity:sammon} (local neighborhoods).
+  \item Drawing: minimum spanning trees of the members along the strongest similarity links, widths by weight or centrality, ego view, seriated similarity matrix; equivalent vertices coincide.
+  \item Membership-aware layout: SMACOF step plus disc projection of non-members, keep the iterate with the fewest intrusions; parameter \code{strength}.
+  \item QFD: requirements as vertices, specifications as hyperedges, $b_{ie}=r_{ie}u_i$.
+\end{itemize}
+\end{summarybox}
+
+\section{Using it in \texttt{hatvis}}\label{sec:similarity:api}
+
+\begin{apibox}{vertex\_similarity(H, measure="jaccard", weighted=True, transitive=False, closure="max-product", as\_frame=False)}
+\begin{description}
+  \item[\code{measure}] \code{"jaccard"}, \code{"dice"}, \code{"overlap"}, \code{"cosine"}, \code{"inclusion"}, \code{"hamming"}, \code{"count"}.
+  \item[\code{weighted}] scale the incidence rows by the hyperedge weights (HAT-VIS).
+  \item[\code{transitive}, \code{closure}] apply the max-product or max-min closure.
+  \item[Related] \code{edge\_similarity(H)} (the same on the dual), \code{transitive\_closure(S, method)}, \code{dissimilarity(H)}, \code{hypergraph\_distance(H1, H2, kind)}.
+\end{description}
+\end{apibox}
+
+\begin{apibox}{layout\_similarity(H, measure="jaccard", transitive=True, method="cmds", weighted=True, jitter=0.0)}
+\begin{description}
+  \item[\code{method}] \code{"cmds"} (classical MDS) or \code{"sammon"}.
+  \item[\code{jitter}] small random displacement that separates equivalent vertices.
+  \item[Related] \code{layout\_membership(H, init="similarity", n\_iter=300, strength=0.25, margin=0.04, check\_every=10)}; \code{classical\_mds(D)}, \code{sammon(D)}; \code{draw\_hatvis(H, mode="mst", ego=None, width\_by, size\_by)}; \code{plot\_similarity\_matrix(S, order)}; \code{datasets.load\_electric\_car\_qfd()}.
+\end{description}
+\end{apibox}
+
+\section{Examples}\label{sec:similarity:examples}
+
+\paragraph{The pipeline step by step.} On the five-vertex example the four steps of HAT-VIS are four lines.
+
+\pysnippet{examples/04_similarity/plot_14_hatvis_pipeline.py}{steps}
+
+\Cref{fig:similarity:steps} shows the two similarity matrices and the drawing. The Jaccard similarity of $v_1$ and $v_2$ is 1 (equal memberships), that of $v_1$ and $v_3$ is $1/3$ (one shared hyperedge out of three), that of $v_3$ and $v_5$ is $1/2$, and $v_1$ and $v_5$ have similarity 0. The transitive closure raises the last value to $0.167=\frac13\cdot\frac12$, the value reported in the HAT-VIS paper, and leaves all others unchanged, because they are already the strongest chains. Classical MDS places $v_1$ and $v_2$ on the same point $(-0.389,0)$, $v_3$ and $v_4$ symmetrically at $(0.170,\pm0.333)$, and $v_5$ at $(0.437,0)$: the layout has the mirror symmetry of the hypergraph, which is invariant under exchanging $v_3$ with $v_4$ and $e_1$ with $e_2$.
+
+\exfig{04_similarity/plot_14_hatvis_pipeline_1}[The HAT-VIS pipeline on the five-vertex example.]{The HAT-VIS pipeline on the five-vertex example: weighted Jaccard similarity (left), its max-product transitive closure (middle), and the drawing on the classical MDS layout with hyperedges as minimum spanning trees (right). $v_1$ and $v_2$ have equal memberships and share a point.}{similarity:steps}
+
+\paragraph{An autonomous electric car.} The house of quality of the HAT-VIS case study relates eight customer requirements to eleven engineering specifications. The requirements are autonomous driving quality and reliability (CR1, importance 5), fast battery charging (CR2, 4), short travel time (CR3, 3), obstacle avoidance (CR4, 4), a user-friendly interface (CR5, 3), boot space (CR6, 2), a good braking system (CR7, 4), and an efficient safety system (CR8, 5). The specifications are LiDAR (ES1), GPS navigation (ES2), the battery management system (ES3), grid charging (ES4), sensors (ES5), algorithms (ES6), the classification of the vehicle (ES7), the number of seats (ES8), the type of brakes (ES9), airbags (ES10), and the supplementary restraint system (ES11). With the incidence \eqref{eq:similarity:qfd}, the requirements are the vertices and the specifications the hyperedges; the script ranks both with the linear node--edge eigenvector centrality of Tudisco and Higham \cite{tudisco:2021:centrality}, which is explained in \cref{sec:structure:eigen}.
+
+\pysnippet{examples/04_similarity/plot_15_electric_car.py}{centrality}
+
+Autonomous driving quality (CR1, centrality 0.230) and the safety system (CR8, 0.206) are the most central requirements, followed at a distance by braking (CR7, 0.126) and obstacle avoidance (CR4, 0.125). Among the specifications, sensors (ES5) and algorithms (ES6) are tied at the top (0.158), followed by LiDAR (ES1, 0.134) and the vehicle classification (ES7, 0.114). The ranking agrees with the reading of the house of quality: the perception and decision stack serves the two most important requirements with the strongest relationships.
+
+\pysnippet{examples/04_similarity/plot_15_electric_car.py}{views}
+
+\Cref{fig:similarity:car} shows the three views. On the similarity map autonomous driving (CR1) and obstacle avoidance (CR4) form the tightest pair (transitive similarity 0.38, the largest in the matrix), because both rely on LiDAR, sensors, and algorithms. Charging (CR2), travel time (CR3), and boot space (CR6) form a second group on the opposite side, held together by the battery management system, the vehicle classification, and the number of seats, while the interface (CR5), the safety system (CR8), and braking (CR7) spread between the two groups: each shares some specifications with both. The ego view of obstacle avoidance (CR4) shows that it is served by exactly three specifications, LiDAR, sensors, and algorithms, all of which also serve CR1. In the dual map the airbags (ES10) and the supplementary restraint system (ES11) coincide: they relate to exactly the same requirements with the same strengths, so from the point of view of the house of quality they are one specification, a fact that the matrix shows only to a careful reader and the map shows at once.
+
+\exfig{04_similarity/plot_15_electric_car_1}[Similarity maps of an electric-car house of quality.]{Similarity maps of the electric-car house of quality. Left: requirements as vertices and specifications as minimum-spanning-tree hyperedges, line widths by hyperedge centrality and vertex sizes by vertex centrality. Middle: the ego view of obstacle avoidance (CR4). Right: the dual map, in which airbags (ES10) and the supplementary restraint system (ES11) share a point.}{similarity:car}
+
+\paragraph{Fewer intrusions.} The last script compares classical MDS, Sammon mapping, and the membership-aware layout on the whole wire-harness space and on a fourteen-activity part of production line 1 (AGV loading, crimp positioning, hand-over, and two assembly activity types).
+
+\pysnippet{examples/04_similarity/plot_16_membership_layout.py}{compare}
+
+\begin{table}[htbp]\centering\small
+\caption[Membership-aware layout versus MDS and Sammon mapping.]{Membership-aware layout compared with classical MDS and Sammon mapping on the whole wire-harness space (31 resources, 70 activities) and on a fourteen-activity part of line 1. Stress is measured against the transitive Jaccard dissimilarities.}
+\label{tab:similarity:membership}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Data & Layout & Stress & Intrusions & \makecell[r]{Hyperedges with\\ intrusions} \\ \midrule
+whole space & classical MDS & 0.211 & 290 & 60 \\
+ & Sammon mapping & 0.137 & 83 & 47 \\
+ & membership-aware & 0.182 & 69 & 27 \\ \midrule
+line-1 part & classical MDS & 0.107 & 23 & 12 \\
+ & Sammon mapping & 0.085 & 4 & 3 \\
+ & membership-aware & 0.083 & 1 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:similarity:membership} shows the trade-off. On the whole space, classical MDS crowds the many resources that share the AGV and the sensors into a small region and produces 290 intrusions. Sammon mapping, which preserves small dissimilarities better, has the lowest stress and reduces the intrusions to 83. The membership-aware layout accepts a stress between the two and reduces the number of hyperedges with an intrusion from 47 to 27. On the line-1 part the membership-aware layout is better on both measures, with a single intrusion left (\cref{fig:similarity:membership}). On the production example of \cref{tab:nodelink:quality} it had the lowest stress and no intrusion at all. The projection does not create the geometry, which still comes from the similarities; it only resolves the conflicts that the similarity embedding leaves, and it is most effective when the hypergraph is not too dense for a planar drawing.
+
+\exfig{04_similarity/plot_16_membership_layout_1}[Membership-aware layout on a part of the wire-harness space.]{Classical MDS (left), Sammon mapping (middle), and the membership-aware layout (right) on a fourteen-activity part of production line 1, drawn with rounded hulls. The number of intrusions is given in each title.}{similarity:membership}
+
+\section{Further reading}\label{sec:similarity:further}
+
+The HAT-VIS paper \cite{czvetko:2024:hatvis} describes the MATLAB implementation and the electric-car case study; the QFD hypergraph is introduced in \cite{abonyi:2022:qfd}. Torgerson \cite{torgerson:1952} and Kruskal \cite{kruskal:1964} are the classical references for metric and non-metric scaling, Sammon \cite{sammon:1969} for the mapping that bears his name, and de Leeuw and Mair \cite{deleeuw:2009:smacof} for the majorization algorithm; Gansner, Koren, and North \cite{gansner:2005:stress} brought stress majorization to graph drawing and Dwyer, Koren, and Marriott \cite{dwyer:2006:ipsep} added separation constraints. Zadeh \cite{zadeh:1971} introduced similarity relations and their transitive closures. Surana, Chen, and Rajapakse \cite{surana:2023} and Felippe, Kirkley, and Battiston \cite{felippe:2025} compare whole hypergraphs rather than vertices, a question taken up in \cref{ch:temporal}.

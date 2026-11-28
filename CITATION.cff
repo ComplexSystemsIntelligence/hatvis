@@ -1,0 +1,84 @@
+cff-version: 1.2.0
+message: "If you use hatvis, please cite it as below, together with the original publications of the methods you use."
+type: software
+title: "hatvis: hypergraph analysis and visualization toolbox for Python"
+version: "1.0"
+date-released: 2026-11-29
+license: MIT
+repository-code: "https://github.com/ComplexSystemsIntelligence/hatvis"
+url: "https://complexsystemsintelligence.github.io/hatvis"
+authors:
+  - family-names: Abonyi
+    given-names: János
+    affiliation: "University of Pannonia, Veszprém, Hungary"
+    orcid: "https://orcid.org/0000-0001-8593-1493"
+  - family-names: Czvetkó
+    given-names: Tímea
+    affiliation: "University of Pannonia, Veszprém, Hungary"
+keywords:
+  - hypergraph
+  - higher-order networks
+  - hypergraph visualization
+  - s-walks
+  - hypergraph clustering
+  - frequent itemsets
+  - quality function deployment
+references:
+  - type: article
+    title: "Version [1.0]- HAT-VIS — A MATLAB-based hypergraph visualization tool"
+    authors:
+      - family-names: Czvetkó
+        given-names: Tímea
+      - family-names: Abonyi
+        given-names: János
+    journal: SoftwareX
+    volume: 28
+    start: 101963
+    year: 2024
+    doi: 10.1016/j.softx.2024.101963
+  - type: article
+    title: "HyperGodot: Interactive hypergraph visualization tool"
+    authors:
+      - family-names: Ficsor
+        given-names: Attila
+      - family-names: Czvetkó
+        given-names: Tímea
+      - family-names: Sebestyén
+        given-names: Viktor
+      - family-names: Abonyi
+        given-names: János
+    journal: SoftwareX
+    volume: 31
+    start: 102315
+    year: 2025
+    doi: 10.1016/j.softx.2025.102315
+  - type: article
+    title: "Hypergraph and network flow-based quality function deployment"
+    authors:
+      - family-names: Abonyi
+        given-names: János
+      - family-names: Czvetkó
+        given-names: Tímea
+    journal: Heliyon
+    volume: 8
+    issue: 12
+    start: e12263
+    year: 2022
+    doi: 10.1016/j.heliyon.2022.e12263
+  - type: article
+    title: "Hypergraph-based analysis and design of intelligent collaborative manufacturing space"
+    authors:
+      - family-names: Nagy
+        given-names: László
+      - family-names: Ruppert
+        given-names: Tamás
+      - family-names: Löcklin
+        given-names: Andreas
+      - family-names: Abonyi
+        given-names: János
+    journal: Journal of Manufacturing Systems
+    volume: 65
+    start: 88
+    end: 103
+    year: 2022
+    doi: 10.1016/j.jmsy.2022.08.001

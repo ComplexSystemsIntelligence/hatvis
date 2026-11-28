@@ -1,0 +1,175 @@
+\chapter{Higher-order structure and null models}\label{ch:higherorder}
+\begin{roadmap}
+A statistic computed on a single hypergraph means little until it is compared with what chance would produce. This chapter introduces the random hypergraph models of \code{hatvis}, from the uniform model of HAT to the degree- and size-preserving configuration model of Chodrow, and uses them to test three kinds of structure that have no counterpart in graphs: how three hyperedges overlap (the 26 h-motifs of Lee, Ko, and Shin), how a triple of vertices is covered by pairs and triples (higher-order node motifs), and how close a hypergraph is to a simplicial complex (the simpliciality measures of Landry, Young, and Eikmeier). Clustering coefficients and degree assortativity for hypergraphs complete the toolkit. The examples show that the wire-harness space is far more nested and clustered than its degree and size sequences explain.
+\end{roadmap}
+
+\section{Problem and idea}\label{sec:higherorder:problem}
+
+Suppose the two-node clustering coefficient of a manufacturing space is 0.18. Is that high? A hypergraph in which a few resources take part in most activities and the activities have four or five members will show substantial clustering even if the activities were assembled at random, simply because large hyperedges and hub vertices create many shared neighbors. The meaningful question is whether the observed value exceeds the value expected for hypergraphs \emph{with the same degrees and hyperedge sizes}. The answer requires a null model that preserves exactly these sequences and randomizes everything else, and an ensemble of samples from it.
+
+The same logic applies to every structural pattern of this chapter. An h-motif, a configuration of three overlapping hyperedges, is significant only if it occurs more often than in the randomized ensemble; a high fraction of hyperedges contained in other hyperedges is interesting only if chance does not produce it. The idea is therefore always the same: compute the statistic, compute it on many samples of a suitable null model, and report the z-score $z=(x_{\mathrm{obs}}-\bar x_{\mathrm{null}})/s_{\mathrm{null}}$ or the whole null distribution. The choice of the null model determines what ``chance'' means, and \code{hatvis} provides models that preserve progressively more of the observed structure.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=1.0, every node/.style={font=\footnotesize}]
+  \tikzset{vx/.style={circle, fill=hvink, inner sep=1.5pt}}
+  % before
+  \begin{scope}
+    \node[note, anchor=south] at (1.5,1.75) {before the step};
+    \draw[hvblue, thick, fill=hvblue, fill opacity=0.12, rounded corners=9pt] (-0.3,-0.45) rectangle (1.95,1.35);
+    \draw[hvorange, thick, fill=hvorange, fill opacity=0.12, rounded corners=9pt] (1.05,-0.6) rectangle (3.3,1.2);
+    \node[text=hvblue!80!black] at (0.1,1.1) {$e$}; \node[text=hvorange!80!black] at (2.95,0.95) {$f$};
+    \node[vx, label={[font=\scriptsize]above:$a$}] at (0.2,0.6) {};
+    \node[vx, label={[font=\scriptsize]below:$b$}] at (0.5,0.0) {};
+    \node[vx, fill=hvverm, label={[font=\scriptsize]above:$c$}] at (1.5,0.6) {};
+    \node[vx, label={[font=\scriptsize]above:$d$}] at (2.5,0.6) {};
+    \node[vx, label={[font=\scriptsize]below:$g$}] at (2.6,-0.1) {};
+  \end{scope}
+  \draw[arrow] (3.65,0.4) -- (4.75,0.4) node[midway, above, note] {reshuffle};
+  % after
+  \begin{scope}[shift={(5.1,0)}]
+    \node[note, anchor=south] at (1.5,1.75) {after: same sizes, same degrees};
+    \draw[hvblue, thick, fill=hvblue, fill opacity=0.12, rounded corners=9pt] (-0.3,-0.45) rectangle (1.95,1.35);
+    \draw[hvorange, thick, fill=hvorange, fill opacity=0.12, rounded corners=9pt] (1.05,-0.6) rectangle (3.3,1.2);
+    \node[text=hvblue!80!black] at (0.1,1.1) {$e'$}; \node[text=hvorange!80!black] at (2.95,0.95) {$f'$};
+    \node[vx, label={[font=\scriptsize]above:$d$}] at (0.2,0.6) {};
+    \node[vx, label={[font=\scriptsize]below:$b$}] at (0.5,0.0) {};
+    \node[vx, fill=hvverm, label={[font=\scriptsize]above:$c$}] at (1.5,0.6) {};
+    \node[vx, label={[font=\scriptsize]above:$a$}] at (2.5,0.6) {};
+    \node[vx, label={[font=\scriptsize]below:$g$}] at (2.6,-0.1) {};
+  \end{scope}
+  \node[note, text width=11.5cm] at (4.3,-1.25) {The common vertex $c$ stays in both hyperedges; the vertices of the symmetric difference $\{a,b,d,g\}$ are redistributed at random so that $|e'|=|e|$ and $|f'|=|f|$. Every vertex keeps its degree and no hyperedge receives a vertex twice.};
+\end{tikzpicture}
+\caption[A pairwise reshuffle of the configuration model.]{A pairwise reshuffle step of the hypergraph configuration model (after Chodrow \cite{chodrow:2020:config}). Repeating the step many times with random pairs of hyperedges samples hypergraphs with the observed degree and size sequences.}
+\label{fig:higherorder:reshuffle}
+\end{figure}
+
+\section{Theory}\label{sec:higherorder:theory}
+
+\subsection{Random hypergraph models}\label{sec:higherorder:models}
+
+\code{hatvis} implements six generators, ordered here by how much of an observed hypergraph they preserve.
+
+\paragraph{Uniform random hypergraph.} Each of $m$ hyperedges is a uniformly random $k$-subset of $n$ vertices. It is the hypergraph analogue of the Erdős--Rényi graph and the generator \code{uniformErdosRenyi} of HAT \cite{pickard:2023:hat}.
+
+\paragraph{Random hypergraph with a size sequence.} Each hyperedge is a uniformly random subset of the prescribed size. It preserves the size distribution but not the degrees, which become approximately binomial; in the comparisons below it is called the \emph{random} model.
+
+\paragraph{Chung--Lu hypergraph.} Vertices enter each hyperedge with probability proportional to a target degree, so that the expected degrees match the targets when no vertex dominates \cite{chung:2002,aksoy:2017:chunglu}. It generates hypergraphs with heterogeneous degrees from scratch, as used in \cref{sec:structure:examples}.
+
+\paragraph{Configuration model.} Chodrow \cite{chodrow:2020:config} defined configuration models of hypergraphs that preserve the degree of every vertex and the size of every hyperedge, and sampled them by Markov chain Monte Carlo. The pairwise reshuffle of \cref{fig:higherorder:reshuffle} is a simple move of this kind: it picks two hyperedges $e,f$, keeps their intersection in both, and redistributes the vertices of the symmetric difference at random while keeping both sizes. Every degree and every size is preserved, no vertex appears twice in a hyperedge, and after a number of steps proportional to the number of hyperedges (ten times by default) the sample has forgotten the correlations of the original beyond its degree and size sequences. This is the standard null model for testing higher-order structure.
+
+\paragraph{Planted partition.} The hypergraph stochastic block model of \cref{sec:clustering:examples} draws a hyperedge entirely from one random community with probability $p_{\mathrm{in}}$ and from the whole vertex set otherwise; it provides ground truth for community detection. Chodrow, Veldt, and Benson \cite{chodrow:2021:sciadv} discuss degree-corrected versions and their relation to modularity.
+
+\paragraph{Temporal random hypergraph.} A sequence of snapshots in which a tunable fraction of the hyperedges is repeated from the previous step; it serves as a null model for the persistence and turnover measures of \cref{ch:temporal}.
+
+\subsection{Clustering and assortativity}\label{sec:higherorder:clustering}
+
+The clustering coefficient of a graph measures how often two neighbors of a vertex are themselves neighbors. On the clique expansion it is inflated by every hyperedge of size three or more, which contributes complete triangles regardless of any further structure. Gallagher and Goldberg \cite{gallagher:2013} proposed a \emph{two-node clustering coefficient} that asks instead how much the hyperedge memberships of a vertex and its neighbors overlap. With $M(u)$ the set of hyperedges containing $u$ and $N(u)$ its neighbors in the clique expansion,
+\begin{equation}
+  c(u)=\frac{1}{|N(u)|}\sum_{v\in N(u)}\frac{|M(u)\cap M(v)|}{|M(u)\cup M(v)|},
+  \label{eq:higherorder:twonode}
+\end{equation}
+the mean Jaccard similarity of the memberships of $u$ and each of its neighbors. It is large when a vertex meets its neighbors repeatedly, in many of the same hyperedges, and small when every neighbor is met once.
+
+The \emph{degree assortativity} of a hypergraph \cite{chodrow:2020:config} is the Pearson correlation of the degrees of pairs of vertices that share a hyperedge, where the pairs are either all pairs of members or one pair per hyperedge chosen by a rule (the members of largest and smallest degree, for example). Negative values mean that high-degree vertices tend to share hyperedges with low-degree ones, as in a hub-and-spoke organization.
+
+\subsection{Hypergraph motifs}\label{sec:higherorder:motifs}
+
+Network motifs are small subgraphs that occur significantly more often than in randomized networks \cite{milo:2002}. Lee, Ko, and Shin \cite{lee:2020:motifs} defined their hypergraph counterpart for three connected hyperedges. Three hyperedges $A$, $B$, $C$ partition the vertices of $A\cup B\cup C$ into seven \emph{regions}: the vertices only in $A$, only in $B$, only in $C$, only in $A$ and $B$, only in $B$ and $C$, only in $A$ and $C$, and in all three. The emptiness pattern of the seven regions, up to permutations of $A,B,C$, is the \emph{h-motif}\index{h-motif} of the triple. Excluding patterns with duplicate hyperedges and patterns in which the three hyperedges are not connected leaves 26 h-motifs; 20 of them are \emph{closed} (all three pairs intersect) and 6 are \emph{open} (one pair is disjoint) \cite{lee:2020:motifs}. The definition is independent of the hyperedge sizes, so the motif profile of hypergraphs with very different sizes can be compared. \code{hatvis} numbers the motifs $h_1,\dots,h_{26}$ in the lexicographic order of their canonical patterns, which differs from the figure order of the original paper, and lists the patterns with \code{h\_motif\_catalog()}.
+
+Counting h-motifs requires the connected triples of distinct hyperedges, which \code{hatvis} enumerates from the line graph. The significance of motif $k$ is the z-score of its count against a null ensemble, usually the configuration model, and the vector of z-scores normalized to unit length is the \emph{significance profile} of Milo et al.\ \cite{milo:2004}, which makes hypergraphs of different sizes comparable. Lee et al.\ showed that the h-motif profiles of real hypergraphs are similar within a domain (co-authorship, contact, e-mail, tags) and different across domains.
+
+The complementary view of Lotito et al.\ \cite{lotito:2022:motifs} looks at small sets of \emph{vertices} and records which of their subsets are hyperedges. For three vertices $\{u,v,w\}$, the hyperedges contained in the triple are a subset of the three pairs and the triple itself. \code{hatvis} counts the six connected classes: the open wedge (two pairs), the triangle (three pairs), the lone 3-hyperedge, the 3-hyperedge with one or with two of its pairs, and the full simplex (the 3-hyperedge with all three pairs). The last class is the signature of a downward-closed, simplicial organization; the lone 3-hyperedge is the signature of a genuinely higher-order interaction that does not decompose into pairs.
+
+\subsection{Simpliciality and nestedness}\label{sec:higherorder:simpliciality}
+
+A \emph{simplicial complex} is a hypergraph closed under taking subsets: if $\{a,b,c\}$ is a hyperedge, so are $\{a,b\}$, $\{a,c\}$, $\{b,c\}$, and the singletons. Many models of higher-order dynamics are formulated on simplicial complexes, and the choice between a hypergraph and a simplicial complex as the representation of data should be guided by how much downward closure the data actually show \cite{torres:2021:siam,bick:2023:siam}. Landry, Young, and Eikmeier \cite{landry:2024:simpliciality} defined three measures, computed on the hyperedges of size at least two (singletons are ignored by default):\index{simpliciality}
+\begin{itemize}
+  \item the \emph{simplicial fraction}: the fraction of hyperedges (of size at least three) all of whose subsets of size at least two are hyperedges;
+  \item the \emph{edit simpliciality}: $|E|/|\bar E|$, where $\bar E$ is the smallest simplicial complex containing $E$, i.e.\ the fraction of the simplicial closure that is present;
+  \item the \emph{face edit simpliciality}: the mean, over the maximal hyperedges, of the fraction of their subsets that are present.
+\end{itemize}
+All three are 1 for a simplicial complex and close to 0 for a hypergraph without inclusions. They found that many empirical hypergraphs are far from simplicial but much more simplicial than their randomized counterparts. A related, simpler statistic is the \emph{included fraction}: the fraction of hyperedges that are proper subsets of another hyperedge. LaRock and Lambiotte \cite{larock:2023} studied this encapsulation structure and its effect on dynamics.
+
+\begin{summarybox}{Higher-order structure and null models}
+\begin{itemize}
+  \item Null models: uniform (HAT), size-preserving random, Chung--Lu, configuration model by pairwise reshuffles (degrees and sizes preserved), planted partition, temporal with persistence. Report z-scores or null distributions.
+  \item Two-node clustering \eqref{eq:higherorder:twonode}: mean Jaccard overlap of the memberships of a vertex and its neighbors; degree assortativity of co-members.
+  \item h-motifs: emptiness patterns of the seven regions of three connected hyperedges; 26 motifs (20 closed, 6 open); z-scores and significance profile against the configuration model.
+  \item Node motifs of order three: open wedge, triangle, lone 3-hyperedge, partial and full simplex.
+  \item Simpliciality (simplicial fraction, edit and face edit simpliciality) and the included fraction measure the distance from a simplicial complex.
+\end{itemize}
+\end{summarybox}
+
+\section{Using it in \texttt{hatvis}}\label{sec:higherorder:api}
+
+\begin{apibox}{motifs.motif\_zscores(H, counter, n\_samples=30, null="configuration", random\_state=None)}
+\begin{description}
+  \item[\code{counter}] a function that maps a hypergraph to a \code{Series} of counts, e.g.\ \code{motifs.h\_motifs} or \code{motifs.node\_motifs}.
+  \item[Returns] observed counts, null mean and standard deviation, z-scores, and the significance profile.
+  \item[Related] \code{motifs.h\_motif\_catalog()}, \code{motifs.h\_motif\_pattern(a, b, c)}; \code{models.uniform\_random}, \code{models.random\_hypergraph}, \code{models.chung\_lu}, \code{models.configuration\_model(H, n\_steps)}, \code{models.planted\_partition}, \code{models.temporal\_random}; \code{metrics.two\_node\_clustering}, \code{metrics.clique\_clustering}, \code{metrics.degree\_assortativity}, \code{simpliciality(H)}, \code{metrics.nestedness(H)}, \code{metrics.degree\_entropy}, \code{metrics.spectral\_entropy}; \code{plot\_motif\_profile}.
+\end{description}
+\end{apibox}
+
+\section{Examples}\label{sec:higherorder:examples}
+
+\paragraph{h-motifs of the manufacturing space.} The h-motifs of the wire-harness space are counted and compared with thirty samples of the configuration model.
+
+\pysnippet{examples/08_higher_order/plot_28_h_motifs.py}{motifs}
+
+Four motifs are over-represented (\cref{fig:higherorder:motifs}). The strongest is $h_9$ (96 instances against 21.3 expected, $z=7.0$): two of the three activities have no private resources, one of them is contained in the other, and all three share a common core, the typical relation between a short handling step, the station activity that contains it, and a neighboring activity that uses the same sensor or competence. The open motif $h_8$ (96 against 39.2, $z=3.1$) is the same nesting without the common core: a contained activity, its container, and a third activity that overlaps the container but not the contained one. The rare motifs $h_2$ and $h_4$ (4 instances each, against fewer than one expected) are configurations in which no activity has a private resource at all. The most under-represented motif is $h_{23}$, the open chain of three activities that each have private resources (2524 instances against 12\,706 expected, $z=-17.7$), followed by $h_{25}$ and $h_{19}$, closed triples in which all three pairs overlap but no resource is shared by all three, and in which at least two activities have private resources. Together the profile says that the activities of the manufacturing space overlap in a nested way, with shared cores and contained steps, while loose chains of activities with their own resources, the generic configuration of randomly assembled groups, are rare.
+
+\exfig{08_higher_order/plot_28_h_motifs_1}[h-motif z-scores of the wire-harness space.]{z-scores of the 26 h-motifs of the wire-harness space against thirty samples of the configuration model (motifs in the numbering of \code{hatvis}).}{higherorder:motifs}
+
+\paragraph{Hypergraph or simplicial complex?} Four hypergraphs are compared: a simplicial complex (the downward closure of a random 4-uniform hypergraph), a random hypergraph with sizes 2 to 4, the hypergraph of frequent itemsets of the news data (downward closed by construction, since every subset of a frequent itemset is frequent), and the news articles themselves.
+
+\pysnippet{examples/08_higher_order/plot_29_simpliciality.py}{simpliciality}
+
+\begin{table}[htbp]\centering\small
+\caption[Simpliciality, nestedness, and node motifs.]{Simpliciality measures, the fraction of hyperedges included in another one, and the counts of the connected node motifs of order three for four hypergraphs.}
+\label{tab:higherorder:simpliciality}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \makecell[r]{simplicial\\ complex} & random & \makecell[r]{frequent\\ itemsets} & \makecell[r]{news\\ articles} \\ \midrule
+simplicial fraction & 1.000 & 0.000 & 1.000 & 0.054 \\
+edit simpliciality & 1.000 & 0.219 & 1.000 & 0.052 \\
+face edit simpliciality & 1.000 & 0.018 & 1.000 & 0.162 \\
+included fraction & 0.906 & 0.111 & 0.875 & 0.829 \\ \midrule
+open wedge & 66 & 56 & 0 & 0 \\
+triangle of pairs & 10 & 0 & 1 & 2 \\
+lone 3-hyperedge & 0 & 30 & 0 & 3 \\
+3-hyperedge + 1 pair & 0 & 0 & 0 & 29 \\
+3-hyperedge + 2 pairs & 0 & 0 & 0 & 6 \\
+full simplex & 31 & 0 & 23 & 13 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:higherorder:simpliciality} and \cref{fig:higherorder:simpliciality} confirm the extreme cases: the simplicial complex and the itemset hypergraph score 1 on all three measures, the random hypergraph close to 0. The news articles are instructive. Their simplicial fraction and edit simpliciality are only about 0.05, yet 83\% of the articles are subsets of other articles. The articles are highly nested, because many short articles repeat part of the theme set of longer ones, but they are not downward closed, because most subsets of a long article never occur as articles of their own. The node motifs show the same: the dominant class is the 3-hyperedge with only one of its pairs present (29 triples), whereas the simplicial complex consists of open wedges, triangles, and full simplices. Representing the news data as a simplicial complex would add 95\% of the faces that do not exist; representing them as a graph would destroy the 3-hyperedges. The hypergraph is the representation that matches the data.
+
+\exfig[0.7\textwidth]{08_higher_order/plot_29_simpliciality_1}[Simpliciality of four hypergraphs.]{Simplicial fraction, edit simpliciality, and face edit simpliciality of a simplicial complex, a random hypergraph, the frequent-itemset hypergraph, and the news articles.}{higherorder:simpliciality}
+
+\paragraph{What is structure and what is chance?} The last script compares four statistics of the wire-harness space with thirty samples of the configuration model and of the size-preserving random model.
+
+\pysnippet{examples/08_higher_order/plot_30_null_models.py}{stats}
+
+\begin{table}[htbp]\centering\small
+\caption[The wire-harness space against two null models.]{Four statistics of the wire-harness space against thirty samples of the configuration model (degrees and sizes preserved) and of the random model (sizes preserved): observed value, null mean $\pm$ standard deviation.}
+\label{tab:higherorder:null}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Statistic & observed & configuration & random \\ \midrule
+two-node clustering & 0.183 & $0.097\pm0.004$ & $0.095\pm0.003$ \\
+degree assortativity & $-0.134$ & $-0.079\pm0.038$ & $-0.047\pm0.040$ \\
+strict modularity (hypergraph Louvain) & 0.419 & $0.205\pm0.016$ & $0.242\pm0.020$ \\
+number of 2-components & 4 & $7.5\pm2.1$ & $10.0\pm2.3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two-node clustering of the real space is almost twice the null value, more than twenty standard deviations above it: resources meet their neighbors again and again, in many of the same activities, which is what a cellular organization means. The modularity of the best partition is twice the null value; a partition of comparable quality cannot be found in randomized spaces with the same degrees and sizes, so the cells of \cref{sec:clustering:examples} are not an artifact of the degree sequence. The degree assortativity is negative in all three, but more so in the real space ($-0.134$), reflecting the hub-and-spoke structure in which the sensors and the AGV share activities with low-degree operators and tools; the difference is about 1.5 null standard deviations from the configuration model, so it is only weakly significant. The real space has fewer 2-components (4) than either null model, because its strong overlaps are concentrated in chains of nested activities rather than scattered. \Cref{fig:higherorder:null} shows the null distributions.
+
+\exfig{08_higher_order/plot_30_null_models_1}[The wire-harness space against two null models.]{Null distributions of four statistics under the configuration model and the random model (thirty samples each); the vertical line is the observed value of the wire-harness space.}{higherorder:null}
+
+\section{Further reading}\label{sec:higherorder:further}
+
+Chodrow \cite{chodrow:2020:config} introduces configuration models of hypergraphs and shows how the choice between vertex-labeled and stub-labeled ensembles affects the conclusions. Lee, Ko, and Shin \cite{lee:2020:motifs} define h-motifs and give exact and approximate counting algorithms; Lotito et al.\ \cite{lotito:2022:motifs} study higher-order motifs of vertices and their significance. Landry, Young, and Eikmeier \cite{landry:2024:simpliciality} define the simpliciality measures and survey empirical data sets, and LaRock and Lambiotte \cite{larock:2023} study encapsulation. Do et al.\ \cite{do:2020:kdd} describe structural patterns and generators of real hypergraphs, and Lee et al.\ \cite{lee:2025:survey} survey the field.

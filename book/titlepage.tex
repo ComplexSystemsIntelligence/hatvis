@@ -1,0 +1,39 @@
+% Title page and imprint (verso). Version and date come from main.tex.
+\begin{titlepage}
+\begin{tikzpicture}[remember picture, overlay]
+  \node[anchor=north east, inner sep=0] at ([xshift=-22mm,yshift=-24mm]current page.north east) {\hvlogo[0.5]};
+\end{tikzpicture}
+\vspace*{38mm}
+\noindent{\color{hvverm}\rule{1.6cm}{2.2pt}}\par\vspace{14pt}
+\noindent{\hvblack\fontsize{34}{39}\selectfont\color{hvink}Hypergraph Analysis\\and Visualization\\in Python\par}
+\vspace{14pt}
+\noindent{\hvmedium\fontsize{16}{20}\selectfont\color{hvbrand}The {\usefont{T1}{IBMPlexMono-TLF}{m}{n}hatvis} toolbox\par}
+\vspace{40mm}
+\noindent{\hvsemi\fontsize{15}{18}\selectfont\color{hvink}J\'anos Abonyi\enspace\textperiodcentered\enspace T\'imea Czvetk\'o\par}
+\vspace{4pt}
+\noindent{\hvlightface\fontsize{11}{14}\selectfont\color{hvgray}University of Pannonia, Veszpr\'em\par}
+\vfill
+\noindent{\hvmedium\small\color{hvgray}Version \hvversion\enspace\textperiodcentered\enspace\hvdate\par}
+\end{titlepage}
+\newpage
+\thispagestyle{empty}
+{\small\raggedright
+\vspace*{\fill}
+\noindent\textbf{Hypergraph Analysis and Visualization in Python. The \texttt{hatvis} toolbox}\\
+J\'anos Abonyi and T\'imea Czvetk\'o, University of Pannonia, Veszpr\'em, Hungary\\
+Version \hvversion, \hvdate
+
+\bigskip
+\noindent\textcopyright~2026 J\'anos Abonyi and T\'imea Czvetk\'o. This book is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0, \url{https://creativecommons.org/licenses/by/4.0/}): it may be copied, redistributed, and adapted for any purpose, provided the source is credited. The \texttt{hatvis} software described in the book is released under the MIT License.
+
+\bigskip
+\noindent Software: \url{https://github.com/ComplexSystemsIntelligence/hatvis}\\
+Documentation: \url{https://complexsystemsintelligence.github.io/hatvis}\\
+Installation: \texttt{pip install hatvis}
+
+\bigskip
+\noindent This work was supported by the National Research, Development and Innovation Office of Hungary (NKFIH) through the OTKA K 143482 project \emph{Monitoring complex systems by goal-oriented clustering algorithms}.
+
+\bigskip
+\noindent Typeset with \LaTeX\ in Libertinus Serif, Raleway, and IBM Plex Mono. Every figure that shows a computed result was produced by an example script of the package. The cover shows a hypergraph with three planted communities, laid out by the membership-aware layout of \texttt{hatvis}; every hyperedge is a smoothed convex hull in the color of its dominant community.
+\par}

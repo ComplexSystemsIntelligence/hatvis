@@ -1,0 +1,82 @@
+\chapter{What the hypergraph view buys}\label{ch:synthesis}
+\begin{roadmap}
+The previous chapters introduced one method at a time. This chapter steps back and collects what the examples have shown about the value of representing group interactions as hypergraphs: where the hypergraph changed a conclusion, where it made a pattern visible, and where it was not needed. It ends with a guide from questions to methods, a workflow for a new data set, and the limits of the toolbox.
+\end{roadmap}
+
+\section{The evidence of the examples}\label{sec:synthesis:evidence}
+
+Every chapter contains at least one comparison between a hypergraph method and its pairwise or projected counterpart. Taken together, they support five claims.
+
+\paragraph{The incidence matrix stores what the projections lose.} Two hypergraphs that differ only in whether three vertices act together or in pairs have identical clique expansions (\cref{sec:repr:examples}); every statistic of the expansion is therefore blind to the difference. The conformality test of \cref{sec:repr:loss} says when the loss is harmless, and the simpliciality measures of \cref{sec:higherorder:simpliciality} say how far a data set is from a simplicial complex: for the news data, representing the articles as a simplicial complex would have added about 95\% non-existent faces, and representing them as a graph would have destroyed every three-theme combination.
+
+\paragraph{Overlap strength changes the ranking of elements.} In the wire-harness space, the crimping competence $C_7$ ranks eleventh by $s$-betweenness when any shared activity counts ($s=1$) and second when only strong overlaps count ($s=2$) (\cref{sec:structure:examples}). A pairwise analysis has only the first view; the $s$-family shows that $C_7$ is the element through which the strongly overlapping crimping activities hang together, which is exactly what a redesign of the cells has to respect. The $s$-component profile showed in the same way that the activities are 1-connected with diameter 2 but split into seventeen components at $s=3$: the system is a set of tight cells connected by weak links.
+
+\paragraph{Group-aware objectives find group-defined structure.} When communities are defined by whole hyperedges being internal, the strict hypergraph modularity recovers them under more noise than modularity on the clique expansion (an adjusted Rand index of 0.956 against 0.872 at $p_{\mathrm{in}}=0.45$, \cref{sec:clustering:examples}), and on the manufacturing space it finds a partition of higher hypergraph modularity (0.419 against 0.394). The null models of \cref{sec:higherorder:examples} confirm that this modularity, and the two-node clustering of 0.183, are about twice what the degree and size sequences alone produce.
+
+\paragraph{Patterns are hyperedges, and hyperedges can be tested.} Frequent itemsets, association rules, and validated groups are all hyperedges of derived hypergraphs. Treating them as such allowed the same drawings, clusterings, and statistics to be applied to them: ARHP clustering of the itemset hypergraph recovered the six planted narratives exactly, including one that the maximal itemsets captured only partially (\cref{sec:patterns:examples}), and the statistical validation of \cref{sec:patterns:validation} singled out exactly the four planted groups among 300 random ones, ranking a repeated quadruple as far more surprising than a repeated pair although both occurred six times. The h-motif profile showed that the activities of the manufacturing space overlap in a nested way, with loose chains of activities strongly under-represented (\cref{sec:higherorder:examples}).
+
+\paragraph{Group effects change the dynamics.} When a group transmits only if all its other members are infected, the stationary prevalence depends on the initial seed: at the same transmission probability the infection died out from 5\% and persisted at 42\% from 40\% (\cref{sec:dynamics:examples}). Nonlinear group consensus changed the time course of agreement on the same hypergraph and from the same start. In a directed hypergraph the cost of an assembly distinguished total effort (22 time units) from makespan (19) because an AND-dependency waits for all its inputs (\cref{sec:problems:examples}); no path in a graph expresses this.
+
+\paragraph{Where the hypergraph was not needed.} The examples also show the limits. On a uniform hypergraph PageRank of the Zhou walk is essentially the degree (Spearman correlation 0.99, \cref{sec:structure:examples}), and linear diffusion and label spreading are processes on a weighted clique expansion (\cref{sec:dynamics:diffusion}). When a question is answered by a pairwise statistic, the projection is the efficient choice; the point of the hypergraph is that the projection is then a deliberate decision with a known loss, not the only option the software offers.
+
+\section{From questions to methods}\label{sec:synthesis:guide}
+
+\Cref{tab:synthesis:guide} maps typical questions to the representation, the method, and the function of \code{hatvis} that answers them.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption[From questions to methods.]{From questions to methods: the representation, the method, and the \code{hatvis} function for typical questions about group interactions.}
+\label{tab:synthesis:guide}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}@{}}
+\toprule
+Question & Representation & Method & Function (chapter) \\ \midrule
+Can the data be stored without loss and exchanged? & incidence matrix, HIF & interchange, converters & \code{io.\allowbreak{}write\_hif} (\ref{ch:repr}) \\
+Does a projection lose information? & clique expansion & conformality, simpliciality & \code{problems.\allowbreak{}is\_conformal}, \code{simpliciality} (\ref{ch:repr}, \ref{ch:higherorder}) \\
+Which vertices and hyperedges belong together in the matrix? & incidence matrix & seriation, co-clustering & \code{seriate}, \code{seriation.\allowbreak{}bicluster\_blocks} (\ref{ch:matrix}) \\
+How can the groups be drawn legibly? & layout + hyperedge style & force, similarity, membership-aware layouts; hulls, isocontours & \code{draw\_hypergraph}, \code{layout\_membership} (\ref{ch:nodelink}, \ref{ch:similarity}) \\
+Which requirements or resources are similar? & weighted incidence profiles & Jaccard, transitive closure, MDS & \code{vertex\_similarity}, \code{draw\_hatvis} (\ref{ch:similarity}) \\
+How strongly connected is the system, and which elements are critical? & $s$-line graphs & $s$-components, $s$-betweenness, averages over $s$ & \code{s\_component\_profile}, \code{s\_centrality\_table} (\ref{ch:structure}) \\
+Which vertices matter if a group needs all its members? & adjacency tensor, incidence & ZEC, HEC, node--edge centralities, hyper-cores & \code{z\_eigenvector}, \code{node\_edge\_eigenvector}, \code{hypercoreness} (\ref{ch:structure}) \\
+Which communities or cells exist? & hypergraph, projections & strict modularity, Louvain, spectral, co-clustering & \code{hypergraph\_louvain}, \code{spectral\_coclustering} (\ref{ch:clustering}) \\
+How to split with little cut? & hypergraph & FM bisection, normalized cut & \code{partition.\allowbreak{}fm\_bisection} (\ref{ch:clustering}) \\
+Which combinations recur, and which predict others? & transactions & Eclat, closed itemsets, rules, ARHP & \code{frequent\_itemsets}, \code{association\_rules} (\ref{ch:patterns}) \\
+Is a recurring group significant? & hyperedges per size & iterated hypergeometric test & \code{patterns.\allowbreak{}validated\_hyperedges} (\ref{ch:patterns}) \\
+Is a structure more than chance? & null ensembles & configuration model, motif z-scores & \code{models.\allowbreak{}configuration\_model}, \code{motifs.\allowbreak{}motif\_zscores} (\ref{ch:higherorder}) \\
+What must be monitored or covered? & hypergraph, dual & hitting set, set cover, transversals & \code{problems.\allowbreak{}hitting\_set} (\ref{ch:problems}) \\
+Can tables be joined efficiently? & schema hypergraph & GYO reduction, join tree & \code{problems.\allowbreak{}join\_tree} (\ref{ch:problems}) \\
+What can be produced, at what cost? & directed hypergraph & B-reachability, hyperpaths & \code{problems.\allowbreak{}shortest\_hyperpaths} (\ref{ch:problems}) \\
+Which specifications to develop? & house of quality & MILP, min-cost flow, centrality & \code{qfd.\allowbreak{}qfd\_select} (\ref{ch:problems}) \\
+How do group processes behave? & Laplacians, hyperedges & diffusion, group consensus, threshold contagion & \code{dynamics.*} (\ref{ch:dynamics}) \\
+How to classify from few labels or predict groups? & propagation operator & label spreading, simplified HGNN, scores & \code{learning.*} (\ref{ch:dynamics}) \\
+How does the system change? & snapshots, difference & turnover, persistence, distances & \code{temporal.*} (\ref{ch:temporal}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{A workflow for a new data set}\label{sec:synthesis:workflow}
+
+\Cref{fig:synthesis:workflow} summarizes the order in which the methods of the book are usually applied to a new data set. The first steps decide whether the hypergraph is the right representation at all (are there genuine groups, are they nested or downward closed, are there duplicates and equivalent vertices). The middle steps describe the structure and test it against null models before interpreting it. The last steps answer the substantive question and communicate the result.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>={Latex[length=2mm]}, every node/.style={font=\small}]
+  \tikzset{wf/.style={text width=24mm, minimum width=26mm, minimum height=15mm}}
+  \node[data, wf] (d) at (0,0) {records, tables, transactions};
+  \node[block, wf] (b) at (3.1,0) {build $H$; merge duplicates and equivalent vertices};
+  \node[block, wf] (c) at (6.2,0) {check: sizes, simpliciality, conformality};
+  \node[block, wf] (v) at (9.3,0) {look: seriated matrix, similarity and node-link views};
+  \node[block, wf] (s) at (9.3,-2.3) {describe: $s$-profile, centralities, communities, patterns};
+  \node[block, wf] (n) at (6.2,-2.3) {test against null models};
+  \node[result, wf] (q) at (3.1,-2.3) {answer: covering, QFD, dynamics, comparison};
+  \node[result, wf] (o) at (0,-2.3) {communicate: HTML viewer, HIF, report};
+  \draw[arrow] (d) -- (b); \draw[arrow] (b) -- (c); \draw[arrow] (c) -- (v); \draw[arrow] (v) -- (s);
+  \draw[arrow] (s) -- (n); \draw[arrow] (n) -- (q); \draw[arrow] (q) -- (o);
+  \draw[arrow, dashed] (c.north) -- ++(0,0.5) -| node[pos=0.25, above, note] {no genuine groups: use a graph or a simplicial complex} (d.north);
+\end{tikzpicture}
+\caption[A workflow for hypergraph analysis.]{A workflow for the hypergraph analysis of a new data set. The dashed branch is a legitimate outcome: if the groups turn out to be pairs or downward-closed families, a graph or a simplicial complex is the better representation.}
+\label{fig:synthesis:workflow}
+\end{figure}
+
+\section{Limits and outlook}\label{sec:synthesis:limits}
+
+\code{hatvis} is designed for hypergraphs that can be inspected: up to a few thousand vertices and hyperedges for the drawings, and up to tens of thousands of incidences for the analyses, most of which work with sparse matrices. Several methods are exponential in the worst case (minimal transversals, Property~B, simplicial closure) or cubic in the number of vertices (the transitive closure of similarities, classical MDS), and the tensor centralities are restricted to uniform hypergraphs. For much larger data the converters and the HIF interchange of \cref{sec:repr:interchange} hand the data to packages built for scale, and the results come back by label.
+
+Three directions of current research will shape the next versions. Visualization of large hypergraphs relies increasingly on simplification that preserves topological structure \cite{oliver:2024:scalable,oliver:2025:structure,zhou:2023:topological}, which fits the separation of layout and hyperedge style used here. Statistical inference on hypergraphs, from generative community models \cite{chodrow:2021:sciadv,ruggeri:2023} to the validation of groups \cite{musciotto:2021} and information-theoretic comparison \cite{felippe:2025}, is moving from heuristics to principled models. Learning on hypergraphs \cite{kim:2024:hnnsurvey,antelmi:2023} is turning the propagation operators of \cref{sec:dynamics:ssl} into trainable architectures. The interchange format \cite{coll:2025:hif} is what makes it possible to combine these developments across packages, and \code{hatvis} will follow it.

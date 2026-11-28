@@ -1,0 +1,190 @@
+\chapter{Matrix views}\label{ch:matrix}
+\begin{roadmap}
+The incidence matrix is the only drawing of a hypergraph that never hides an incidence and never needs a layout, but in its original order it is a scatter of dots. This chapter treats the reordering of rows and columns (seriation) as an optimization problem, presents the iterative barycentric method of HAT-VIS together with correspondence analysis and hierarchical clustering with optimal leaf ordering, measures the result with the Moore stress and the bond energy, and extracts biclusters, groups of vertices used together by groups of hyperedges. Two set-oriented matrix views close the chapter: the UpSet plot of intersections and the PAOH view of a hypergraph that changes over time. The examples use the wire-harness manufacturing space of \cite{nagy:2022:jms} and a synthetic collection of news articles.
+\end{roadmap}
+
+\section{Problem and idea}\label{sec:matrix:problem}
+
+A node-link drawing of a hypergraph with seventy hyperedges is a tangle of overlapping outlines; the incidence matrix of the same hypergraph is a grid of $31\times70$ cells that can be read row by row, column by column, at any size. Its weakness is that the rows and columns have no natural order. Resources are listed by type, activities by the time they occur, and the blocks that matter (a cell of machines and operators that always work together, a group of activities that use the same tools) are spread over the whole matrix. Permuting rows and columns changes nothing in the data and everything in the picture (\cref{fig:matrix:idea}).
+
+The idea of \emph{seriation}\index{seriation} is to choose the permutations so that similar rows and similar columns are adjacent, which turns co-occurrence into visible blocks and bands \cite{liiv:2010,behrisch:2016}. Once the matrix is ordered, a second step can name the blocks explicitly: a \emph{bicluster} is a set of rows and a set of columns whose submatrix is dense. In a manufacturing space the biclusters are candidate cells; in a document collection they are topics with their documents; in a market-basket hypergraph they are product families with their customer segments.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=0.40]
+  \def\cell#1#2#3{\fill[#3] (#2,-#1) rectangle ++(0.92,-0.92);}
+  % left: scrambled
+  \begin{scope}
+    \node[note, anchor=south] at (4,0.6) {original order};
+    \foreach \r/\c in {0/1,0/5,0/6,1/0,1/3,1/7,2/1,2/5,2/2,3/0,3/7,3/4,4/2,4/6,4/5,5/3,5/0,5/4,6/1,6/6,6/2,7/7,7/3,7/4} { \cell{\r}{\c}{hvbrand!85} }
+    \draw[hvgray] (0,0) rectangle (8,-8);
+  \end{scope}
+  \draw[arrow] (9.2,-4) -- (12.3,-4) node[midway, above, note] {permute};
+  % right: seriated
+  \begin{scope}[shift={(13.5,0)}]
+    \node[note, anchor=south] at (4,0.6) {after seriation};
+    \foreach \r/\c in {0/0,0/1,0/2,1/0,1/1,1/2,2/0,2/1,2/2,3/1,3/2,3/3,4/3,4/4,4/5,5/3,5/4,5/5,6/5,6/6,6/7,7/5,7/6,7/7} { \cell{\r}{\c}{hvbrand!85} }
+    \draw[hvgray] (0,0) rectangle (8,-8);
+    \draw[hvverm, very thick, dashed] (-0.1,0.1) rectangle (3.05,-3.05);
+    \draw[hvgreen!80!black, very thick, dashed] (2.95,-3.95) rectangle (6.05,-6.05);
+    \draw[hvorange, very thick, dashed] (4.95,-5.95) rectangle (8.1,-8.1);
+    \node[note, anchor=west, text width=3.3cm] at (8.6,-2) {dense blocks: groups of vertices used by groups of hyperedges (biclusters)};
+    \node[note, anchor=west, text width=3.3cm] at (8.6,-6) {a diagonal band: a sequence of overlapping groups};
+  \end{scope}
+\end{tikzpicture}
+\caption[Seriation of an incidence matrix.]{Seriation of an incidence matrix. The two matrices contain the same 24 incidences (rows: vertices, columns: hyperedges); only the order differs. After reordering, groups of co-occurring vertices and hyperedges form dense blocks, and a chain of partially overlapping groups forms a band along the diagonal.}
+\label{fig:matrix:idea}
+\end{figure}
+
+\section{Theory}\label{sec:matrix:theory}
+
+\subsection{Seriation as an optimization problem}\label{sec:matrix:seriation}
+
+Let $\mathbf{X}\in\R^{n\times m}$ be the incidence matrix (or its 0/1 pattern) and let $\pi$ and $\rho$ be permutations of the rows and columns. Seriation chooses $(\pi,\rho)$ to minimize a loss or maximize a merit of the reordered matrix $\mathbf{X}_{\pi\rho}$. Two measures are standard for binary matrices. The \emph{Moore stress} \cite{niermann:2005} sums the squared differences between neighboring cells,
+\begin{equation}
+  \text{MS}(\pi,\rho)=\sum_{i=1}^{n-1}\sum_{k=1}^{m}\big(x_{\pi(i)\rho(k)}-x_{\pi(i+1)\rho(k)}\big)^2+\sum_{i=1}^{n}\sum_{k=1}^{m-1}\big(x_{\pi(i)\rho(k)}-x_{\pi(i)\rho(k+1)}\big)^2,
+  \label{eq:matrix:moore}
+\end{equation}
+and counts the boundaries between filled and empty cells; it is small when the ones form compact blocks. The \emph{bond energy} of McCormick, Schweitzer, and White \cite{mccormick:1972},
+\begin{equation}
+  \text{BE}(\pi,\rho)=\sum_{i,k}x_{\pi(i)\rho(k)}\big(x_{\pi(i+1)\rho(k)}+x_{\pi(i)\rho(k+1)}\big),
+  \label{eq:matrix:bond}
+\end{equation}
+counts the pairs of filled cells that touch and is large for the same arrangements. For a 0/1 matrix the two are related: every incidence has four sides, each either shared with another incidence or a boundary, so maximizing the bonds and minimizing the boundaries pull in the same direction, although the treatment of the matrix border makes them differ in detail. Finding the optimal permutations is NP-hard for both measures (the row problem alone contains the traveling salesman problem), so practical methods are heuristics or relaxations \cite{liiv:2010,hahsler:2008}. Three of them are implemented in \code{hatvis}.
+
+\subsection{Barycentric seriation}\label{sec:matrix:barycentric}
+
+The HAT-VIS scripts \cite{czvetko:2024:hatvis} order the vertices by an iteration on the co-occurrence matrix $\mathbf{C}=\mathbf{X}\mathbf{X}\T$ of \eqref{eq:repr:products}. Starting from the current rank vector $\mathbf{x}$ (initially $x_i=i$), every row receives the weighted average of the ranks of the rows it co-occurs with,
+\begin{equation}
+  b_i=\frac{\sum_{j}c_{ij}\,x_j}{\sum_j c_{ij}},
+  \label{eq:matrix:barycenter}
+\end{equation}
+and the rows are re-ranked by $b$; the columns are ordered in the same way with $\mathbf{X}\T\mathbf{X}$. The iteration is a discrete form of \emph{reciprocal averaging}: rows that share many hyperedges pull each other's ranks together, and after a few rounds tightly co-occurring rows are adjacent. HAT-VIS runs ten iterations; \code{hatvis} uses the same default and stops earlier when the order no longer changes (\cref{alg:matrix:barycentric}). The method is fast, needs only the sparse co-occurrence matrix, and tends to produce a clean order inside the dominant group of rows, at the price of being sensitive to the initial order.
+
+\begin{algobox}{Barycentric seriation (HAT-VIS)}{matrix:barycentric}\index{seriation!barycentric}\index{barycentric seriation}
+\begin{algorithm}[H]
+\KwIn{incidence matrix $\mathbf{X}$; maximum number of iterations (default 10)}
+\KwOut{row order $\pi$ and column order $\rho$}
+$\mathbf{C}\leftarrow\mathbf{X}\mathbf{X}\T$; $x_i\leftarrow i$\;
+\Repeat{the order is unchanged or the iteration limit is reached}{
+  $b_i\leftarrow\sum_j c_{ij}x_j/\sum_j c_{ij}$ for all non-empty rows \eqref{eq:matrix:barycenter}\;
+  $x\leftarrow$ ranks of $b$ (ties broken by the previous rank)\;
+}
+$\pi\leftarrow$ order of $x$, empty rows last\;
+repeat the iteration on $\mathbf{X}\T\mathbf{X}$ to obtain $\rho$\;
+\end{algorithm}
+\end{algobox}
+
+\subsection{Correspondence analysis}\label{sec:matrix:ca}
+
+Reciprocal averaging, iterated to convergence with continuous scores instead of ranks, converges to the first non-trivial axis of \emph{correspondence analysis} \cite{hill:1974}. Let $\mathbf{P}=\mathbf{X}/\sum_{ik}x_{ik}$, with row sums $\mathbf{r}$ and column sums $\mathbf{c}$, and $\mathbf{D}_r=\diag(\mathbf{r})$, $\mathbf{D}_c=\diag(\mathbf{c})$. The singular value decomposition of the standardized residual matrix
+\begin{equation}
+  \mathbf{D}_r^{-1/2}\big(\mathbf{P}-\mathbf{r}\mathbf{c}\T\big)\mathbf{D}_c^{-1/2}=\mathbf{U}\boldsymbol{\Sigma}\mathbf{V}\T
+  \label{eq:matrix:ca}
+\end{equation}
+gives row scores $\mathbf{D}_r^{-1/2}\mathbf{u}_1$ and column scores $\mathbf{D}_c^{-1/2}\mathbf{v}_1$ from the leading singular vectors; sorting by them yields simultaneous row and column orders. The scores solve a relaxation of the seriation problem in which the ranks are allowed to be real numbers, and they place a row at the weighted average of the columns it touches and a column at the weighted average of its rows, which is exactly the fixed point of \eqref{eq:matrix:barycenter}. Correspondence analysis is the method of choice when the matrix has a single dominant gradient, such as the sequence of activities along a production line; when the matrix consists of several unrelated blocks, a single axis can only order them one after another and may interleave their members.
+
+\subsection{Hierarchical clustering with optimal leaf ordering}\label{sec:matrix:olo}
+
+The third method clusters the rows (and separately the columns) hierarchically, here with the Jaccard distance between the 0/1 rows and average linkage, and reads the order off the leaves of the dendrogram. A dendrogram with $n$ leaves admits $2^{n-1}$ leaf orders, since the two children of every internal node can be swapped; Bar-Joseph, Gifford, and Jaakkola \cite{barjoseph:2001} gave a polynomial algorithm that finds the swap pattern minimizing the sum of distances between adjacent leaves. The result keeps every cluster contiguous at every level of the hierarchy, so blocks appear as nested rectangles, and it adapts well to matrices composed of several blocks of different shapes. Its weakness is the opposite of correspondence analysis: a global gradient may be broken at the boundaries of the clusters.
+
+\subsection{Biclusters}\label{sec:matrix:biclusters}
+
+A seriated matrix suggests blocks; \emph{spectral co-clustering}\index{biclustering}\index{co-clustering} names them. Dhillon \cite{dhillon:2001} treats the incidence matrix as the biadjacency matrix of the star expansion and looks for a partition of its vertices \emph{and} hyperedges into $k$ groups that minimizes the normalized cut of the bipartite graph. The relaxed problem is solved by the singular vectors of the normalized matrix
+\begin{equation}
+  \tilde{\mathbf{X}}=\mathbf{D}_1^{-1/2}\,\mathbf{X}\,\mathbf{D}_2^{-1/2},\qquad \mathbf{D}_1=\diag(\mathbf{X}\one),\ \mathbf{D}_2=\diag(\mathbf{X}\T\one);
+  \label{eq:matrix:coclust}
+\end{equation}
+the singular vectors $2,\dots,\ell+1$ with $\ell=\lceil\log_2 k\rceil$, rescaled by $\mathbf{D}_1^{-1/2}$ and $\mathbf{D}_2^{-1/2}$, are stacked for rows and columns, and $k$-means on the stacked embedding assigns every vertex and every hyperedge to one of $k$ co-clusters. Every co-cluster is a candidate bicluster; \code{hatvis} reports it with its \emph{density}, the fraction of ones in its submatrix, and drops blocks below a chosen density. Because rows and columns are clustered together, a block of resources comes with the activities that use it, which is the form in which cells of a manufacturing system or topics of a document collection are needed. The same method reappears as a community detection method for vertices and hyperedges in \cref{sec:clustering:cocluster}.
+
+\subsection{Set-oriented matrix views}\label{sec:matrix:setviews}
+
+Two further matrix layouts are designed for specific questions about sets.
+
+\paragraph{UpSet.} Lex et al.\ \cite{lex:2014:upset} replaced Venn and Euler diagrams of many sets by a matrix in which every column is a set \emph{intersection}, drawn as a vertical line of dots over the participating sets, with a bar chart of the intersection sizes above and a bar chart of the set sizes on the side. Applied to a hypergraph, the natural reading is that every column is a distinct hyperedge (a combination of vertices) and the bar is its weight or multiplicity; the horizontal bars are the weighted vertex degrees. The view is ideal for frequent itemsets, where the question is which combinations occur and how often (\cref{ch:patterns}), and it scales to dozens of combinations where a Venn diagram fails beyond four sets.
+
+\paragraph{PAOH.} The \emph{Parallel Aggregated Ordered Hypergraph} view of Valdivia et al.\ \cite{valdivia:2021:paoh} draws vertices as horizontal lines and every hyperedge as a vertical segment with dots at its members. For a temporal hypergraph the columns are grouped by time stamp and the groups separated by gaps, so the evolution of the groups can be followed without any node-link clutter. The row order is again a seriation problem; \code{hatvis} uses the barycentric order of the aggregated hypergraph so that vertices that often appear together are adjacent in every period.
+
+\begin{summarybox}{Matrix views}
+\begin{itemize}
+  \item Seriation permutes rows and columns of the incidence matrix to reveal blocks and bands; quality: Moore stress \eqref{eq:matrix:moore} (lower is better) and bond energy \eqref{eq:matrix:bond} (higher is better). The exact problem is NP-hard.
+  \item Barycentric (HAT-VIS): iterated co-occurrence-weighted averaging of ranks; fast, sparse, depends on the start.
+  \item Correspondence analysis: first non-trivial singular vectors of \eqref{eq:matrix:ca}; best for one dominant gradient.
+  \item Hierarchical with optimal leaf ordering: nested contiguous clusters; best for several blocks.
+  \item Spectral co-clustering \eqref{eq:matrix:coclust} assigns vertices and hyperedges jointly to $k$ biclusters; report densities.
+  \item UpSet: columns are combinations, bars their weights. PAOH: rows are vertices, columns hyperedges grouped by time.
+\end{itemize}
+\end{summarybox}
+
+\section{Using it in \texttt{hatvis}}\label{sec:matrix:api}
+
+\begin{apibox}{seriate(H, method="barycentric", weighted=False, n\_iter=10)}
+\begin{description}
+  \item[\code{method}] \code{"barycentric"} (HAT-VIS), \code{"correspondence"}, \code{"hierarchical"} (optimal leaf ordering), or \code{"none"}.
+  \item[Returns] two label lists: the vertex order and the hyperedge order.
+  \item[Related] \code{seriation\_quality(H, rows, cols)} returns the Moore stress and the bond energy; \code{bicluster\_blocks(H, n\_clusters, random\_state, min\_density)} returns a list of blocks with \code{nodes}, \code{edges}, and \code{density}; the lower-level functions \code{barycentric\_order}, \code{correspondence\_order}, and \code{hierarchical\_order} work on any matrix.
+\end{description}
+\end{apibox}
+
+\begin{apibox}{plot\_incidence(H, order="barycentric", ax=None, transpose=False, biclusters=None, node\_groups=None, labels=True)}
+\begin{description}
+  \item[\code{order}] a seriation method name, a pair of label lists, or \code{None} for the stored order.
+  \item[\code{transpose}] hyperedges in rows (as in the figures of \cite{nagy:2022:jms}).
+  \item[\code{biclusters}] the output of \code{bicluster\_blocks}, drawn as dashed rectangles.
+  \item[\code{node\_groups}] a \code{node\_data} column whose values color the vertex labels.
+  \item[Related] \code{plot\_paoh(H, time=None, row\_order="barycentric")}, \code{plot\_upset(H, by="edges", max\_bars=20)}, \code{plot\_similarity\_matrix(S, order)}.
+\end{description}
+\end{apibox}
+
+\section{Examples}\label{sec:matrix:examples}
+
+\paragraph{The wire-harness manufacturing space.} Nagy et al.\ \cite{nagy:2022:jms} model an intelligent collaborative manufacturing space as a hypergraph whose vertices are resources and whose hyperedges are activities. Their benchmark is a wire-harness assembly with two parallel production lines; each line takes wires from a Kanban storage through buffers to two crimping and two assembly stations, and an automated guided vehicle (AGV) transports the material between them. The thirty-one resources are seven operators $O_1$--$O_7$, six robots $R_1$--$R_6$, the AGV, four crimping machines $M_1$--$M_4$, two shared tools $E_1,E_6$, three screwdrivers $D_1$--$D_3$, five competences $C_1,C_3,C_6,C_7,C_8$, and three sensors $S_1$--$S_3$; the seventy activities $a_1$--$a_{70}$ cover loading and unloading the AGV, manual handling, positioning crimps in vises and fixtures, crimping, assembly with robots and screwdrivers, and hand-overs between stations. The original incidence matrix is confidential. \code{hatvis} ships a reconstruction (\code{load\_wire\_harness}) with the same resources, the published activity sequence and types, and resource sets derived from the published process description; the results below have the same structure as those of the paper but are not its numbers.
+
+\paragraph{Seriation.} The script of \cref{fig:matrix:seriation} orders the matrix with the three methods and evaluates each order.
+
+\pysnippet{examples/02_matrix_views/plot_05_seriation.py}{orders}
+
+\begin{table}[htbp]\centering\small
+\caption[Seriation quality on the wire-harness space.]{Seriation quality of the wire-harness incidence matrix (31 resources, 70 activities). Lower Moore stress and higher bond energy are better.}
+\label{tab:matrix:seriation}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Order & Moore stress & Bond energy \\ \midrule
+original & 644 & 162 \\
+barycentric (HAT-VIS) & 569 & 201 \\
+correspondence analysis & 579 & 196 \\
+hierarchical, optimal leaf order & 398 & 289 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:matrix:seriation} and \cref{fig:matrix:seriation} show the outcome. All three methods improve on the original order, in which the activities are listed by time and the resources by type, so that the operators of the two lines and the stations they serve are far apart. The barycentric and correspondence orders give similar values: both lay out a dominant gradient as a band and gather the transport activities, which share the AGV, at one end. Hierarchical clustering with optimal leaf ordering reduces the Moore stress by 38\% and raises the bond energy by 78\% relative to the original order. The reason is visible in the figure: the matrix consists of several nearly separate blocks (transport, crimping, assembly, and the per-line stations) of different shapes, which is the situation in which a nested, cluster-preserving order beats a single global axis.
+
+\exfig{02_matrix_views/plot_05_seriation_1}[Seriation of the wire-harness incidence matrix.]{Seriation of the wire-harness incidence matrix, activities in rows and resources in columns. From left to right: original order, barycentric seriation of HAT-VIS, correspondence analysis, and hierarchical clustering with optimal leaf ordering. The quality measures are listed in \cref{tab:matrix:seriation}.}{matrix:seriation}
+
+\paragraph{Biclusters.} Spectral co-clustering with six co-clusters, keeping the blocks of density at least 0.3, finds five biclusters.
+
+\pysnippet{examples/02_matrix_views/plot_06_biclusters.py}{blocks}
+
+The densest block (0.86) joins the robot $R_2$ and the crimping machine $M_2$ with the seven activities of the second crimping station of line 1, from taking the wire out of the buffer to handing the crimped wire over to assembly; the second (density 0.83) is the transport cell, the operator $O_1$, the AGV, the loading competence $C_8$, and the sensor $S_1$, with the twelve loading and unloading activities of the six AGV transports. A third, smaller block joins $O_4$, $R_3$, and the screwdriver $D_2$ with the five activities of the second assembly station of line 1. The two remaining blocks are larger and sparser: a crimping group of eight resources (operators, robots, and machines of the other crimping stations with the crimping competence $C_7$ and the machine-log sensor $S_3$) and an assembly group of fourteen resources. \Cref{fig:matrix:biclusters} outlines the blocks on the correspondence-ordered matrix. The structure matches the reading of the paper: the AGV transport, the crimping stations, and the assembly stations are the modules of the system, and the less dense blocks are the places where resources are shared between stations or lines, the natural candidates for reorganization.
+
+\exfig[0.55\textwidth]{02_matrix_views/plot_06_biclusters_1}[Biclusters of the wire-harness space.]{Biclusters of the wire-harness space found by spectral co-clustering, outlined on the incidence matrix ordered by correspondence analysis (activities in rows). The resource labels are colored by type.}{matrix:biclusters}
+
+\paragraph{A dynamic hypergraph without clutter.} The collection of news articles used in \cref{ch:patterns,ch:temporal} is synthetic, a stand-in for event data of the GDELT type \cite{leetaru:2013:gdelt}. Each article is a hyperedge whose vertices are its themes; there are twenty-four themes in six planted narratives (climate science, energy, finance, policy, impacts, and society, four themes each). An article mixes one or, with probability 0.4, two narratives, takes between two and four themes from each, and with probability 0.35 adds a random background theme. The popularity of the narratives changes over three periods (2021--2023): finance and loss-and-damage grow strongly, impacts and society grow more slowly, and energy declines. \Cref{fig:matrix:paoh} shows fourteen articles per period in the PAOH view.
+
+\pysnippet{examples/02_matrix_views/plot_07_paoh.py}{paoh}
+
+The barycentric row order places the themes of every narrative next to each other, so each article appears as one or two short vertical runs, and the periods can be compared at a glance: the climate-science, energy, and policy combinations dominate the first period, while articles that combine finance, aid, loss and damage, and developing countries become frequent in the last.
+
+\exfig{02_matrix_views/plot_07_paoh_1}[PAOH view of news articles over three periods.]{PAOH view of 42 synthetic news articles over three periods. Rows are the 24 themes in barycentric order, columns the articles grouped by year; each vertical segment is one article with dots at its themes.}{matrix:paoh}
+
+\paragraph{Frequent combinations.} With 150 articles per period, the frequent theme combinations of size at least two are mined (\cref{ch:patterns}) and the eighteen most frequent are shown as an UpSet plot (\cref{fig:matrix:upset}).
+
+\pysnippet{examples/02_matrix_views/plot_08_upset.py}{upset}
+
+The most frequent combinations are pairs from the climate-science narrative ($\{\textsc{emissions},\textsc{temperature}\}$ with support 0.18, $\{\textsc{emissions},\textsc{climate}\}$ with 0.17), followed by pairs from energy ($\{\textsc{oil\_gas},\textsc{coal}\}$, 0.16) and impacts ($\{\textsc{drought},\textsc{flood}\}$, 0.16). The dot matrix shows at once that almost all frequent combinations stay inside one narrative, the signature of the planted structure, whereas the vertex bars on the left show which themes take part in many combinations. Exactly this table is hard to read from a node-link drawing, where eighteen overlapping hyperedges on the same few vertices are indistinguishable.
+
+\exfig[0.8\textwidth]{02_matrix_views/plot_08_upset_1}[UpSet view of frequent theme combinations.]{UpSet view of the eighteen most frequent theme combinations in 450 synthetic news articles. Each column is a frequent itemset with its support as the bar height; the horizontal bars give the total support of the combinations each theme takes part in.}{matrix:upset}
+
+\section{Further reading}\label{sec:matrix:further}
+
+Liiv \cite{liiv:2010} traces the history of seriation from archaeology to bioinformatics, and Behrisch et al.\ \cite{behrisch:2016} survey and compare matrix reordering algorithms for visualization; the R package \emph{seriation} \cite{hahsler:2008} implements many of them with a common interface and quality measures. Hill \cite{hill:1974} explains the connection between reciprocal averaging and correspondence analysis. Spectral co-clustering is due to Dhillon \cite{dhillon:2001}. UpSet \cite{lex:2014:upset} and PAOH \cite{valdivia:2021:paoh} are described with extensive user studies in their original papers, and Alsallakh et al.\ \cite{alsallakh:2016} place them among the set visualization techniques.

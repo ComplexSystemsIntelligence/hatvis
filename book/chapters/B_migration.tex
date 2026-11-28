@@ -1,0 +1,76 @@
+\chapter{Migrating from HAT-VIS, HyperGodot, and other packages}\label{app:migration}
+\begin{roadmap}
+This appendix is for readers who know the MATLAB scripts of HAT-VIS, the HyperGodot viewer, or one of the Python packages HyperNetX, XGI, and Hypergraphx. It maps their functions and settings to \code{hatvis} and lists the chapter where each method is explained.
+\end{roadmap}
+
+\section{HAT-VIS}
+
+The HAT-VIS distribution \cite{czvetko:2024:hatvis} consists of MATLAB scripts that build a \code{Hypergraph} object of HAT \cite{pickard:2023:hat} from an incidence matrix, reorder the matrix, compute the similarity of the vertices, embed it with \code{cmdscale}, and draw the hyperedges. \Cref{tab:migration:hatvis} gives the \code{hatvis} counterpart of every step. Two details matter when results are compared. The electric-car script embeds the dissimilarity of the \emph{transitive} similarity (\code{D=1-simOT}), which is the default of \code{layout\_similarity}; the mini example embeds the plain similarity (\code{D=1-simO}), which corresponds to \code{transitive=False}. The hyperedge trees of both scripts are minimum spanning trees on the dissimilarities $1-s_{ij}$ of the plain similarity, as in \code{draw\_hatvis}.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{HAT-VIS script steps and their \code{hatvis} counterparts.}\label{tab:migration:hatvis}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.1\textwidth}@{}}
+\toprule
+HAT-VIS (MATLAB) & \code{hatvis} & Chapter \\ \midrule
+\code{Hypergraph('IM', IM)} & \code{Hypergraph.from\_incidence(IM)} & \ref{ch:repr} \\
+\code{HAT.uniformErdosRenyi(v, e, k)} & \code{models.uniform\_random(n, m, k)} & \ref{ch:higherorder} \\
+\code{adjTensor}, \code{degreeTensor}, \code{laplacianTensor} & \code{adjacency\_tensor}, \code{degree\_tensor}, \code{laplacian\_tensor} & \ref{ch:repr} \\
+\code{cliqueGraph}, \code{starGraph} & \code{clique\_expansion}, \code{star\_expansion} & \ref{ch:repr} \\
+barycentric sorting loops, \code{spy(IM(x,y))} & \code{seriate(H, "barycentric")}, \code{plot\_incidence(H)} & \ref{ch:matrix} \\
+\code{simO} (weighted Jaccard loop) & \code{vertex\_similarity(H)} & \ref{ch:similarity} \\
+\code{simOT} (max-product loop) & \code{transitive\_closure(S, "max-product")}, \code{vertex\_similarity(H, transitive=True)} & \ref{ch:similarity} \\
+\code{cmdscale(D, 2)} & \code{layout.classical\_mds(D)}, \code{layout\_similarity(H)} & \ref{ch:similarity} \\
+MST of the members per hyperedge & \code{draw\_hatvis(H, mode="mst")} & \ref{ch:similarity} \\
+bounding ellipses, convex hulls & \code{draw\_hypergraph(H, style="ellipse"|"hull")} & \ref{ch:nodelink} \\
+\code{xlsread} of the house of quality; \code{A.*w} & \code{io.read\_incidence\_excel}, \code{qfd.qfd\_hypergraph(R, importance)}, \code{datasets.load\_electric\_car\_qfd()} & \ref{ch:similarity} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{HyperGodot}
+
+HyperGodot \cite{ficsor:2025:hypergodot} is an interactive application; its settings correspond to arguments of the \code{hatvis} layout and drawing functions (\cref{tab:migration:hypergodot}). The input files are read and written unchanged, and \code{to\_html} provides an interactive view in the browser with dragging, zooming, the vertex filter, group toggles, layout switching, adjustable padding and smoothness, and SVG export.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{HyperGodot features and their \code{hatvis} counterparts.}\label{tab:migration:hypergodot}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.1\textwidth}@{}}
+\toprule
+HyperGodot & \code{hatvis} & Chapter \\ \midrule
+input file with \code{\#WEIGHT} and \code{\#GROUP} tags & \code{io.read\_hypergodot}, \code{io.write\_hypergodot} & \ref{ch:repr} \\
+force-directed layout (iterations, repulsion, spring length) & \code{layout\_force(H, iterations=500, repulsion=250, spring\_length=30)} & \ref{ch:nodelink} \\
+circular and radial layouts & \code{layout\_circular}, \code{layout\_radial} & \ref{ch:nodelink} \\
+convex-hull hyperedges with padding & \code{draw\_hypergraph(H, style="hull", pad, pad\_step)} & \ref{ch:nodelink} \\
+groups shown by line styles & \code{draw\_hypergraph(H, group="group")} & \ref{ch:nodelink} \\
+line widths by weight & \code{draw\_hypergraph(H, width\_by="weight")} & \ref{ch:nodelink} \\
+vertex filter & \code{draw\_hypergraph(H, highlight=v)} & \ref{ch:nodelink} \\
+interactive window, image export & \code{to\_html(H, path)}; Matplotlib \code{savefig} & \ref{ch:nodelink} \\
+comparison of system variants & \code{temporal.difference}, \code{temporal.group\_statistics} & \ref{ch:temporal} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{HyperNetX, XGI, and Hypergraphx}
+
+The three Python packages are reached through converters and through the Hypergraph Interchange Format (\cref{sec:repr:interchange}). \Cref{tab:migration:python} lists the conversions and the \code{hatvis} functions that correspond to frequently used concepts of these packages; the names of the functions in the other packages change between versions, so the table refers to the concepts and the chapters rather than to their exact spelling.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Interoperation with HyperNetX, XGI, and Hypergraphx.}\label{tab:migration:python}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.1\textwidth}@{}}
+\toprule
+Concept or object & \code{hatvis} & Chapter \\ \midrule
+HyperNetX hypergraph & \code{io.to\_hypernetx(H)}, \code{io.from\_hypernetx(h)} & \ref{ch:repr} \\
+XGI hypergraph & \code{io.to\_xgi(H)}, \code{io.from\_xgi(h)} & \ref{ch:repr} \\
+Hypergraphx hypergraph & \code{io.to\_hypergraphx(H)}, \code{io.from\_hypergraphx(h)} & \ref{ch:repr} \\
+HIF file (all three) & \code{io.write\_hif}, \code{io.read\_hif} & \ref{ch:repr} \\
+$s$-line graphs, $s$-components, $s$-distance & \code{s\_line\_graph}, \code{s\_connected\_components}, \code{s\_distance} & \ref{ch:structure} \\
+$s$-betweenness, $s$-closeness & \code{s\_betweenness}, \code{s\_closeness}, \code{s\_harmonic\_closeness} & \ref{ch:structure} \\
+clustering coefficients & \code{metrics.two\_node\_clustering}, \code{metrics.clique\_clustering} & \ref{ch:higherorder} \\
+CEC, ZEC, HEC, node--edge centralities & \code{clique\_eigenvector}, \code{z\_eigenvector}, \code{h\_eigenvector}, \code{node\_edge\_eigenvector} & \ref{ch:structure} \\
+motifs & \code{motifs.h\_motifs}, \code{motifs.node\_motifs}, \code{motifs.motif\_zscores} & \ref{ch:higherorder} \\
+statistically validated hyperedges & \code{patterns.validated\_hyperedges} & \ref{ch:patterns} \\
+configuration model & \code{models.configuration\_model} & \ref{ch:higherorder} \\
+simpliciality & \code{simpliciality} & \ref{ch:higherorder} \\
+drawing & \code{draw\_hypergraph}, \code{draw\_hatvis}, \code{to\_html} & \ref{ch:nodelink} \\
+\bottomrule
+\end{tabular}
+\end{table}

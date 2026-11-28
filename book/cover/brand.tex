@@ -1,0 +1,42 @@
+% ---------------------------------------------------------------------------
+% hatvis visual identity: colors, display font and the logo mark.
+% Shared by the book (preamble.tex), the cover, the banner and the software
+% documentation. Colors: Pannon blue for structure, the Okabe--Ito triple
+% (blue, vermilion, bluish green) of the logo and of every data figure.
+% ---------------------------------------------------------------------------
+\definecolor{hvnavy}{HTML}{14304A}   % cover and dark backgrounds
+\definecolor{hvbrand}{HTML}{285780}  % headings, rules, links
+\definecolor{hvink}{HTML}{1F2A36}    % running text in headings
+\definecolor{hvblue}{HTML}{0072B2}
+\definecolor{hvverm}{HTML}{D55E00}
+\definecolor{hvgreen}{HTML}{009E73}
+\definecolor{hvpurple}{HTML}{CC79A7}
+\definecolor{hvorange}{HTML}{E69F00}
+\definecolor{hvsky}{HTML}{56B4E9}
+\definecolor{hvgray}{HTML}{6B7785}
+\definecolor{hvpaper}{HTML}{F4F6F8}
+\definecolor{hvlight}{HTML}{9CC3E6}  % light accent on dark backgrounds
+
+% display face: Raleway (Type 1 via the raleway package)
+\providecommand{\hvdisplay}{\fontfamily{Raleway-TLF}\selectfont}
+\providecommand{\hvblack}{\fontfamily{Raleway-TLF}\fontseries{k}\selectfont}
+\providecommand{\hvbold}{\fontfamily{Raleway-TLF}\fontseries{b}\selectfont}
+\providecommand{\hvsemi}{\fontfamily{Raleway-TLF}\fontseries{sb}\selectfont}
+\providecommand{\hvmedium}{\fontfamily{Raleway-TLF}\fontseries{mb}\selectfont}
+\providecommand{\hvlightface}{\fontfamily{Raleway-TLF}\fontseries{l}\selectfont}
+
+% logo mark: three overlapping hyperedges (rounded hulls) over five vertices;
+% \hvlogo[<scale>], drawn around the origin, unit = 1cm at scale 1
+\newcommand{\hvlogo}[1][1]{%
+  \begin{tikzpicture}[scale=#1, every node/.style={transform shape}]
+    \begin{scope}[line join=round, rounded corners=11pt]
+      \filldraw[draw=hvblue, fill=hvblue, fill opacity=0.16, line width=3.6pt]
+        (-1.80,-1.05) -- (0,1.55) -- (0.55,0.90) -- (-0.70,-1.20) -- cycle;
+      \filldraw[draw=hvverm, fill=hvverm, fill opacity=0.16, line width=3.6pt]
+        (0.0,1.55) -- (1.80,-1.05) -- (0.70,-1.20) -- (-0.55,0.90) -- cycle;
+      \filldraw[draw=hvgreen, fill=hvgreen, fill opacity=0.16, line width=3.6pt]
+        (-1.85,-0.35) -- (1.85,-0.35) -- (1.65,-1.20) -- (-1.65,-1.20) -- cycle;
+    \end{scope}
+    \foreach \x/\y in {-1.25/-0.72, 1.25/-0.72, 0/1.0, 0/-0.78, -0.55/0.15}{\fill[white] (\x,\y) circle (0.2);
+      \fill[hvnavy] (\x,\y) circle (0.13);}
+  \end{tikzpicture}}

@@ -1,0 +1,61 @@
+% Book cover, front (page 1) and back (page 2), A4.
+% Build: cd book/cover && python make_cover_art.py && latexmk -pdf cover.tex
+\documentclass{article}
+\usepackage[paperwidth=210mm,paperheight=297mm,margin=0pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{libertinus}
+\usepackage[type1,lining]{raleway}
+\usepackage[scale=0.9]{plex-mono}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{fadings}
+\pagestyle{empty}
+\hyphenation{MATLAB}
+\input{brand}
+\tikzfading[name=artfade, top color=transparent!0, bottom color=transparent!100]
+\begin{document}
+% ---------------------------------------------------------------- front cover
+\noindent\begin{tikzpicture}[remember picture, overlay, x=1cm, y=1cm]
+  \begin{scope}[shift={(current page.south west)}]
+    \fill[hvnavy] (0,0) rectangle (21,29.7);
+    % artwork: a hypergraph with planted communities drawn by hatvis
+    \begin{scope}[shift={(-0.3,10.2)}]
+      \clip (0.3,0) rectangle (21.3,19.5);
+      \input{cover_art}
+    \end{scope}
+    % fade the lower edge of the artwork into the background
+    \fill[hvnavy, path fading=artfade, fading angle=180] (0,9.6) rectangle (21,14.2);
+    % title block
+    \fill[hvverm] (2.0,10.35) rectangle (3.6,10.47);
+    \node[anchor=north west, inner sep=0, text=white, align=left, font=\hvblack\fontsize{40}{44}\selectfont]
+      at (1.95,9.85) {Hypergraph Analysis\\and Visualization\\in Python};
+    \node[anchor=north west, inner sep=0, text=hvlight, font=\hvmedium\fontsize{17}{21}\selectfont]
+      at (2.0,4.95) {The {\plexmono hatvis} toolbox};
+    % author and affiliation
+    \node[anchor=south west, inner sep=0, text=white, font=\hvsemi\fontsize{16}{19}\selectfont] at (2.0,2.0) {J\'anos Abonyi\enspace\textperiodcentered\enspace T\'imea Czvetk\'o};
+    \node[anchor=south west, inner sep=0, text=hvlight, font=\hvlightface\fontsize{10.5}{13}\selectfont] at (2.0,1.35) {University of Pannonia, Veszpr\'em};
+    \node[anchor=south east, inner sep=0] at (19.0,1.3) {\hvlogo[0.42]};
+  \end{scope}
+\end{tikzpicture}
+\newpage
+% ----------------------------------------------------------------- back cover
+\noindent\begin{tikzpicture}[remember picture, overlay, x=1cm, y=1cm]
+  \begin{scope}[shift={(current page.south west)}]
+    \fill[hvnavy] (0,0) rectangle (21,29.7);
+    \begin{scope}[shift={(-0.3,23.2)}, opacity=0.55]
+      \clip (0.3,0) rectangle (21.3,6.5);
+      \begin{scope}[yshift=-7.5cm]\input{cover_art}\end{scope}
+    \end{scope}
+    \fill[hvnavy, path fading=artfade, fading angle=180] (0,22.6) rectangle (21,25.4);
+    \node[anchor=north west, inner sep=0, text width=15.2cm, text=white, align=justify,
+          font=\fontsize{11.5}{16}\selectfont] at (2.9,20.6) {%
+      {\hvbold\fontsize{15}{19}\selectfont From group interactions to decisions\par}
+      \vspace{10pt}
+      Teams, production steps, chemical reactions, co-authored papers, and news articles connect more than two entities at once. Hypergraphs represent these group interactions without breaking them into pairs. This book shows how to represent, draw, analyze, and use them in Python.\par\vspace{6pt}
+      It covers incidence-matrix seriation, PAOH and UpSet views, hull, bubble, polygon, and similarity-based drawings with linked primal and dual views, interchange through the Hypergraph Interchange Format, $s$-walk and eigenvector centralities, hypergraph modularity, spectral clustering and partitioning, frequent patterns and validated hyperedges, higher-order motifs, simpliciality and null models, set cover, transversals, acyclicity and directed hypergraphs, quality function deployment, diffusion and contagion, and learning on hypergraphs.\par\vspace{6pt}
+      Every method is implemented in {\plexmono hatvis}, an open-source Python package and the successor of the HAT-VIS toolbox for MATLAB and of the HyperGodot viewer. Each figure in the book is produced by an example script of the package; the same scripts run as Jupyter notebooks.};
+    \node[anchor=south west, inner sep=0, text=hvlight, align=left, font=\hvmedium\fontsize{10}{14}\selectfont] at (2.9,2.0)
+      {{\plexmono pip install hatvis}\\github.com/ComplexSystemsIntelligence/hatvis};
+    \node[anchor=south east, inner sep=0] at (18.1,1.9) {\hvlogo[0.42]};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

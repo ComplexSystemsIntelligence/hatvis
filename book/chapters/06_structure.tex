@@ -1,0 +1,208 @@
+\chapter{Walks, connectivity, and centrality}\label{ch:structure}
+\begin{roadmap}
+Which hyperedges are strongly connected, which vertices hold a system together, and which elements would disconnect it if they failed? This chapter answers these questions with three families of tools. The $s$-walks of Aksoy et al.\ measure connectivity at a chosen strength of overlap and yield $s$-components, $s$-distances, and the $s$-betweenness and $s$-closeness centralities that Nagy et al.\ used to find the critical elements of a manufacturing space. Random walks on hypergraphs lead to stationary distributions and PageRank. Eigenvector centralities defined on the adjacency tensor and the nonlinear node--edge centralities of Tudisco and Higham make the importance of a group depend on all of its members, and the hyper-core decomposition identifies the densely interacting nucleus of a hypergraph. The examples compare these measures on the wire-harness space and on synthetic hypergraphs.
+\end{roadmap}
+
+\section{Problem and idea}\label{sec:structure:problem}
+
+In a graph, two edges either share a vertex or not, and a path is a sequence of edges that share vertices. In a hypergraph two hyperedges may share one vertex or ten, and the difference matters. Two production activities that share only the AGV are connected in a weak sense: material passes from one to the other. Two activities that share an operator, a robot, a tool, and a sensor are connected in a strong sense: they form a cell, and a disturbance in one propagates immediately to the other. A path through the hypergraph that uses only single shared vertices is a chain of weak contacts; a path that uses large overlaps is a chain of strong ones. A graph-based distance on the clique expansion or on the ordinary line graph cannot tell them apart.
+
+The idea of Aksoy et al.\ \cite{aksoy:2020:epj} is to make the required overlap a parameter. An $s$-walk is a sequence of hyperedges in which consecutive hyperedges share at least $s$ vertices (\cref{fig:structure:swalk}). For $s=1$ this is the usual notion of connectivity; as $s$ grows, only strong overlaps count, the hypergraph falls apart into $s$-components, and distances and centralities computed at several values of $s$ describe the system at several strengths of interaction. The same idea applies to vertices, which are $s$-adjacent when they share at least $s$ hyperedges.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=1.0, every node/.style={font=\footnotesize}]
+  \tikzset{vx/.style={circle, fill=hvink, inner sep=1.4pt}}
+  \foreach \x/\c/\l in {0/hvblue/e_1, 1.6/hvorange/e_2, 3.2/hvgreen/e_3, 5.2/hvpurple/e_4, 6.8/hvsky/e_5} {
+    \draw[\c, thick, fill=\c, fill opacity=0.12, rounded corners=8pt] (\x-0.2,-0.55) rectangle (\x+2.0,0.55);
+    \node[text=\c!80!black] at (\x+0.9,0.8) {$\l$};
+  }
+  \foreach \x/\y in {0.15/0.2, 0.15/-0.2, 0.75/0.0,
+                     1.7/0.25, 1.7/-0.25, 2.5/0.0,
+                     3.3/0.25, 3.3/-0.25, 4.2/0.0,
+                     5.1/0.0, 6.0/0.0,
+                     6.9/0.25, 6.9/-0.25, 7.8/0.0, 8.4/0.2, 8.4/-0.2} { \node[vx] at (\x,\y) {}; }
+  \foreach \x/\k in {1.7/2, 3.3/2, 5.1/1, 6.9/2} { \node[font=\scriptsize, text=hvink, fill=white, inner sep=1pt] at (\x,-0.8) {$\k$}; }
+  \node[note, anchor=west] at (8.95,-0.8) {$=|e\cap f|$};
+  \draw[decorate, decoration={brace, amplitude=5pt, mirror}] (-0.2,-1.15) -- (5.05,-1.15) node[midway, below=5pt, note] {2-component $\{e_1,e_2,e_3\}$};
+  \draw[decorate, decoration={brace, amplitude=5pt, mirror}] (5.15,-1.15) -- (8.8,-1.15) node[midway, below=5pt, note] {2-component $\{e_4,e_5\}$};
+  \draw[decorate, decoration={brace, amplitude=5pt}] (-0.2,1.15) -- (8.8,1.15) node[midway, above=5pt, note] {one 1-component: every consecutive pair shares a vertex};
+\end{tikzpicture}
+\caption[$s$-walks and $s$-components.]{$s$-walks and $s$-components. Five hyperedges form a chain; consecutive hyperedges share two vertices except $e_3$ and $e_4$, which share one. All five form one 1-component, but the 2-walks stop at the weak link, and the chain splits into two 2-components. The weak link is invisible in the clique expansion, where every overlap produces the same kind of edge.}
+\label{fig:structure:swalk}
+\end{figure}
+
+\section{Theory}\label{sec:structure:theory}
+
+\subsection{Degrees and distributions}\label{sec:structure:degrees}
+
+The simplest centralities are local. The degree $d_i$ of a vertex, weighted or not, counts its hyperedges; the \emph{strength} of a hyperedge, $w_e\sum_i b_{ie}$, is its weighted size. Their distributions, together with the distribution of the overlaps $|e\cap f|$ of intersecting hyperedges, are the first fingerprint of a hypergraph (\cref{fig:repr:distributions}); empirical hypergraphs typically have heavy-tailed degree distributions, a few typical hyperedge sizes, and overlaps concentrated on one or two vertices \cite{do:2020:kdd,lee:2025:survey}.
+
+\subsection{$s$-walks, $s$-distances, and $s$-components}\label{sec:structure:swalks}
+
+An \emph{$s$-walk}\index{s-walk@$s$-walk} of length $\ell$ is a sequence of hyperedges $e_0,e_1,\dots,e_\ell$ with $|e_{t-1}\cap e_t|\ge s$ for $t=1,\dots,\ell$; equivalently, a walk in the $s$-line graph $\Ls{s}$ of \eqref{eq:repr:sline}. The \emph{$s$-distance} $d_s(e,f)$ is the length of the shortest $s$-walk from $e$ to $f$ (infinite if there is none), the \emph{$s$-components} are the connected components of $\Ls{s}$, and the \emph{$s$-diameter} is the largest finite $s$-distance \cite{aksoy:2020:epj}. Only hyperedges of size at least $s$ take part. The vertex versions use the $s$-line graph of the dual: vertices $v_i$ and $v_j$ are $s$-adjacent when $c_{ij}\ge s$ in \eqref{eq:repr:products}.
+
+The $s$-components are nested: every $(s+1)$-component lies inside an $s$-component, so increasing $s$ refines the partition. \code{hatvis} summarizes the refinement in two ways. The \emph{$s$-component profile} lists, for $s=1,2,\dots$, the number of elements that take part, the number of components, the size and diameter of the largest one, and the number of links of $\Ls{s}$; it is a compact fingerprint of how strong the overlaps of a hypergraph are. The \emph{$s$-profile plot} draws one column per value of $s$ and one row per hyperedge, colored by the $s$-component the hyperedge belongs to, with the rows in an order that keeps components contiguous at every level; the plot reads like a dendrogram in which the merging height is the overlap strength.
+
+\subsection{$s$-centralities}\label{sec:structure:scentral}
+
+Any centrality of the $s$-line graph is an $s$-centrality of the hypergraph \cite{aksoy:2020:epj}. Three are used here. The \emph{$s$-betweenness} of a hyperedge is the share of shortest $s$-walks between other hyperedges that pass through it,
+\begin{equation}
+  BC_s(e)=\sum_{f\ne e\ne g}\frac{\sigma^s_{fg}(e)}{\sigma^s_{fg}},
+  \label{eq:structure:sbc}
+\end{equation}
+with $\sigma^s_{fg}$ the number of shortest $s$-walks from $f$ to $g$ and $\sigma^s_{fg}(e)$ the number of those through $e$ \cite{freeman:1977}, normalized by the number of pairs. The \emph{$s$-closeness} is the reciprocal mean $s$-distance to the reachable elements. Because a hypergraph usually becomes disconnected for $s\ge2$, the \emph{harmonic $s$-closeness}
+\begin{equation}
+  HCC_s(e)=\frac{1}{|E_s|-1}\sum_{f\in E_s,\,f\ne e}\frac{1}{d_s(e,f)},\qquad E_s=\{e:|e|\ge s\},
+  \label{eq:structure:hcc}
+\end{equation}
+is preferable: unreachable elements contribute zero instead of making the measure undefined \cite{marchiori:2000}. The \emph{$s$-eigenvector centrality} is the principal eigenvector of the weighted adjacency of $\Ls{s}$. Applied to the dual, all three rank vertices.
+
+Nagy et al.\ \cite{nagy:2022:jms} proposed to rank the elements of a manufacturing space by averaging an $s$-centrality over the strengths of interaction,
+\begin{equation}
+  \overline{C}_{s_{\max}}(v)=\frac{1}{s_{\max}}\sum_{s=1}^{s_{\max}}C_s(v),
+  \label{eq:structure:average}
+\end{equation}
+with $C$ the $s$-betweenness or the harmonic $s$-closeness. An element that is central only at $s=1$ is a broker of weak contacts (a shared transport resource); an element that remains central at $s=2$ and $s=3$ is embedded in strongly overlapping activities (a shared competence of a cell). The average rewards both, and the individual values tell them apart. \Cref{alg:structure:scentral} summarizes the computation.
+
+\begin{algobox}{$s$-centralities of vertices or hyperedges}{structure:scentral}\index{s-betweenness@$s$-betweenness}\index{s-closeness@$s$-closeness}
+\begin{algorithm}[H]
+\KwIn{hypergraph $H$; overlap levels $s=1,\dots,s_{\max}$; target: vertices or hyperedges}
+\KwOut{$BC_s$, $HCC_s$ for each $s$ and their averages \eqref{eq:structure:average}}
+\lIf{the target is the vertices}{replace $H$ by its dual $\Hd$}
+$\mathbf{K}\leftarrow\Bm\T\Bm$ (overlap sizes)\;
+\For{$s=1,\dots,s_{\max}$}{
+  build $\Ls{s}$: nodes $\{e:|e|\ge s\}$, links $\{e,f\}$ with $k_{ef}\ge s$\;
+  $BC_s\leftarrow$ betweenness on $\Ls{s}$ (Brandes' algorithm) \eqref{eq:structure:sbc}\;
+  $HCC_s\leftarrow$ harmonic closeness on $\Ls{s}$ \eqref{eq:structure:hcc}; elements with $|e|<s$ get 0\;
+}
+average over $s$ \eqref{eq:structure:average}\;
+\end{algorithm}
+\end{algobox}
+
+\subsection{Random walks and PageRank}\label{sec:structure:walks}
+
+A random walk on a hypergraph moves between vertices through hyperedges. In the walk of Zhou et al.\ \cite{zhou:2006:nips}, a walker at vertex $u$ chooses one of its hyperedges with probability proportional to the weight, $w_e/d_u$, and then a vertex of that hyperedge uniformly at random. The transition matrix is
+\begin{equation}
+  \Pm=\Dv^{-1}\Bm\Wm\De^{-1}\Bm\T,
+  \label{eq:structure:zhouwalk}
+\end{equation}
+the operator of the random-walk Laplacian \eqref{eq:repr:rw}. The walker may stay at its vertex (it can choose itself in the second step), and on a connected hypergraph the stationary distribution is proportional to the weighted degree, $\pi_i=d_i/\sum_j d_j$. Two generalizations matter in practice. Chitra and Raphael \cite{chitra:2019} let the second step depend on \emph{edge-dependent vertex weights} $\gamma_e(v)$, so that a vertex can be more important in one hyperedge than in another (an author's contribution to a paper, the relationship score of a requirement in a QFD hyperedge); they showed that with edge-independent weights every hypergraph walk is equivalent to a walk on a weighted clique expansion, so that only edge-dependent weights add genuinely higher-order information. Carletti et al.\ \cite{carletti:2020} weight the step from $u$ to $v$ by $\sum_{e\ni u,v}(|e|-1)$, which favors moves inside large hyperedges. \code{hatvis} provides all of them and the simple walk on the clique expansion.
+
+The \emph{PageRank} \cite{brin:1998} of a hypergraph walk is the stationary distribution of the walk that follows $\Pm$ with probability $\alpha$ and teleports to a random vertex (or to a personalization distribution) with probability $1-\alpha$. With the Zhou walk on an unweighted hypergraph, PageRank is close to the normalized degree; with edge-dependent weights it can differ substantially, because a vertex with a high weight in a few important hyperedges collects more probability than a vertex with low weights in many.
+
+\subsection{Eigenvector centralities}\label{sec:structure:eigen}
+
+An eigenvector centrality declares a vertex important if it is connected to important vertices. On a graph the definition is the Perron vector of the adjacency matrix; on a hypergraph there are several choices, and they differ in how the importance of the co-members of a hyperedge is combined \cite{benson:2019:centrality,tudisco:2021:centrality}.
+
+\paragraph{Clique-expansion eigenvector centrality (CEC).} The Perron vector of the clique adjacency $\Am$ of \eqref{eq:repr:clique}, $\Am\mathbf{x}=\lambda\mathbf{x}$, adds the importance of the co-members: in a hyperedge $\{u,v,w\}$, vertex $u$ receives $x_v+x_w$.
+
+\paragraph{Z- and H-eigenvector centralities (ZEC, HEC).} Benson \cite{benson:2019:centrality} used the adjacency tensor of a $k$-uniform hypergraph \eqref{eq:repr:tensor}. The tensor--vector product \eqref{eq:repr:tensorapply} \emph{multiplies} the importance of the co-members, so in $\{u,v,w\}$ vertex $u$ receives $x_vx_w$, and a hyperedge contributes only if all its other members are important. The Z-eigenvector centrality solves
+\begin{equation}
+  \mathcal{A}\mathbf{x}^{k-1}=\lambda\mathbf{x},\qquad \norm{\mathbf{x}}_1=1,\quad \mathbf{x}>0,
+  \label{eq:structure:zec}
+\end{equation}
+and the H-eigenvector centrality solves
+\begin{equation}
+  \mathcal{A}\mathbf{x}^{k-1}=\lambda\mathbf{x}^{[k-1]},\qquad \mathbf{x}>0,
+  \label{eq:structure:hec}
+\end{equation}
+where $\mathbf{x}^{[k-1]}$ is the entrywise power. The H-eigenvector of a connected hypergraph is unique by the Perron--Frobenius theory of nonnegative tensors and is found by the iteration of Ng, Qi, and Zhou \cite{ng:2009:tensor}, $\mathbf{x}\leftarrow(\mathcal{A}\mathbf{x}^{k-1})^{[1/(k-1)]}$, normalized. Z-eigenvectors need not be unique; \code{hatvis} computes one with the shifted symmetric higher-order power method of Kolda and Mayo \cite{kolda:2011}, $\mathbf{x}\leftarrow(\mathcal{A}\mathbf{x}^{k-1}+\alpha\mathbf{x})/\norm{\cdot}_1$, from the uniform start. Both are defined for uniform hypergraphs; \code{hatvis} evaluates \eqref{eq:repr:tensorapply} from the incidence lists without forming the tensor.
+
+\paragraph{Nonlinear node and edge centralities.} Tudisco and Higham \cite{tudisco:2021:centrality} rank vertices and hyperedges simultaneously. With positive vectors $\mathbf{x}\in\R^n$ (vertices) and $\mathbf{y}\in\R^m$ (hyperedges) and four positive maps $f,g,\varphi,\psi$ applied entrywise, they look for
+\begin{equation}
+  \lambda\,\mathbf{x}=g\big(\Bm\Wm f(\mathbf{y})\big),\qquad
+  \mu\,\mathbf{y}=\psi\big(\Bm\T\varphi(\mathbf{x})\big).
+  \label{eq:structure:nec}
+\end{equation}
+A vertex is important if it belongs to important hyperedges, and a hyperedge is important if it contains important vertices; the maps decide how. With all maps the identity, \eqref{eq:structure:nec} is the pair of leading singular vectors of $\Bm\Wm^{1/2}$, the hypergraph analogue of the hubs and authorities of HITS (\code{kind="linear"}). With $\varphi=\ln$ and $\psi=\exp$ the importance of a hyperedge is the geometric mean of its members, so a single unimportant member pulls the whole hyperedge down (\code{"log-exp"}); with $\varphi(x)=x^p$, $\psi(x)=x^{1/p}$ and large $p$ it approaches the maximum, so a hyperedge is as important as its most important member (\code{"max"}). Tudisco and Higham prove that, under conditions on the homogeneity degrees of the maps, the positive solution of \eqref{eq:structure:nec} is unique and a nonlinear power iteration converges to it; \code{hatvis} uses the damped form $\mathbf{x}\leftarrow\sqrt{\mathbf{x}\odot g(\Bm\Wm f(\mathbf{y}))}$, $\mathbf{y}\leftarrow\sqrt{\mathbf{y}\odot\psi(\Bm\T\varphi(\mathbf{x}))}$ with normalization. The linear version was used for the electric-car house of quality in \cref{sec:similarity:examples}, where the vertex and the hyperedge centralities rank the requirements and the specifications at the same time.
+
+\subsection{Hyper-cores}\label{sec:structure:cores}
+
+The $k$-core of a graph is its largest subgraph in which every vertex has degree at least $k$. Mancastroppa et al.\ \cite{mancastroppa:2023} generalized it to hypergraphs with a second parameter that controls the size of the interactions. The \emph{$(k,m)$-hyper-core}\index{hyper-core} is the maximal subhypergraph in which every vertex belongs to at least $k$ hyperedges that have at least $m$ members \emph{inside the core}; it is found by repeatedly removing vertices that violate the condition, shrinking the hyperedges accordingly, and discarding hyperedges with fewer than $m$ remaining members. The $m$-core number $C_m(i)$ is the largest $k$ for which vertex $i$ belongs to the $(k,m)$-hyper-core, and the \emph{hyper-coreness}
+\begin{equation}
+  R(i)=\sum_{m=2}^{M}\frac{C_m(i)}{k_{\max}(m)},\qquad k_{\max}(m)=\max_j C_m(j),
+  \label{eq:structure:hypercoreness}
+\end{equation}
+combines the core numbers over all interaction sizes. Mancastroppa et al.\ showed that higher-order processes such as threshold contagion localize in the hyper-cores and that seeding a process in the vertices of highest hyper-coreness is more efficient than seeding by degree.
+
+\begin{summarybox}{Connectivity and centrality}
+\begin{itemize}
+  \item $s$-walks: consecutive hyperedges share at least $s$ vertices; $s$-distance, $s$-components (nested in $s$), $s$-diameter; $s$-component profile and $s$-profile plot.
+  \item $s$-centralities: betweenness \eqref{eq:structure:sbc}, harmonic closeness \eqref{eq:structure:hcc}, eigenvector of $\Ls{s}$; averages over $s$ \eqref{eq:structure:average} (Nagy et al.); vertices via the dual.
+  \item Random walks: Zhou \eqref{eq:structure:zhouwalk} ($\pi\propto d$), edge-dependent (Chitra--Raphael), Carletti; PageRank.
+  \item Eigenvector family: CEC (sum of co-members), ZEC and HEC (product of co-members, uniform hypergraphs), nonlinear node--edge \eqref{eq:structure:nec} (linear, log-exp, max).
+  \item Hyper-cores: $(k,m)$-cores and hyper-coreness \eqref{eq:structure:hypercoreness}.
+\end{itemize}
+\end{summarybox}
+
+\section{Using it in \texttt{hatvis}}\label{sec:structure:api}
+
+\begin{apibox}{s\_betweenness(H, s=1, edges=True, normalized=True)}
+\begin{description}
+  \item[\code{edges}] \code{True} ranks hyperedges, \code{False} ranks vertices (through the dual).
+  \item[Related] \code{s\_closeness}, \code{s\_harmonic\_closeness}, \code{s\_eigenvector}, \code{average\_s\_centrality(H, func, s\_max, edges)}, \code{s\_centrality\_table(H, s\_values, edges)}; \code{s\_connected\_components}, \code{s\_distance}, \code{s\_distance\_matrix}, \code{s\_diameter}, \code{s\_component\_profile}; plots \code{plot\_s\_profile}, \code{plot\_s\_walks}, \code{plot\_ranking}.
+\end{description}
+\end{apibox}
+
+\begin{apibox}{node\_edge\_eigenvector(H, kind="linear", p=10)}
+\begin{description}
+  \item[\code{kind}] \code{"linear"}, \code{"log-exp"}, \code{"max"}; returns the vertex and the hyperedge centralities as two \code{Series}.
+  \item[Related] \code{degree\_centrality}, \code{edge\_strength}, \code{clique\_eigenvector}, \code{z\_eigenvector}, \code{h\_eigenvector}, \code{pagerank(H, alpha=0.85, edge\_dependent=False)}, \code{hypercore\_numbers(H, m)}, \code{hypercoreness(H)}; \code{spectral.transition\_matrix(H, kind)}, \code{spectral.stationary\_distribution}.
+\end{description}
+\end{apibox}
+
+\section{Examples}\label{sec:structure:examples}
+
+\paragraph{How strongly are the activities connected?} The $s$-component profile of the wire-harness space is computed for hyperedges and for vertices.
+
+\pysnippet{examples/05_structure/plot_17_s_walks.py}{profile}
+
+\begin{table}[htbp]\centering\small
+\caption[$s$-component profile of the wire-harness space.]{$s$-component profile of the wire-harness space: number of participating elements (size or degree at least $s$), number of $s$-components, size and diameter of the largest component, and number of links of the $s$-line graph.}
+\label{tab:structure:profile}
+\begin{tabular}{@{}lrrrrr@{\hspace{1.5em}}rrrrr@{}}
+\toprule
+& \multicolumn{5}{c}{activities (hyperedges)} & \multicolumn{5}{c}{resources (vertices)} \\
+\cmidrule(lr){2-6}\cmidrule(l){7-11}
+$s$ & elem. & comp. & largest & diam. & links & elem. & comp. & largest & diam. & links \\ \midrule
+1 & 70 & 1 & 70 & 2 & 1031 & 31 & 1 & 31 & 3 & 141 \\
+2 & 70 & 4 & 24 & 3 & 253 & 29 & 1 & 29 & 4 & 73 \\
+3 & 56 & 17 & 12 & 1 & 143 & 28 & 1 & 28 & 5 & 47 \\
+4 & 40 & 29 & 4 & 1 & 14 & 28 & 1 & 28 & 5 & 35 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:structure:profile} shows two very different behaviors. The activities are all 1-connected, with diameter 2: any two activities are linked through at most one intermediate activity, because the sensors and the AGV touch almost everything. At $s=2$ they split into four components, the largest with 24 activities, and at $s=3$ into seventeen, so the strong overlaps are local: the stations are cells, connected to each other only through single shared resources. The resources, in contrast, stay connected for all four values of $s$ while their diameter grows from 3 to 5: they are linked by chains of resources that share several activities, but these chains become long. The $s$-profile plot of \cref{fig:structure:profile} shows the refinement for every activity; the vertex $s$-line graphs of \cref{fig:structure:swalks} show how the links between resources thin out from $s=1$ to $s=2$ while the sensors and the crimping competence become the brokers of the remaining strong links.
+
+\exfig[0.42\textwidth]{05_structure/plot_17_s_walks_1}[$s$-profile of the wire-harness activities.]{$s$-profile of the 70 activities of the wire-harness space for $s=1,\dots,4$. Each row is an activity, each column a value of $s$; the color identifies the $s$-component, and white means that the activity is smaller than $s$ or isolated at that level.}{structure:profile}
+
+\exfig{05_structure/plot_17_s_walks_2}[Vertex $s$-line graphs of the wire-harness resources.]{Vertex $s$-line graphs of the wire-harness resources for $s=1$ (left) and $s=2$ (right): two resources are linked if they share at least $s$ activities. Vertex sizes show the betweenness in the line graph, edge widths the number of shared activities.}{structure:swalks}
+
+\paragraph{Critical elements of the manufacturing space.} Following Nagy et al.\ \cite{nagy:2022:jms}, the resources are ranked by $s$-betweenness and harmonic $s$-closeness for $s=1,2,3$ and by their averages.
+
+\pysnippet{examples/05_structure/plot_18_wire_harness_centrality.py}{table}
+
+At $s=1$ the two sensors $S_3$ and $S_2$ have by far the largest betweenness (0.185 and 0.177), followed by the operators of the assembly stations; the handling sensor $S_1$, although it takes part in 24 activities, has a small betweenness at this level, because it is adjacent to almost every other resource and therefore rarely needed as an intermediary. At $s=2$ the ranking changes: $S_2$ rises to 0.395, and the crimping competence $C_7$ jumps from rank 11 to rank 2 (0.287), followed by $S_1$ (0.266). The competence is not a broker of weak contacts; it is the element through which the strongly overlapping crimping activities of the four stations are connected. The averages over $s=1,2,3$ rank $S_2$, $C_7$, $S_1$, and $S_3$ highest by betweenness and $S_2$, $S_1$, $C_7$, $S_3$ by harmonic closeness (\cref{fig:structure:critical}). The result agrees with the conclusion of the original study that the information and competence elements, not the physical machines, hold the collaborative space together; it also shows why the analysis must be done at several values of $s$, since $C_7$ would have been missed at $s=1$.
+
+\exfig{05_structure/plot_18_wire_harness_centrality_1}[Critical elements of the wire-harness space.]{Critical elements of the wire-harness space: $s$-betweenness of the resources for $s=1$ (left) and $s=2$ (middle), and harmonic $s$-closeness averaged over $s=1,2,3$ (right). The crimping competence $C_7$ is marginal at $s=1$ and second at $s=2$.}{structure:critical}
+
+\paragraph{A family of centralities.} The eight vertex centralities of \cref{sec:structure:walks,sec:structure:eigen,sec:structure:cores} are compared on a 3-uniform Chung--Lu hypergraph (\cref{sec:higherorder:models}) with 40 vertices of heterogeneous expected degree and 70 hyperedges.
+
+\pysnippet{examples/05_structure/plot_19_centrality_family.py}{family}
+
+The Spearman correlations in \cref{fig:structure:family} show three groups. Degree, PageRank, and hyper-coreness agree almost perfectly (degree--PageRank 0.99, degree--hyper-coreness 0.97): on a uniform hypergraph the Zhou walk has the degree as stationary distribution, and PageRank only adds teleportation. CEC, HEC, and the two node--edge centralities form a second group (pairwise correlations 0.93--0.99). ZEC stands apart: its correlation with PageRank is only 0.70 and with degree 0.77. Because ZEC multiplies the importance of the co-members, a vertex of moderate degree whose hyperedges contain other central vertices can outrank a vertex of high degree whose hyperedges are formed with peripheral ones. Which centrality is ``right'' depends on the process: if a hyperedge contributes only when all its members act (a team that needs everyone, a reaction that needs all reactants), the multiplicative ZEC or the log-exp node--edge centrality is the appropriate model; if any member can transmit (gossip in a group), CEC or PageRank is.
+
+\exfig[0.6\textwidth]{05_structure/plot_19_centrality_family_1}[Spearman correlations of eight hypergraph centralities.]{Spearman correlations of eight vertex centralities on a 3-uniform Chung--Lu hypergraph with 40 vertices and 70 hyperedges.}{structure:family}
+
+\paragraph{Hyper-cores.} The last example plants a nucleus: eight core vertices $c_0,\dots,c_7$ form 25 hyperedges of three to five members among themselves, and 60 further hyperedges of two or three members are drawn from the core and forty peripheral vertices $p_0,\dots,p_{39}$.
+
+\pysnippet{examples/05_structure/plot_20_hypercores.py}{cores}
+
+The core numbers separate the two groups at every interaction size (\cref{fig:structure:cores}). For $m=2$ most core vertices have core number 14 (two of them 9 and 10), and the peripheral vertices at most 4; for $m=5$ only the core vertices remain, with core number 4, because no peripheral vertex takes part in hyperedges of five members. The hyper-coreness ranks exactly the eight core vertices at the top. A degree ranking would mix in peripheral vertices that happen to take part in many small hyperedges; the hyper-core decomposition distinguishes many small interactions from fewer large ones.
+
+\exfig{05_structure/plot_20_hypercores_1}[Hyper-core numbers and hyper-coreness.]{Hyper-core numbers of all vertices for $m=2,\dots,5$, sorted (left), and the twelve vertices of largest hyper-coreness (right) in a hypergraph with a planted core of eight vertices.}{structure:cores}
+
+\section{Further reading}\label{sec:structure:further}
+
+Aksoy et al.\ \cite{aksoy:2020:epj} develop the $s$-walk framework with many applications; HyperNetX \cite{praggastis:2024:hnx} implements it. Nagy et al.\ \cite{nagy:2022:jms} apply $s$-centralities to the analysis and design of manufacturing spaces. Benson \cite{benson:2019:centrality} compares the clique, Z-, and H-eigenvector centralities, and Tudisco and Higham \cite{tudisco:2021:centrality} introduce the nonlinear node and edge centralities with their existence and uniqueness theory. Random walks on hypergraphs are studied by Zhou et al.\ \cite{zhou:2006:nips}, Chitra and Raphael \cite{chitra:2019}, Carletti et al.\ \cite{carletti:2020}, and Hayashi et al.\ \cite{hayashi:2020}. Mancastroppa et al.\ \cite{mancastroppa:2023} introduce hyper-cores and their role in higher-order processes. Estrada and Rodríguez-Velázquez \cite{estrada:2006} defined early subgraph centralities and clustering coefficients for hypernetworks.
