@@ -17,13 +17,27 @@
 \definecolor{hvpaper}{HTML}{F4F6F8}
 \definecolor{hvlight}{HTML}{9CC3E6}  % light accent on dark backgrounds
 
-% display face: Raleway (Type 1 via the raleway package)
-\providecommand{\hvdisplay}{\fontfamily{Raleway-TLF}\selectfont}
-\providecommand{\hvblack}{\fontfamily{Raleway-TLF}\fontseries{k}\selectfont}
-\providecommand{\hvbold}{\fontfamily{Raleway-TLF}\fontseries{b}\selectfont}
-\providecommand{\hvsemi}{\fontfamily{Raleway-TLF}\fontseries{sb}\selectfont}
-\providecommand{\hvmedium}{\fontfamily{Raleway-TLF}\fontseries{mb}\selectfont}
-\providecommand{\hvlightface}{\fontfamily{Raleway-TLF}\fontseries{l}\selectfont}
+% display face: Raleway (Type 1 via the raleway package). Version 1.6 of the
+% package (TeX Live 2025) renamed the families (Raleway-TLF -> Raleway-LF) and
+% the series (b -> bold, k -> black, ...); the names in use are looked up here,
+% so that the same sources build with both generations of TeX Live.
+\makeatletter
+\IfFileExists{T1Raleway-LF.fd}{\def\hv@ralfam{Raleway-LF}}{\def\hv@ralfam{Raleway-TLF}}
+\sbox\z@{\fontfamily{\hv@ralfam}\selectfont x}% loads the font definitions
+\def\hv@ralseries#1#2{\ifcsname T1/\hv@ralfam/#1/n\endcsname#1\else#2\fi}
+\edef\hv@ralreg{\hv@ralseries{regular}{m}}
+\edef\hv@ralblack{\hv@ralseries{black}{k}}
+\edef\hv@ralbold{\hv@ralseries{bold}{b}}
+\edef\hv@ralsemi{\hv@ralseries{semibold}{sb}}
+\edef\hv@ralmedium{\hv@ralseries{medium}{mb}}
+\edef\hv@rallight{\hv@ralseries{light}{l}}
+\providecommand{\hvdisplay}{\fontfamily{\hv@ralfam}\fontseries{\hv@ralreg}\selectfont}
+\providecommand{\hvblack}{\fontfamily{\hv@ralfam}\fontseries{\hv@ralblack}\selectfont}
+\providecommand{\hvbold}{\fontfamily{\hv@ralfam}\fontseries{\hv@ralbold}\selectfont}
+\providecommand{\hvsemi}{\fontfamily{\hv@ralfam}\fontseries{\hv@ralsemi}\selectfont}
+\providecommand{\hvmedium}{\fontfamily{\hv@ralfam}\fontseries{\hv@ralmedium}\selectfont}
+\providecommand{\hvlightface}{\fontfamily{\hv@ralfam}\fontseries{\hv@rallight}\selectfont}
+\makeatother
 
 % logo mark: three overlapping hyperedges (rounded hulls) over five vertices;
 % \hvlogo[<scale>], drawn around the origin, unit = 1cm at scale 1
