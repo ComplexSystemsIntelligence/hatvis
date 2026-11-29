@@ -7,7 +7,7 @@ chapter of the book lists them.
 
    J. Abonyi, T. Czvetkó, A. Ficsor, *hatvis: hypergraph analysis and visualization
    toolbox for Python*, version 1.0, 2026.
-   https://github.com/ComplexSystemsIntelligence/hatvis
+   `doi:10.5281/zenodo.24639206 <https://doi.org/10.5281/zenodo.24639206>`__
 
 The book is
 

@@ -4,6 +4,7 @@ type: software
 title: "hatvis: hypergraph analysis and visualization toolbox for Python"
 version: "1.0"
 date-released: 2026-11-29
+doi: 10.5281/zenodo.24639206
 license: MIT
 repository-code: "https://github.com/ComplexSystemsIntelligence/hatvis"
 url: "https://complexsystemsintelligence.github.io/hatvis"
