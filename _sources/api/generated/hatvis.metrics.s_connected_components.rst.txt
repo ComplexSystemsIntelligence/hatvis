@@ -1,0 +1,12 @@
+﻿hatvis.metrics.s\_connected\_components
+=======================================
+
+.. currentmodule:: hatvis.metrics
+
+.. autofunction:: s_connected_components
+
+.. include:: hatvis.metrics.s_connected_components.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

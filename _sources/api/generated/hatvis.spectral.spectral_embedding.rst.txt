@@ -1,0 +1,12 @@
+﻿hatvis.spectral.spectral\_embedding
+===================================
+
+.. currentmodule:: hatvis.spectral
+
+.. autofunction:: spectral_embedding
+
+.. include:: hatvis.spectral.spectral_embedding.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

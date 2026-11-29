@@ -1,0 +1,12 @@
+﻿hatvis.community.hypergraph\_louvain
+====================================
+
+.. currentmodule:: hatvis.community
+
+.. autofunction:: hypergraph_louvain
+
+.. include:: hatvis.community.hypergraph_louvain.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

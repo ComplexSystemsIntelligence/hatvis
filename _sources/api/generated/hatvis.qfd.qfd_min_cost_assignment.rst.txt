@@ -1,0 +1,12 @@
+﻿hatvis.qfd.qfd\_min\_cost\_assignment
+=====================================
+
+.. currentmodule:: hatvis.qfd
+
+.. autofunction:: qfd_min_cost_assignment
+
+.. include:: hatvis.qfd.qfd_min_cost_assignment.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

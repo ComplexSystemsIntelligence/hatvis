@@ -1,0 +1,12 @@
+﻿hatvis.patterns.rule\_hypergraph
+================================
+
+.. currentmodule:: hatvis.patterns
+
+.. autofunction:: rule_hypergraph
+
+.. include:: hatvis.patterns.rule_hypergraph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿hatvis.problems.maximum\_matching
+=================================
+
+.. currentmodule:: hatvis.problems
+
+.. autofunction:: maximum_matching
+
+.. include:: hatvis.problems.maximum_matching.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

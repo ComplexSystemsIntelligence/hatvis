@@ -1,0 +1,12 @@
+﻿hatvis.temporal.group\_statistics
+=================================
+
+.. currentmodule:: hatvis.temporal
+
+.. autofunction:: group_statistics
+
+.. include:: hatvis.temporal.group_statistics.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

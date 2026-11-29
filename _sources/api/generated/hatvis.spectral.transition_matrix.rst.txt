@@ -1,0 +1,12 @@
+﻿hatvis.spectral.transition\_matrix
+==================================
+
+.. currentmodule:: hatvis.spectral
+
+.. autofunction:: transition_matrix
+
+.. include:: hatvis.spectral.transition_matrix.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿hatvis.patterns.arhp\_weights
+=============================
+
+.. currentmodule:: hatvis.patterns
+
+.. autofunction:: arhp_weights
+
+.. include:: hatvis.patterns.arhp_weights.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

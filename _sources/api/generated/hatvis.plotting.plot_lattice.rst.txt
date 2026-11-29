@@ -1,0 +1,12 @@
+﻿hatvis.plotting.plot\_lattice
+=============================
+
+.. currentmodule:: hatvis.plotting
+
+.. autofunction:: plot_lattice
+
+.. include:: hatvis.plotting.plot_lattice.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

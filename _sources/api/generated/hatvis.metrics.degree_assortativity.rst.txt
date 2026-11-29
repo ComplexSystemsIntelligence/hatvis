@@ -1,0 +1,12 @@
+﻿hatvis.metrics.degree\_assortativity
+====================================
+
+.. currentmodule:: hatvis.metrics
+
+.. autofunction:: degree_assortativity
+
+.. include:: hatvis.metrics.degree_assortativity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

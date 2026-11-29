@@ -1,0 +1,2890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>A API reference · Hypergraph Analysis and Visualization in Python</title>
+<meta name="description" content="Open-access book on hypergraph analysis and visualization in Python with the hatvis toolbox: representations and interchange, matrix and node-link views, similarity-based layouts (HAT-VIS, HyperGodot), s-walk centralities, clustering, frequent patterns, motifs, combinatorial problems, QFD, dynamics and learning, with runnable Colab examples." />
+<meta name="author" content="János Abonyi, Tímea Czvetkó, Attila Ficsor" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/hatvis/book/a-api-reference.html" />
+<meta property="og:title" content="A API reference · Hypergraph Analysis and Visualization in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/hatvis/book/a-api-reference.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/hatvis/book/cover.png" />
+<meta property="og:description" content="Open-access book on hypergraph analysis and visualization in Python with the hatvis toolbox: representations and interchange, matrix and node-link views, similarity-based layouts (HAT-VIS, HyperGodot), s-walk centralities, clustering, frequent patterns, motifs, combinatorial problems, QFD, dynamics and learning, with runnable Colab examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Hypergraph Analysis and Visualization in Python</b><small>The hatvis toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../hatvis-book.pdf'>PDF</a><a href='../hatvis-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/hatvis' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-representations-and-interchange.html'><span class='num'>2</span>Representations and interchange</a></li><li><a href='03-matrix-views.html'><span class='num'>3</span>Matrix views</a></li><li><a href='04-node-link-and-set-views.html'><span class='num'>4</span>Node-link and set views</a></li><li><a href='05-similarity-based-visualization.html'><span class='num'>5</span>Similarity-based visualization</a></li><li><a href='06-walks-connectivity-and-centrality.html'><span class='num'>6</span>Walks, connectivity, and centrality</a></li><li><a href='07-clustering-and-partitioning.html'><span class='num'>7</span>Clustering and partitioning</a></li><li><a href='08-frequent-patterns-and-association-rules.html'><span class='num'>8</span>Frequent patterns and association rules</a></li><li><a href='09-higher-order-structure-and-null.html'><span class='num'>9</span>Higher-order structure and null models</a></li><li><a href='10-combinatorial-problem-solving.html'><span class='num'>10</span>Combinatorial problem solving</a></li><li><a href='11-dynamics-and-learning.html'><span class='num'>11</span>Dynamics and learning</a></li><li><a href='12-temporal-and-comparative-analysis.html'><span class='num'>12</span>Temporal and comparative analysis</a></li><li><a href='13-what-the-hypergraph-view-buys.html'><span class='num'>13</span>What the hypergraph view buys</a></li><li class='current'><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-migrating-from-hat-vis-hypergodot.html'><span class='num'>B</span>Migrating from HAT-VIS, HyperGodot, and other packages</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="appendixHead"><span class="titlemark">Appendix A</span><br/><a id="x16-229000A"></a>API reference</h2>
+<!-- l. 3 --><p class="nopar">This appendix lists every public class and function of <span class="ec-lmtt-10x-x-109">hatvis</span>, module by module,
+with the first sentence of its docstring. The lists are generated from the
+<span class="ec-lmtt-10x-x-109">__all__ </span>attribute of each module by <span class="ec-lmtt-10x-x-109">book/build_api_appendix.py</span>,
+so they are complete by construction; the full signatures, parameters,
+and attributes are in the online documentation and in the docstrings
+(<span class="ec-lmtt-10x-x-109">help(hatvis.layout.layout_membership)</span>). The conventions shared by all
+functions are described in section <a href="01-introduction.html#x3-120001.5">1.5</a>, and the notation of the docstrings is that
+of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
+</p>
+<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.1   </span></span> <a id="x16-230000A.1"></a><span class="ec-lmtt-9">hatvis.core</span><span class="ec-lmr-9">: Hypergraph data structures</span></h3>
+<!-- l. 9 --><p class="nopar">
+<a id="x16-230001r1"></a></p>
+<!-- l. 10 --><div class="longtable"> <table class="longtable" id="TBL-22"><colgroup id="TBL-22-1g"><col id="TBL-22-1"/><col id="TBL-22-2"/><col id="TBL-22-3"/></colgroup>
+<tr id="TBL-22-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-22-2-1" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-22-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-22-2-3" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr>
+<tr id="TBL-22-14-" style="vertical-align:baseline;"><td class="td01" id="TBL-22-14-1" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><span class="ec-lmtt-9">Hypergraph</span> </p></td><td class="td11" id="TBL-22-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class  </span></td><td class="td10" id="TBL-22-14-3" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><span class="ec-lmr-9">Undirected
+  (multi-,
+  weighted,
+  fuzzy)
+  hypergraph</span> </p></td>
+</tr><tr id="TBL-22-15-" style="vertical-align:baseline;"><td class="td01" id="TBL-22-15-1" style="text-align:left;">
+<!-- l. 14 --><p class="noindent"><span class="ec-lmtt-9">DirectedHypergraph</span> </p></td><td class="td11" id="TBL-22-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class  </span></td><td class="td10" id="TBL-22-15-3" style="text-align:left;">
+<!-- l. 14 --><p class="noindent"><span class="ec-lmr-9">Directed
+  hypergraph:
+  every
+  hyperarc</span>
+<!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>e</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">(</mo><mi>T</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>e</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="thinspace" width="0.17em"></mspace><mi>H</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>e</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+<span class="ec-lmr-9">has
+  a
+  tail
+  and
+  a
+  head
+  set</span> </p></td>
+</tr><tr class="lt-last" id="TBL-22-16-" style="vertical-align:baseline;"><td class="td01" id="TBL-22-16-1" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"><span class="ec-lmtt-9">TemporalHypergraph</span> </p></td><td class="td11" id="TBL-22-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class  </span></td><td class="td10" id="TBL-22-16-3" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"><span class="ec-lmr-9">Hypergraph
+  whose
+  hyperedges
+  carry
+  a
+  time
+  stamp
+  (or
+  any
+  ordered
+  group
+  label)</span> </p></td>
+</tr>
+
+</table></div>
+<!-- l. 18 --><p class="nopar">
+</p>
+<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.2   </span></span> <a id="x16-231000A.2"></a><span class="ec-lmtt-9">hatvis.representations</span><span class="ec-lmr-9">: Expansions, matrices, and tensors</span></h3>
+<!-- l. 19 --><p class="nopar">
+<a id="x16-231001r2"></a></p>
+<!-- l. 20 --><div class="longtable"> <table class="longtable" id="TBL-23"><colgroup id="TBL-23-1g"><col id="TBL-23-1"/><col id="TBL-23-2"/><col id="TBL-23-3"/></colgroup>
+<tr id="TBL-23-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-23-2-1" style="text-align:left;">
+<!-- l. 20 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-23-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-23-2-3" style="text-align:left;">
+<!-- l. 20 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr>
+<tr id="TBL-23-14-" style="vertical-align:baseline;"><td class="td01" id="TBL-23-14-1" style="text-align:left;">
+<!-- l. 23 --><p class="noindent"><span class="ec-lmtt-9">clique_adjacency</span> </p></td><td class="td11" id="TBL-23-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-14-3" style="text-align:left;">
+<!-- l. 23 --><p class="noindent"><span class="ec-lmr-9">Weighted
+  adjacency
+  matrix
+  of
+  the
+  clique
+  expansion
+  (2-section)</span> </p></td>
+</tr><tr id="TBL-23-15-" style="vertical-align:baseline;"><td class="td01" id="TBL-23-15-1" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"><span class="ec-lmtt-9">clique_expansion</span> </p></td><td class="td11" id="TBL-23-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-15-3" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"><span class="ec-lmr-9">Clique
+  expansion
+  as
+  a
+  weighted
+  networkx.Graph
+  (edge
+  attribute
+  weight)</span> </p></td>
+</tr><tr id="TBL-23-16-" style="vertical-align:baseline;"><td class="td01" id="TBL-23-16-1" style="text-align:left;">
+<!-- l. 25 --><p class="noindent"><span class="ec-lmtt-9">star_expansion</span> </p></td><td class="td11" id="TBL-23-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-16-3" style="text-align:left;">
+<!-- l. 25 --><p class="noindent"><span class="ec-lmr-9">Star
+  expansion:
+  the
+  bipartite
+  vertex–hyperedge
+  (Levi
+  /
+  König)
+  graph</span> </p></td>
+</tr><tr id="TBL-23-17-" style="vertical-align:baseline;"><td class="td01" id="TBL-23-17-1" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"><span class="ec-lmtt-9">line_graph</span> </p></td><td class="td11" id="TBL-23-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-17-3" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"><span class="ec-lmr-9">The</span>
+<!-- l. 26 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-line
+  graph</span>
+<!-- l. 26 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>L</mi></mrow><mrow><mi>s</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>H</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+<span class="ec-lmr-9">of
+  the
+  hyperedges
+  (Aksoy
+  et
+  al.
+  2020)</span> </p></td>
+</tr><tr id="TBL-23-18-" style="vertical-align:baseline;"><td class="td01" id="TBL-23-18-1" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmtt-9">s_line_graph</span> </p></td><td class="td11" id="TBL-23-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-18-3" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><!-- l. 27 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-line
+  graph
+  of
+  the
+  hyperedges
+  (edges=True)
+  or
+  of
+  the
+  vertices</span> </p></td>
+</tr><tr id="TBL-23-19-" style="vertical-align:baseline;"><td class="td01" id="TBL-23-19-1" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><span class="ec-lmtt-9">intersection_matrix</span> </p></td><td class="td11" id="TBL-23-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-19-3" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><span class="ec-lmr-9">Hyperedge
+  intersection
+  sizes</span>
+<!-- l. 28 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-rel" stretchy="false">|</mo><mi>e</mi> <mo class="MathClass-bin" stretchy="false">∩</mo><mi>f</mi><mo class="MathClass-rel" stretchy="false">|</mo><mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mo class="MathClass-open" stretchy="false">(</mo><msup><mrow><mstyle mathvariant="bold"><mi>B</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi>B</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow>
+<mi mathvariant="italic">ef</mi></mrow></msub></mrow></math>
+<span class="ec-lmr-9">(diagonal:
+  sizes)</span> </p></td>
+</tr><tr id="TBL-23-20-" style="vertical-align:baseline;"><td class="td01" id="TBL-23-20-1" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><span class="ec-lmtt-9">cooccurrence_matrix</span> </p></td><td class="td11" id="TBL-23-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-20-3" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><span class="ec-lmr-9">Number
+  of
+  shared
+  hyperedges</span>
+<!-- l. 29 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>B</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>B</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow>
+<mi mathvariant="italic">ij</mi></mrow></msub></math>
+<span class="ec-lmr-9">(diagonal:
+  degrees)</span> </p></td>
+</tr><tr id="TBL-23-21-" style="vertical-align:baseline;"><td class="td01" id="TBL-23-21-1" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"><span class="ec-lmtt-9">laplacian</span> </p></td><td class="td11" id="TBL-23-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-21-3" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"><span class="ec-lmr-9">Hypergraph
+  Laplacian
+  matrices
+  (vertex
+  space,</span>
+<!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi> <mo class="MathClass-bin" stretchy="false">×</mo><mi>n</mi></mrow></math><span class="ec-lmr-9">)</span> </p> </td>
+</tr><tr id="TBL-23-22-" style="vertical-align:baseline;"><td class="td01" id="TBL-23-22-1" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"><span class="ec-lmtt-9">adjacency_tensor</span> </p></td><td class="td11" id="TBL-23-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-22-3" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"><span class="ec-lmr-9">Adjacency
+  tensor
+  of
+  a</span>
+<!-- l. 31 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math><span class="ec-lmr-9">-uniform
+  hypergraph
+  (Cooper
+  and
+  Dutle
+  2012)</span> </p></td>
+</tr><tr id="TBL-23-23-" style="vertical-align:baseline;"><td class="td01" id="TBL-23-23-1" style="text-align:left;">
+<!-- l. 32 --><p class="noindent"><span class="ec-lmtt-9">degree_tensor</span> </p></td><td class="td11" id="TBL-23-23-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-23-3" style="text-align:left;">
+<!-- l. 32 --><p class="noindent"><span class="ec-lmr-9">Diagonal
+  degree
+  tensor</span>
+<!-- l. 32 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="script"><mi>D</mi></mstyle></math>
+<span class="ec-lmr-9">(d_i
+  on
+  the
+  super-diagonal)
+  of
+  a
+  uniform
+  hypergraph</span> </p></td>
+</tr><tr id="TBL-23-24-" style="vertical-align:baseline;"><td class="td01" id="TBL-23-24-1" style="text-align:left;">
+<!-- l. 33 --><p class="noindent"><span class="ec-lmtt-9">laplacian_tensor</span> </p></td><td class="td11" id="TBL-23-24-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-24-3" style="text-align:left;">
+<!-- l. 33 --><p class="noindent"><span class="ec-lmr-9">Laplacian
+  tensor</span>
+<!-- l. 33 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="script"><mi>L</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="script"><mi>D</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="script"><mi>A</mi></mstyle></mrow></math>
+<span class="ec-lmr-9">of
+  a
+  uniform
+  hypergraph
+  (as
+  in
+  HAT)</span> </p></td>
+</tr><tr id="TBL-23-25-" style="vertical-align:baseline;"><td class="td01" id="TBL-23-25-1" style="text-align:left;">
+<!-- l. 34 --><p class="noindent"><span class="ec-lmtt-9">tensor_apply</span> </p></td><td class="td11" id="TBL-23-25-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-25-3" style="text-align:left;">
+<!-- l. 34 --><p class="noindent"><span class="ec-lmr-9">Tensor–vector
+  product</span>
+<!-- l. 34 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="script"><mi>A</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msup><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow>
+<mi>i</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow> <mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>
+<mi>e</mi><mo class="MathClass-rel" stretchy="false">∋</mo><mi>i</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><msub><mrow><mo> ∏</mo><!-- nolimits --></mrow><mrow>
+<mi>j</mi><mo class="MathClass-rel" stretchy="false">∈</mo><mi>e</mi><mo class="MathClass-bin" stretchy="false">∖</mo><mi>i</mi></mrow></msub><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></math></p></td>
+</tr><tr id="TBL-23-26-" style="vertical-align:baseline;"><td class="td01" id="TBL-23-26-1" style="text-align:left;">
+<!-- l. 35 --><p class="noindent"><span class="ec-lmtt-9">uniform_layers</span> </p></td><td class="td11" id="TBL-23-26-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-26-3" style="text-align:left;">
+<!-- l. 35 --><p class="noindent"><span class="ec-lmr-9">Split
+  a
+  hypergraph
+  into
+  its
+  uniform
+  layers
+  {size:
+  sub-hypergraph}
+  (a
+  multilayer
+  view)</span> </p></td>
+</tr><tr id="TBL-23-27-" style="vertical-align:baseline;"><td class="td01" id="TBL-23-27-1" style="text-align:left;">
+<!-- l. 36 --><p class="noindent"><span class="ec-lmtt-9">simplicial_closure</span> </p></td><td class="td11" id="TBL-23-27-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-27-3" style="text-align:left;">
+<!-- l. 36 --><p class="noindent"><span class="ec-lmr-9">Downward
+  closure:
+  add
+  every
+  non-empty
+  subset
+  of
+  every
+  hyperedge
+  (an
+  abstract
+  simplicial
+  complex)</span> </p></td>
+</tr><tr id="TBL-23-28-" style="vertical-align:baseline;"><td class="td01" id="TBL-23-28-1" style="text-align:left;">
+<!-- l. 37 --><p class="noindent"><span class="ec-lmtt-9">from_cliques</span> </p></td><td class="td11" id="TBL-23-28-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-28-3" style="text-align:left;">
+<!-- l. 37 --><p class="noindent"><span class="ec-lmr-9">Hypergraph
+  of
+  the
+  maximal
+  cliques
+  of
+  a
+  graph
+  (a
+  lossy
+  inverse
+  of
+  the
+  clique
+  expansion)</span> </p></td>
+</tr><tr id="TBL-23-29-" style="vertical-align:baseline;"><td class="td01" id="TBL-23-29-1" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"><span class="ec-lmtt-9">from_graph_edges</span> </p></td><td class="td11" id="TBL-23-29-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-29-3" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"><span class="ec-lmr-9">A
+  graph
+  as
+  a
+  2-uniform
+  hypergraph
+  (one
+  hyperedge
+  per
+  graph
+  edge)</span> </p></td>
+</tr><tr class="lt-last" id="TBL-23-30-" style="vertical-align:baseline;"><td class="td01" id="TBL-23-30-1" style="text-align:left;">
+<!-- l. 39 --><p class="noindent"><span class="ec-lmtt-9">to_bipartite_frame</span> </p></td><td class="td11" id="TBL-23-30-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-30-3" style="text-align:left;">
+<!-- l. 39 --><p class="noindent"><span class="ec-lmr-9">Incidence
+  list
+  (node,
+  edge,
+  value)
+  —
+  the
+  long
+  form
+  of
+  the
+  incidence
+  matrix</span> </p></td>
+</tr>
+
+</table></div>
+<!-- l. 42 --><p class="nopar">
+</p>
+<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.3   </span></span> <a id="x16-232000A.3"></a><span class="ec-lmtt-9">hatvis.io</span><span class="ec-lmr-9">: Interchange formats and converters</span></h3>
+<!-- l. 43 --><p class="nopar">
+<a id="x16-232001r3"></a></p>
+<!-- l. 44 --><div class="longtable"> <table class="longtable" id="TBL-24"><colgroup id="TBL-24-1g"><col id="TBL-24-1"/><col id="TBL-24-2"/><col id="TBL-24-3"/></colgroup>
+<tr id="TBL-24-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-24-2-1" style="text-align:left;">
+<!-- l. 44 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-24-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-24-2-3" style="text-align:left;">
+<!-- l. 44 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr>
+<tr id="TBL-24-14-" style="vertical-align:baseline;"><td class="td01" id="TBL-24-14-1" style="text-align:left;">
+<!-- l. 47 --><p class="noindent"><span class="ec-lmtt-9">to_hif</span> </p></td><td class="td11" id="TBL-24-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-14-3" style="text-align:left;">
+<!-- l. 47 --><p class="noindent"><span class="ec-lmr-9">Convert
+  to
+  a
+  HIF
+  dictionary
+  (network-type,
+  nodes,
+  edges,
+  incidences)</span> </p></td>
+</tr><tr id="TBL-24-15-" style="vertical-align:baseline;"><td class="td01" id="TBL-24-15-1" style="text-align:left;">
+<!-- l. 48 --><p class="noindent"><span class="ec-lmtt-9">from_hif</span> </p></td><td class="td11" id="TBL-24-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-15-3" style="text-align:left;">
+<!-- l. 48 --><p class="noindent"><span class="ec-lmr-9">Build
+  a
+  hypergraph
+  from
+  a
+  HIF
+  dictionary</span> </p></td>
+</tr><tr id="TBL-24-16-" style="vertical-align:baseline;"><td class="td01" id="TBL-24-16-1" style="text-align:left;">
+<!-- l. 49 --><p class="noindent"><span class="ec-lmtt-9">write_hif</span> </p></td><td class="td11" id="TBL-24-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-16-3" style="text-align:left;">
+<!-- l. 49 --><p class="noindent"><span class="ec-lmr-9">Write
+  a
+  HIF
+  JSON
+  file</span> </p></td>
+</tr><tr id="TBL-24-17-" style="vertical-align:baseline;"><td class="td01" id="TBL-24-17-1" style="text-align:left;">
+<!-- l. 50 --><p class="noindent"><span class="ec-lmtt-9">read_hif</span> </p></td><td class="td11" id="TBL-24-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-17-3" style="text-align:left;">
+<!-- l. 50 --><p class="noindent"><span class="ec-lmr-9">Read
+  a
+  HIF
+  JSON
+  file</span> </p></td>
+</tr><tr id="TBL-24-18-" style="vertical-align:baseline;"><td class="td01" id="TBL-24-18-1" style="text-align:left;">
+<!-- l. 51 --><p class="noindent"><span class="ec-lmtt-9">write_hypergodot</span> </p></td><td class="td11" id="TBL-24-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-18-3" style="text-align:left;">
+<!-- l. 51 --><p class="noindent"><span class="ec-lmr-9">Write
+  a
+  hypergraph
+  in
+  the
+  HyperGodot
+  text
+  format
+  (vertex
+  labels
+  must
+  not
+  contain
+  spaces)</span> </p></td>
+</tr><tr id="TBL-24-19-" style="vertical-align:baseline;"><td class="td01" id="TBL-24-19-1" style="text-align:left;">
+<!-- l. 52 --><p class="noindent"><span class="ec-lmtt-9">read_hypergodot</span> </p></td><td class="td11" id="TBL-24-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-19-3" style="text-align:left;">
+<!-- l. 52 --><p class="noindent"><span class="ec-lmr-9">Read
+  a
+  HyperGodot
+  input
+  file
+  (see
+  parse_hypergodot)</span> </p></td>
+</tr><tr id="TBL-24-20-" style="vertical-align:baseline;"><td class="td01" id="TBL-24-20-1" style="text-align:left;">
+<!-- l. 53 --><p class="noindent"><span class="ec-lmtt-9">parse_hypergodot</span> </p></td><td class="td11" id="TBL-24-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-20-3" style="text-align:left;">
+<!-- l. 53 --><p class="noindent"><span class="ec-lmr-9">Parse
+  the
+  HyperGodot
+  text
+  format</span> </p></td>
+</tr><tr id="TBL-24-21-" style="vertical-align:baseline;"><td class="td01" id="TBL-24-21-1" style="text-align:left;">
+<!-- l. 54 --><p class="noindent"><span class="ec-lmtt-9">read_spmf_itemsets</span> </p></td><td class="td11" id="TBL-24-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-21-3" style="text-align:left;">
+<!-- l. 54 --><p class="noindent"><span class="ec-lmr-9">Read
+  SPMF
+  itemset
+  output
+  (1
+  4
+  7
+  #SUP:
+  25);
+  the
+  support
+  becomes
+  the
+  hyperedge
+  weight</span> </p></td>
+</tr><tr id="TBL-24-22-" style="vertical-align:baseline;"><td class="td01" id="TBL-24-22-1" style="text-align:left;">
+<!-- l. 55 --><p class="noindent"><span class="ec-lmtt-9">read_spmf_rules</span> </p></td><td class="td11" id="TBL-24-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-22-3" style="text-align:left;">
+<!-- l. 55 --><p class="noindent"><span class="ec-lmr-9">Read
+  SPMF
+  association
+  rules
+  (1
+  2
+  ==&gt;
+  5
+  #SUP:
+  3
+  #CONF:
+  0.75)
+  as
+  a
+  directed
+  hypergraph</span> </p></td>
+</tr><tr id="TBL-24-23-" style="vertical-align:baseline;"><td class="td01" id="TBL-24-23-1" style="text-align:left;">
+<!-- l. 56 --><p class="noindent"><span class="ec-lmtt-9">write_spmf_itemsets</span> </p></td><td class="td11" id="TBL-24-23-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-23-3" style="text-align:left;">
+<!-- l. 56 --><p class="noindent"><span class="ec-lmr-9">Write
+  hyperedges
+  as
+  SPMF
+  itemsets
+  (the
+  weight
+  is
+  written
+  as
+  #SUP)</span> </p></td>
+</tr><tr id="TBL-24-24-" style="vertical-align:baseline;"><td class="td01" id="TBL-24-24-1" style="text-align:left;">
+<!-- l. 57 --><p class="noindent"><span class="ec-lmtt-9">read_incidence_csv</span> </p></td><td class="td11" id="TBL-24-24-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-24-3" style="text-align:left;">
+<!-- l. 57 --><p class="noindent"><span class="ec-lmr-9">Read
+  a
+  CSV
+  file</span> </p></td>
+</tr><tr id="TBL-24-25-" style="vertical-align:baseline;"><td class="td01" id="TBL-24-25-1" style="text-align:left;">
+<!-- l. 58 --><p class="noindent"><span class="ec-lmtt-9">write_incidence_csv</span> </p></td><td class="td11" id="TBL-24-25-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-25-3" style="text-align:left;">
+<!-- l. 58 --><p class="noindent"><span class="ec-lmr-9">Write
+  an
+  incidence
+  list
+  (default)
+  or
+  the
+  incidence
+  matrix
+  as
+  CSV</span> </p></td>
+</tr><tr id="TBL-24-26-" style="vertical-align:baseline;"><td class="td01" id="TBL-24-26-1" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"><span class="ec-lmtt-9">read_incidence_excel</span> </p></td><td class="td11" id="TBL-24-26-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-26-3" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"><span class="ec-lmr-9">Read
+  an
+  incidence
+  matrix
+  from
+  an
+  Excel
+  sheet
+  (vertices
+  in
+  rows,
+  hyperedges
+  in
+  columns)</span> </p></td>
+</tr><tr id="TBL-24-27-" style="vertical-align:baseline;"><td class="td01" id="TBL-24-27-1" style="text-align:left;">
+<!-- l. 60 --><p class="noindent"><span class="ec-lmtt-9">to_hypernetx</span> </p></td><td class="td11" id="TBL-24-27-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-27-3" style="text-align:left;">
+<!-- l. 60 --><p class="noindent"><span class="ec-lmr-9">Convert
+  to
+  a
+  hypernetx.Hypergraph
+  (weights
+  as
+  the
+  edge
+  property
+  weight)</span> </p></td>
+</tr><tr id="TBL-24-28-" style="vertical-align:baseline;"><td class="td01" id="TBL-24-28-1" style="text-align:left;">
+<!-- l. 61 --><p class="noindent"><span class="ec-lmtt-9">from_hypernetx</span> </p></td><td class="td11" id="TBL-24-28-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-28-3" style="text-align:left;">
+<!-- l. 61 --><p class="noindent"><span class="ec-lmr-9">Convert
+  from
+  a
+  hypernetx.Hypergraph
+  (edge
+  weights
+  are
+  read
+  when
+  available)</span> </p></td>
+</tr><tr id="TBL-24-29-" style="vertical-align:baseline;"><td class="td01" id="TBL-24-29-1" style="text-align:left;">
+<!-- l. 62 --><p class="noindent"><span class="ec-lmtt-9">to_xgi</span> </p></td><td class="td11" id="TBL-24-29-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-29-3" style="text-align:left;">
+<!-- l. 62 --><p class="noindent"><span class="ec-lmr-9">Convert
+  to
+  an
+  xgi.Hypergraph
+  (weights
+  as
+  the
+  edge
+  attribute
+  weight)</span> </p></td>
+</tr><tr id="TBL-24-30-" style="vertical-align:baseline;"><td class="td01" id="TBL-24-30-1" style="text-align:left;">
+<!-- l. 63 --><p class="noindent"><span class="ec-lmtt-9">from_xgi</span> </p></td><td class="td11" id="TBL-24-30-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-30-3" style="text-align:left;">
+<!-- l. 63 --><p class="noindent"><span class="ec-lmr-9">Convert
+  from
+  an
+  xgi.Hypergraph</span> </p></td>
+</tr><tr id="TBL-24-31-" style="vertical-align:baseline;"><td class="td01" id="TBL-24-31-1" style="text-align:left;">
+<!-- l. 64 --><p class="noindent"><span class="ec-lmtt-9">to_hypergraphx</span> </p></td><td class="td11" id="TBL-24-31-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-31-3" style="text-align:left;">
+<!-- l. 64 --><p class="noindent"><span class="ec-lmr-9">Convert
+  to
+  a
+  hypergraphx.Hypergraph
+  (hyperedge
+  labels
+  are
+  not
+  kept
+  by
+  Hypergraphx)</span> </p></td>
+</tr><tr id="TBL-24-32-" style="vertical-align:baseline;"><td class="td01" id="TBL-24-32-1" style="text-align:left;">
+<!-- l. 65 --><p class="noindent"><span class="ec-lmtt-9">from_hypergraphx</span> </p></td><td class="td11" id="TBL-24-32-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-32-3" style="text-align:left;">
+<!-- l. 65 --><p class="noindent"><span class="ec-lmr-9">Convert
+  from
+  a
+  hypergraphx.Hypergraph</span> </p></td>
+</tr><tr id="TBL-24-33-" style="vertical-align:baseline;"><td class="td01" id="TBL-24-33-1" style="text-align:left;">
+<!-- l. 66 --><p class="noindent"><span class="ec-lmtt-9">from_bipartite</span> </p></td><td class="td11" id="TBL-24-33-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-33-3" style="text-align:left;">
+<!-- l. 66 --><p class="noindent"><span class="ec-lmr-9">Build
+  a
+  hypergraph
+  from
+  a
+  bipartite
+  graph
+  (inverse
+  of
+  star_expansion)</span> </p></td>
+</tr><tr class="lt-last" id="TBL-24-34-" style="vertical-align:baseline;"><td class="td01" id="TBL-24-34-1" style="text-align:left;">
+<!-- l. 67 --><p class="noindent"><span class="ec-lmtt-9">to_networkx_bipartite</span> </p></td><td class="td11" id="TBL-24-34-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-34-3" style="text-align:left;">
+<!-- l. 67 --><p class="noindent"><span class="ec-lmr-9">Alias
+  of
+  star_expansion</span> </p></td>
+</tr>
+
+</table></div>
+<!-- l. 70 --><p class="nopar">
+</p>
+<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.4   </span></span> <a id="x16-233000A.4"></a><span class="ec-lmtt-9">hatvis.similarity</span><span class="ec-lmr-9">: Vertex and hyperedge similarity</span></h3>
+<!-- l. 71 --><p class="nopar">
+<a id="x16-233001r4"></a></p>
+<!-- l. 72 --><div class="longtable"> <table class="longtable" id="TBL-25"><colgroup id="TBL-25-1g"><col id="TBL-25-1"/><col id="TBL-25-2"/><col id="TBL-25-3"/></colgroup>
+<tr id="TBL-25-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-25-2-1" style="text-align:left;">
+<!-- l. 72 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-25-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-25-2-3" style="text-align:left;">
+<!-- l. 72 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr>
+<tr id="TBL-25-14-" style="vertical-align:baseline;"><td class="td01" id="TBL-25-14-1" style="text-align:left;">
+<!-- l. 75 --><p class="noindent"><span class="ec-lmtt-9">vertex_similarity</span> </p></td><td class="td11" id="TBL-25-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-25-14-3" style="text-align:left;">
+<!-- l. 75 --><p class="noindent"><span class="ec-lmr-9">Vertex
+  similarity
+  matrix</span>
+<!-- l. 75 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>S</mi></mstyle></math>
+<span class="ec-lmr-9">(rows
+  and
+  columns
+  follow
+  H.nodes)</span> </p></td>
+</tr><tr id="TBL-25-15-" style="vertical-align:baseline;"><td class="td01" id="TBL-25-15-1" style="text-align:left;">
+<!-- l. 76 --><p class="noindent"><span class="ec-lmtt-9">edge_similarity</span> </p></td><td class="td11" id="TBL-25-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-25-15-3" style="text-align:left;">
+<!-- l. 76 --><p class="noindent"><span class="ec-lmr-9">Hyperedge
+  similarity
+  matrix:
+  the
+  vertex
+  similarity
+  of
+  the
+  dual
+  hypergraph</span> </p></td>
+</tr><tr id="TBL-25-16-" style="vertical-align:baseline;"><td class="td01" id="TBL-25-16-1" style="text-align:left;">
+<!-- l. 77 --><p class="noindent"><span class="ec-lmtt-9">transitive_closure</span> </p></td><td class="td11" id="TBL-25-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-25-16-3" style="text-align:left;">
+<!-- l. 77 --><p class="noindent"><span class="ec-lmr-9">Transitive
+  closure
+  of
+  a
+  similarity
+  matrix
+  (strongest-chain
+  similarity)</span> </p></td>
+</tr><tr id="TBL-25-17-" style="vertical-align:baseline;"><td class="td01" id="TBL-25-17-1" style="text-align:left;">
+<!-- l. 78 --><p class="noindent"><span class="ec-lmtt-9">dissimilarity</span> </p></td><td class="td11" id="TBL-25-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-25-17-3" style="text-align:left;">
+<!-- l. 78 --><p class="noindent"><span class="ec-lmr-9">Dissimilarity
+  matrix</span>
+<!-- l. 78 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Δ</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mn>1</mn></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>S</mi></mstyle></mrow></math>
+<span class="ec-lmr-9">used
+  by
+  the
+  similarity
+  layouts</span> </p></td>
+</tr><tr id="TBL-25-18-" style="vertical-align:baseline;"><td class="td01" id="TBL-25-18-1" style="text-align:left;">
+<!-- l. 79 --><p class="noindent"><span class="ec-lmtt-9">hypergraph_distance</span> </p></td><td class="td11" id="TBL-25-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-25-18-3" style="text-align:left;">
+<!-- l. 79 --><p class="noindent"><span class="ec-lmr-9">Distance
+  between
+  two
+  hypergraphs</span> </p></td>
+</tr><tr class="lt-last" id="TBL-25-19-" style="vertical-align:baseline;"><td class="td01" id="TBL-25-19-1" style="text-align:left;">
+<!-- l. 80 --><p class="noindent"><span class="ec-lmtt-9">pairwise_profile_similarity</span> </p></td><td class="td11" id="TBL-25-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-25-19-3" style="text-align:left;">
+<!-- l. 80 --><p class="noindent"><span class="ec-lmr-9">Similarity
+  between
+  the
+  rows
+  of
+  a
+  non-negative
+  profile
+  matrix
+  X</span> </p></td>
+</tr>
+
+</table></div>
+<!-- l. 83 --><p class="nopar">
+</p>
+<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.5   </span></span> <a id="x16-234000A.5"></a><span class="ec-lmtt-9">hatvis.metrics</span><span class="ec-lmr-9">: Structural statistics and s-walks</span></h3>
+<!-- l. 84 --><p class="nopar">
+<a id="x16-234001r5"></a></p>
+<!-- l. 85 --><div class="longtable"> <table class="longtable" id="TBL-26"><colgroup id="TBL-26-1g"><col id="TBL-26-1"/><col id="TBL-26-2"/><col id="TBL-26-3"/></colgroup>
+<tr id="TBL-26-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-26-2-1" style="text-align:left;">
+<!-- l. 85 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-26-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-26-2-3" style="text-align:left;">
+<!-- l. 85 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr>
+<tr id="TBL-26-14-" style="vertical-align:baseline;"><td class="td01" id="TBL-26-14-1" style="text-align:left;">
+<!-- l. 88 --><p class="noindent"><span class="ec-lmtt-9">degree_distribution</span> </p></td><td class="td11" id="TBL-26-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-14-3" style="text-align:left;">
+<!-- l. 88 --><p class="noindent"><span class="ec-lmr-9">Number
+  (or
+  fraction)
+  of
+  vertices
+  of
+  each
+  degree</span> </p></td>
+</tr><tr id="TBL-26-15-" style="vertical-align:baseline;"><td class="td01" id="TBL-26-15-1" style="text-align:left;">
+<!-- l. 89 --><p class="noindent"><span class="ec-lmtt-9">size_distribution</span> </p></td><td class="td11" id="TBL-26-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-15-3" style="text-align:left;">
+<!-- l. 89 --><p class="noindent"><span class="ec-lmr-9">Number
+  (or
+  fraction)
+  of
+  hyperedges
+  of
+  each
+  size</span> </p></td>
+</tr><tr id="TBL-26-16-" style="vertical-align:baseline;"><td class="td01" id="TBL-26-16-1" style="text-align:left;">
+<!-- l. 90 --><p class="noindent"><span class="ec-lmtt-9">intersection_distribution</span> </p></td><td class="td11" id="TBL-26-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-16-3" style="text-align:left;">
+<!-- l. 90 --><p class="noindent"><span class="ec-lmr-9">Distribution
+  of</span>
+<!-- l. 90 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-rel" stretchy="false">|</mo><mi>e</mi> <mo class="MathClass-bin" stretchy="false">∩</mo><mi>f</mi><mo class="MathClass-rel" stretchy="false">|</mo></mrow></math>
+<span class="ec-lmr-9">over
+  unordered
+  pairs
+  of
+  distinct
+  hyperedges
+  with
+  a
+  common
+  vertex</span> </p></td>
+</tr><tr id="TBL-26-17-" style="vertical-align:baseline;"><td class="td01" id="TBL-26-17-1" style="text-align:left;">
+<!-- l. 91 --><p class="noindent"><span class="ec-lmtt-9">s_connected_components</span> </p></td><td class="td11" id="TBL-26-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-17-3" style="text-align:left;">
+<!-- l. 91 --><p class="noindent"><span class="ec-lmr-9">The</span>
+<!-- l. 91 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-connected
+  components</span> </p></td>
+</tr><tr id="TBL-26-18-" style="vertical-align:baseline;"><td class="td01" id="TBL-26-18-1" style="text-align:left;">
+<!-- l. 92 --><p class="noindent"><span class="ec-lmtt-9">is_s_connected</span> </p></td><td class="td11" id="TBL-26-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-18-3" style="text-align:left;">
+<!-- l. 93 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-26-19-" style="vertical-align:baseline;"><td class="td01" id="TBL-26-19-1" style="text-align:left;">
+<!-- l. 93 --><p class="noindent"><span class="ec-lmtt-9">s_distance</span> </p></td><td class="td11" id="TBL-26-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-19-3" style="text-align:left;">
+<!-- l. 93 --><p class="noindent"><span class="ec-lmr-9">Length
+  of
+  the
+  shortest</span>
+<!-- l. 93 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-walk
+  between
+  two
+  hyperedges
+  (or
+  vertices);
+  inf
+  if
+  none</span> </p></td>
+</tr><tr id="TBL-26-20-" style="vertical-align:baseline;"><td class="td01" id="TBL-26-20-1" style="text-align:left;">
+<!-- l. 94 --><p class="noindent"><span class="ec-lmtt-9">s_distance_matrix</span> </p></td><td class="td11" id="TBL-26-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-20-3" style="text-align:left;">
+<!-- l. 94 --><p class="noindent"><span class="ec-lmr-9">All-pairs</span>
+<!-- l. 94 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-distances
+  (inf
+  for
+  unreachable
+  pairs)</span> </p></td>
+</tr><tr id="TBL-26-21-" style="vertical-align:baseline;"><td class="td01" id="TBL-26-21-1" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"><span class="ec-lmtt-9">s_diameter</span> </p></td><td class="td11" id="TBL-26-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-21-3" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"><span class="ec-lmr-9">Largest
+  finite</span>
+<!-- l. 95 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-distance
+  (inf
+  if
+  the
+  hypergraph
+  is
+  not</span>
+<!-- l. 95 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-connected)</span> </p> </td>
+</tr><tr id="TBL-26-22-" style="vertical-align:baseline;"><td class="td01" id="TBL-26-22-1" style="text-align:left;">
+<!-- l. 96 --><p class="noindent"><span class="ec-lmtt-9">s_component_profile</span> </p></td><td class="td11" id="TBL-26-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-22-3" style="text-align:left;">
+<!-- l. 96 --><p class="noindent"><span class="ec-lmr-9">How
+  connectivity
+  changes
+  with</span>
+<!-- l. 96 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">:
+  number
+  of
+  components,
+  size
+  of
+  the
+  largest
+  one
+  and
+  diameter</span> </p></td>
+</tr><tr id="TBL-26-23-" style="vertical-align:baseline;"><td class="td01" id="TBL-26-23-1" style="text-align:left;">
+<!-- l. 97 --><p class="noindent"><span class="ec-lmtt-9">two_node_clustering</span> </p></td><td class="td11" id="TBL-26-23-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-23-3" style="text-align:left;">
+<!-- l. 97 --><p class="noindent"><span class="ec-lmr-9">Two-node
+  clustering
+  coefficient
+  (Gallagher
+  and
+  Goldberg
+  2013)</span> </p></td>
+</tr><tr id="TBL-26-24-" style="vertical-align:baseline;"><td class="td01" id="TBL-26-24-1" style="text-align:left;">
+<!-- l. 98 --><p class="noindent"><span class="ec-lmtt-9">clique_clustering</span> </p></td><td class="td11" id="TBL-26-24-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-24-3" style="text-align:left;">
+<!-- l. 98 --><p class="noindent"><span class="ec-lmr-9">Local
+  clustering
+  coefficient
+  of
+  the
+  clique
+  expansion
+  (counts
+  every
+  hyperedge
+  as
+  a
+  clique)</span> </p></td>
+</tr><tr id="TBL-26-25-" style="vertical-align:baseline;"><td class="td01" id="TBL-26-25-1" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"><span class="ec-lmtt-9">degree_assortativity</span> </p></td><td class="td11" id="TBL-26-25-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-25-3" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"><span class="ec-lmr-9">Degree
+  assortativity
+  of
+  a
+  hypergraph
+  (after
+  Chodrow
+  2020)</span> </p></td>
+</tr><tr id="TBL-26-26-" style="vertical-align:baseline;"><td class="td01" id="TBL-26-26-1" style="text-align:left;">
+<!-- l. 100 --><p class="noindent"><span class="ec-lmtt-9">nestedness</span> </p></td><td class="td11" id="TBL-26-26-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-26-3" style="text-align:left;">
+<!-- l. 100 --><p class="noindent"><span class="ec-lmr-9">Inclusion
+  statistics:
+  how
+  many
+  hyperedges
+  are
+  proper
+  subsets
+  of
+  another
+  hyperedge</span> </p></td>
+</tr><tr id="TBL-26-27-" style="vertical-align:baseline;"><td class="td01" id="TBL-26-27-1" style="text-align:left;">
+<!-- l. 101 --><p class="noindent"><span class="ec-lmtt-9">simpliciality</span> </p></td><td class="td11" id="TBL-26-27-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-27-3" style="text-align:left;">
+<!-- l. 101 --><p class="noindent"><span class="ec-lmr-9">Simpliciality
+  measures
+  of
+  Landry,
+  Young
+  and
+  Eikmeier
+  (2024)</span> </p></td>
+</tr><tr id="TBL-26-28-" style="vertical-align:baseline;"><td class="td01" id="TBL-26-28-1" style="text-align:left;">
+<!-- l. 102 --><p class="noindent"><span class="ec-lmtt-9">degree_entropy</span> </p></td><td class="td11" id="TBL-26-28-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-28-3" style="text-align:left;">
+<!-- l. 102 --><p class="noindent"><span class="ec-lmr-9">Shannon
+  entropy
+  (bits)
+  of
+  the
+  degree
+  distribution</span> </p></td>
+</tr><tr class="lt-last" id="TBL-26-29-" style="vertical-align:baseline;"><td class="td01" id="TBL-26-29-1" style="text-align:left;">
+<!-- l. 103 --><p class="noindent"><span class="ec-lmtt-9">spectral_entropy</span> </p></td><td class="td11" id="TBL-26-29-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-29-3" style="text-align:left;">
+<!-- l. 103 --><p class="noindent"><span class="ec-lmr-9">von
+  Neumann
+  entropy
+  of
+  the
+  normalized
+  Laplacian,</span>
+<!-- l. 103 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>
+<mi>k</mi></mrow></msub><msub><mrow><mi>λ</mi></mrow><mrow><mi>k</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">∕</mo><mi>n</mi><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mtext class="qopname">log</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --> </mrow><mrow><mn>2</mn></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>λ</mi></mrow><mrow><mi>k</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">∕</mo><mi>n</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math><span class="ec-lmr-9">,
+  a
+  basis-free
+  measure
+  of
+  structural
+  heterogeneity</span> </p></td>
+</tr>
+
+</table></div>
+<!-- l. 106 --><p class="nopar">
+</p>
+<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.6   </span></span> <a id="x16-235000A.6"></a><span class="ec-lmtt-9">hatvis.centrality</span><span class="ec-lmr-9">: Centrality measures</span></h3>
+<!-- l. 107 --><p class="nopar">
+<a id="x16-235001r6"></a></p>
+<!-- l. 108 --><div class="longtable"> <table class="longtable" id="TBL-27"><colgroup id="TBL-27-1g"><col id="TBL-27-1"/><col id="TBL-27-2"/><col id="TBL-27-3"/></colgroup>
+<tr id="TBL-27-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-27-2-1" style="text-align:left;">
+<!-- l. 108 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-27-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-27-2-3" style="text-align:left;">
+<!-- l. 108 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr>
+<tr id="TBL-27-14-" style="vertical-align:baseline;"><td class="td01" id="TBL-27-14-1" style="text-align:left;">
+<!-- l. 111 --><p class="noindent"><span class="ec-lmtt-9">degree_centrality</span> </p></td><td class="td11" id="TBL-27-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-14-3" style="text-align:left;">
+<!-- l. 111 --><p class="noindent"><span class="ec-lmr-9">Vertex
+  degree,
+  divided
+  by
+  the
+  number
+  of
+  hyperedges
+  (or
+  the
+  total
+  weight)
+  when
+  normalized</span> </p></td>
+</tr><tr id="TBL-27-15-" style="vertical-align:baseline;"><td class="td01" id="TBL-27-15-1" style="text-align:left;">
+<!-- l. 112 --><p class="noindent"><span class="ec-lmtt-9">edge_strength</span> </p></td><td class="td11" id="TBL-27-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-15-3" style="text-align:left;">
+<!-- l. 112 --><p class="noindent"><span class="ec-lmr-9">Strength
+  of
+  a
+  hyperedge:</span>
+<!-- l. 112 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><msub><mrow> <mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>
+<mi>i</mi></mrow></msub><msub><mrow><mi>b</mi></mrow><mrow><mi mathvariant="italic">ie</mi></mrow></msub></mrow></math>
+<span class="ec-lmr-9">(size
+  for
+  an
+  unweighted
+  hypergraph)</span> </p></td>
+</tr><tr id="TBL-27-16-" style="vertical-align:baseline;"><td class="td01" id="TBL-27-16-1" style="text-align:left;">
+<!-- l. 113 --><p class="noindent"><span class="ec-lmtt-9">s_betweenness</span> </p></td><td class="td11" id="TBL-27-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-16-3" style="text-align:left;">
+<!-- l. 113 --><p class="noindent"><span class="ec-lmr-9">The</span>
+<!-- l. 113 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-betweenness
+  centrality
+  (Aksoy
+  et
+  al.
+  2020)</span> </p></td>
+</tr><tr id="TBL-27-17-" style="vertical-align:baseline;"><td class="td01" id="TBL-27-17-1" style="text-align:left;">
+<!-- l. 114 --><p class="noindent"><span class="ec-lmtt-9">s_closeness</span> </p></td><td class="td11" id="TBL-27-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-17-3" style="text-align:left;">
+<!-- l. 114 --><p class="noindent"><span class="ec-lmr-9">The</span>
+<!-- l. 114 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-closeness
+  centrality:
+  reciprocal
+  mean</span>
+<!-- l. 114 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-distance
+  to
+  the
+  reachable
+  elements</span> </p></td>
+</tr><tr id="TBL-27-18-" style="vertical-align:baseline;"><td class="td01" id="TBL-27-18-1" style="text-align:left;">
+<!-- l. 115 --><p class="noindent"><span class="ec-lmtt-9">s_harmonic_closeness</span> </p></td><td class="td11" id="TBL-27-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-18-3" style="text-align:left;">
+<!-- l. 115 --><p class="noindent"><span class="ec-lmr-9">Harmonic</span>
+<!-- l. 115 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-closeness:</span>
+<!-- l. 115 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="italic">HC</mi><msub><mrow><mi>C</mi></mrow><mrow><mi>s</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>e</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><mn>1</mn></mrow>
+<mrow><mo class="MathClass-rel" stretchy="false">|</mo><msub><mrow><mi>E</mi></mrow><mrow><mi>s</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">|</mo><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></mfrac><msub><mrow> <mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>
+<mi>f</mi><mo class="MathClass-rel" stretchy="false">∈</mo><msub><mrow><mi>E</mi></mrow><mrow><mi>s</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mi>f</mi><mo class="MathClass-rel" stretchy="false">≠</mo><mi>e</mi></mrow></msub><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><msub><mrow><mi>d</mi></mrow><mrow><mi>s</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>e</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>f</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math><span class="ec-lmr-9">,
+  with</span>
+<!-- l. 115 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>E</mi></mrow><mrow><mi>s</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">{</mo><mi>e</mi> <mo class="MathClass-punc" stretchy="false">:</mo> <mo class="MathClass-rel" stretchy="false">|</mo><mi>e</mi><mo class="MathClass-rel" stretchy="false">|</mo><mo class="MathClass-rel" stretchy="false">≥</mo><mi>s</mi><mo class="MathClass-close" stretchy="false">}</mo></mrow></math>
+<span class="ec-lmr-9">(unreachable
+  pairs</span> </p></td>
+</tr><tr id="TBL-27-19-" style="vertical-align:baseline;"><td class="td01" id="TBL-27-19-1" style="text-align:left;">
+<!-- l. 116 --><p class="noindent"><span class="ec-lmtt-9">s_eigenvector</span> </p></td><td class="td11" id="TBL-27-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-19-3" style="text-align:left;">
+<!-- l. 116 --><p class="noindent"><span class="ec-lmr-9">The</span>
+<!-- l. 116 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-eigenvector
+  centrality:
+  principal
+  eigenvector
+  of
+  the</span>
+<!-- l. 116 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-line
+  graph</span> </p></td>
+</tr><tr id="TBL-27-20-" style="vertical-align:baseline;"><td class="td01" id="TBL-27-20-1" style="text-align:left;">
+<!-- l. 117 --><p class="noindent"><span class="ec-lmtt-9">average_s_centrality</span> </p></td><td class="td11" id="TBL-27-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-20-3" style="text-align:left;">
+<!-- l. 117 --><p class="noindent"><span class="ec-lmr-9">Average
+  of
+  an</span>
+<!-- l. 117 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-centrality
+  over</span>
+<!-- l. 117 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mi>…</mi><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>s</mi></mrow><mrow><mtext class="qopname">max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo></mrow></msub></mrow></math></p></td>
+</tr><tr id="TBL-27-21-" style="vertical-align:baseline;"><td class="td01" id="TBL-27-21-1" style="text-align:left;">
+<!-- l. 118 --><p class="noindent"><span class="ec-lmtt-9">s_centrality_table</span> </p></td><td class="td11" id="TBL-27-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-21-3" style="text-align:left;">
+<!-- l. 118 --><p class="noindent"><span class="ec-lmr-9">Table
+  of</span>
+<!-- l. 118 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-betweenness
+  and
+  harmonic</span>
+<!-- l. 118 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-closeness
+  for
+  several</span>
+<!-- l. 118 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>
+<span class="ec-lmr-9">values</span> </p></td>
+</tr><tr id="TBL-27-22-" style="vertical-align:baseline;"><td class="td01" id="TBL-27-22-1" style="text-align:left;">
+<!-- l. 119 --><p class="noindent"><span class="ec-lmtt-9">clique_eigenvector</span> </p></td><td class="td11" id="TBL-27-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-22-3" style="text-align:left;">
+<!-- l. 119 --><p class="noindent"><span class="ec-lmr-9">Clique-expansion
+  eigenvector
+  centrality
+  (CEC;
+  Benson
+  2019):
+  Perron
+  vector
+  of</span>
+<!-- l. 119 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>A</mi></mstyle></math></p></td>
+</tr><tr id="TBL-27-23-" style="vertical-align:baseline;"><td class="td01" id="TBL-27-23-1" style="text-align:left;">
+<!-- l. 120 --><p class="noindent"><span class="ec-lmtt-9">z_eigenvector</span> </p></td><td class="td11" id="TBL-27-23-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-23-3" style="text-align:left;">
+<!-- l. 120 --><p class="noindent"><span class="ec-lmr-9">Z-eigenvector
+  centrality
+  (ZEC)
+  of
+  a
+  uniform
+  hypergraph
+  (Benson
+  2019)</span> </p></td>
+</tr><tr id="TBL-27-24-" style="vertical-align:baseline;"><td class="td01" id="TBL-27-24-1" style="text-align:left;">
+<!-- l. 121 --><p class="noindent"><span class="ec-lmtt-9">h_eigenvector</span> </p></td><td class="td11" id="TBL-27-24-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-24-3" style="text-align:left;">
+<!-- l. 121 --><p class="noindent"><span class="ec-lmr-9">H-eigenvector
+  centrality
+  (HEC)
+  of
+  a
+  uniform
+  hypergraph
+  (Benson
+  2019)</span> </p></td>
+</tr><tr id="TBL-27-25-" style="vertical-align:baseline;"><td class="td01" id="TBL-27-25-1" style="text-align:left;">
+<!-- l. 122 --><p class="noindent"><span class="ec-lmtt-9">node_edge_eigenvector</span> </p></td><td class="td11" id="TBL-27-25-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-25-3" style="text-align:left;">
+<!-- l. 122 --><p class="noindent"><span class="ec-lmr-9">Node
+  and
+  edge
+  nonlinear
+  eigenvector
+  centralities
+  (Tudisco
+  and
+  Higham
+  2021)</span> </p></td>
+</tr><tr id="TBL-27-26-" style="vertical-align:baseline;"><td class="td01" id="TBL-27-26-1" style="text-align:left;">
+<!-- l. 123 --><p class="noindent"><span class="ec-lmtt-9">pagerank</span> </p></td><td class="td11" id="TBL-27-26-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-26-3" style="text-align:left;">
+<!-- l. 123 --><p class="noindent"><span class="ec-lmr-9">PageRank
+  of
+  the
+  hypergraph
+  random
+  walk</span> </p></td>
+</tr><tr id="TBL-27-27-" style="vertical-align:baseline;"><td class="td01" id="TBL-27-27-1" style="text-align:left;">
+<!-- l. 124 --><p class="noindent"><span class="ec-lmtt-9">hypercore_numbers</span> </p></td><td class="td11" id="TBL-27-27-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-27-3" style="text-align:left;">
+<!-- l. 124 --><p class="noindent"><span class="ec-lmr-9">Core
+  numbers
+  of
+  the</span>
+<!-- l. 124 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>m</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math><span class="ec-lmr-9">-hyper-core
+  decomposition
+  (Mancastroppa
+  et
+  al.
+  2023)</span> </p></td>
+</tr><tr class="lt-last" id="TBL-27-28-" style="vertical-align:baseline;"><td class="td01" id="TBL-27-28-1" style="text-align:left;">
+<!-- l. 125 --><p class="noindent"><span class="ec-lmtt-9">hypercoreness</span> </p></td><td class="td11" id="TBL-27-28-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-28-3" style="text-align:left;">
+<!-- l. 125 --><p class="noindent"><span class="ec-lmr-9">Hyper-coreness</span>
+<!-- l. 125 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>i</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow> <mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>
+<mi>m</mi></mrow></msub><msub><mrow><mi>C</mi></mrow><mrow><mi>m</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>i</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-bin" stretchy="false">∕</mo><msub><mrow><mi>k</mi></mrow><mrow><mtext class="qopname">max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>m</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+<span class="ec-lmr-9">(Mancastroppa
+  et
+  al.
+  2023)</span> </p></td>
+</tr>
+
+</table></div>
+<!-- l. 128 --><p class="nopar">
+</p>
+<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.7   </span></span> <a id="x16-236000A.7"></a><span class="ec-lmtt-9">hatvis.spectral</span><span class="ec-lmr-9">: Random walks and spectral methods</span></h3>
+<!-- l. 129 --><p class="nopar">
+<a id="x16-236001r7"></a></p>
+<!-- l. 130 --><div class="longtable"> <table class="longtable" id="TBL-28"><colgroup id="TBL-28-1g"><col id="TBL-28-1"/><col id="TBL-28-2"/><col id="TBL-28-3"/></colgroup>
+<tr id="TBL-28-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-28-2-1" style="text-align:left;">
+<!-- l. 130 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-28-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-28-2-3" style="text-align:left;">
+<!-- l. 130 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr>
+<tr id="TBL-28-14-" style="vertical-align:baseline;"><td class="td01" id="TBL-28-14-1" style="text-align:left;">
+<!-- l. 133 --><p class="noindent"><span class="ec-lmtt-9">transition_matrix</span> </p></td><td class="td11" id="TBL-28-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-28-14-3" style="text-align:left;">
+<!-- l. 133 --><p class="noindent"><span class="ec-lmr-9">Row-stochastic
+  transition
+  matrix
+  of
+  a
+  random
+  walk
+  on
+  the
+  vertices</span> </p></td>
+</tr><tr id="TBL-28-15-" style="vertical-align:baseline;"><td class="td01" id="TBL-28-15-1" style="text-align:left;">
+<!-- l. 134 --><p class="noindent"><span class="ec-lmtt-9">stationary_distribution</span> </p></td><td class="td11" id="TBL-28-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-28-15-3" style="text-align:left;">
+<!-- l. 134 --><p class="noindent"><span class="ec-lmr-9">Stationary
+  distribution</span>
+<!-- l. 134 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>π</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>π</mi></mstyle><mstyle mathvariant="bold"><mi>P</mi></mstyle></mrow></math>
+<span class="ec-lmr-9">of
+  a
+  random
+  walk</span> </p></td>
+</tr><tr id="TBL-28-16-" style="vertical-align:baseline;"><td class="td01" id="TBL-28-16-1" style="text-align:left;">
+<!-- l. 135 --><p class="noindent"><span class="ec-lmtt-9">spectral_embedding</span> </p></td><td class="td11" id="TBL-28-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-28-16-3" style="text-align:left;">
+<!-- l. 135 --><p class="noindent"><span class="ec-lmr-9">Spectral
+  embedding
+  of
+  the
+  vertices
+  (Zhou
+  et
+  al.
+  2006)</span> </p></td>
+</tr><tr id="TBL-28-17-" style="vertical-align:baseline;"><td class="td01" id="TBL-28-17-1" style="text-align:left;">
+<!-- l. 136 --><p class="noindent"><span class="ec-lmtt-9">spectral_clustering</span> </p></td><td class="td11" id="TBL-28-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-28-17-3" style="text-align:left;">
+<!-- l. 136 --><p class="noindent"><span class="ec-lmr-9">Spectral
+  clustering
+  of
+  the
+  vertices
+  with
+  the
+  hypergraph
+  Laplacian
+  (Zhou
+  et
+  al.
+  2006)</span> </p></td>
+</tr><tr id="TBL-28-18-" style="vertical-align:baseline;"><td class="td01" id="TBL-28-18-1" style="text-align:left;">
+<!-- l. 137 --><p class="noindent"><span class="ec-lmtt-9">fiedler_vector</span> </p></td><td class="td11" id="TBL-28-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-28-18-3" style="text-align:left;">
+<!-- l. 137 --><p class="noindent"><span class="ec-lmr-9">Eigenvector
+  of
+  the
+  second
+  smallest
+  Laplacian
+  eigenvalue
+  (sign
+  fixed:
+  first
+  entry
+  non-negative)</span> </p></td>
+</tr><tr class="lt-last" id="TBL-28-19-" style="vertical-align:baseline;"><td class="td01" id="TBL-28-19-1" style="text-align:left;">
+<!-- l. 138 --><p class="noindent"><span class="ec-lmtt-9">algebraic_connectivity</span> </p></td><td class="td11" id="TBL-28-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-28-19-3" style="text-align:left;">
+<!-- l. 138 --><p class="noindent"><span class="ec-lmr-9">Second
+  smallest
+  Laplacian
+  eigenvalue
+  (zero
+  iff
+  the
+  hypergraph
+  is
+  disconnected)</span> </p></td>
+</tr>
+
+</table></div>
+<!-- l. 141 --><p class="nopar">
+</p>
+<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.8   </span></span> <a id="x16-237000A.8"></a><span class="ec-lmtt-9">hatvis.community</span><span class="ec-lmr-9">: Modularity and community detection</span></h3>
+<!-- l. 142 --><p class="nopar">
+<a id="x16-237001r8"></a></p>
+<!-- l. 143 --><div class="longtable"> <table class="longtable" id="TBL-29"><colgroup id="TBL-29-1g"><col id="TBL-29-1"/><col id="TBL-29-2"/><col id="TBL-29-3"/></colgroup>
+<tr id="TBL-29-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-29-2-1" style="text-align:left;">
+<!-- l. 143 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-29-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-29-2-3" style="text-align:left;">
+<!-- l. 143 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr>
+<tr id="TBL-29-14-" style="vertical-align:baseline;"><td class="td01" id="TBL-29-14-1" style="text-align:left;">
+<!-- l. 146 --><p class="noindent"><span class="ec-lmtt-9">modularity</span> </p></td><td class="td11" id="TBL-29-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-29-14-3" style="text-align:left;">
+<!-- l. 146 --><p class="noindent"><span class="ec-lmr-9">Strict
+  (all-or-nothing)
+  hypergraph
+  modularity</span> </p></td>
+</tr><tr id="TBL-29-15-" style="vertical-align:baseline;"><td class="td01" id="TBL-29-15-1" style="text-align:left;">
+<!-- l. 147 --><p class="noindent"><span class="ec-lmtt-9">graph_modularity</span> </p></td><td class="td11" id="TBL-29-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-29-15-3" style="text-align:left;">
+<!-- l. 147 --><p class="noindent"><span class="ec-lmr-9">Newman–Girvan
+  modularity
+  of
+  a
+  projection
+  (clique
+  expansion
+  of
+  the
+  vertices)</span> </p></td>
+</tr><tr id="TBL-29-16-" style="vertical-align:baseline;"><td class="td01" id="TBL-29-16-1" style="text-align:left;">
+<!-- l. 148 --><p class="noindent"><span class="ec-lmtt-9">hypergraph_louvain</span> </p></td><td class="td11" id="TBL-29-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-29-16-3" style="text-align:left;">
+<!-- l. 148 --><p class="noindent"><span class="ec-lmr-9">Maximize
+  the
+  strict
+  hypergraph
+  modularity
+  (modularity)
+  by
+  local
+  moving
+  and
+  merging</span> </p></td>
+</tr><tr id="TBL-29-17-" style="vertical-align:baseline;"><td class="td01" id="TBL-29-17-1" style="text-align:left;">
+<!-- l. 149 --><p class="noindent"><span class="ec-lmtt-9">louvain</span> </p></td><td class="td11" id="TBL-29-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-29-17-3" style="text-align:left;">
+<!-- l. 149 --><p class="noindent"><span class="ec-lmr-9">Louvain
+  communities
+  of
+  a
+  projection
+  (networkx
+  implementation)</span> </p></td>
+</tr><tr id="TBL-29-18-" style="vertical-align:baseline;"><td class="td01" id="TBL-29-18-1" style="text-align:left;">
+<!-- l. 150 --><p class="noindent"><span class="ec-lmtt-9">label_propagation</span> </p></td><td class="td11" id="TBL-29-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-29-18-3" style="text-align:left;">
+<!-- l. 150 --><p class="noindent"><span class="ec-lmr-9">Label
+  propagation
+  through
+  the
+  incidence
+  structure
+  (after
+  Raghavan
+  et
+  al.
+  2007)</span> </p></td>
+</tr><tr id="TBL-29-19-" style="vertical-align:baseline;"><td class="td01" id="TBL-29-19-1" style="text-align:left;">
+<!-- l. 151 --><p class="noindent"><span class="ec-lmtt-9">spectral_coclustering</span> </p></td><td class="td11" id="TBL-29-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-29-19-3" style="text-align:left;">
+<!-- l. 151 --><p class="noindent"><span class="ec-lmr-9">Simultaneous
+  clustering
+  of
+  vertices
+  and
+  hyperedges
+  (spectral
+  co-clustering,
+  Dhillon
+  2001)</span> </p></td>
+</tr><tr id="TBL-29-20-" style="vertical-align:baseline;"><td class="td01" id="TBL-29-20-1" style="text-align:left;">
+<!-- l. 152 --><p class="noindent"><span class="ec-lmtt-9">partition_sizes</span> </p></td><td class="td11" id="TBL-29-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-29-20-3" style="text-align:left;">
+<!-- l. 152 --><p class="noindent"><span class="ec-lmr-9">Number
+  of
+  members
+  per
+  community,
+  largest
+  first</span> </p></td>
+</tr><tr class="lt-last" id="TBL-29-21-" style="vertical-align:baseline;"><td class="td01" id="TBL-29-21-1" style="text-align:left;">
+<!-- l. 153 --><p class="noindent"><span class="ec-lmtt-9">communities</span> </p></td><td class="td11" id="TBL-29-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-29-21-3" style="text-align:left;">
+<!-- l. 153 --><p class="noindent"><span class="ec-lmr-9">Partition
+  as
+  a
+  list
+  of
+  member
+  lists
+  (community
+  0
+  first)</span> </p></td>
+</tr>
+
+</table></div>
+<!-- l. 156 --><p class="nopar">
+</p>
+<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.9   </span></span> <a id="x16-238000A.9"></a><span class="ec-lmtt-9">hatvis.partition</span><span class="ec-lmr-9">: Hypergraph partitioning</span></h3>
+<!-- l. 157 --><p class="nopar">
+<a id="x16-238001r9"></a></p>
+<!-- l. 158 --><div class="longtable"> <table class="longtable" id="TBL-30"><colgroup id="TBL-30-1g"><col id="TBL-30-1"/><col id="TBL-30-2"/><col id="TBL-30-3"/></colgroup>
+<tr id="TBL-30-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-30-2-1" style="text-align:left;">
+<!-- l. 158 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-30-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-30-2-3" style="text-align:left;">
+<!-- l. 158 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr>
+<tr id="TBL-30-14-" style="vertical-align:baseline;"><td class="td01" id="TBL-30-14-1" style="text-align:left;">
+<!-- l. 161 --><p class="noindent"><span class="ec-lmtt-9">cut_metrics</span> </p></td><td class="td11" id="TBL-30-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-30-14-3" style="text-align:left;">
+<!-- l. 161 --><p class="noindent"><span class="ec-lmr-9">Quality
+  of
+  a
+  vertex
+  partition</span> </p></td>
+</tr><tr id="TBL-30-15-" style="vertical-align:baseline;"><td class="td01" id="TBL-30-15-1" style="text-align:left;">
+<!-- l. 162 --><p class="noindent"><span class="ec-lmtt-9">normalized_cut</span> </p></td><td class="td11" id="TBL-30-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-30-15-3" style="text-align:left;">
+<!-- l. 162 --><p class="noindent"><span class="ec-lmr-9">Normalized
+  hypergraph
+  cut
+  of
+  a
+  vertex
+  set</span>
+<!-- l. 162 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>S</mi></math>
+<span class="ec-lmr-9">(Zhou
+  et
+  al.
+  2006)</span> </p></td>
+</tr><tr id="TBL-30-16-" style="vertical-align:baseline;"><td class="td01" id="TBL-30-16-1" style="text-align:left;">
+<!-- l. 163 --><p class="noindent"><span class="ec-lmtt-9">fm_bisection</span> </p></td><td class="td11" id="TBL-30-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-30-16-3" style="text-align:left;">
+<!-- l. 163 --><p class="noindent"><span class="ec-lmr-9">Balanced
+  bisection
+  minimizing
+  the
+  cut-net
+  metric
+  (Fiduccia
+  and
+  Mattheyses
+  1982)</span> </p></td>
+</tr><tr class="lt-last" id="TBL-30-17-" style="vertical-align:baseline;"><td class="td01" id="TBL-30-17-1" style="text-align:left;">
+<!-- l. 164 --><p class="noindent"><span class="ec-lmtt-9">recursive_bisection</span> </p></td><td class="td11" id="TBL-30-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-30-17-3" style="text-align:left;">
+<!-- l. 164 --><p class="noindent"><!-- l. 164 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math><span class="ec-lmr-9">-way
+  partition
+  by
+  recursive
+  FM
+  bisection
+  (n_blocks
+  a
+  power
+  of
+  two
+  is
+  balanced
+  best)</span> </p></td>
+</tr>
+
+</table></div>
+<!-- l. 167 --><p class="nopar">
+</p>
+<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.10   </span></span> <a id="x16-239000A.10"></a><span class="ec-lmtt-9">hatvis.patterns</span><span class="ec-lmr-9">: Frequent patterns and association rules</span></h3>
+<!-- l. 168 --><p class="nopar">
+<a id="x16-239001r10"></a></p>
+<!-- l. 169 --><div class="longtable"> <table class="longtable" id="TBL-31"><colgroup id="TBL-31-1g"><col id="TBL-31-1"/><col id="TBL-31-2"/><col id="TBL-31-3"/></colgroup>
+<tr id="TBL-31-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-31-2-1" style="text-align:left;">
+<!-- l. 169 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-31-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-31-2-3" style="text-align:left;">
+<!-- l. 169 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr>
+<tr id="TBL-31-14-" style="vertical-align:baseline;"><td class="td01" id="TBL-31-14-1" style="text-align:left;">
+<!-- l. 172 --><p class="noindent"><span class="ec-lmtt-9">transactions_to_hypergraph</span> </p></td><td class="td11" id="TBL-31-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-31-14-3" style="text-align:left;">
+<!-- l. 172 --><p class="noindent"><span class="ec-lmr-9">One
+  hyperedge
+  per
+  transaction
+  (repeated
+  transactions
+  stay
+  separate
+  hyperedges)</span> </p></td>
+</tr><tr id="TBL-31-15-" style="vertical-align:baseline;"><td class="td01" id="TBL-31-15-1" style="text-align:left;">
+<!-- l. 173 --><p class="noindent"><span class="ec-lmtt-9">hypergraph_to_transactions</span> </p></td><td class="td11" id="TBL-31-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-31-15-3" style="text-align:left;">
+<!-- l. 173 --><p class="noindent"><span class="ec-lmr-9">Hyperedges
+  as
+  transactions</span> </p></td>
+</tr><tr id="TBL-31-16-" style="vertical-align:baseline;"><td class="td01" id="TBL-31-16-1" style="text-align:left;">
+<!-- l. 174 --><p class="noindent"><span class="ec-lmtt-9">frequent_itemsets</span> </p></td><td class="td11" id="TBL-31-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-31-16-3" style="text-align:left;">
+<!-- l. 174 --><p class="noindent"><span class="ec-lmr-9">Frequent
+  itemsets
+  of
+  a
+  transaction
+  database
+  or
+  of
+  a
+  hypergraph</span> </p></td>
+</tr><tr id="TBL-31-17-" style="vertical-align:baseline;"><td class="td01" id="TBL-31-17-1" style="text-align:left;">
+<!-- l. 175 --><p class="noindent"><span class="ec-lmtt-9">closed_itemsets</span> </p></td><td class="td11" id="TBL-31-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-31-17-3" style="text-align:left;">
+<!-- l. 175 --><p class="noindent"><span class="ec-lmr-9">Closed
+  itemsets:
+  no
+  proper
+  superset
+  has
+  the
+  same
+  support
+  (Pasquier
+  et
+  al.
+  1999)</span> </p></td>
+</tr><tr id="TBL-31-18-" style="vertical-align:baseline;"><td class="td01" id="TBL-31-18-1" style="text-align:left;">
+<!-- l. 176 --><p class="noindent"><span class="ec-lmtt-9">maximal_itemsets</span> </p></td><td class="td11" id="TBL-31-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-31-18-3" style="text-align:left;">
+<!-- l. 176 --><p class="noindent"><span class="ec-lmr-9">Maximal
+  frequent
+  itemsets:
+  no
+  proper
+  superset
+  is
+  frequent</span> </p></td>
+</tr><tr id="TBL-31-19-" style="vertical-align:baseline;"><td class="td01" id="TBL-31-19-1" style="text-align:left;">
+<!-- l. 177 --><p class="noindent"><span class="ec-lmtt-9">association_rules</span> </p></td><td class="td11" id="TBL-31-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-31-19-3" style="text-align:left;">
+<!-- l. 177 --><p class="noindent"><span class="ec-lmr-9">Association
+  rules</span>
+<!-- l. 177 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi> <mo class="MathClass-rel" stretchy="false">⇒</mo><mi>C</mi></mrow></math>
+<span class="ec-lmr-9">from
+  a
+  table
+  of
+  frequent
+  itemsets</span> </p></td>
+</tr><tr id="TBL-31-20-" style="vertical-align:baseline;"><td class="td01" id="TBL-31-20-1" style="text-align:left;">
+<!-- l. 178 --><p class="noindent"><span class="ec-lmtt-9">itemset_hypergraph</span> </p></td><td class="td11" id="TBL-31-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-31-20-3" style="text-align:left;">
+<!-- l. 178 --><p class="noindent"><span class="ec-lmr-9">Hypergraph
+  whose
+  hyperedges
+  are
+  itemsets
+  (weights:
+  support
+  by
+  default)</span> </p></td>
+</tr><tr id="TBL-31-21-" style="vertical-align:baseline;"><td class="td01" id="TBL-31-21-1" style="text-align:left;">
+<!-- l. 179 --><p class="noindent"><span class="ec-lmtt-9">rule_hypergraph</span> </p></td><td class="td11" id="TBL-31-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-31-21-3" style="text-align:left;">
+<!-- l. 179 --><p class="noindent"><span class="ec-lmr-9">Directed
+  hypergraph
+  of
+  association
+  rules:
+  tail
+  =
+  antecedent,
+  head
+  =
+  consequent</span> </p></td>
+</tr><tr id="TBL-31-22-" style="vertical-align:baseline;"><td class="td01" id="TBL-31-22-1" style="text-align:left;">
+<!-- l. 180 --><p class="noindent"><span class="ec-lmtt-9">arhp_weights</span> </p></td><td class="td11" id="TBL-31-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-31-22-3" style="text-align:left;">
+<!-- l. 180 --><p class="noindent"><span class="ec-lmr-9">Hyperedge
+  weights
+  of
+  association-rule
+  hypergraph
+  partitioning
+  (Han
+  et
+  al.
+  1997)</span> </p></td>
+</tr><tr id="TBL-31-23-" style="vertical-align:baseline;"><td class="td01" id="TBL-31-23-1" style="text-align:left;">
+<!-- l. 181 --><p class="noindent"><span class="ec-lmtt-9">validated_hyperedges</span> </p></td><td class="td11" id="TBL-31-23-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-31-23-3" style="text-align:left;">
+<!-- l. 181 --><p class="noindent"><span class="ec-lmr-9">Statistically
+  validated
+  hyperedges
+  (after
+  Musciotto,
+  Battiston
+  and
+  Mantegna
+  2021)</span> </p></td>
+</tr><tr id="TBL-31-24-" style="vertical-align:baseline;"><td class="td01" id="TBL-31-24-1" style="text-align:left;">
+<!-- l. 182 --><p class="noindent"><span class="ec-lmtt-9">inclusion_lattice</span> </p></td><td class="td11" id="TBL-31-24-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-31-24-3" style="text-align:left;">
+<!-- l. 182 --><p class="noindent"><span class="ec-lmr-9">Hasse
+  diagram
+  of
+  the
+  inclusion
+  order
+  of
+  a
+  family
+  of
+  sets</span> </p></td>
+</tr><tr class="lt-last" id="TBL-31-25-" style="vertical-align:baseline;"><td class="td01" id="TBL-31-25-1" style="text-align:left;">
+<!-- l. 183 --><p class="noindent"><span class="ec-lmtt-9">formal_concepts</span> </p></td><td class="td11" id="TBL-31-25-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-31-25-3" style="text-align:left;">
+<!-- l. 183 --><p class="noindent"><span class="ec-lmr-9">Formal
+  concepts
+  of
+  the
+  incidence
+  relation
+  (Ganter
+  and
+  Wille
+  1999)</span> </p></td>
+</tr>
+
+</table></div>
+<!-- l. 186 --><p class="nopar">
+</p>
+<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.11   </span></span> <a id="x16-240000A.11"></a><span class="ec-lmtt-9">hatvis.motifs</span><span class="ec-lmr-9">: Higher-order motifs</span></h3>
+<!-- l. 187 --><p class="nopar">
+<a id="x16-240001r11"></a></p>
+<!-- l. 188 --><div class="longtable"> <table class="longtable" id="TBL-32"><colgroup id="TBL-32-1g"><col id="TBL-32-1"/><col id="TBL-32-2"/><col id="TBL-32-3"/></colgroup>
+<tr id="TBL-32-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-32-2-1" style="text-align:left;">
+<!-- l. 188 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-32-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-32-2-3" style="text-align:left;">
+<!-- l. 188 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr>
+<tr id="TBL-32-14-" style="vertical-align:baseline;"><td class="td01" id="TBL-32-14-1" style="text-align:left;">
+<!-- l. 191 --><p class="noindent"><span class="ec-lmtt-9">h_motif_catalog</span> </p></td><td class="td11" id="TBL-32-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-32-14-3" style="text-align:left;">
+<!-- l. 191 --><p class="noindent"><span class="ec-lmr-9">The
+  26
+  h-motifs:
+  canonical
+  region
+  patterns
+  and
+  a
+  short
+  description</span> </p></td>
+</tr><tr id="TBL-32-15-" style="vertical-align:baseline;"><td class="td01" id="TBL-32-15-1" style="text-align:left;">
+<!-- l. 192 --><p class="noindent"><span class="ec-lmtt-9">h_motif_pattern</span> </p></td><td class="td11" id="TBL-32-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-32-15-3" style="text-align:left;">
+<!-- l. 192 --><p class="noindent"><span class="ec-lmr-9">h-motif
+  identifier
+  of
+  three
+  hyperedges
+  (sets
+  of
+  vertices)</span> </p></td>
+</tr><tr id="TBL-32-16-" style="vertical-align:baseline;"><td class="td01" id="TBL-32-16-1" style="text-align:left;">
+<!-- l. 193 --><p class="noindent"><span class="ec-lmtt-9">h_motifs</span> </p></td><td class="td11" id="TBL-32-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-32-16-3" style="text-align:left;">
+<!-- l. 193 --><p class="noindent"><span class="ec-lmr-9">Number
+  of
+  instances
+  of
+  every
+  h-motif
+  among
+  the
+  connected
+  triples
+  of
+  distinct
+  hyperedges</span> </p></td>
+</tr><tr id="TBL-32-17-" style="vertical-align:baseline;"><td class="td01" id="TBL-32-17-1" style="text-align:left;">
+<!-- l. 194 --><p class="noindent"><span class="ec-lmtt-9">node_motifs</span> </p></td><td class="td11" id="TBL-32-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-32-17-3" style="text-align:left;">
+<!-- l. 194 --><p class="noindent"><span class="ec-lmr-9">Counts
+  of
+  the
+  six
+  connected
+  node
+  motifs
+  of
+  order
+  three</span> </p></td>
+</tr><tr class="lt-last" id="TBL-32-18-" style="vertical-align:baseline;"><td class="td01" id="TBL-32-18-1" style="text-align:left;">
+<!-- l. 195 --><p class="noindent"><span class="ec-lmtt-9">motif_zscores</span> </p></td><td class="td11" id="TBL-32-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-32-18-3" style="text-align:left;">
+<!-- l. 195 --><p class="noindent"><span class="ec-lmr-9">Compare
+  motif
+  counts
+  with
+  a
+  null
+  model</span> </p></td>
+</tr>
+
+</table></div>
+<!-- l. 198 --><p class="nopar">
+</p>
+<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.12   </span></span> <a id="x16-241000A.12"></a><span class="ec-lmtt-9">hatvis.models</span><span class="ec-lmr-9">: Random hypergraph models</span></h3>
+<!-- l. 199 --><p class="nopar">
+<a id="x16-241001r12"></a></p>
+<!-- l. 200 --><div class="longtable"> <table class="longtable" id="TBL-33"><colgroup id="TBL-33-1g"><col id="TBL-33-1"/><col id="TBL-33-2"/><col id="TBL-33-3"/></colgroup>
+<tr id="TBL-33-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-33-2-1" style="text-align:left;">
+<!-- l. 200 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-33-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-33-2-3" style="text-align:left;">
+<!-- l. 200 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr>
+<tr id="TBL-33-14-" style="vertical-align:baseline;"><td class="td01" id="TBL-33-14-1" style="text-align:left;">
+<!-- l. 203 --><p class="noindent"><span class="ec-lmtt-9">uniform_random</span> </p></td><td class="td11" id="TBL-33-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-33-14-3" style="text-align:left;">
+<!-- l. 203 --><p class="noindent"><span class="ec-lmr-9">Uniform
+  random
+  hypergraph:
+  m
+  hyperedges,
+  each
+  a
+  uniformly
+  random
+  k-subset
+  of
+  n
+  vertices</span> </p></td>
+</tr><tr id="TBL-33-15-" style="vertical-align:baseline;"><td class="td01" id="TBL-33-15-1" style="text-align:left;">
+<!-- l. 204 --><p class="noindent"><span class="ec-lmtt-9">random_hypergraph</span> </p></td><td class="td11" id="TBL-33-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-33-15-3" style="text-align:left;">
+<!-- l. 204 --><p class="noindent"><span class="ec-lmr-9">Random
+  hypergraph
+  with
+  a
+  prescribed
+  size
+  sequence
+  (each
+  hyperedge
+  a
+  uniform
+  random
+  subset)</span> </p></td>
+</tr><tr id="TBL-33-16-" style="vertical-align:baseline;"><td class="td01" id="TBL-33-16-1" style="text-align:left;">
+<!-- l. 205 --><p class="noindent"><span class="ec-lmtt-9">chung_lu</span> </p></td><td class="td11" id="TBL-33-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-33-16-3" style="text-align:left;">
+<!-- l. 205 --><p class="noindent"><span class="ec-lmr-9">Chung–Lu
+  hypergraph:
+  vertices
+  enter
+  a
+  hyperedge
+  with
+  probability
+  proportional
+  to
+  their
+  degree</span> </p></td>
+</tr><tr id="TBL-33-17-" style="vertical-align:baseline;"><td class="td01" id="TBL-33-17-1" style="text-align:left;">
+<!-- l. 206 --><p class="noindent"><span class="ec-lmtt-9">configuration_model</span> </p></td><td class="td11" id="TBL-33-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-33-17-3" style="text-align:left;">
+<!-- l. 206 --><p class="noindent"><span class="ec-lmr-9">Degree-
+  and
+  size-preserving
+  randomization
+  by
+  pairwise
+  reshuffles
+  (Chodrow
+  2020)</span> </p></td>
+</tr><tr id="TBL-33-18-" style="vertical-align:baseline;"><td class="td01" id="TBL-33-18-1" style="text-align:left;">
+<!-- l. 207 --><p class="noindent"><span class="ec-lmtt-9">planted_partition</span> </p></td><td class="td11" id="TBL-33-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-33-18-3" style="text-align:left;">
+<!-- l. 207 --><p class="noindent"><span class="ec-lmr-9">Hypergraph
+  stochastic
+  block
+  model
+  with
+  planted
+  communities</span> </p></td>
+</tr><tr class="lt-last" id="TBL-33-19-" style="vertical-align:baseline;"><td class="td01" id="TBL-33-19-1" style="text-align:left;">
+<!-- l. 208 --><p class="noindent"><span class="ec-lmtt-9">temporal_random</span> </p></td><td class="td11" id="TBL-33-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-33-19-3" style="text-align:left;">
+<!-- l. 208 --><p class="noindent"><span class="ec-lmr-9">Temporal
+  hypergraph
+  with
+  tunable
+  persistence:
+  a
+  fraction
+  of
+  the
+  hyperedges
+  is
+  repeated
+  from
+  the
+  last
+  step</span> </p></td>
+</tr>
+
+</table></div>
+<!-- l. 211 --><p class="nopar">
+</p>
+<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.13   </span></span> <a id="x16-242000A.13"></a><span class="ec-lmtt-9">hatvis.problems</span><span class="ec-lmr-9">: Combinatorial problems</span></h3>
+<!-- l. 212 --><p class="nopar">
+<a id="x16-242001r13"></a></p>
+<!-- l. 213 --><div class="longtable"> <table class="longtable" id="TBL-34"><colgroup id="TBL-34-1g"><col id="TBL-34-1"/><col id="TBL-34-2"/><col id="TBL-34-3"/></colgroup>
+<tr id="TBL-34-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-34-2-1" style="text-align:left;">
+<!-- l. 213 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-34-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-34-2-3" style="text-align:left;">
+<!-- l. 213 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr>
+<tr id="TBL-34-14-" style="vertical-align:baseline;"><td class="td01" id="TBL-34-14-1" style="text-align:left;">
+<!-- l. 216 --><p class="noindent"><span class="ec-lmtt-9">greedy_set_cover</span> </p></td><td class="td11" id="TBL-34-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-34-14-3" style="text-align:left;">
+<!-- l. 216 --><p class="noindent"><span class="ec-lmr-9">Greedy
+  set
+  cover
+  (Chvátal
+  1979)</span> </p></td>
+</tr><tr id="TBL-34-15-" style="vertical-align:baseline;"><td class="td01" id="TBL-34-15-1" style="text-align:left;">
+<!-- l. 217 --><p class="noindent"><span class="ec-lmtt-9">set_cover</span> </p></td><td class="td11" id="TBL-34-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-34-15-3" style="text-align:left;">
+<!-- l. 217 --><p class="noindent"><span class="ec-lmr-9">Minimum-cost
+  set
+  cover
+  as
+  an
+  integer
+  program
+  (solved
+  with
+  SciPy’s
+  HiGHS
+  interface)</span> </p></td>
+</tr><tr id="TBL-34-16-" style="vertical-align:baseline;"><td class="td01" id="TBL-34-16-1" style="text-align:left;">
+<!-- l. 218 --><p class="noindent"><span class="ec-lmtt-9">greedy_hitting_set</span> </p></td><td class="td11" id="TBL-34-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-34-16-3" style="text-align:left;">
+<!-- l. 218 --><p class="noindent"><span class="ec-lmr-9">Greedy
+  hitting
+  set:
+  the
+  greedy
+  set
+  cover
+  of
+  the
+  dual
+  hypergraph</span> </p></td>
+</tr><tr id="TBL-34-17-" style="vertical-align:baseline;"><td class="td01" id="TBL-34-17-1" style="text-align:left;">
+<!-- l. 219 --><p class="noindent"><span class="ec-lmtt-9">hitting_set</span> </p></td><td class="td11" id="TBL-34-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-34-17-3" style="text-align:left;">
+<!-- l. 219 --><p class="noindent"><span class="ec-lmr-9">Minimum
+  (cost)
+  hitting
+  set,
+  i.e.
+  minimum
+  vertex
+  cover
+  /
+  transversal,
+  as
+  an
+  integer
+  program</span> </p></td>
+</tr><tr id="TBL-34-18-" style="vertical-align:baseline;"><td class="td01" id="TBL-34-18-1" style="text-align:left;">
+<!-- l. 220 --><p class="noindent"><span class="ec-lmtt-9">minimal_transversals</span> </p></td><td class="td11" id="TBL-34-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-34-18-3" style="text-align:left;">
+<!-- l. 220 --><p class="noindent"><span class="ec-lmr-9">All
+  minimal
+  transversals
+  (Berge’s
+  sequential
+  algorithm)</span> </p></td>
+</tr><tr id="TBL-34-19-" style="vertical-align:baseline;"><td class="td01" id="TBL-34-19-1" style="text-align:left;">
+<!-- l. 221 --><p class="noindent"><span class="ec-lmtt-9">transversal_hypergraph</span> </p></td><td class="td11" id="TBL-34-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-34-19-3" style="text-align:left;">
+<!-- l. 221 --><p class="noindent"><span class="ec-lmr-9">The
+  transversal
+  (blocker)
+  hypergraph</span>
+<!-- l. 221 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="italic">Tr</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>H</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+<span class="ec-lmr-9">of
+  the
+  minimal
+  transversals</span> </p></td>
+</tr><tr id="TBL-34-20-" style="vertical-align:baseline;"><td class="td01" id="TBL-34-20-1" style="text-align:left;">
+<!-- l. 222 --><p class="noindent"><span class="ec-lmtt-9">maximum_matching</span> </p></td><td class="td11" id="TBL-34-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-34-20-3" style="text-align:left;">
+<!-- l. 222 --><p class="noindent"><span class="ec-lmr-9">Maximum
+  (weight)
+  matching:
+  pairwise
+  disjoint
+  hyperedges,
+  as
+  an
+  integer
+  program</span> </p></td>
+</tr><tr id="TBL-34-21-" style="vertical-align:baseline;"><td class="td01" id="TBL-34-21-1" style="text-align:left;">
+<!-- l. 223 --><p class="noindent"><span class="ec-lmtt-9">greedy_coloring</span> </p></td><td class="td11" id="TBL-34-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-34-21-3" style="text-align:left;">
+<!-- l. 223 --><p class="noindent"><span class="ec-lmr-9">Greedy
+  vertex
+  coloring</span> </p></td>
+</tr><tr id="TBL-34-22-" style="vertical-align:baseline;"><td class="td01" id="TBL-34-22-1" style="text-align:left;">
+<!-- l. 224 --><p class="noindent"><span class="ec-lmtt-9">is_two_colorable</span> </p></td><td class="td11" id="TBL-34-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-34-22-3" style="text-align:left;">
+<!-- l. 224 --><p class="noindent"><span class="ec-lmr-9">Decide
+  Property
+  B
+  (2-colorability
+  without
+  monochromatic
+  hyperedge)
+  by
+  backtracking</span> </p></td>
+</tr><tr id="TBL-34-23-" style="vertical-align:baseline;"><td class="td01" id="TBL-34-23-1" style="text-align:left;">
+<!-- l. 225 --><p class="noindent"><span class="ec-lmtt-9">gyo_reduction</span> </p></td><td class="td11" id="TBL-34-23-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-34-23-3" style="text-align:left;">
+<!-- l. 225 --><p class="noindent"><span class="ec-lmr-9">GYO
+  reduction
+  (Graham
+  1979;
+  Yu
+  and
+  Özsoyoğlu
+  1979)</span> </p></td>
+</tr><tr id="TBL-34-24-" style="vertical-align:baseline;"><td class="td01" id="TBL-34-24-1" style="text-align:left;">
+<!-- l. 226 --><p class="noindent"><span class="ec-lmtt-9">is_alpha_acyclic</span> </p></td><td class="td11" id="TBL-34-24-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-34-24-3" style="text-align:left;">
+<!-- l. 226 --><p class="noindent"><span class="ec-lmr-9">True
+  if
+  the
+  hypergraph
+  is</span>
+<!-- l. 226 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>α</mi></math><span class="ec-lmr-9">-acyclic
+  (see
+  gyo_reduction)</span> </p></td>
+</tr><tr id="TBL-34-25-" style="vertical-align:baseline;"><td class="td01" id="TBL-34-25-1" style="text-align:left;">
+<!-- l. 227 --><p class="noindent"><span class="ec-lmtt-9">join_tree</span> </p></td><td class="td11" id="TBL-34-25-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-34-25-3" style="text-align:left;">
+<!-- l. 227 --><p class="noindent"><span class="ec-lmr-9">Join
+  tree
+  of
+  an</span>
+<!-- l. 227 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>α</mi></math><span class="ec-lmr-9">-acyclic
+  hypergraph</span> </p></td>
+</tr><tr id="TBL-34-26-" style="vertical-align:baseline;"><td class="td01" id="TBL-34-26-1" style="text-align:left;">
+<!-- l. 228 --><p class="noindent"><span class="ec-lmtt-9">is_conformal</span> </p></td><td class="td11" id="TBL-34-26-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-34-26-3" style="text-align:left;">
+<!-- l. 228 --><p class="noindent"><span class="ec-lmr-9">Conformality:
+  every
+  maximal
+  clique
+  of
+  the
+  clique
+  expansion
+  lies
+  inside
+  a
+  hyperedge</span> </p></td>
+</tr><tr id="TBL-34-27-" style="vertical-align:baseline;"><td class="td01" id="TBL-34-27-1" style="text-align:left;">
+<!-- l. 229 --><p class="noindent"><span class="ec-lmtt-9">has_helly_property</span> </p></td><td class="td11" id="TBL-34-27-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-34-27-3" style="text-align:left;">
+<!-- l. 229 --><p class="noindent"><span class="ec-lmr-9">Helly
+  property:
+  every
+  pairwise
+  intersecting
+  subfamily
+  has
+  a
+  common
+  vertex</span> </p></td>
+</tr><tr id="TBL-34-28-" style="vertical-align:baseline;"><td class="td01" id="TBL-34-28-1" style="text-align:left;">
+<!-- l. 230 --><p class="noindent"><span class="ec-lmtt-9">b_reachable</span> </p></td><td class="td11" id="TBL-34-28-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-34-28-3" style="text-align:left;">
+<!-- l. 230 --><p class="noindent"><span class="ec-lmr-9">Vertices
+  B-reachable
+  from
+  sources
+  (B-visit,
+  Gallo
+  et
+  al.
+  1993)</span> </p></td>
+</tr><tr class="lt-last" id="TBL-34-29-" style="vertical-align:baseline;"><td class="td01" id="TBL-34-29-1" style="text-align:left;">
+<!-- l. 231 --><p class="noindent"><span class="ec-lmtt-9">shortest_hyperpaths</span> </p></td><td class="td11" id="TBL-34-29-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-34-29-3" style="text-align:left;">
+<!-- l. 231 --><p class="noindent"><span class="ec-lmr-9">Minimum
+  B-hyperpath
+  distances
+  from
+  sources
+  (SBT
+  procedure
+  of
+  Gallo
+  et
+  al.
+  1993)</span> </p></td>
+</tr>
+
+</table></div>
+<!-- l. 234 --><p class="nopar">
+</p>
+<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.14   </span></span> <a id="x16-243000A.14"></a><span class="ec-lmtt-9">hatvis.qfd</span><span class="ec-lmr-9">: Quality function deployment</span></h3>
+<!-- l. 235 --><p class="nopar">
+<a id="x16-243001r14"></a></p>
+<!-- l. 236 --><div class="longtable"> <table class="longtable" id="TBL-35"><colgroup id="TBL-35-1g"><col id="TBL-35-1"/><col id="TBL-35-2"/><col id="TBL-35-3"/></colgroup>
+<tr id="TBL-35-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-35-2-1" style="text-align:left;">
+<!-- l. 236 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-35-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-35-2-3" style="text-align:left;">
+<!-- l. 236 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr>
+<tr id="TBL-35-14-" style="vertical-align:baseline;"><td class="td01" id="TBL-35-14-1" style="text-align:left;">
+<!-- l. 239 --><p class="noindent"><span class="ec-lmtt-9">qfd_hypergraph</span> </p></td><td class="td11" id="TBL-35-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-35-14-3" style="text-align:left;">
+<!-- l. 239 --><p class="noindent"><span class="ec-lmr-9">Hypergraph
+  of
+  a
+  house
+  of
+  quality:
+  vertices
+  =
+  requirements,
+  hyperedges
+  =
+  parameters</span> </p></td>
+</tr><tr id="TBL-35-15-" style="vertical-align:baseline;"><td class="td01" id="TBL-35-15-1" style="text-align:left;">
+<!-- l. 240 --><p class="noindent"><span class="ec-lmtt-9">generalized_qfd_hypergraph</span> </p></td><td class="td11" id="TBL-35-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-35-15-3" style="text-align:left;">
+<!-- l. 240 --><p class="noindent"><span class="ec-lmr-9">Generalized
+  hypergraph
+  of
+  a
+  house
+  of
+  quality
+  (Abonyi
+  and
+  Czvetkó
+  2022)</span> </p></td>
+</tr><tr id="TBL-35-16-" style="vertical-align:baseline;"><td class="td01" id="TBL-35-16-1" style="text-align:left;">
+<!-- l. 241 --><p class="noindent"><span class="ec-lmtt-9">correlation_hypergraph</span> </p></td><td class="td11" id="TBL-35-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-35-16-3" style="text-align:left;">
+<!-- l. 241 --><p class="noindent"><span class="ec-lmr-9">Hypergraph
+  of
+  the
+  roof:
+  every
+  parameter
+  is
+  a
+  hyperedge
+  of
+  itself
+  and
+  the
+  parameters
+  it
+  correlates
+  with</span> </p></td>
+</tr><tr id="TBL-35-17-" style="vertical-align:baseline;"><td class="td01" id="TBL-35-17-1" style="text-align:left;">
+<!-- l. 242 --><p class="noindent"><span class="ec-lmtt-9">qfd_select</span> </p></td><td class="td11" id="TBL-35-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-35-17-3" style="text-align:left;">
+<!-- l. 242 --><p class="noindent"><span class="ec-lmr-9">Choose
+  the
+  development
+  parameters
+  by
+  mixed-integer
+  linear
+  programming
+  (Abonyi
+  and
+  Czvetkó
+  2022)</span> </p></td>
+</tr><tr id="TBL-35-18-" style="vertical-align:baseline;"><td class="td01" id="TBL-35-18-1" style="text-align:left;">
+<!-- l. 243 --><p class="noindent"><span class="ec-lmtt-9">qfd_min_cost_assignment</span> </p></td><td class="td11" id="TBL-35-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-35-18-3" style="text-align:left;">
+<!-- l. 243 --><p class="noindent"><span class="ec-lmr-9">QFD
+  as
+  a
+  minimum-cost
+  flow
+  (assignment)
+  problem</span> </p></td>
+</tr><tr class="lt-last" id="TBL-35-19-" style="vertical-align:baseline;"><td class="td01" id="TBL-35-19-1" style="text-align:left;">
+<!-- l. 244 --><p class="noindent"><span class="ec-lmtt-9">technical_importance</span> </p></td><td class="td11" id="TBL-35-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-35-19-3" style="text-align:left;">
+<!-- l. 244 --><p class="noindent"><span class="ec-lmr-9">Classical
+  QFD
+  technical
+  importance</span>
+<!-- l. 244 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>t</mi></mrow><mrow><mi>k</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow> <mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>
+<mi>i</mi></mrow></msub><msub><mrow><mi>λ</mi></mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>a</mi></mrow><mrow><mi mathvariant="italic">ik</mi></mrow></msub></mrow></math>
+<span class="ec-lmr-9">of
+  every
+  parameter</span> </p></td>
+</tr>
+
+</table></div>
+<!-- l. 247 --><p class="nopar">
+</p>
+<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.15   </span></span> <a id="x16-244000A.15"></a><span class="ec-lmtt-9">hatvis.dynamics</span><span class="ec-lmr-9">: Dynamical processes</span></h3>
+<!-- l. 248 --><p class="nopar">
+<a id="x16-244001r15"></a></p>
+<!-- l. 249 --><div class="longtable"> <table class="longtable" id="TBL-36"><colgroup id="TBL-36-1g"><col id="TBL-36-1"/><col id="TBL-36-2"/><col id="TBL-36-3"/></colgroup>
+<tr id="TBL-36-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-36-2-1" style="text-align:left;">
+<!-- l. 249 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-36-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-36-2-3" style="text-align:left;">
+<!-- l. 249 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr>
+<tr id="TBL-36-14-" style="vertical-align:baseline;"><td class="td01" id="TBL-36-14-1" style="text-align:left;">
+<!-- l. 252 --><p class="noindent"><span class="ec-lmtt-9">diffusion</span> </p></td><td class="td11" id="TBL-36-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-36-14-3" style="text-align:left;">
+<!-- l. 252 --><p class="noindent"><span class="ec-lmr-9">Linear
+  diffusion</span>
+<!-- l. 252 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mo accent="true">˙</mo></mover> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>L</mi></mstyle><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow></math>
+<span class="ec-lmr-9">with
+  a
+  hypergraph
+  Laplacian</span> </p></td>
+</tr><tr id="TBL-36-15-" style="vertical-align:baseline;"><td class="td01" id="TBL-36-15-1" style="text-align:left;">
+<!-- l. 253 --><p class="noindent"><span class="ec-lmtt-9">group_consensus</span> </p></td><td class="td11" id="TBL-36-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-36-15-3" style="text-align:left;">
+<!-- l. 253 --><p class="noindent"><span class="ec-lmr-9">Nonlinear
+  group
+  consensus
+  (a
+  generalization
+  of
+  the
+  3-body
+  model
+  of
+  Neuhäuser
+  et
+  al.
+  2020)</span> </p></td>
+</tr><tr id="TBL-36-16-" style="vertical-align:baseline;"><td class="td01" id="TBL-36-16-1" style="text-align:left;">
+<!-- l. 254 --><p class="noindent"><span class="ec-lmtt-9">threshold_contagion</span> </p></td><td class="td11" id="TBL-36-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-36-16-3" style="text-align:left;">
+<!-- l. 254 --><p class="noindent"><span class="ec-lmr-9">Discrete-time
+  SIS
+  contagion
+  through
+  hyperedges
+  with
+  a
+  threshold</span> </p></td>
+</tr><tr class="lt-last" id="TBL-36-17-" style="vertical-align:baseline;"><td class="td01" id="TBL-36-17-1" style="text-align:left;">
+<!-- l. 255 --><p class="noindent"><span class="ec-lmtt-9">random_walk_trajectory</span> </p></td><td class="td11" id="TBL-36-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-36-17-3" style="text-align:left;">
+<!-- l. 255 --><p class="noindent"><span class="ec-lmr-9">Simulate
+  a
+  random
+  walk
+  on
+  the
+  vertices
+  (see
+  transition_matrix)</span> </p></td>
+</tr>
+
+</table></div>
+<!-- l. 258 --><p class="nopar">
+</p>
+<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.16   </span></span> <a id="x16-245000A.16"></a><span class="ec-lmtt-9">hatvis.learning</span><span class="ec-lmr-9">: Semi-supervised learning and prediction</span></h3>
+<!-- l. 259 --><p class="nopar">
+<a id="x16-245001r16"></a></p>
+<!-- l. 260 --><div class="longtable"> <table class="longtable" id="TBL-37"><colgroup id="TBL-37-1g"><col id="TBL-37-1"/><col id="TBL-37-2"/><col id="TBL-37-3"/></colgroup>
+<tr id="TBL-37-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-37-2-1" style="text-align:left;">
+<!-- l. 260 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-37-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-37-2-3" style="text-align:left;">
+<!-- l. 260 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr>
+<tr id="TBL-37-14-" style="vertical-align:baseline;"><td class="td01" id="TBL-37-14-1" style="text-align:left;">
+<!-- l. 263 --><p class="noindent"><span class="ec-lmtt-9">propagation_operator</span> </p></td><td class="td11" id="TBL-37-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-37-14-3" style="text-align:left;">
+<!-- l. 263 --><p class="noindent"><span class="ec-lmr-9">Normalized
+  propagation
+  operator
+  of
+  the
+  hypergraph</span> </p></td>
+</tr><tr id="TBL-37-15-" style="vertical-align:baseline;"><td class="td01" id="TBL-37-15-1" style="text-align:left;">
+<!-- l. 264 --><p class="noindent"><span class="ec-lmtt-9">label_spreading</span> </p></td><td class="td11" id="TBL-37-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-37-15-3" style="text-align:left;">
+<!-- l. 264 --><p class="noindent"><span class="ec-lmr-9">Semi-supervised
+  classification
+  on
+  a
+  hypergraph
+  (Zhou
+  et
+  al.
+  2006)</span> </p></td>
+</tr><tr id="TBL-37-16-" style="vertical-align:baseline;"><td class="td01" id="TBL-37-16-1" style="text-align:left;">
+<!-- l. 265 --><p class="noindent"><span class="ec-lmtt-9">hgnn_features</span> </p></td><td class="td11" id="TBL-37-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-37-16-3" style="text-align:left;">
+<!-- l. 265 --><p class="noindent"><span class="ec-lmr-9">Propagate
+  vertex
+  features,</span>
+<!-- l. 265 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>X</mi></mstyle> <mo class="MathClass-rel" stretchy="false">←</mo><msup><mrow><mstyle mathvariant="bold"><mi>Θ</mi></mstyle></mrow><mrow><mi>K</mi></mrow></msup><mstyle mathvariant="bold"><mi>X</mi></mstyle></mrow></math>
+<span class="ec-lmr-9">(HGNN
+  operator,
+  linear)</span> </p></td>
+</tr><tr id="TBL-37-17-" style="vertical-align:baseline;"><td class="td01" id="TBL-37-17-1" style="text-align:left;">
+<!-- l. 266 --><p class="noindent"><span class="ec-lmtt-9">hgnn_classifier</span> </p></td><td class="td11" id="TBL-37-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-37-17-3" style="text-align:left;">
+<!-- l. 266 --><p class="noindent"><span class="ec-lmr-9">Simplified
+  HGNN:
+  hgnn_features
+  +
+  multinomial
+  logistic
+  regression
+  trained
+  on
+  the
+  labeled
+  vertices</span> </p></td>
+</tr><tr id="TBL-37-18-" style="vertical-align:baseline;"><td class="td01" id="TBL-37-18-1" style="text-align:left;">
+<!-- l. 267 --><p class="noindent"><span class="ec-lmtt-9">hyperedge_score</span> </p></td><td class="td11" id="TBL-37-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-37-18-3" style="text-align:left;">
+<!-- l. 267 --><p class="noindent"><span class="ec-lmr-9">Plausibility
+  score
+  of
+  a
+  candidate
+  vertex
+  set
+  as
+  a
+  hyperedge</span> </p></td>
+</tr><tr class="lt-last" id="TBL-37-19-" style="vertical-align:baseline;"><td class="td01" id="TBL-37-19-1" style="text-align:left;">
+<!-- l. 268 --><p class="noindent"><span class="ec-lmtt-9">hyperedge_prediction</span> </p></td><td class="td11" id="TBL-37-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-37-19-3" style="text-align:left;">
+<!-- l. 268 --><p class="noindent"><span class="ec-lmr-9">Evaluate
+  hyperedge
+  prediction
+  by
+  hiding
+  a
+  fraction
+  of
+  the
+  hyperedges</span> </p></td>
+</tr>
+
+</table></div>
+<!-- l. 271 --><p class="nopar">
+</p>
+<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.17   </span></span> <a id="x16-246000A.17"></a><span class="ec-lmtt-9">hatvis.temporal</span><span class="ec-lmr-9">: Temporal and comparative analysis</span></h3>
+<!-- l. 272 --><p class="nopar">
+<a id="x16-246001r17"></a></p>
+<!-- l. 273 --><div class="longtable"> <table class="longtable" id="TBL-38"><colgroup id="TBL-38-1g"><col id="TBL-38-1"/><col id="TBL-38-2"/><col id="TBL-38-3"/></colgroup>
+<tr id="TBL-38-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-38-2-1" style="text-align:left;">
+<!-- l. 273 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-38-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-38-2-3" style="text-align:left;">
+<!-- l. 273 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr>
+<tr id="TBL-38-14-" style="vertical-align:baseline;"><td class="td01" id="TBL-38-14-1" style="text-align:left;">
+<!-- l. 276 --><p class="noindent"><span class="ec-lmtt-9">group_statistics</span> </p></td><td class="td11" id="TBL-38-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-38-14-3" style="text-align:left;">
+<!-- l. 276 --><p class="noindent"><span class="ec-lmr-9">Statistics
+  of
+  the
+  hyperedges
+  per
+  group
+  tag
+  (edge_data[group])</span> </p></td>
+</tr><tr id="TBL-38-15-" style="vertical-align:baseline;"><td class="td01" id="TBL-38-15-1" style="text-align:left;">
+<!-- l. 277 --><p class="noindent"><span class="ec-lmtt-9">turnover</span> </p></td><td class="td11" id="TBL-38-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-38-15-3" style="text-align:left;">
+<!-- l. 277 --><p class="noindent"><span class="ec-lmr-9">Change
+  between
+  consecutive
+  snapshots:
+  new,
+  persisting
+  and
+  dropped
+  vertex
+  sets
+  and
+  their
+  Jaccard
+  similarity</span> </p></td>
+</tr><tr id="TBL-38-16-" style="vertical-align:baseline;"><td class="td01" id="TBL-38-16-1" style="text-align:left;">
+<!-- l. 278 --><p class="noindent"><span class="ec-lmtt-9">persistence</span> </p></td><td class="td11" id="TBL-38-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-38-16-3" style="text-align:left;">
+<!-- l. 278 --><p class="noindent"><span class="ec-lmr-9">For
+  every
+  distinct
+  vertex
+  set:
+  number
+  of
+  time
+  stamps
+  in
+  which
+  it
+  occurs,
+  first
+  and
+  last
+  occurrence</span> </p></td>
+</tr><tr id="TBL-38-17-" style="vertical-align:baseline;"><td class="td01" id="TBL-38-17-1" style="text-align:left;">
+<!-- l. 279 --><p class="noindent"><span class="ec-lmtt-9">difference</span> </p></td><td class="td11" id="TBL-38-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-38-17-3" style="text-align:left;">
+<!-- l. 279 --><p class="noindent"><span class="ec-lmr-9">Union
+  of
+  two
+  hypergraphs
+  with
+  edge_data["status"]
+  =
+  both
+  /
+  only
+  first
+  /
+  only
+  second</span> </p></td>
+</tr><tr class="lt-last" id="TBL-38-18-" style="vertical-align:baseline;"><td class="td01" id="TBL-38-18-1" style="text-align:left;">
+<!-- l. 280 --><p class="noindent"><span class="ec-lmtt-9">temporal_centrality</span> </p></td><td class="td11" id="TBL-38-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-38-18-3" style="text-align:left;">
+<!-- l. 280 --><p class="noindent"><span class="ec-lmr-9">Apply
+  a
+  vertex
+  measure
+  (e.g.
+  hatvis.degree_centrality)
+  to
+  every
+  snapshot:
+  time
+  x
+  vertices</span> </p></td>
+</tr>
+
+</table></div>
+<!-- l. 283 --><p class="nopar">
+</p>
+<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.18   </span></span> <a id="x16-247000A.18"></a><span class="ec-lmtt-9">hatvis.seriation</span><span class="ec-lmr-9">: Seriation and biclustering</span></h3>
+<!-- l. 284 --><p class="nopar">
+<a id="x16-247001r18"></a></p>
+<!-- l. 285 --><div class="longtable"> <table class="longtable" id="TBL-39"><colgroup id="TBL-39-1g"><col id="TBL-39-1"/><col id="TBL-39-2"/><col id="TBL-39-3"/></colgroup>
+<tr id="TBL-39-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-39-2-1" style="text-align:left;">
+<!-- l. 285 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-39-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-39-2-3" style="text-align:left;">
+<!-- l. 285 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr>
+<tr id="TBL-39-14-" style="vertical-align:baseline;"><td class="td01" id="TBL-39-14-1" style="text-align:left;">
+<!-- l. 288 --><p class="noindent"><span class="ec-lmtt-9">barycentric_order</span> </p></td><td class="td11" id="TBL-39-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-39-14-3" style="text-align:left;">
+<!-- l. 288 --><p class="noindent"><span class="ec-lmr-9">Iterative
+  barycentric
+  order
+  of
+  the
+  rows
+  (axis=0)
+  or
+  columns
+  (axis=1)
+  of
+  a
+  matrix</span> </p></td>
+</tr><tr id="TBL-39-15-" style="vertical-align:baseline;"><td class="td01" id="TBL-39-15-1" style="text-align:left;">
+<!-- l. 289 --><p class="noindent"><span class="ec-lmtt-9">correspondence_order</span> </p></td><td class="td11" id="TBL-39-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-39-15-3" style="text-align:left;">
+<!-- l. 289 --><p class="noindent"><span class="ec-lmr-9">Row
+  and
+  column
+  orders
+  from
+  the
+  first
+  axis
+  of
+  correspondence
+  analysis</span> </p></td>
+</tr><tr id="TBL-39-16-" style="vertical-align:baseline;"><td class="td01" id="TBL-39-16-1" style="text-align:left;">
+<!-- l. 290 --><p class="noindent"><span class="ec-lmtt-9">hierarchical_order</span> </p></td><td class="td11" id="TBL-39-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-39-16-3" style="text-align:left;">
+<!-- l. 290 --><p class="noindent"><span class="ec-lmr-9">Leaf
+  order
+  of
+  a
+  hierarchical
+  clustering
+  of
+  the
+  rows
+  (or
+  columns),
+  optionally
+  with
+  optimal
+  leaf
+  ordering</span> </p></td>
+</tr><tr id="TBL-39-17-" style="vertical-align:baseline;"><td class="td01" id="TBL-39-17-1" style="text-align:left;">
+<!-- l. 291 --><p class="noindent"><span class="ec-lmtt-9">seriate</span> </p></td><td class="td11" id="TBL-39-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-39-17-3" style="text-align:left;">
+<!-- l. 291 --><p class="noindent"><span class="ec-lmr-9">Row
+  (vertex)
+  and
+  column
+  (hyperedge)
+  orders
+  of
+  the
+  incidence
+  matrix</span> </p></td>
+</tr><tr id="TBL-39-18-" style="vertical-align:baseline;"><td class="td01" id="TBL-39-18-1" style="text-align:left;">
+<!-- l. 292 --><p class="noindent"><span class="ec-lmtt-9">seriation_quality</span> </p></td><td class="td11" id="TBL-39-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-39-18-3" style="text-align:left;">
+<!-- l. 292 --><p class="noindent"><span class="ec-lmr-9">Compactness
+  of
+  an
+  ordered
+  incidence
+  matrix</span> </p></td>
+</tr><tr class="lt-last" id="TBL-39-19-" style="vertical-align:baseline;"><td class="td01" id="TBL-39-19-1" style="text-align:left;">
+<!-- l. 293 --><p class="noindent"><span class="ec-lmtt-9">bicluster_blocks</span> </p></td><td class="td11" id="TBL-39-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-39-19-3" style="text-align:left;">
+<!-- l. 293 --><p class="noindent"><span class="ec-lmr-9">Biclusters
+  of
+  the
+  incidence
+  matrix
+  by
+  spectral
+  co-clustering</span> </p></td>
+</tr>
+
+</table></div>
+<!-- l. 296 --><p class="nopar">
+</p>
+<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.19   </span></span> <a id="x16-248000A.19"></a><span class="ec-lmtt-9">hatvis.layout</span><span class="ec-lmr-9">: Layout algorithms</span></h3>
+<!-- l. 297 --><p class="nopar">
+<a id="x16-248001r19"></a></p>
+<!-- l. 298 --><div class="longtable"> <table class="longtable" id="TBL-40"><colgroup id="TBL-40-1g"><col id="TBL-40-1"/><col id="TBL-40-2"/><col id="TBL-40-3"/></colgroup>
+<tr id="TBL-40-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-40-2-1" style="text-align:left;">
+<!-- l. 298 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-40-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-40-2-3" style="text-align:left;">
+<!-- l. 298 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr>
+<tr id="TBL-40-14-" style="vertical-align:baseline;"><td class="td01" id="TBL-40-14-1" style="text-align:left;">
+<!-- l. 301 --><p class="noindent"><span class="ec-lmtt-9">classical_mds</span> </p></td><td class="td11" id="TBL-40-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-40-14-3" style="text-align:left;">
+<!-- l. 301 --><p class="noindent"><span class="ec-lmr-9">Classical
+  (Torgerson)
+  multidimensional
+  scaling</span> </p></td>
+</tr><tr id="TBL-40-15-" style="vertical-align:baseline;"><td class="td01" id="TBL-40-15-1" style="text-align:left;">
+<!-- l. 302 --><p class="noindent"><span class="ec-lmtt-9">sammon</span> </p></td><td class="td11" id="TBL-40-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-40-15-3" style="text-align:left;">
+<!-- l. 302 --><p class="noindent"><span class="ec-lmr-9">Sammon
+  mapping
+  (Sammon
+  1969)
+  of
+  a
+  dissimilarity
+  matrix</span> </p></td>
+</tr><tr id="TBL-40-16-" style="vertical-align:baseline;"><td class="td01" id="TBL-40-16-1" style="text-align:left;">
+<!-- l. 303 --><p class="noindent"><span class="ec-lmtt-9">layout_similarity</span> </p></td><td class="td11" id="TBL-40-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-40-16-3" style="text-align:left;">
+<!-- l. 303 --><p class="noindent"><span class="ec-lmr-9">Similarity-preserving
+  layout
+  (HAT-VIS)</span> </p></td>
+</tr><tr id="TBL-40-17-" style="vertical-align:baseline;"><td class="td01" id="TBL-40-17-1" style="text-align:left;">
+<!-- l. 304 --><p class="noindent"><span class="ec-lmtt-9">layout_force</span> </p></td><td class="td11" id="TBL-40-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-40-17-3" style="text-align:left;">
+<!-- l. 304 --><p class="noindent"><span class="ec-lmr-9">Force-directed
+  layout
+  of
+  HyperGodot
+  (Ficsor
+  et
+  al.
+  2025)</span> </p></td>
+</tr><tr id="TBL-40-18-" style="vertical-align:baseline;"><td class="td01" id="TBL-40-18-1" style="text-align:left;">
+<!-- l. 305 --><p class="noindent"><span class="ec-lmtt-9">layout_membership</span> </p></td><td class="td11" id="TBL-40-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-40-18-3" style="text-align:left;">
+<!-- l. 305 --><p class="noindent"><span class="ec-lmr-9">Membership-aware
+  layout
+  (new
+  in
+  hatvis)</span> </p></td>
+</tr><tr id="TBL-40-19-" style="vertical-align:baseline;"><td class="td01" id="TBL-40-19-1" style="text-align:left;">
+<!-- l. 306 --><p class="noindent"><span class="ec-lmtt-9">layout_circular</span> </p></td><td class="td11" id="TBL-40-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-40-19-3" style="text-align:left;">
+<!-- l. 306 --><p class="noindent"><span class="ec-lmr-9">Vertices
+  evenly
+  on
+  a
+  circle;
+  order="seriation"
+  uses
+  the
+  barycentric
+  order
+  to
+  shorten
+  hyperedge
+  spans</span> </p></td>
+</tr><tr id="TBL-40-20-" style="vertical-align:baseline;"><td class="td01" id="TBL-40-20-1" style="text-align:left;">
+<!-- l. 307 --><p class="noindent"><span class="ec-lmtt-9">layout_grid</span> </p></td><td class="td11" id="TBL-40-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-40-20-3" style="text-align:left;">
+<!-- l. 307 --><p class="noindent"><span class="ec-lmr-9">Vertices
+  on
+  a
+  square
+  grid
+  (row-major,
+  in
+  vertex
+  order
+  or
+  the
+  given
+  order)</span> </p></td>
+</tr><tr id="TBL-40-21-" style="vertical-align:baseline;"><td class="td01" id="TBL-40-21-1" style="text-align:left;">
+<!-- l. 308 --><p class="noindent"><span class="ec-lmtt-9">layout_radial</span> </p></td><td class="td11" id="TBL-40-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-40-21-3" style="text-align:left;">
+<!-- l. 308 --><p class="noindent"><span class="ec-lmr-9">Radial
+  layout:
+  the
+  most
+  central
+  vertex
+  (largest
+  degree)
+  in
+  the
+  middle,
+  the
+  others
+  on
+  rings
+  by
+  graph
+  distance</span> </p></td>
+</tr><tr id="TBL-40-22-" style="vertical-align:baseline;"><td class="td01" id="TBL-40-22-1" style="text-align:left;">
+<!-- l. 309 --><p class="noindent"><span class="ec-lmtt-9">layout_spectral</span> </p></td><td class="td11" id="TBL-40-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-40-22-3" style="text-align:left;">
+<!-- l. 309 --><p class="noindent"><span class="ec-lmr-9">Coordinates
+  from
+  the
+  two
+  leading
+  non-trivial
+  Laplacian
+  eigenvectors
+  (Zhou
+  et
+  al.
+  2006)</span> </p></td>
+</tr><tr id="TBL-40-23-" style="vertical-align:baseline;"><td class="td01" id="TBL-40-23-1" style="text-align:left;">
+<!-- l. 310 --><p class="noindent"><span class="ec-lmtt-9">layout_bipartite</span> </p></td><td class="td11" id="TBL-40-23-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-40-23-3" style="text-align:left;">
+<!-- l. 310 --><p class="noindent"><span class="ec-lmr-9">Spring
+  layout
+  of
+  the
+  star
+  expansion;
+  hyperedges
+  act
+  as
+  hidden
+  attractor
+  nodes</span> </p></td>
+</tr><tr id="TBL-40-24-" style="vertical-align:baseline;"><td class="td01" id="TBL-40-24-1" style="text-align:left;">
+<!-- l. 311 --><p class="noindent"><span class="ec-lmtt-9">edge_centroids</span> </p></td><td class="td11" id="TBL-40-24-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-40-24-3" style="text-align:left;">
+<!-- l. 311 --><p class="noindent"><span class="ec-lmr-9">Centroid
+  of
+  the
+  member
+  positions
+  of
+  every
+  non-empty
+  hyperedge</span> </p></td>
+</tr><tr id="TBL-40-25-" style="vertical-align:baseline;"><td class="td01" id="TBL-40-25-1" style="text-align:left;">
+<!-- l. 312 --><p class="noindent"><span class="ec-lmtt-9">layout_quality</span> </p></td><td class="td11" id="TBL-40-25-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-40-25-3" style="text-align:left;">
+<!-- l. 312 --><p class="noindent"><span class="ec-lmr-9">Quality
+  of
+  a
+  layout
+  for
+  hypergraph
+  drawing</span> </p></td>
+</tr><tr class="lt-last" id="TBL-40-26-" style="vertical-align:baseline;"><td class="td01" id="TBL-40-26-1" style="text-align:left;">
+<!-- l. 313 --><p class="noindent"><span class="ec-lmtt-9">normalize_layout</span> </p></td><td class="td11" id="TBL-40-26-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-40-26-3" style="text-align:left;">
+<!-- l. 313 --><p class="noindent"><span class="ec-lmr-9">Scale
+  coordinates
+  to
+  the
+  unit
+  box
+  (keeping
+  the
+  aspect
+  ratio)
+  and
+  return
+  a
+  label
+  dict</span> </p></td>
+</tr>
+
+</table></div>
+<!-- l. 316 --><p class="nopar">
+</p>
+<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.20   </span></span> <a id="x16-249000A.20"></a><span class="ec-lmtt-9">hatvis.interactive</span><span class="ec-lmr-9">: Interactive viewer</span></h3>
+<!-- l. 317 --><p class="nopar">
+<a id="x16-249001r20"></a></p>
+<!-- l. 318 --><div class="longtable"> <table class="longtable" id="TBL-41"><colgroup id="TBL-41-1g"><col id="TBL-41-1"/><col id="TBL-41-2"/><col id="TBL-41-3"/></colgroup>
+<tr id="TBL-41-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-41-2-1" style="text-align:left;">
+<!-- l. 318 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-41-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-41-2-3" style="text-align:left;">
+<!-- l. 318 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr>
+<tr class="lt-last" id="TBL-41-14-" style="vertical-align:baseline;"><td class="td01" id="TBL-41-14-1" style="text-align:left;">
+<!-- l. 321 --><p class="noindent"><span class="ec-lmtt-9">to_html</span> </p></td><td class="td11" id="TBL-41-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-41-14-3" style="text-align:left;">
+<!-- l. 321 --><p class="noindent"><span class="ec-lmr-9">Write
+  a
+  self-contained
+  interactive
+  HTML
+  view
+  of
+  a
+  hypergraph
+  and
+  return
+  the
+  HTML
+  text</span> </p></td>
+</tr>
+
+</table></div>
+<!-- l. 324 --><p class="nopar">
+</p>
+<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.21   </span></span> <a id="x16-250000A.21"></a><span class="ec-lmtt-9">hatvis.datasets</span><span class="ec-lmr-9">: Data sets</span></h3>
+<!-- l. 325 --><p class="nopar">
+<a id="x16-250001r21"></a></p>
+<!-- l. 326 --><div class="longtable"> <table class="longtable" id="TBL-42"><colgroup id="TBL-42-1g"><col id="TBL-42-1"/><col id="TBL-42-2"/><col id="TBL-42-3"/></colgroup>
+<tr id="TBL-42-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-42-2-1" style="text-align:left;">
+<!-- l. 326 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-42-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-42-2-3" style="text-align:left;">
+<!-- l. 326 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr>
+<tr id="TBL-42-14-" style="vertical-align:baseline;"><td class="td01" id="TBL-42-14-1" style="text-align:left;">
+<!-- l. 329 --><p class="noindent"><span class="ec-lmtt-9">Bunch</span> </p></td><td class="td11" id="TBL-42-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-42-14-3" style="text-align:left;">
+<!-- l. 329 --><p class="noindent"><span class="ec-lmr-9">Dictionary
+  with
+  attribute
+  access
+  (like
+  sklearn.utils.Bunch)</span> </p></td>
+</tr><tr id="TBL-42-15-" style="vertical-align:baseline;"><td class="td01" id="TBL-42-15-1" style="text-align:left;">
+<!-- l. 330 --><p class="noindent"><span class="ec-lmtt-9">hatvis_example</span> </p></td><td class="td11" id="TBL-42-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-42-15-3" style="text-align:left;">
+<!-- l. 330 --><p class="noindent"><span class="ec-lmr-9">The
+  example
+  hypergraph
+  of
+  the
+  HAT-VIS
+  paper
+  (Czvetkó
+  and
+  Abonyi
+  2024,
+  Table
+  2)</span> </p></td>
+</tr><tr id="TBL-42-16-" style="vertical-align:baseline;"><td class="td01" id="TBL-42-16-1" style="text-align:left;">
+<!-- l. 331 --><p class="noindent"><span class="ec-lmtt-9">icms_example</span> </p></td><td class="td11" id="TBL-42-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-42-16-3" style="text-align:left;">
+<!-- l. 331 --><p class="noindent"><span class="ec-lmr-9">Operators
+  and
+  activities
+  (Nagy
+  et
+  al.
+  2022,
+  Fig</span> </p></td>
+</tr><tr id="TBL-42-17-" style="vertical-align:baseline;"><td class="td01" id="TBL-42-17-1" style="text-align:left;">
+<!-- l. 332 --><p class="noindent"><span class="ec-lmtt-9">load_electric_car_qfd</span> </p></td><td class="td11" id="TBL-42-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-42-17-3" style="text-align:left;">
+<!-- l. 332 --><p class="noindent"><span class="ec-lmr-9">House
+  of
+  quality
+  of
+  an
+  autonomous
+  electric
+  car,
+  the
+  case
+  study
+  of
+  HAT-VIS</span> </p></td>
+</tr><tr id="TBL-42-18-" style="vertical-align:baseline;"><td class="td01" id="TBL-42-18-1" style="text-align:left;">
+<!-- l. 333 --><p class="noindent"><span class="ec-lmtt-9">load_manufacturing_cps</span> </p></td><td class="td11" id="TBL-42-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-42-18-3" style="text-align:left;">
+<!-- l. 333 --><p class="noindent"><span class="ec-lmr-9">Cyber-physical
+  production
+  example
+  of
+  HyperGodot
+  (Ficsor
+  et
+  al.
+  2025,
+  Tables
+  5–6)</span> </p></td>
+</tr><tr id="TBL-42-19-" style="vertical-align:baseline;"><td class="td01" id="TBL-42-19-1" style="text-align:left;">
+<!-- l. 334 --><p class="noindent"><span class="ec-lmtt-9">load_wire_harness</span> </p></td><td class="td11" id="TBL-42-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-42-19-3" style="text-align:left;">
+<!-- l. 334 --><p class="noindent"><span class="ec-lmr-9">Intelligent
+  collaborative
+  manufacturing
+  space
+  of
+  a
+  wire
+  harness
+  assembly
+  benchmark</span> </p></td>
+</tr><tr class="lt-last" id="TBL-42-20-" style="vertical-align:baseline;"><td class="td01" id="TBL-42-20-1" style="text-align:left;">
+<!-- l. 335 --><p class="noindent"><span class="ec-lmtt-9">make_news_transactions</span> </p></td><td class="td11" id="TBL-42-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-42-20-3" style="text-align:left;">
+<!-- l. 335 --><p class="noindent"><span class="ec-lmr-9">Synthetic
+  news
+  articles
+  described
+  by
+  their
+  themes
+  (a
+  stand-in
+  for
+  GDELT-type
+  data)</span> </p></td>
+</tr>
+
+</table></div>
+<!-- l. 338 --><p class="nopar">
+</p>
+<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.22   </span></span> <a id="x16-251000A.22"></a><span class="ec-lmtt-9">hatvis.plotting</span><span class="ec-lmr-9">: Plotting</span></h3>
+<!-- l. 339 --><p class="nopar">
+<a id="x16-251001r22"></a></p>
+<!-- l. 340 --><div class="longtable"> <table class="longtable" id="TBL-43"><colgroup id="TBL-43-1g"><col id="TBL-43-1"/><col id="TBL-43-2"/><col id="TBL-43-3"/></colgroup>
+<tr id="TBL-43-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-2-1" style="text-align:left;">
+<!-- l. 340 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-43-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-43-2-3" style="text-align:left;">
+<!-- l. 340 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr>
+<tr id="TBL-43-14-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-14-1" style="text-align:left;">
+<!-- l. 343 --><p class="noindent"><span class="ec-lmtt-9">PALETTE</span> </p></td><td class="td11" id="TBL-43-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-43-14-3" style="text-align:left;">
+<!-- l. 343 --><p class="noindent"><span class="ec-lmr-9">Okabe–Ito
+  categorical
+  palette;
+  hyperedge
+  or
+  group</span>
+<!-- l. 343 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math>
+<span class="ec-lmr-9">always
+  gets
+  </span><span class="ec-lmtt-9">PALETTE[i]</span> </p></td>
+</tr><tr id="TBL-43-15-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-15-1" style="text-align:left;">
+<!-- l. 344 --><p class="noindent"><span class="ec-lmtt-9">BRAND</span> </p></td><td class="td11" id="TBL-43-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-43-15-3" style="text-align:left;">
+<!-- l. 344 --><p class="noindent"><span class="ec-lmr-9">The
+  Pannon
+  blue
+  (#285780)
+  used
+  for
+  single-color
+  figures</span> </p></td>
+</tr><tr id="TBL-43-16-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-16-1" style="text-align:left;">
+<!-- l. 345 --><p class="noindent"><span class="ec-lmtt-9">GRAY</span> </p></td><td class="td11" id="TBL-43-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-43-16-3" style="text-align:left;">
+<!-- l. 345 --><p class="noindent"><span class="ec-lmr-9">Text
+  and
+  neutral
+  colors
+  of
+  the
+  figures</span> </p></td>
+</tr><tr id="TBL-43-17-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-17-1" style="text-align:left;">
+<!-- l. 346 --><p class="noindent"><span class="ec-lmtt-9">INK</span> </p></td><td class="td11" id="TBL-43-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-43-17-3" style="text-align:left;">
+<!-- l. 346 --><p class="noindent"><span class="ec-lmr-9">Text
+  and
+  neutral
+  colors
+  of
+  the
+  figures</span> </p></td>
+</tr><tr id="TBL-43-18-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-18-1" style="text-align:left;">
+<!-- l. 347 --><p class="noindent"><span class="ec-lmtt-9">LINESTYLES</span> </p></td><td class="td11" id="TBL-43-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-43-18-3" style="text-align:left;">
+<!-- l. 347 --><p class="noindent"><span class="ec-lmr-9">Line
+  styles
+  that
+  tell
+  groups
+  of
+  hyperedges
+  apart
+  (HyperGodot
+  convention)</span> </p></td>
+</tr><tr id="TBL-43-19-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-19-1" style="text-align:left;">
+<!-- l. 348 --><p class="noindent"><span class="ec-lmtt-9">MARKERS</span> </p></td><td class="td11" id="TBL-43-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-43-19-3" style="text-align:left;">
+<!-- l. 348 --><p class="noindent"><span class="ec-lmr-9">Marker
+  cycle
+  for
+  vertex
+  types</span> </p></td>
+</tr><tr id="TBL-43-20-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-20-1" style="text-align:left;">
+<!-- l. 349 --><p class="noindent"><span class="ec-lmtt-9">color_cycle</span> </p></td><td class="td11" id="TBL-43-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-20-3" style="text-align:left;">
+<!-- l. 349 --><p class="noindent"><span class="ec-lmr-9">n
+  distinct
+  colors:
+  the
+  Okabe–Ito
+  palette
+  first,
+  then
+  tab20
+  hues</span> </p></td>
+</tr><tr id="TBL-43-21-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-21-1" style="text-align:left;">
+<!-- l. 350 --><p class="noindent"><span class="ec-lmtt-9">draw_hypergraph</span> </p></td><td class="td11" id="TBL-43-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-21-3" style="text-align:left;">
+<!-- l. 350 --><p class="noindent"><span class="ec-lmr-9">Draw
+  a
+  hypergraph
+  as
+  vertices
+  with
+  hyperedge
+  outlines</span> </p></td>
+</tr><tr id="TBL-43-22-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-22-1" style="text-align:left;">
+<!-- l. 351 --><p class="noindent"><span class="ec-lmtt-9">draw_hatvis</span> </p></td><td class="td11" id="TBL-43-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-22-3" style="text-align:left;">
+<!-- l. 351 --><p class="noindent"><span class="ec-lmr-9">The
+  HAT-VIS
+  drawing
+  (Czvetkó
+  and
+  Abonyi
+  2024)</span> </p></td>
+</tr><tr id="TBL-43-23-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-23-1" style="text-align:left;">
+<!-- l. 352 --><p class="noindent"><span class="ec-lmtt-9">draw_bipartite</span> </p></td><td class="td11" id="TBL-43-23-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-23-3" style="text-align:left;">
+<!-- l. 352 --><p class="noindent"><span class="ec-lmr-9">Star-expansion
+  (bipartite,
+  extra-node)
+  drawing:
+  vertices
+  as
+  circles,
+  hyperedges
+  as
+  squares</span> </p></td>
+</tr><tr id="TBL-43-24-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-24-1" style="text-align:left;">
+<!-- l. 353 --><p class="noindent"><span class="ec-lmtt-9">draw_clique</span> </p></td><td class="td11" id="TBL-43-24-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-24-3" style="text-align:left;">
+<!-- l. 353 --><p class="noindent"><span class="ec-lmr-9">Clique
+  expansion
+  drawn
+  as
+  a
+  weighted
+  graph
+  (line
+  width
+  ~
+  pair
+  weight)</span> </p></td>
+</tr><tr id="TBL-43-25-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-25-1" style="text-align:left;">
+<!-- l. 354 --><p class="noindent"><span class="ec-lmtt-9">draw_line_graph</span> </p></td><td class="td11" id="TBL-43-25-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-25-3" style="text-align:left;">
+<!-- l. 354 --><p class="noindent"><span class="ec-lmr-9">The</span>
+<!-- l. 354 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-line
+  graph:
+  hyperedges
+  as
+  nodes
+  (size
+  ~</span>
+<!-- l. 354 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-rel" stretchy="false">|</mo><mi>e</mi><mo class="MathClass-rel" stretchy="false">|</mo></mrow></math><span class="ec-lmr-9">),
+  links
+  width
+  ~</span>
+<!-- l. 354 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-rel" stretchy="false">|</mo><mi>e</mi> <mo class="MathClass-bin" stretchy="false">∩</mo><mi>f</mi><mo class="MathClass-rel" stretchy="false">|</mo></mrow></math></p></td>
+</tr><tr id="TBL-43-26-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-26-1" style="text-align:left;">
+<!-- l. 355 --><p class="noindent"><span class="ec-lmtt-9">draw_circular</span> </p></td><td class="td11" id="TBL-43-26-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-26-3" style="text-align:left;">
+<!-- l. 355 --><p class="noindent"><span class="ec-lmr-9">Circular
+  drawing:
+  vertices
+  on
+  a
+  circle,
+  every
+  hyperedge
+  as
+  a
+  hub
+  with
+  curved
+  spokes</span> </p></td>
+</tr><tr id="TBL-43-27-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-27-1" style="text-align:left;">
+<!-- l. 356 --><p class="noindent"><span class="ec-lmtt-9">draw_primal_dual</span> </p></td><td class="td11" id="TBL-43-27-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-27-3" style="text-align:left;">
+<!-- l. 356 --><p class="noindent"><span class="ec-lmr-9">Linked
+  primal
+  and
+  dual
+  views
+  (after
+  Qu,
+  Zhang
+  and
+  Zhang
+  2022)</span> </p></td>
+</tr><tr id="TBL-43-28-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-28-1" style="text-align:left;">
+<!-- l. 357 --><p class="noindent"><span class="ec-lmtt-9">resolve_layout</span> </p></td><td class="td11" id="TBL-43-28-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-28-3" style="text-align:left;">
+<!-- l. 357 --><p class="noindent"><span class="ec-lmr-9">Return
+  pos
+  if
+  given,
+  otherwise
+  compute
+  the
+  named
+  layout</span> </p></td>
+</tr><tr id="TBL-43-29-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-29-1" style="text-align:left;">
+<!-- l. 358 --><p class="noindent"><span class="ec-lmtt-9">plot_incidence</span> </p></td><td class="td11" id="TBL-43-29-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-29-3" style="text-align:left;">
+<!-- l. 358 --><p class="noindent"><span class="ec-lmr-9">Incidence
+  matrix
+  as
+  a
+  heat
+  map,
+  optionally
+  seriated
+  and
+  with
+  highlighted
+  biclusters</span> </p></td>
+</tr><tr id="TBL-43-30-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-30-1" style="text-align:left;">
+<!-- l. 359 --><p class="noindent"><span class="ec-lmtt-9">plot_paoh</span> </p></td><td class="td11" id="TBL-43-30-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-30-3" style="text-align:left;">
+<!-- l. 359 --><p class="noindent"><span class="ec-lmr-9">Parallel
+  Aggregated
+  Ordered
+  Hypergraph
+  (PAOH)
+  view
+  (Valdivia
+  et
+  al.
+  2021)</span> </p></td>
+</tr><tr id="TBL-43-31-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-31-1" style="text-align:left;">
+<!-- l. 360 --><p class="noindent"><span class="ec-lmtt-9">plot_upset</span> </p></td><td class="td11" id="TBL-43-31-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-31-3" style="text-align:left;">
+<!-- l. 360 --><p class="noindent"><span class="ec-lmr-9">UpSet
+  plot
+  (Lex
+  et
+  al.
+  2014)
+  of
+  a
+  hypergraph</span> </p></td>
+</tr><tr id="TBL-43-32-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-32-1" style="text-align:left;">
+<!-- l. 361 --><p class="noindent"><span class="ec-lmtt-9">plot_house_of_quality</span> </p></td><td class="td11" id="TBL-43-32-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-32-3" style="text-align:left;">
+<!-- l. 361 --><p class="noindent"><span class="ec-lmr-9">House
+  of
+  quality
+  diagram:
+  relationship
+  matrix,
+  importance
+  column,
+  technical
+  importance
+  row
+  and
+  roof</span> </p></td>
+</tr><tr id="TBL-43-33-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-33-1" style="text-align:left;">
+<!-- l. 362 --><p class="noindent"><span class="ec-lmtt-9">plot_similarity_matrix</span> </p></td><td class="td11" id="TBL-43-33-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-33-3" style="text-align:left;">
+<!-- l. 362 --><p class="noindent"><span class="ec-lmr-9">Heat
+  map
+  of
+  the
+  vertex
+  similarity
+  matrix
+  in
+  a
+  seriated
+  order</span> </p></td>
+</tr><tr id="TBL-43-34-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-34-1" style="text-align:left;">
+<!-- l. 363 --><p class="noindent"><span class="ec-lmtt-9">plot_distributions</span> </p></td><td class="td11" id="TBL-43-34-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-34-3" style="text-align:left;">
+<!-- l. 363 --><p class="noindent"><span class="ec-lmr-9">Degree
+  and
+  hyperedge-size
+  distributions
+  side
+  by
+  side</span> </p></td>
+</tr><tr id="TBL-43-35-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-35-1" style="text-align:left;">
+<!-- l. 364 --><p class="noindent"><span class="ec-lmtt-9">plot_s_profile</span> </p></td><td class="td11" id="TBL-43-35-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-35-3" style="text-align:left;">
+<!-- l. 364 --><p class="noindent"><span class="ec-lmr-9">The
+  </span><span class="ec-lmri-9">s-profile
+  </span><span class="ec-lmr-9">(new
+  in
+  hatvis):
+  how
+  every
+  hyperedge
+  behaves
+  as
+  the
+  overlap
+  threshold</span>
+<!-- l. 364 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>
+<span class="ec-lmr-9">grows</span> </p></td>
+</tr><tr id="TBL-43-36-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-36-1" style="text-align:left;">
+<!-- l. 365 --><p class="noindent"><span class="ec-lmtt-9">plot_ranking</span> </p></td><td class="td11" id="TBL-43-36-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-36-3" style="text-align:left;">
+<!-- l. 365 --><p class="noindent"><span class="ec-lmr-9">Horizontal
+  bar
+  chart
+  of
+  the
+  largest
+  values
+  of
+  a
+  centrality
+  (or
+  any)
+  Series</span> </p></td>
+</tr><tr id="TBL-43-37-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-37-1" style="text-align:left;">
+<!-- l. 366 --><p class="noindent"><span class="ec-lmtt-9">plot_lattice</span> </p></td><td class="td11" id="TBL-43-37-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-37-3" style="text-align:left;">
+<!-- l. 366 --><p class="noindent"><span class="ec-lmr-9">Draw
+  an
+  inclusion
+  lattice
+  (Hasse
+  diagram,
+  inclusion_lattice)
+  in
+  levels
+  by
+  size</span> </p></td>
+</tr><tr id="TBL-43-38-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-38-1" style="text-align:left;">
+<!-- l. 367 --><p class="noindent"><span class="ec-lmtt-9">plot_motif_profile</span> </p></td><td class="td11" id="TBL-43-38-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-38-3" style="text-align:left;">
+<!-- l. 367 --><p class="noindent"><span class="ec-lmr-9">Bar
+  chart
+  of
+  motif
+  significance
+  (output
+  of
+  motif_zscores)</span> </p></td>
+</tr><tr id="TBL-43-39-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-39-1" style="text-align:left;">
+<!-- l. 368 --><p class="noindent"><span class="ec-lmtt-9">plot_activity</span> </p></td><td class="td11" id="TBL-43-39-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-39-3" style="text-align:left;">
+<!-- l. 368 --><p class="noindent"><span class="ec-lmr-9">Vertex
+  activity
+  over
+  time:
+  the
+  number
+  of
+  hyperedges
+  of
+  each
+  vertex
+  per
+  time
+  stamp
+  (heat
+  map)</span> </p></td>
+</tr><tr id="TBL-43-40-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-40-1" style="text-align:left;">
+<!-- l. 369 --><p class="noindent"><span class="ec-lmtt-9">plot_s_walks</span> </p></td><td class="td11" id="TBL-43-40-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-40-3" style="text-align:left;">
+<!-- l. 369 --><p class="noindent"><span class="ec-lmr-9">Side-by-side</span>
+<!-- l. 369 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-line
+  graphs
+  of
+  the
+  vertices
+  for
+  several</span>
+<!-- l. 369 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>
+<span class="ec-lmr-9">(cf</span> </p></td>
+</tr><tr id="TBL-43-41-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-41-1" style="text-align:left;">
+<!-- l. 370 --><p class="noindent"><span class="ec-lmtt-9">convex_hull</span> </p></td><td class="td11" id="TBL-43-41-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-41-3" style="text-align:left;">
+<!-- l. 370 --><p class="noindent"><span class="ec-lmr-9">Convex
+  hull
+  vertices
+  in
+  counter-clockwise
+  order
+  (Andrew’s
+  monotone
+  chain)</span> </p></td>
+</tr><tr id="TBL-43-42-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-42-1" style="text-align:left;">
+<!-- l. 371 --><p class="noindent"><span class="ec-lmtt-9">padded_hull</span> </p></td><td class="td11" id="TBL-43-42-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-42-3" style="text-align:left;">
+<!-- l. 371 --><p class="noindent"><span class="ec-lmr-9">Convex
+  hull
+  of
+  circles
+  of
+  radius
+  pad
+  around
+  the
+  points
+  (HyperGodot
+  style)</span> </p></td>
+</tr><tr id="TBL-43-43-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-43-1" style="text-align:left;">
+<!-- l. 372 --><p class="noindent"><span class="ec-lmtt-9">smooth_closed_curve</span> </p></td><td class="td11" id="TBL-43-43-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-43-3" style="text-align:left;">
+<!-- l. 372 --><p class="noindent"><span class="ec-lmr-9">Chaikin
+  corner
+  cutting
+  of
+  a
+  closed
+  polygon
+  (rounded
+  hull
+  outlines)</span> </p></td>
+</tr><tr id="TBL-43-44-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-44-1" style="text-align:left;">
+<!-- l. 373 --><p class="noindent"><span class="ec-lmtt-9">polygon_area</span> </p></td><td class="td11" id="TBL-43-44-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-44-3" style="text-align:left;">
+<!-- l. 373 --><p class="noindent"><span class="ec-lmr-9">Area
+  of
+  a
+  simple
+  polygon
+  (shoelace
+  formula)</span> </p></td>
+</tr><tr id="TBL-43-45-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-45-1" style="text-align:left;">
+<!-- l. 374 --><p class="noindent"><span class="ec-lmtt-9">min_volume_ellipse</span> </p></td><td class="td11" id="TBL-43-45-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-45-3" style="text-align:left;">
+<!-- l. 374 --><p class="noindent"><span class="ec-lmr-9">Minimum-volume
+  enclosing
+  ellipse
+  of
+  a
+  point
+  set</span> </p></td>
+</tr><tr id="TBL-43-46-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-46-1" style="text-align:left;">
+<!-- l. 375 --><p class="noindent"><span class="ec-lmtt-9">ellipse_points</span> </p></td><td class="td11" id="TBL-43-46-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-46-3" style="text-align:left;">
+<!-- l. 375 --><p class="noindent"><span class="ec-lmr-9">Boundary
+  points
+  (a
+  closed
+  curve)
+  of
+  the
+  ellipse
+  returned
+  by
+  min_volume_ellipse</span> </p></td>
+</tr><tr id="TBL-43-47-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-47-1" style="text-align:left;">
+<!-- l. 376 --><p class="noindent"><span class="ec-lmtt-9">minimum_spanning_segments</span> </p></td><td class="td11" id="TBL-43-47-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-47-3" style="text-align:left;">
+<!-- l. 376 --><p class="noindent"><span class="ec-lmr-9">Edges
+  of
+  the
+  minimum
+  spanning
+  tree
+  of
+  a
+  point
+  set
+  (Prim’s
+  algorithm)</span> </p></td>
+</tr><tr class="lt-last" id="TBL-43-48-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-48-1" style="text-align:left;">
+<!-- l. 377 --><p class="noindent"><span class="ec-lmtt-9">isocontour</span> </p></td><td class="td11" id="TBL-43-48-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-48-3" style="text-align:left;">
+<!-- l. 377 --><p class="noindent"><span class="ec-lmr-9">Implicit
+  outline
+  of
+  a
+  point
+  set
+  (in
+  the
+  spirit
+  of
+  Bubble
+  Sets,
+  Collins
+  et
+  al.
+  2009)</span> </p></td>
+</tr>
+
+</table></div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webap1.html"></a> </p>
+<nav class='pager'><a class='prev' href='13-what-the-hypergraph-view-buys.html'><small>Previous</small>What the hypergraph view buys</a><a class='next' href='b-migrating-from-hat-vis-hypergodot.html'><small>Next</small>Migrating from HAT-VIS, HyperGodot, and other packages</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x16-230000A.1'>A.1 hatvis.core : Hypergraph data structures</a></li><li><a href='#x16-231000A.2'>A.2 hatvis.representations : Expansions, matrices, and tensors</a></li><li><a href='#x16-232000A.3'>A.3 hatvis.io : Interchange formats and converters</a></li><li><a href='#x16-233000A.4'>A.4 hatvis.similarity : Vertex and hyperedge similarity</a></li><li><a href='#x16-234000A.5'>A.5 hatvis.metrics : Structural statistics and s-walks</a></li><li><a href='#x16-235000A.6'>A.6 hatvis.centrality : Centrality measures</a></li><li><a href='#x16-236000A.7'>A.7 hatvis.spectral : Random walks and spectral methods</a></li><li><a href='#x16-237000A.8'>A.8 hatvis.community : Modularity and community detection</a></li><li><a href='#x16-238000A.9'>A.9 hatvis.partition : Hypergraph partitioning</a></li><li><a href='#x16-239000A.10'>A.10 hatvis.patterns : Frequent patterns and association rules</a></li><li><a href='#x16-240000A.11'>A.11 hatvis.motifs : Higher-order motifs</a></li><li><a href='#x16-241000A.12'>A.12 hatvis.models : Random hypergraph models</a></li><li><a href='#x16-242000A.13'>A.13 hatvis.problems : Combinatorial problems</a></li><li><a href='#x16-243000A.14'>A.14 hatvis.qfd : Quality function deployment</a></li><li><a href='#x16-244000A.15'>A.15 hatvis.dynamics : Dynamical processes</a></li><li><a href='#x16-245000A.16'>A.16 hatvis.learning : Semi-supervised learning and prediction</a></li><li><a href='#x16-246000A.17'>A.17 hatvis.temporal : Temporal and comparative analysis</a></li><li><a href='#x16-247000A.18'>A.18 hatvis.seriation : Seriation and biclustering</a></li><li><a href='#x16-248000A.19'>A.19 hatvis.layout : Layout algorithms</a></li><li><a href='#x16-249000A.20'>A.20 hatvis.interactive : Interactive viewer</a></li><li><a href='#x16-250000A.21'>A.21 hatvis.datasets : Data sets</a></li><li><a href='#x16-251000A.22'>A.22 hatvis.plotting : Plotting</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Tímea Czvetkó, and Attila Ficsor, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../hatvis-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/hatvis' target="_blank" rel="noopener">hatvis</a> (MIT) · <code>pip install hatvis</code></footer>
+</body>
+</html>

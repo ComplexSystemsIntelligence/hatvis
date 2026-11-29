@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>hatvis.io &#8212; hatvis</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=c9a3d132" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../_static/documentation_options.js?v=f2a433a1"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/hatvis/io';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/new-tab.js?v=4c3773f5"></script>
+    <link rel="icon" href="../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">hatvis</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../migration.html">
+    Migration guide
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/hatvis" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../migration.html">
+    Migration guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/hatvis" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">hatvis.io</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for hatvis.io</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Reading, writing and converting hypergraphs.</span>
+
+<span class="sd">Formats</span>
+<span class="sd">-------</span>
+<span class="sd">* **HIF** – the Hypergraph Interchange Format (Coll et al. 2025), a JSON schema</span>
+<span class="sd">  shared by HyperNetX, XGI, Hypergraphx and HAT;</span>
+<span class="sd">* **HyperGodot** text format – one hyperedge per line with ``#WEIGHT`` and</span>
+<span class="sd">  ``#GROUP`` tags (Ficsor et al. 2025);</span>
+<span class="sd">* **SPMF** itemset and rule output (``#SUP:``, ``#CONF:``);</span>
+<span class="sd">* incidence lists (CSV) and incidence matrices (CSV, Excel).</span>
+
+<span class="sd">Converters to and from HyperNetX, XGI, Hypergraphx and networkx bipartite</span>
+<span class="sd">graphs import those packages lazily.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pathlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Hashable</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">DirectedHypergraph</span><span class="p">,</span> <span class="n">Hypergraph</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"to_hif"</span><span class="p">,</span> <span class="s2">"from_hif"</span><span class="p">,</span> <span class="s2">"write_hif"</span><span class="p">,</span> <span class="s2">"read_hif"</span><span class="p">,</span>
+    <span class="s2">"write_hypergodot"</span><span class="p">,</span> <span class="s2">"read_hypergodot"</span><span class="p">,</span> <span class="s2">"parse_hypergodot"</span><span class="p">,</span>
+    <span class="s2">"read_spmf_itemsets"</span><span class="p">,</span> <span class="s2">"read_spmf_rules"</span><span class="p">,</span> <span class="s2">"write_spmf_itemsets"</span><span class="p">,</span>
+    <span class="s2">"read_incidence_csv"</span><span class="p">,</span> <span class="s2">"write_incidence_csv"</span><span class="p">,</span> <span class="s2">"read_incidence_excel"</span><span class="p">,</span>
+    <span class="s2">"to_hypernetx"</span><span class="p">,</span> <span class="s2">"from_hypernetx"</span><span class="p">,</span> <span class="s2">"to_xgi"</span><span class="p">,</span> <span class="s2">"from_xgi"</span><span class="p">,</span> <span class="s2">"to_hypergraphx"</span><span class="p">,</span> <span class="s2">"from_hypergraphx"</span><span class="p">,</span>
+    <span class="s2">"from_bipartite"</span><span class="p">,</span> <span class="s2">"to_networkx_bipartite"</span><span class="p">,</span>
+<span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_jsonable</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">,)):</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">,)):</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">,)):</span>
+        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">bool</span><span class="p">))</span> <span class="ow">or</span> <span class="n">x</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">x</span>
+    <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_attrs</span><span class="p">(</span><span class="n">row</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="k">return</span> <span class="p">{</span><span class="nb">str</span><span class="p">(</span><span class="n">k</span><span class="p">):</span> <span class="n">_jsonable</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">row</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">v</span><span class="p">))}</span>
+
+
+<span class="c1"># ------------------------------------------------------------------------ HIF</span>
+<div class="viewcode-block" id="to_hif">
+<a class="viewcode-back" href="../../api/generated/hatvis.io.to_hif.html#hatvis.io.to_hif">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">to_hif</span><span class="p">(</span><span class="n">H</span><span class="p">:</span> <span class="n">Hypergraph</span> <span class="o">|</span> <span class="n">DirectedHypergraph</span><span class="p">,</span> <span class="n">metadata</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Convert to a HIF dictionary (``network-type``, ``nodes``, ``edges``, ``incidences``).</span>
+
+<span class="sd">    Hyperedge weights go to the ``weight`` field of the edge records, incidence</span>
+<span class="sd">    values to the ``weight`` field of the incidence records, attribute tables to</span>
+<span class="sd">    ``attrs``. A :class:`DirectedHypergraph` gets ``direction`` = ``tail``/``head``.</span>
+<span class="sd">    """</span>
+    <span class="n">meta</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"generator"</span><span class="p">:</span> <span class="s2">"hatvis"</span><span class="p">}</span>
+    <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">,</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="n">meta</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">name</span>
+    <span class="n">meta</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">metadata</span> <span class="ow">or</span> <span class="p">{})</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">DirectedHypergraph</span><span class="p">):</span>
+        <span class="n">inc</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">side</span><span class="p">,</span> <span class="n">M</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"tail"</span><span class="p">,</span> <span class="n">H</span><span class="o">.</span><span class="n">tail_incidence</span><span class="p">),</span> <span class="p">(</span><span class="s2">"head"</span><span class="p">,</span> <span class="n">H</span><span class="o">.</span><span class="n">head_incidence</span><span class="p">)):</span>
+            <span class="n">C</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">tocoo</span><span class="p">()</span>
+            <span class="n">inc</span> <span class="o">+=</span> <span class="p">[{</span><span class="s2">"node"</span><span class="p">:</span> <span class="n">_jsonable</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span> <span class="s2">"edge"</span><span class="p">:</span> <span class="n">_jsonable</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">k</span><span class="p">]),</span> <span class="s2">"direction"</span><span class="p">:</span> <span class="n">side</span><span class="p">}</span>
+                    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">C</span><span class="o">.</span><span class="n">row</span><span class="p">,</span> <span class="n">C</span><span class="o">.</span><span class="n">col</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span>
+        <span class="n">edges</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">"edge"</span><span class="p">:</span> <span class="n">_jsonable</span><span class="p">(</span><span class="n">e</span><span class="p">),</span> <span class="s2">"weight"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">w</span><span class="p">)}</span> <span class="k">for</span> <span class="n">e</span><span class="p">,</span> <span class="n">w</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">edges</span><span class="p">,</span> <span class="n">H</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"network-type"</span><span class="p">:</span> <span class="s2">"directed"</span><span class="p">,</span> <span class="s2">"metadata"</span><span class="p">:</span> <span class="n">meta</span><span class="p">,</span> <span class="s2">"nodes"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"node"</span><span class="p">:</span> <span class="n">_jsonable</span><span class="p">(</span><span class="n">v</span><span class="p">)}</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">H</span><span class="o">.</span><span class="n">nodes</span><span class="p">],</span>
+                <span class="s2">"edges"</span><span class="p">:</span> <span class="n">edges</span><span class="p">,</span> <span class="s2">"incidences"</span><span class="p">:</span> <span class="n">inc</span><span class="p">}</span>
+    <span class="n">C</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">incidence</span><span class="o">.</span><span class="n">tocoo</span><span class="p">()</span>
+    <span class="n">inc</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">"node"</span><span class="p">:</span> <span class="n">_jsonable</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span> <span class="s2">"edge"</span><span class="p">:</span> <span class="n">_jsonable</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">k</span><span class="p">]),</span> <span class="s2">"weight"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">val</span><span class="p">)}</span>
+           <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">C</span><span class="o">.</span><span class="n">row</span><span class="p">,</span> <span class="n">C</span><span class="o">.</span><span class="n">col</span><span class="p">,</span> <span class="n">C</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span>
+    <span class="n">nodes</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">H</span><span class="o">.</span><span class="n">nodes</span><span class="p">:</span>
+        <span class="n">rec</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"node"</span><span class="p">:</span> <span class="n">_jsonable</span><span class="p">(</span><span class="n">v</span><span class="p">)}</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">_attrs</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">node_data</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">v</span><span class="p">])</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">node_data</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span> <span class="k">else</span> <span class="p">{}</span>
+        <span class="k">if</span> <span class="n">a</span><span class="p">:</span>
+            <span class="n">rec</span><span class="p">[</span><span class="s2">"attrs"</span><span class="p">]</span> <span class="o">=</span> <span class="n">a</span>
+        <span class="n">nodes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rec</span><span class="p">)</span>
+    <span class="n">edges</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">e</span><span class="p">,</span> <span class="n">w</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">edges</span><span class="p">,</span> <span class="n">H</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="n">rec</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"edge"</span><span class="p">:</span> <span class="n">_jsonable</span><span class="p">(</span><span class="n">e</span><span class="p">),</span> <span class="s2">"weight"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">w</span><span class="p">)}</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">_attrs</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">edge_data</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">e</span><span class="p">])</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">edge_data</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span> <span class="k">else</span> <span class="p">{}</span>
+        <span class="k">if</span> <span class="n">a</span><span class="p">:</span>
+            <span class="n">rec</span><span class="p">[</span><span class="s2">"attrs"</span><span class="p">]</span> <span class="o">=</span> <span class="n">a</span>
+        <span class="n">edges</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rec</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"network-type"</span><span class="p">:</span> <span class="s2">"undirected"</span><span class="p">,</span> <span class="s2">"metadata"</span><span class="p">:</span> <span class="n">meta</span><span class="p">,</span> <span class="s2">"nodes"</span><span class="p">:</span> <span class="n">nodes</span><span class="p">,</span> <span class="s2">"edges"</span><span class="p">:</span> <span class="n">edges</span><span class="p">,</span> <span class="s2">"incidences"</span><span class="p">:</span> <span class="n">inc</span><span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="from_hif">
+<a class="viewcode-back" href="../../api/generated/hatvis.io.from_hif.html#hatvis.io.from_hif">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">from_hif</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Hypergraph</span> <span class="o">|</span> <span class="n">DirectedHypergraph</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Build a hypergraph from a HIF dictionary.</span>
+
+<span class="sd">    Weights are read from the ``weight`` field or, as written by XGI, from</span>
+<span class="sd">    ``attrs["weight"]``. Simplicial complexes (``network-type: asc``) are read</span>
+<span class="sd">    as undirected hypergraphs.</span>
+<span class="sd">    """</span>
+    <span class="n">inc</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"incidences"</span><span class="p">,</span> <span class="p">[])</span>
+    <span class="n">node_recs</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"nodes"</span><span class="p">,</span> <span class="p">[])</span>
+    <span class="n">edge_recs</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"edges"</span><span class="p">,</span> <span class="p">[])</span>
+    <span class="n">nodes</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">([</span><span class="n">r</span><span class="p">[</span><span class="s2">"node"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">node_recs</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">"node"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">inc</span><span class="p">]))</span>
+    <span class="n">edges</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">([</span><span class="n">r</span><span class="p">[</span><span class="s2">"edge"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">edge_recs</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">"edge"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">inc</span><span class="p">]))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">weight</span><span class="p">(</span><span class="n">r</span><span class="p">):</span>
+        <span class="k">if</span> <span class="s2">"weight"</span> <span class="ow">in</span> <span class="n">r</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"weight"</span><span class="p">])</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"attrs"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"weight"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+
+    <span class="n">ew</span> <span class="o">=</span> <span class="p">{</span><span class="n">r</span><span class="p">[</span><span class="s2">"edge"</span><span class="p">]:</span> <span class="n">weight</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">edge_recs</span><span class="p">}</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="p">[</span><span class="n">ew</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">edges</span><span class="p">]</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"metadata"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"name"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"network-type"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"directed"</span><span class="p">:</span>
+        <span class="n">tails</span> <span class="o">=</span> <span class="p">{</span><span class="n">e</span><span class="p">:</span> <span class="p">[]</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">edges</span><span class="p">}</span>
+        <span class="n">heads</span> <span class="o">=</span> <span class="p">{</span><span class="n">e</span><span class="p">:</span> <span class="p">[]</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">edges</span><span class="p">}</span>
+        <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">inc</span><span class="p">:</span>
+            <span class="p">(</span><span class="n">heads</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"direction"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"head"</span> <span class="k">else</span> <span class="n">tails</span><span class="p">)[</span><span class="n">r</span><span class="p">[</span><span class="s2">"edge"</span><span class="p">]]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"node"</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">DirectedHypergraph</span><span class="p">({</span><span class="n">e</span><span class="p">:</span> <span class="p">(</span><span class="n">tails</span><span class="p">[</span><span class="n">e</span><span class="p">],</span> <span class="n">heads</span><span class="p">[</span><span class="n">e</span><span class="p">])</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">edges</span><span class="p">},</span> <span class="n">nodes</span><span class="o">=</span><span class="n">nodes</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">w</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">members</span> <span class="o">=</span> <span class="p">{</span><span class="n">e</span><span class="p">:</span> <span class="p">{}</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">edges</span><span class="p">}</span>
+    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">inc</span><span class="p">:</span>
+        <span class="n">members</span><span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">"edge"</span><span class="p">]][</span><span class="n">r</span><span class="p">[</span><span class="s2">"node"</span><span class="p">]]</span> <span class="o">=</span> <span class="n">weight</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="s2">"weight"</span> <span class="ow">in</span> <span class="n">r</span> <span class="ow">or</span> <span class="s2">"weight"</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"attrs"</span><span class="p">,</span> <span class="p">{}))</span> <span class="k">else</span> <span class="mf">1.0</span>
+    <span class="n">nd</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="n">r</span><span class="p">[</span><span class="s2">"node"</span><span class="p">]:</span> <span class="n">r</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"attrs"</span><span class="p">,</span> <span class="p">{})</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">node_recs</span><span class="p">})</span><span class="o">.</span><span class="n">T</span> <span class="k">if</span> <span class="n">node_recs</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="n">ed</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="n">r</span><span class="p">[</span><span class="s2">"edge"</span><span class="p">]:</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"attrs"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="o">!=</span> <span class="s2">"weight"</span><span class="p">}</span>
+                       <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">edge_recs</span><span class="p">})</span><span class="o">.</span><span class="n">T</span> <span class="k">if</span> <span class="n">edge_recs</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">Hypergraph</span><span class="p">(</span><span class="n">members</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="n">nodes</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">w</span><span class="p">,</span> <span class="n">node_data</span><span class="o">=</span><span class="n">nd</span><span class="p">,</span> <span class="n">edge_data</span><span class="o">=</span><span class="n">ed</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="write_hif">
+<a class="viewcode-back" href="../../api/generated/hatvis.io.write_hif.html#hatvis.io.write_hif">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_hif</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Write a HIF JSON file."""</span>
+    <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">to_hif</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">),</span> <span class="n">indent</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="read_hif">
+<a class="viewcode-back" href="../../api/generated/hatvis.io.read_hif.html#hatvis.io.read_hif">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">read_hif</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Read a HIF JSON file."""</span>
+    <span class="k">return</span> <span class="n">from_hif</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)))</span></div>
+
+
+
+<span class="c1"># ----------------------------------------------------------------- HyperGodot</span>
+<span class="n">_TAG</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"#\s*([A-Za-z_]+)\s*:?\s*([^#]*)"</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="parse_hypergodot">
+<a class="viewcode-back" href="../../api/generated/hatvis.io.parse_hypergodot.html#hatvis.io.parse_hypergodot">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_hypergodot</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Hypergraph</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Parse the HyperGodot text format.</span>
+
+<span class="sd">    Every non-empty line is a hyperedge: vertex labels separated by spaces,</span>
+<span class="sd">    followed by optional tags such as ``#WEIGHT: 12`` and ``#GROUP: 2023``</span>
+<span class="sd">    (the colon is optional). ``#WEIGHT`` becomes the hyperedge weight, every</span>
+<span class="sd">    other tag a column of ``edge_data`` (lower-case name).</span>
+
+<span class="sd">    &gt;&gt;&gt; H = parse_hypergodot("v1 v2 v3 #WEIGHT: 12 #GROUP: 2023\\nv4 v5 #WEIGHT: 8 #GROUP: 2022")</span>
+<span class="sd">    &gt;&gt;&gt; H.weights.tolist(), H.edge_data["group"].tolist()</span>
+<span class="sd">    ([12.0, 8.0], ['2023', '2022'])</span>
+<span class="sd">    """</span>
+    <span class="n">edges</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="n">rows</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">text</span><span class="o">.</span><span class="n">splitlines</span><span class="p">():</span>
+        <span class="n">line</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">line</span> <span class="ow">or</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"//"</span><span class="p">):</span>
+            <span class="k">continue</span>
+        <span class="n">head</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">rest</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">"#"</span><span class="p">)</span>
+        <span class="n">verts</span> <span class="o">=</span> <span class="n">head</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">verts</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">tags</span> <span class="o">=</span> <span class="p">{</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span> <span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">_TAG</span><span class="o">.</span><span class="n">finditer</span><span class="p">(</span><span class="s2">"#"</span> <span class="o">+</span> <span class="n">rest</span><span class="p">)}</span> <span class="k">if</span> <span class="n">rest</span> <span class="k">else</span> <span class="p">{}</span>
+        <span class="n">weights</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">tags</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"weight"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)))</span>
+        <span class="n">edges</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">verts</span><span class="p">)</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">tags</span><span class="p">)</span>
+    <span class="n">ed</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span> <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"E</span><span class="si">{</span><span class="n">k</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">edges</span><span class="p">))]</span>
+    <span class="k">if</span> <span class="n">ed</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">ed</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">labels</span>
+    <span class="k">return</span> <span class="n">Hypergraph</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">edge_labels</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">weights</span><span class="p">,</span> <span class="n">edge_data</span><span class="o">=</span><span class="n">ed</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="read_hypergodot">
+<a class="viewcode-back" href="../../api/generated/hatvis.io.read_hypergodot.html#hatvis.io.read_hypergodot">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">read_hypergodot</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Hypergraph</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Read a HyperGodot input file (see :func:`parse_hypergodot`)."""</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">parse_hypergodot</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span> <span class="ow">or</span> <span class="n">p</span><span class="o">.</span><span class="n">stem</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="write_hypergodot">
+<a class="viewcode-back" href="../../api/generated/hatvis.io.write_hypergodot.html#hatvis.io.write_hypergodot">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_hypergodot</span><span class="p">(</span><span class="n">H</span><span class="p">:</span> <span class="n">Hypergraph</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">group</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="s2">"group"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Write a hypergraph in the HyperGodot text format (vertex labels must not contain spaces)."""</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">has_group</span> <span class="o">=</span> <span class="n">group</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">H</span><span class="o">.</span><span class="n">edge_data</span>
+    <span class="k">for</span> <span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">mem</span><span class="p">),</span> <span class="n">w</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">H</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="s2">" "</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">mem</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"vertex labels with spaces cannot be written in the HyperGodot format"</span><span class="p">)</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">mem</span><span class="p">))</span> <span class="o">+</span> <span class="sa">f</span><span class="s2">" #WEIGHT: </span><span class="si">{</span><span class="n">w</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">if</span> <span class="n">has_group</span> <span class="ow">and</span> <span class="n">pd</span><span class="o">.</span><span class="n">notna</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">edge_data</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">e</span><span class="p">,</span> <span class="n">group</span><span class="p">]):</span>
+            <span class="n">s</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">" #GROUP: </span><span class="si">{</span><span class="n">H</span><span class="o">.</span><span class="n">edge_data</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">e</span><span class="p">,</span><span class="w"> </span><span class="n">group</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+    <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># ----------------------------------------------------------------------- SPMF</span>
+<div class="viewcode-block" id="read_spmf_itemsets">
+<a class="viewcode-back" href="../../api/generated/hatvis.io.read_spmf_itemsets.html#hatvis.io.read_spmf_itemsets">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">read_spmf_itemsets</span><span class="p">(</span><span class="n">path_or_text</span><span class="p">,</span> <span class="n">item_names</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Hypergraph</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Read SPMF itemset output (``1 4 7 #SUP: 25``); the support becomes the hyperedge weight."""</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">_text</span><span class="p">(</span><span class="n">path_or_text</span><span class="p">)</span>
+    <span class="n">edges</span><span class="p">,</span> <span class="n">sup</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">text</span><span class="o">.</span><span class="n">splitlines</span><span class="p">():</span>
+        <span class="k">if</span> <span class="s2">"#SUP"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">items</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">rest</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">"#SUP:"</span><span class="p">)</span>
+        <span class="n">it</span> <span class="o">=</span> <span class="n">items</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+        <span class="n">edges</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">item_names</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">it</span><span class="p">]</span> <span class="k">if</span> <span class="n">item_names</span> <span class="k">else</span> <span class="n">it</span><span class="p">)</span>
+        <span class="n">sup</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">rest</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"#"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]))</span>
+    <span class="k">return</span> <span class="n">Hypergraph</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">sup</span><span class="p">,</span> <span class="n">edge_labels</span><span class="o">=</span><span class="p">[</span><span class="sa">f</span><span class="s2">"I</span><span class="si">{</span><span class="n">k</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">edges</span><span class="p">))])</span></div>
+
+
+
+<div class="viewcode-block" id="read_spmf_rules">
+<a class="viewcode-back" href="../../api/generated/hatvis.io.read_spmf_rules.html#hatvis.io.read_spmf_rules">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">read_spmf_rules</span><span class="p">(</span><span class="n">path_or_text</span><span class="p">,</span> <span class="n">item_names</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DirectedHypergraph</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Read SPMF association rules (``1 2 ==&gt; 5 #SUP: 3 #CONF: 0.75``) as a directed hypergraph.</span>
+
+<span class="sd">    Support and confidence are stored in ``edge_data``; the confidence is the weight.</span>
+<span class="sd">    """</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">_text</span><span class="p">(</span><span class="n">path_or_text</span><span class="p">)</span>
+    <span class="n">arcs</span><span class="p">,</span> <span class="n">rows</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">text</span><span class="o">.</span><span class="n">splitlines</span><span class="p">():</span>
+        <span class="k">if</span> <span class="s2">"==&gt;"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">body</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">tags</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">"#"</span><span class="p">)</span>
+        <span class="n">lhs</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">rhs</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">"==&gt;"</span><span class="p">)</span>
+        <span class="n">tg</span> <span class="o">=</span> <span class="p">{</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span> <span class="nb">float</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">_TAG</span><span class="o">.</span><span class="n">finditer</span><span class="p">(</span><span class="s2">"#"</span> <span class="o">+</span> <span class="n">tags</span><span class="p">)}</span>
+        <span class="n">f</span> <span class="o">=</span> <span class="p">(</span><span class="k">lambda</span> <span class="n">xs</span><span class="p">:</span> <span class="p">[</span><span class="n">item_names</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">xs</span><span class="p">])</span> <span class="k">if</span> <span class="n">item_names</span> <span class="k">else</span> <span class="p">(</span><span class="k">lambda</span> <span class="n">xs</span><span class="p">:</span> <span class="n">xs</span><span class="p">)</span>
+        <span class="n">arcs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">f</span><span class="p">(</span><span class="n">lhs</span><span class="o">.</span><span class="n">split</span><span class="p">()),</span> <span class="n">f</span><span class="p">(</span><span class="n">rhs</span><span class="o">.</span><span class="n">split</span><span class="p">())))</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">tg</span><span class="p">)</span>
+    <span class="n">ed</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"R</span><span class="si">{</span><span class="n">k</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">arcs</span><span class="p">))]</span>
+    <span class="n">ed</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">labels</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">ed</span><span class="p">[</span><span class="s2">"conf"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="k">if</span> <span class="s2">"conf"</span> <span class="ow">in</span> <span class="n">ed</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">DirectedHypergraph</span><span class="p">(</span><span class="n">arcs</span><span class="p">,</span> <span class="n">edge_labels</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">w</span><span class="p">,</span> <span class="n">edge_data</span><span class="o">=</span><span class="n">ed</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="write_spmf_itemsets">
+<a class="viewcode-back" href="../../api/generated/hatvis.io.write_spmf_itemsets.html#hatvis.io.write_spmf_itemsets">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_spmf_itemsets</span><span class="p">(</span><span class="n">H</span><span class="p">:</span> <span class="n">Hypergraph</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Write hyperedges as SPMF itemsets (the weight is written as ``#SUP``)."""</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span><span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">mem</span><span class="p">))</span> <span class="o">+</span> <span class="sa">f</span><span class="s2">" #SUP: </span><span class="si">{</span><span class="n">w</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">mem</span><span class="p">),</span> <span class="n">w</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">H</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span>
+    <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_text</span><span class="p">(</span><span class="n">path_or_text</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">path_or_text</span><span class="p">,</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">path_or_text</span><span class="p">)</span> <span class="ow">and</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span>
+            <span class="nb">str</span><span class="p">(</span><span class="n">path_or_text</span><span class="p">))</span><span class="o">.</span><span class="n">exists</span><span class="p">()):</span>
+        <span class="k">return</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">path_or_text</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">path_or_text</span><span class="p">)</span>
+
+
+<span class="c1"># ------------------------------------------------------------- CSV and Excel</span>
+<div class="viewcode-block" id="read_incidence_csv">
+<a class="viewcode-back" href="../../api/generated/hatvis.io.read_incidence_csv.html#hatvis.io.read_incidence_csv">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">read_incidence_csv</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">node_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"node"</span><span class="p">,</span> <span class="n">edge_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"edge"</span><span class="p">,</span> <span class="n">value_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">matrix</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">read_kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Hypergraph</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Read a CSV file.</span>
+
+<span class="sd">    ``matrix=False``: an incidence list with one row per vertex–hyperedge pair;</span>
+<span class="sd">    ``matrix=True``: an incidence matrix with vertex labels in the first column</span>
+<span class="sd">    and hyperedge labels in the header.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">matrix</span><span class="p">:</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">index_col</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="o">**</span><span class="n">read_kwargs</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">Hypergraph</span><span class="o">.</span><span class="n">from_incidence</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="o">**</span><span class="n">read_kwargs</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Hypergraph</span><span class="o">.</span><span class="n">from_dataframe</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">node_col</span><span class="p">,</span> <span class="n">edge_col</span><span class="p">,</span> <span class="n">value_col</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="write_incidence_csv">
+<a class="viewcode-back" href="../../api/generated/hatvis.io.write_incidence_csv.html#hatvis.io.write_incidence_csv">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_incidence_csv</span><span class="p">(</span><span class="n">H</span><span class="p">:</span> <span class="n">Hypergraph</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">matrix</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Write an incidence list (default) or the incidence matrix as CSV."""</span>
+    <span class="k">if</span> <span class="n">matrix</span><span class="p">:</span>
+        <span class="n">H</span><span class="o">.</span><span class="n">to_dataframe</span><span class="p">()</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.representations</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_bipartite_frame</span>
+        <span class="n">to_bipartite_frame</span><span class="p">(</span><span class="n">H</span><span class="p">)</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="read_incidence_excel">
+<a class="viewcode-back" href="../../api/generated/hatvis.io.read_incidence_excel.html#hatvis.io.read_incidence_excel">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">read_incidence_excel</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">sheet_name</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">index_col</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">weights_col</span><span class="p">:</span> <span class="n">Hashable</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                         <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Hypergraph</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Read an incidence matrix from an Excel sheet (vertices in rows, hyperedges in columns).</span>
+
+<span class="sd">    ``weights_col`` names a column of vertex weights (for example the importance</span>
+<span class="sd">    rating of a QFD house of quality); it is removed from the matrix and stored</span>
+<span class="sd">    in ``node_data["weight"]``. Requires ``openpyxl``.</span>
+<span class="sd">    """</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_excel</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">sheet_name</span><span class="o">=</span><span class="n">sheet_name</span><span class="p">,</span> <span class="n">index_col</span><span class="o">=</span><span class="n">index_col</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="n">header</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="n">nd</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">weights_col</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">nd</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"weight"</span><span class="p">:</span> <span class="n">df</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">weights_col</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)})</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"coerce"</span><span class="p">)</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">H</span> <span class="o">=</span> <span class="n">Hypergraph</span><span class="o">.</span><span class="n">from_incidence</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">nd</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">H</span><span class="o">.</span><span class="n">node_data</span><span class="p">[</span><span class="s2">"weight"</span><span class="p">]</span> <span class="o">=</span> <span class="n">nd</span><span class="p">[</span><span class="s2">"weight"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">H</span></div>
+
+
+
+<span class="c1"># ------------------------------------------------------------------- interop</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_need</span><span class="p">(</span><span class="n">mod</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">mod</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>  <span class="c1"># pragma: no cover</span>
+        <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"this function needs the optional package '</span><span class="si">{</span><span class="n">mod</span><span class="si">}</span><span class="s2">' (pip install </span><span class="si">{</span><span class="n">mod</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+
+
+<div class="viewcode-block" id="to_hypernetx">
+<a class="viewcode-back" href="../../api/generated/hatvis.io.to_hypernetx.html#hatvis.io.to_hypernetx">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">to_hypernetx</span><span class="p">(</span><span class="n">H</span><span class="p">:</span> <span class="n">Hypergraph</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Convert to a ``hypernetx.Hypergraph`` (weights as the edge property ``weight``)."""</span>
+    <span class="n">hnx</span> <span class="o">=</span> <span class="n">_need</span><span class="p">(</span><span class="s2">"hypernetx"</span><span class="p">)</span>
+    <span class="n">props</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"id"</span><span class="p">:</span> <span class="n">H</span><span class="o">.</span><span class="n">edges</span><span class="p">,</span> <span class="s2">"weight"</span><span class="p">:</span> <span class="n">H</span><span class="o">.</span><span class="n">weights</span><span class="p">})</span>
+    <span class="k">return</span> <span class="n">hnx</span><span class="o">.</span><span class="n">Hypergraph</span><span class="p">({</span><span class="n">e</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">H</span><span class="o">.</span><span class="n">edge_dict</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span> <span class="n">edge_properties</span><span class="o">=</span><span class="n">props</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">H</span><span class="o">.</span><span class="n">name</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="from_hypernetx">
+<a class="viewcode-back" href="../../api/generated/hatvis.io.from_hypernetx.html#hatvis.io.from_hypernetx">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">from_hypernetx</span><span class="p">(</span><span class="n">Hx</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Hypergraph</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Convert from a ``hypernetx.Hypergraph`` (edge weights are read when available)."""</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">Hx</span><span class="o">.</span><span class="n">incidence_dict</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">Hx</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">e</span><span class="p">]</span><span class="o">.</span><span class="n">weight</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">d</span><span class="p">]</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>  <span class="c1"># pragma: no cover - old HyperNetX versions</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">Hypergraph</span><span class="p">({</span><span class="n">e</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">d</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span> <span class="n">nodes</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">Hx</span><span class="o">.</span><span class="n">nodes</span><span class="p">),</span> <span class="n">weights</span><span class="o">=</span><span class="n">w</span><span class="p">,</span>
+                      <span class="n">name</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">Hx</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="to_xgi">
+<a class="viewcode-back" href="../../api/generated/hatvis.io.to_xgi.html#hatvis.io.to_xgi">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">to_xgi</span><span class="p">(</span><span class="n">H</span><span class="p">:</span> <span class="n">Hypergraph</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Convert to an ``xgi.Hypergraph`` (weights as the edge attribute ``weight``)."""</span>
+    <span class="n">xgi</span> <span class="o">=</span> <span class="n">_need</span><span class="p">(</span><span class="s2">"xgi"</span><span class="p">)</span>
+    <span class="n">X</span> <span class="o">=</span> <span class="n">xgi</span><span class="o">.</span><span class="n">Hypergraph</span><span class="p">()</span>
+    <span class="n">X</span><span class="o">.</span><span class="n">add_nodes_from</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">nodes</span><span class="p">)</span>
+    <span class="n">X</span><span class="o">.</span><span class="n">add_edges_from</span><span class="p">({</span><span class="n">e</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">H</span><span class="o">.</span><span class="n">edge_dict</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+    <span class="n">X</span><span class="o">.</span><span class="n">set_edge_attributes</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">edges</span><span class="p">,</span> <span class="nb">map</span><span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="n">H</span><span class="o">.</span><span class="n">weights</span><span class="p">),</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"weight"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">X</span></div>
+
+
+
+<div class="viewcode-block" id="from_xgi">
+<a class="viewcode-back" href="../../api/generated/hatvis.io.from_xgi.html#hatvis.io.from_xgi">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">from_xgi</span><span class="p">(</span><span class="n">X</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Hypergraph</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Convert from an ``xgi.Hypergraph``."""</span>
+    <span class="n">mem</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">edges</span><span class="o">.</span><span class="n">members</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+    <span class="n">attrs</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">edges</span><span class="o">.</span><span class="n">attrs</span><span class="p">(</span><span class="s2">"weight"</span><span class="p">)</span><span class="o">.</span><span class="n">asdict</span><span class="p">()</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">mem</span><span class="p">)</span> <span class="k">else</span> <span class="p">{}</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="k">if</span> <span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="mf">1.0</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">mem</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">Hypergraph</span><span class="p">({</span><span class="n">e</span><span class="p">:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">mem</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span> <span class="n">nodes</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">nodes</span><span class="p">),</span> <span class="n">weights</span><span class="o">=</span><span class="n">w</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="to_hypergraphx">
+<a class="viewcode-back" href="../../api/generated/hatvis.io.to_hypergraphx.html#hatvis.io.to_hypergraphx">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">to_hypergraphx</span><span class="p">(</span><span class="n">H</span><span class="p">:</span> <span class="n">Hypergraph</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Convert to a ``hypergraphx.Hypergraph`` (hyperedge labels are not kept by Hypergraphx)."""</span>
+    <span class="n">hgx</span> <span class="o">=</span> <span class="n">_need</span><span class="p">(</span><span class="s2">"hypergraphx"</span><span class="p">)</span>
+    <span class="n">edges</span> <span class="o">=</span> <span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">H</span><span class="o">.</span><span class="n">edge_dict</span><span class="p">()</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
+    <span class="k">return</span> <span class="n">hgx</span><span class="o">.</span><span class="n">Hypergraph</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">weighted</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">H</span><span class="o">.</span><span class="n">weights</span><span class="p">])</span></div>
+
+
+
+<div class="viewcode-block" id="from_hypergraphx">
+<a class="viewcode-back" href="../../api/generated/hatvis.io.from_hypergraphx.html#hatvis.io.from_hypergraphx">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">from_hypergraphx</span><span class="p">(</span><span class="n">G</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Hypergraph</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Convert from a ``hypergraphx.Hypergraph``."""</span>
+    <span class="n">edges</span> <span class="o">=</span> <span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">G</span><span class="o">.</span><span class="n">get_edges</span><span class="p">()]</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">G</span><span class="o">.</span><span class="n">get_weights</span><span class="p">())</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>  <span class="c1"># pragma: no cover</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">Hypergraph</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">G</span><span class="o">.</span><span class="n">get_nodes</span><span class="p">()),</span> <span class="n">weights</span><span class="o">=</span><span class="n">w</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="from_bipartite">
+<a class="viewcode-back" href="../../api/generated/hatvis.io.from_bipartite.html#hatvis.io.from_bipartite">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">from_bipartite</span><span class="p">(</span><span class="n">G</span><span class="p">:</span> <span class="n">nx</span><span class="o">.</span><span class="n">Graph</span><span class="p">,</span> <span class="n">edge_nodes</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">kind_attr</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"bipartite"</span><span class="p">,</span> <span class="n">edge_value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Hypergraph</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Build a hypergraph from a bipartite graph (inverse of :func:`~hatvis.representations.star_expansion`).</span>
+
+<span class="sd">    The hyperedge side is ``edge_nodes`` or the nodes whose ``kind_attr`` equals</span>
+<span class="sd">    ``edge_value`` (``kind="edge"`` is also recognized). Graph edge weights become</span>
+<span class="sd">    incidence values.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">edge_nodes</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">edge_nodes</span> <span class="o">=</span> <span class="p">[</span><span class="n">u</span> <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">G</span><span class="o">.</span><span class="n">nodes</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                      <span class="k">if</span> <span class="n">d</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">kind_attr</span><span class="p">)</span> <span class="o">==</span> <span class="n">edge_value</span> <span class="ow">or</span> <span class="n">d</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"kind"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"edge"</span><span class="p">]</span>
+    <span class="n">edge_nodes</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">edge_nodes</span><span class="p">)</span>
+    <span class="n">es</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">edge_nodes</span><span class="p">)</span>
+    <span class="n">nodes</span> <span class="o">=</span> <span class="p">[</span><span class="n">u</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">G</span><span class="o">.</span><span class="n">nodes</span> <span class="k">if</span> <span class="n">u</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">es</span><span class="p">]</span>
+    <span class="n">members</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">edge_nodes</span><span class="p">:</span>
+        <span class="n">lab</span> <span class="o">=</span> <span class="n">G</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">e</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"label"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+        <span class="n">members</span><span class="p">[</span><span class="n">lab</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">u</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">G</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">e</span><span class="p">,</span> <span class="n">u</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"weight"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">G</span><span class="o">.</span><span class="n">neighbors</span><span class="p">(</span><span class="n">e</span><span class="p">)}</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">G</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">e</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"weight"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">edge_nodes</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">Hypergraph</span><span class="p">(</span><span class="n">members</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="n">nodes</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">w</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="to_networkx_bipartite">
+<a class="viewcode-back" href="../../api/generated/hatvis.io.to_networkx_bipartite.html#hatvis.io.to_networkx_bipartite">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">to_networkx_bipartite</span><span class="p">(</span><span class="n">H</span><span class="p">:</span> <span class="n">Hypergraph</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">nx</span><span class="o">.</span><span class="n">Graph</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Alias of :func:`hatvis.representations.star_expansion`."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.representations</span><span class="w"> </span><span class="kn">import</span> <span class="n">star_expansion</span>
+    <span class="k">return</span> <span class="n">star_expansion</span><span class="p">(</span><span class="n">H</span><span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, János Abonyi, Tímea Czvetkó, Attila Ficsor.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

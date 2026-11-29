@@ -1,0 +1,12 @@
+﻿hatvis.centrality.s\_betweenness
+================================
+
+.. currentmodule:: hatvis.centrality
+
+.. autofunction:: s_betweenness
+
+.. include:: hatvis.centrality.s_betweenness.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

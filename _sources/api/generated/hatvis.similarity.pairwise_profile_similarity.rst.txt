@@ -1,0 +1,12 @@
+﻿hatvis.similarity.pairwise\_profile\_similarity
+===============================================
+
+.. currentmodule:: hatvis.similarity
+
+.. autofunction:: pairwise_profile_similarity
+
+.. include:: hatvis.similarity.pairwise_profile_similarity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

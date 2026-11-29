@@ -1,0 +1,12 @@
+﻿hatvis.representations.simplicial\_closure
+==========================================
+
+.. currentmodule:: hatvis.representations
+
+.. autofunction:: simplicial_closure
+
+.. include:: hatvis.representations.simplicial_closure.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

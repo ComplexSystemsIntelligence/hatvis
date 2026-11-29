@@ -1,0 +1,6 @@
+﻿hatvis.plotting.BRAND
+=====================
+
+.. currentmodule:: hatvis.plotting
+
+.. autodata:: BRAND

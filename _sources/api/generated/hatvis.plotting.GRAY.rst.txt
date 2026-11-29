@@ -1,0 +1,6 @@
+﻿hatvis.plotting.GRAY
+====================
+
+.. currentmodule:: hatvis.plotting
+
+.. autodata:: GRAY

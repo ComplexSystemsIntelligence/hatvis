@@ -1,0 +1,12 @@
+﻿hatvis.problems.is\_two\_colorable
+==================================
+
+.. currentmodule:: hatvis.problems
+
+.. autofunction:: is_two_colorable
+
+.. include:: hatvis.problems.is_two_colorable.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

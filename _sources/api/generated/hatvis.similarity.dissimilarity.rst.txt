@@ -1,0 +1,12 @@
+﻿hatvis.similarity.dissimilarity
+===============================
+
+.. currentmodule:: hatvis.similarity
+
+.. autofunction:: dissimilarity
+
+.. include:: hatvis.similarity.dissimilarity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

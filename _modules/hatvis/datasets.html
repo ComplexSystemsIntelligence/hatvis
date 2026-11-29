@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>hatvis.datasets &#8212; hatvis</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=c9a3d132" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../_static/documentation_options.js?v=f2a433a1"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/hatvis/datasets';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/new-tab.js?v=4c3773f5"></script>
+    <link rel="icon" href="../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">hatvis</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../migration.html">
+    Migration guide
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/hatvis" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../migration.html">
+    Migration guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/hatvis" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">hatvis.datasets</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for hatvis.datasets</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Built-in example data and synthetic generators.</span>
+
+<span class="sd">Published examples</span>
+<span class="sd">------------------</span>
+<span class="sd">* :func:`hatvis_example` – the five-vertex example of the HAT-VIS paper;</span>
+<span class="sd">* :func:`icms_example` – the operator/activity example of Nagy et al. (2022);</span>
+<span class="sd">* :func:`load_electric_car_qfd` – the house of quality of an autonomous</span>
+<span class="sd">  electric car, the case study of HAT-VIS (Czvetkó and Abonyi 2024);</span>
+<span class="sd">* :func:`load_manufacturing_cps` – the cyber-physical production example of</span>
+<span class="sd">  HyperGodot (incidence matrix and human/machine groups as published);</span>
+<span class="sd">* :func:`load_wire_harness` – the intelligent collaborative manufacturing</span>
+<span class="sd">  space of a wire harness assembly benchmark (Nagy et al. 2022), reconstructed</span>
+<span class="sd">  from the published process description and activity list.</span>
+
+<span class="sd">Synthetic data</span>
+<span class="sd">--------------</span>
+<span class="sd">* :func:`make_news_transactions` – theme co-occurrence of news articles with</span>
+<span class="sd">  planted narratives that change over time (a stand-in for GDELT-type data).</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Hypergraph</span><span class="p">,</span> <span class="n">TemporalHypergraph</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Bunch"</span><span class="p">,</span> <span class="s2">"hatvis_example"</span><span class="p">,</span> <span class="s2">"icms_example"</span><span class="p">,</span> <span class="s2">"load_electric_car_qfd"</span><span class="p">,</span> <span class="s2">"load_manufacturing_cps"</span><span class="p">,</span>
+           <span class="s2">"load_wire_harness"</span><span class="p">,</span> <span class="s2">"make_news_transactions"</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="Bunch">
+<a class="viewcode-back" href="../../api/generated/hatvis.datasets.Bunch.html#hatvis.datasets.Bunch">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Bunch</span><span class="p">(</span><span class="nb">dict</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Dictionary with attribute access (like ``sklearn.utils.Bunch``)."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__getattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+        <span class="k">except</span> <span class="ne">KeyError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="n">key</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__dir__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span></div>
+
+
+
+<div class="viewcode-block" id="hatvis_example">
+<a class="viewcode-back" href="../../api/generated/hatvis.datasets.hatvis_example.html#hatvis.datasets.hatvis_example">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">hatvis_example</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Hypergraph</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The example hypergraph of the HAT-VIS paper (Czvetkó and Abonyi 2024, Table 2).</span>
+
+<span class="sd">    Five vertices and three hyperedges: ``e1 = {v1, v2, v3}``,</span>
+<span class="sd">    ``e2 = {v1, v2, v4}``, ``e3 = {v3, v4, v5}``.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">Hypergraph</span><span class="p">({</span><span class="s2">"e1"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"v1"</span><span class="p">,</span> <span class="s2">"v2"</span><span class="p">,</span> <span class="s2">"v3"</span><span class="p">],</span> <span class="s2">"e2"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"v1"</span><span class="p">,</span> <span class="s2">"v2"</span><span class="p">,</span> <span class="s2">"v4"</span><span class="p">],</span> <span class="s2">"e3"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"v3"</span><span class="p">,</span> <span class="s2">"v4"</span><span class="p">,</span> <span class="s2">"v5"</span><span class="p">]},</span>
+                      <span class="n">name</span><span class="o">=</span><span class="s2">"HAT-VIS example"</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="icms_example">
+<a class="viewcode-back" href="../../api/generated/hatvis.datasets.icms_example.html#hatvis.datasets.icms_example">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">icms_example</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Hypergraph</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Operators and activities (Nagy et al. 2022, Fig. 3): ``e1={o1,o2}``, ``e2={o1,a1}``, ``e3={a1,a2,o2}``."""</span>
+    <span class="n">H</span> <span class="o">=</span> <span class="n">Hypergraph</span><span class="p">({</span><span class="s2">"e1"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"o1"</span><span class="p">,</span> <span class="s2">"o2"</span><span class="p">],</span> <span class="s2">"e2"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"o1"</span><span class="p">,</span> <span class="s2">"a1"</span><span class="p">],</span> <span class="s2">"e3"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"a1"</span><span class="p">,</span> <span class="s2">"a2"</span><span class="p">,</span> <span class="s2">"o2"</span><span class="p">]},</span>
+                   <span class="n">nodes</span><span class="o">=</span><span class="p">[</span><span class="s2">"o1"</span><span class="p">,</span> <span class="s2">"o2"</span><span class="p">,</span> <span class="s2">"a1"</span><span class="p">,</span> <span class="s2">"a2"</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s2">"ICMS example"</span><span class="p">)</span>
+    <span class="n">H</span><span class="o">.</span><span class="n">node_data</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"operator"</span><span class="p">,</span> <span class="s2">"operator"</span><span class="p">,</span> <span class="s2">"activity"</span><span class="p">,</span> <span class="s2">"activity"</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">H</span></div>
+
+
+
+<span class="n">_EC_CR</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Autonomous Driving Quality and Reliability"</span><span class="p">,</span> <span class="s2">"Fast Battery Charging Time"</span><span class="p">,</span> <span class="s2">"Travel Time Should Be Less"</span><span class="p">,</span>
+          <span class="s2">"Obstacle Avoidance"</span><span class="p">,</span> <span class="s2">"User Friendly Interface"</span><span class="p">,</span> <span class="s2">"More Boot Space"</span><span class="p">,</span> <span class="s2">"Good Braking System"</span><span class="p">,</span>
+          <span class="s2">"Efficient Safety System"</span><span class="p">]</span>
+<span class="n">_EC_ES</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"LiDAR"</span><span class="p">,</span> <span class="s2">"GPS Navigation"</span><span class="p">,</span> <span class="s2">"BMS"</span><span class="p">,</span> <span class="s2">"Grid Charging"</span><span class="p">,</span> <span class="s2">"Sensors"</span><span class="p">,</span> <span class="s2">"Algorithms"</span><span class="p">,</span> <span class="s2">"Classification Of Vehicle"</span><span class="p">,</span>
+          <span class="s2">"Number of Seats"</span><span class="p">,</span> <span class="s2">"Type of Brakes"</span><span class="p">,</span> <span class="s2">"Airbags"</span><span class="p">,</span> <span class="s2">"SRS"</span><span class="p">]</span>
+<span class="n">_EC_IMP</span> <span class="o">=</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>
+<span class="n">_EC_REL</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">9</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">],</span>
+<span class="p">]</span>
+
+
+<div class="viewcode-block" id="load_electric_car_qfd">
+<a class="viewcode-back" href="../../api/generated/hatvis.datasets.load_electric_car_qfd.html#hatvis.datasets.load_electric_car_qfd">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_electric_car_qfd</span><span class="p">(</span><span class="n">short_labels</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Bunch</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""House of quality of an autonomous electric car, the case study of HAT-VIS.</span>
+
+<span class="sd">    Eight customer requirements (CR1–CR8) with importance ratings 2–5, eleven</span>
+<span class="sd">    engineering specifications (ES1–ES11) and relationship scores 9/3/1/0, as</span>
+<span class="sd">    used by Czvetkó and Abonyi (2024).</span>
+
+<span class="sd">    Returns a :class:`Bunch` with ``relationship`` (DataFrame CR x ES),</span>
+<span class="sd">    ``importance`` (Series), ``names`` (label -&gt; full name), ``hypergraph``</span>
+<span class="sd">    (vertices = requirements, hyperedges = specifications, incidence =</span>
+<span class="sd">    relationship x importance, as in HAT-VIS) and ``DESCR``.</span>
+<span class="sd">    """</span>
+    <span class="n">cr</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"CR</span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">8</span><span class="p">)]</span> <span class="k">if</span> <span class="n">short_labels</span> <span class="k">else</span> <span class="n">_EC_CR</span>
+    <span class="n">es</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"ES</span><span class="si">{</span><span class="n">k</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">11</span><span class="p">)]</span> <span class="k">if</span> <span class="n">short_labels</span> <span class="k">else</span> <span class="n">_EC_ES</span>
+    <span class="n">R</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">_EC_REL</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">cr</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">es</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">imp</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">_EC_IMP</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">cr</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"importance"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">cr</span><span class="p">,</span> <span class="n">_EC_CR</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">es</span><span class="p">,</span> <span class="n">_EC_ES</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.qfd</span><span class="w"> </span><span class="kn">import</span> <span class="n">qfd_hypergraph</span>
+    <span class="n">H</span> <span class="o">=</span> <span class="n">qfd_hypergraph</span><span class="p">(</span><span class="n">R</span><span class="p">,</span> <span class="n">imp</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"electric car QFD"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Bunch</span><span class="p">(</span><span class="n">relationship</span><span class="o">=</span><span class="n">R</span><span class="p">,</span> <span class="n">importance</span><span class="o">=</span><span class="n">imp</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="n">names</span><span class="p">,</span> <span class="n">hypergraph</span><span class="o">=</span><span class="n">H</span><span class="p">,</span>
+                 <span class="n">DESCR</span><span class="o">=</span><span class="s2">"Autonomous electric car house of quality (HAT-VIS case study, Czvetkó and Abonyi 2024)."</span><span class="p">)</span></div>
+
+
+
+<span class="n">_CPS_VERTICES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"W1"</span><span class="p">:</span> <span class="s2">"Engineer1"</span><span class="p">,</span> <span class="s2">"W2"</span><span class="p">:</span> <span class="s2">"Engineer2"</span><span class="p">,</span> <span class="s2">"W3"</span><span class="p">:</span> <span class="s2">"Operator1"</span><span class="p">,</span> <span class="s2">"W4"</span><span class="p">:</span> <span class="s2">"Operator2"</span><span class="p">,</span> <span class="s2">"R1"</span><span class="p">:</span> <span class="s2">"Robot1"</span><span class="p">,</span>
+                 <span class="s2">"R2"</span><span class="p">:</span> <span class="s2">"Robot2"</span><span class="p">,</span> <span class="s2">"C1"</span><span class="p">:</span> <span class="s2">"ComponentA"</span><span class="p">,</span> <span class="s2">"C2"</span><span class="p">:</span> <span class="s2">"ComponentB"</span><span class="p">,</span> <span class="s2">"C3"</span><span class="p">:</span> <span class="s2">"ComponentC"</span><span class="p">,</span> <span class="s2">"C4"</span><span class="p">:</span> <span class="s2">"ComponentD"</span><span class="p">,</span>
+                 <span class="s2">"FP"</span><span class="p">:</span> <span class="s2">"FinalProduct"</span><span class="p">,</span> <span class="s2">"SW"</span><span class="p">:</span> <span class="s2">"SimulationSoftware"</span><span class="p">,</span> <span class="s2">"M1"</span><span class="p">:</span> <span class="s2">"CNCmachine"</span><span class="p">,</span> <span class="s2">"M2"</span><span class="p">:</span> <span class="s2">"WeldingStation"</span><span class="p">,</span>
+                 <span class="s2">"I"</span><span class="p">:</span> <span class="s2">"InspectionSystem"</span><span class="p">}</span>
+<span class="n">_CPS_EDGES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"E1"</span><span class="p">:</span> <span class="p">([</span><span class="s2">"W1"</span><span class="p">,</span> <span class="s2">"C1"</span><span class="p">,</span> <span class="s2">"SW"</span><span class="p">],</span> <span class="s2">"ComponentA 3D model design"</span><span class="p">,</span> <span class="s2">"H"</span><span class="p">,</span> <span class="mi">15</span><span class="p">),</span>
+    <span class="s2">"E2"</span><span class="p">:</span> <span class="p">([</span><span class="s2">"W2"</span><span class="p">,</span> <span class="s2">"C1"</span><span class="p">,</span> <span class="s2">"SW"</span><span class="p">],</span> <span class="s2">"Simulation test"</span><span class="p">,</span> <span class="s2">"H"</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span>
+    <span class="s2">"E3"</span><span class="p">:</span> <span class="p">([</span><span class="s2">"W3"</span><span class="p">,</span> <span class="s2">"C1"</span><span class="p">,</span> <span class="s2">"C2"</span><span class="p">,</span> <span class="s2">"M1"</span><span class="p">],</span> <span class="s2">"CNC milling"</span><span class="p">,</span> <span class="s2">"M"</span><span class="p">,</span> <span class="mi">25</span><span class="p">),</span>
+    <span class="s2">"E4"</span><span class="p">:</span> <span class="p">([</span><span class="s2">"R1"</span><span class="p">,</span> <span class="s2">"C2"</span><span class="p">,</span> <span class="s2">"C3"</span><span class="p">,</span> <span class="s2">"M2"</span><span class="p">],</span> <span class="s2">"Robotic welding"</span><span class="p">,</span> <span class="s2">"M"</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span>
+    <span class="s2">"E5"</span><span class="p">:</span> <span class="p">([</span><span class="s2">"W4"</span><span class="p">,</span> <span class="s2">"C2"</span><span class="p">,</span> <span class="s2">"C3"</span><span class="p">,</span> <span class="s2">"C4"</span><span class="p">,</span> <span class="s2">"FP"</span><span class="p">],</span> <span class="s2">"Assembly"</span><span class="p">,</span> <span class="s2">"H"</span><span class="p">,</span> <span class="mi">30</span><span class="p">),</span>
+    <span class="s2">"E6"</span><span class="p">:</span> <span class="p">([</span><span class="s2">"R2"</span><span class="p">,</span> <span class="s2">"C3"</span><span class="p">,</span> <span class="s2">"FP"</span><span class="p">,</span> <span class="s2">"I"</span><span class="p">],</span> <span class="s2">"Automated quality control"</span><span class="p">,</span> <span class="s2">"H"</span><span class="p">,</span> <span class="mi">15</span><span class="p">),</span>
+    <span class="s2">"E7"</span><span class="p">:</span> <span class="p">([</span><span class="s2">"W4"</span><span class="p">,</span> <span class="s2">"C3"</span><span class="p">,</span> <span class="s2">"FP"</span><span class="p">],</span> <span class="s2">"Final inspection"</span><span class="p">,</span> <span class="s2">"H"</span><span class="p">,</span> <span class="mi">15</span><span class="p">),</span>
+<span class="p">}</span>
+
+
+<div class="viewcode-block" id="load_manufacturing_cps">
+<a class="viewcode-back" href="../../api/generated/hatvis.datasets.load_manufacturing_cps.html#hatvis.datasets.load_manufacturing_cps">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_manufacturing_cps</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Hypergraph</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Cyber-physical production example of HyperGodot (Ficsor et al. 2025, Tables 5–6).</span>
+
+<span class="sd">    Fifteen entities (workers, robots, components, software, machines) and</span>
+<span class="sd">    seven tasks. ``edge_data`` holds the task name and the automation group</span>
+<span class="sd">    (``"H"`` human, ``"M"`` machine) as assigned in the publication (which</span>
+<span class="sd">    lists E6 among the human tasks). The weights are processing times in</span>
+<span class="sd">    minutes; the publication gives only E5 = 30 min and the group totals (85</span>
+<span class="sd">    and 45 min), so the other individual times are illustrative values that</span>
+<span class="sd">    respect these totals.</span>
+<span class="sd">    """</span>
+    <span class="n">edges</span> <span class="o">=</span> <span class="p">{</span><span class="n">e</span><span class="p">:</span> <span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">e</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">_CPS_EDGES</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="n">H</span> <span class="o">=</span> <span class="n">Hypergraph</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">_CPS_VERTICES</span><span class="p">),</span> <span class="n">weights</span><span class="o">=</span><span class="p">[</span><span class="n">v</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">_CPS_EDGES</span><span class="o">.</span><span class="n">values</span><span class="p">()],</span>
+                   <span class="n">name</span><span class="o">=</span><span class="s2">"cyber-physical production"</span><span class="p">)</span>
+    <span class="n">H</span><span class="o">.</span><span class="n">edge_data</span><span class="p">[</span><span class="s2">"task"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">_CPS_EDGES</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
+    <span class="n">H</span><span class="o">.</span><span class="n">edge_data</span><span class="p">[</span><span class="s2">"group"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">_CPS_EDGES</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
+    <span class="n">H</span><span class="o">.</span><span class="n">node_data</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">_CPS_VERTICES</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="n">H</span><span class="o">.</span><span class="n">node_data</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"worker"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">4</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"robot"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"material"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">5</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"software"</span><span class="p">,</span> <span class="s2">"machine"</span><span class="p">,</span> <span class="s2">"machine"</span><span class="p">,</span>
+                                                                                <span class="s2">"machine"</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">H</span></div>
+
+
+
+<span class="n">_WH_TYPES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"t2"</span><span class="p">:</span> <span class="s2">"Laying in a U-channel"</span><span class="p">,</span> <span class="s2">"t4"</span><span class="p">:</span> <span class="s2">"Laying wire(s) onto the harness jig"</span><span class="p">,</span> <span class="s2">"t9"</span><span class="p">:</span> <span class="s2">"Inserting into a tube or sleeve"</span><span class="p">,</span>
+    <span class="s2">"t11"</span><span class="p">:</span> <span class="s2">"Screw fastening of a wire terminal"</span><span class="p">,</span> <span class="s2">"t16"</span><span class="p">:</span> <span class="s2">"Loading of the AGV"</span><span class="p">,</span> <span class="s2">"t17"</span><span class="p">:</span> <span class="s2">"Transportation"</span><span class="p">,</span>
+    <span class="s2">"t18"</span><span class="p">:</span> <span class="s2">"Manual handling of a wire from a buffer"</span><span class="p">,</span> <span class="s2">"t19"</span><span class="p">:</span> <span class="s2">"Positioning of a crimp into a vise"</span><span class="p">,</span>
+    <span class="s2">"t20"</span><span class="p">:</span> <span class="s2">"Inserting a wire into a crimp"</span><span class="p">,</span> <span class="s2">"t21"</span><span class="p">:</span> <span class="s2">"Starting a machine"</span><span class="p">,</span> <span class="s2">"t22"</span><span class="p">:</span> <span class="s2">"Crimping"</span><span class="p">,</span>
+    <span class="s2">"t23"</span><span class="p">:</span> <span class="s2">"Manual handling of a semi-finished product"</span><span class="p">,</span> <span class="s2">"t24"</span><span class="p">:</span> <span class="s2">"Handover of a semi-finished product"</span><span class="p">,</span>
+    <span class="s2">"t25"</span><span class="p">:</span> <span class="s2">"Positioning of a crimp into a fixture"</span><span class="p">,</span>
+    <span class="s2">"t26"</span><span class="p">:</span> <span class="s2">"Manual handling of a semi-finished product into a buffer"</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<div class="viewcode-block" id="load_wire_harness">
+<a class="viewcode-back" href="../../api/generated/hatvis.datasets.load_wire_harness.html#hatvis.datasets.load_wire_harness">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_wire_harness</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Hypergraph</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Intelligent collaborative manufacturing space of a wire harness assembly benchmark.</span>
+
+<span class="sd">    Reconstruction of the benchmark of Nagy et al. (2022): two parallel</span>
+<span class="sd">    production lines (Kanban, buffers, four crimping and four assembly</span>
+<span class="sd">    stations) with seven operators, six robots, an AGV, four crimping</span>
+<span class="sd">    machines, two shared tools, three screwdrivers, five competences and three</span>
+<span class="sd">    sensors (camera, RTLS fixture location, machine log). The 70 activities</span>
+<span class="sd">    (hyperedges ``a1``–``a70``) follow the published activity sequence and</span>
+<span class="sd">    types (Tables A.10–A.11); their resource sets were derived from the</span>
+<span class="sd">    published process description (who loads, transports, crimps, assembles,</span>
+<span class="sd">    hands over; which competence, tool and sensor is involved). The original</span>
+<span class="sd">    incidence matrix is confidential, so numerical results of the paper are</span>
+<span class="sd">    not expected to be reproduced exactly.</span>
+
+<span class="sd">    ``node_data["type"]``: operator, robot, AGV, machine, tool, screwdriver,</span>
+<span class="sd">    competence, sensor. ``edge_data``: ``type`` (activity type code),</span>
+<span class="sd">    ``description``, ``step`` (process step) and ``line`` (1 or 2).</span>
+<span class="sd">    """</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="nb">dict</span><span class="p">(</span><span class="n">crimp1</span><span class="o">=</span><span class="s2">"O2"</span><span class="p">,</span> <span class="n">asm1</span><span class="o">=</span><span class="s2">"O3"</span><span class="p">,</span> <span class="n">r_asm1</span><span class="o">=</span><span class="s2">"R1"</span><span class="p">,</span> <span class="n">crimp2</span><span class="o">=</span><span class="s2">"R2"</span><span class="p">,</span> <span class="n">asm2</span><span class="o">=</span><span class="s2">"O4"</span><span class="p">,</span> <span class="n">r_asm2</span><span class="o">=</span><span class="s2">"R3"</span><span class="p">,</span> <span class="n">m1</span><span class="o">=</span><span class="s2">"M1"</span><span class="p">,</span> <span class="n">m2</span><span class="o">=</span><span class="s2">"M2"</span><span class="p">,</span>
+             <span class="n">d1</span><span class="o">=</span><span class="s2">"D1"</span><span class="p">,</span> <span class="n">d2</span><span class="o">=</span><span class="s2">"D2"</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"O1"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"O1"</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="p">(</span><span class="s2">"Buffer1"</span><span class="p">,</span> <span class="s2">"Buffer2"</span><span class="p">,</span> <span class="s2">"Buffer3"</span><span class="p">,</span> <span class="s2">"Buffer4"</span><span class="p">,</span> <span class="s2">"Buffer9"</span><span class="p">),</span>
+             <span class="n">st</span><span class="o">=</span><span class="p">(</span><span class="s2">"Crimping1"</span><span class="p">,</span> <span class="s2">"Assembly1"</span><span class="p">,</span> <span class="s2">"Crimping2"</span><span class="p">,</span> <span class="s2">"Assembly2"</span><span class="p">)),</span>
+        <span class="nb">dict</span><span class="p">(</span><span class="n">crimp1</span><span class="o">=</span><span class="s2">"O5"</span><span class="p">,</span> <span class="n">asm1</span><span class="o">=</span><span class="s2">"O6"</span><span class="p">,</span> <span class="n">r_asm1</span><span class="o">=</span><span class="s2">"R4"</span><span class="p">,</span> <span class="n">crimp2</span><span class="o">=</span><span class="s2">"R5"</span><span class="p">,</span> <span class="n">asm2</span><span class="o">=</span><span class="s2">"O7"</span><span class="p">,</span> <span class="n">r_asm2</span><span class="o">=</span><span class="s2">"R6"</span><span class="p">,</span> <span class="n">m1</span><span class="o">=</span><span class="s2">"M3"</span><span class="p">,</span> <span class="n">m2</span><span class="o">=</span><span class="s2">"M4"</span><span class="p">,</span>
+             <span class="n">d1</span><span class="o">=</span><span class="s2">"D1"</span><span class="p">,</span> <span class="n">d2</span><span class="o">=</span><span class="s2">"D3"</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"O1"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"O1"</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="p">(</span><span class="s2">"Buffer5"</span><span class="p">,</span> <span class="s2">"Buffer6"</span><span class="p">,</span> <span class="s2">"Buffer7"</span><span class="p">,</span> <span class="s2">"Buffer8"</span><span class="p">,</span> <span class="s2">"Buffer9"</span><span class="p">),</span>
+             <span class="n">st</span><span class="o">=</span><span class="p">(</span><span class="s2">"Crimping3"</span><span class="p">,</span> <span class="s2">"Assembly3"</span><span class="p">,</span> <span class="s2">"Crimping4"</span><span class="p">,</span> <span class="s2">"Assembly4"</span><span class="p">)),</span>
+    <span class="p">]</span>
+    <span class="n">acts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">transport</span><span class="p">(</span><span class="n">loader</span><span class="p">,</span> <span class="n">unloader</span><span class="p">,</span> <span class="n">step</span><span class="p">,</span> <span class="n">line</span><span class="p">):</span>
+        <span class="n">acts</span><span class="o">.</span><span class="n">append</span><span class="p">(([</span><span class="n">loader</span><span class="p">,</span> <span class="s2">"AGV"</span><span class="p">,</span> <span class="s2">"C8"</span><span class="p">,</span> <span class="s2">"S1"</span><span class="p">],</span> <span class="s2">"t16"</span><span class="p">,</span> <span class="n">step</span><span class="p">,</span> <span class="n">line</span><span class="p">))</span>
+        <span class="n">acts</span><span class="o">.</span><span class="n">append</span><span class="p">(([</span><span class="s2">"AGV"</span><span class="p">,</span> <span class="s2">"S2"</span><span class="p">],</span> <span class="s2">"t17"</span><span class="p">,</span> <span class="n">step</span><span class="p">,</span> <span class="n">line</span><span class="p">))</span>
+        <span class="n">acts</span><span class="o">.</span><span class="n">append</span><span class="p">(([</span><span class="n">unloader</span><span class="p">,</span> <span class="s2">"AGV"</span><span class="p">,</span> <span class="s2">"C8"</span><span class="p">,</span> <span class="s2">"S1"</span><span class="p">],</span> <span class="s2">"t16"</span><span class="p">,</span> <span class="n">step</span><span class="p">,</span> <span class="n">line</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">crimping</span><span class="p">(</span><span class="n">worker</span><span class="p">,</span> <span class="n">machine</span><span class="p">,</span> <span class="n">buf</span><span class="p">,</span> <span class="n">st</span><span class="p">,</span> <span class="n">line</span><span class="p">):</span>
+        <span class="n">acts</span><span class="o">.</span><span class="n">append</span><span class="p">(([</span><span class="n">worker</span><span class="p">,</span> <span class="s2">"S1"</span><span class="p">],</span> <span class="s2">"t18"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">buf</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">st</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">line</span><span class="p">))</span>
+        <span class="n">acts</span><span class="o">.</span><span class="n">append</span><span class="p">(([</span><span class="n">worker</span><span class="p">,</span> <span class="n">machine</span><span class="p">,</span> <span class="s2">"C7"</span><span class="p">,</span> <span class="s2">"S2"</span><span class="p">],</span> <span class="s2">"t19"</span><span class="p">,</span> <span class="n">st</span><span class="p">,</span> <span class="n">line</span><span class="p">))</span>
+        <span class="n">acts</span><span class="o">.</span><span class="n">append</span><span class="p">(([</span><span class="n">worker</span><span class="p">,</span> <span class="n">machine</span><span class="p">,</span> <span class="s2">"C7"</span><span class="p">,</span> <span class="s2">"S3"</span><span class="p">],</span> <span class="s2">"t20"</span><span class="p">,</span> <span class="n">st</span><span class="p">,</span> <span class="n">line</span><span class="p">))</span>
+        <span class="n">acts</span><span class="o">.</span><span class="n">append</span><span class="p">(([</span><span class="n">worker</span><span class="p">,</span> <span class="n">machine</span><span class="p">,</span> <span class="s2">"C7"</span><span class="p">,</span> <span class="s2">"S3"</span><span class="p">],</span> <span class="s2">"t21"</span><span class="p">,</span> <span class="n">st</span><span class="p">,</span> <span class="n">line</span><span class="p">))</span>
+        <span class="n">acts</span><span class="o">.</span><span class="n">append</span><span class="p">(([</span><span class="n">worker</span><span class="p">,</span> <span class="n">machine</span><span class="p">,</span> <span class="s2">"C7"</span><span class="p">],</span> <span class="s2">"t22"</span><span class="p">,</span> <span class="n">st</span><span class="p">,</span> <span class="n">line</span><span class="p">))</span>
+        <span class="n">acts</span><span class="o">.</span><span class="n">append</span><span class="p">(([</span><span class="n">worker</span><span class="p">,</span> <span class="n">machine</span><span class="p">,</span> <span class="s2">"C7"</span><span class="p">],</span> <span class="s2">"t23"</span><span class="p">,</span> <span class="n">st</span><span class="p">,</span> <span class="n">line</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">assembly</span><span class="p">(</span><span class="n">op</span><span class="p">,</span> <span class="n">robot</span><span class="p">,</span> <span class="n">driver</span><span class="p">,</span> <span class="n">st</span><span class="p">,</span> <span class="n">line</span><span class="p">):</span>
+        <span class="n">acts</span><span class="o">.</span><span class="n">append</span><span class="p">(([</span><span class="n">op</span><span class="p">,</span> <span class="s2">"C3"</span><span class="p">,</span> <span class="s2">"S2"</span><span class="p">],</span> <span class="s2">"t25"</span><span class="p">,</span> <span class="n">st</span><span class="p">,</span> <span class="n">line</span><span class="p">))</span>
+        <span class="n">acts</span><span class="o">.</span><span class="n">append</span><span class="p">(([</span><span class="n">op</span><span class="p">,</span> <span class="n">robot</span><span class="p">,</span> <span class="s2">"C1"</span><span class="p">,</span> <span class="s2">"E1"</span><span class="p">,</span> <span class="s2">"S2"</span><span class="p">],</span> <span class="s2">"t2"</span><span class="p">,</span> <span class="n">st</span><span class="p">,</span> <span class="n">line</span><span class="p">))</span>
+        <span class="n">acts</span><span class="o">.</span><span class="n">append</span><span class="p">(([</span><span class="n">op</span><span class="p">,</span> <span class="n">robot</span><span class="p">,</span> <span class="s2">"C1"</span><span class="p">,</span> <span class="s2">"E1"</span><span class="p">,</span> <span class="s2">"S2"</span><span class="p">],</span> <span class="s2">"t4"</span><span class="p">,</span> <span class="n">st</span><span class="p">,</span> <span class="n">line</span><span class="p">))</span>
+        <span class="n">acts</span><span class="o">.</span><span class="n">append</span><span class="p">(([</span><span class="n">op</span><span class="p">,</span> <span class="n">robot</span><span class="p">,</span> <span class="s2">"E6"</span><span class="p">,</span> <span class="s2">"S2"</span><span class="p">],</span> <span class="s2">"t9"</span><span class="p">,</span> <span class="n">st</span><span class="p">,</span> <span class="n">line</span><span class="p">))</span>
+        <span class="n">acts</span><span class="o">.</span><span class="n">append</span><span class="p">(([</span><span class="n">op</span><span class="p">,</span> <span class="n">robot</span><span class="p">,</span> <span class="s2">"C6"</span><span class="p">,</span> <span class="n">driver</span><span class="p">,</span> <span class="s2">"S3"</span><span class="p">],</span> <span class="s2">"t11"</span><span class="p">,</span> <span class="n">st</span><span class="p">,</span> <span class="n">line</span><span class="p">))</span>
+
+    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">L</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">lines</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+        <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">b3</span><span class="p">,</span> <span class="n">b4</span><span class="p">,</span> <span class="n">b9</span> <span class="o">=</span> <span class="n">L</span><span class="p">[</span><span class="s2">"b"</span><span class="p">]</span>
+        <span class="n">c1</span><span class="p">,</span> <span class="n">a1</span><span class="p">,</span> <span class="n">c2</span><span class="p">,</span> <span class="n">a2</span> <span class="o">=</span> <span class="n">L</span><span class="p">[</span><span class="s2">"st"</span><span class="p">]</span>
+        <span class="n">transport</span><span class="p">(</span><span class="n">L</span><span class="p">[</span><span class="s2">"start"</span><span class="p">],</span> <span class="n">L</span><span class="p">[</span><span class="s2">"crimp1"</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"Kanban - </span><span class="si">{</span><span class="n">b1</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
+        <span class="n">crimping</span><span class="p">(</span><span class="n">L</span><span class="p">[</span><span class="s2">"crimp1"</span><span class="p">],</span> <span class="n">L</span><span class="p">[</span><span class="s2">"m1"</span><span class="p">],</span> <span class="n">b1</span><span class="p">,</span> <span class="n">c1</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
+        <span class="n">acts</span><span class="o">.</span><span class="n">append</span><span class="p">(([</span><span class="n">L</span><span class="p">[</span><span class="s2">"crimp1"</span><span class="p">],</span> <span class="n">L</span><span class="p">[</span><span class="s2">"asm1"</span><span class="p">],</span> <span class="s2">"S1"</span><span class="p">],</span> <span class="s2">"t24"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">c1</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">a1</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
+        <span class="n">assembly</span><span class="p">(</span><span class="n">L</span><span class="p">[</span><span class="s2">"asm1"</span><span class="p">],</span> <span class="n">L</span><span class="p">[</span><span class="s2">"r_asm1"</span><span class="p">],</span> <span class="n">L</span><span class="p">[</span><span class="s2">"d1"</span><span class="p">],</span> <span class="n">a1</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
+        <span class="n">acts</span><span class="o">.</span><span class="n">append</span><span class="p">(([</span><span class="n">L</span><span class="p">[</span><span class="s2">"asm1"</span><span class="p">],</span> <span class="s2">"S1"</span><span class="p">],</span> <span class="s2">"t26"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">a1</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">b2</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
+        <span class="n">transport</span><span class="p">(</span><span class="n">L</span><span class="p">[</span><span class="s2">"asm1"</span><span class="p">],</span> <span class="n">L</span><span class="p">[</span><span class="s2">"crimp2"</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">b2</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">b3</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
+        <span class="n">crimping</span><span class="p">(</span><span class="n">L</span><span class="p">[</span><span class="s2">"crimp2"</span><span class="p">],</span> <span class="n">L</span><span class="p">[</span><span class="s2">"m2"</span><span class="p">],</span> <span class="n">b3</span><span class="p">,</span> <span class="n">c2</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
+        <span class="n">acts</span><span class="o">.</span><span class="n">append</span><span class="p">(([</span><span class="n">L</span><span class="p">[</span><span class="s2">"crimp2"</span><span class="p">],</span> <span class="n">L</span><span class="p">[</span><span class="s2">"asm2"</span><span class="p">],</span> <span class="s2">"S1"</span><span class="p">],</span> <span class="s2">"t24"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">c2</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">a2</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
+        <span class="n">assembly</span><span class="p">(</span><span class="n">L</span><span class="p">[</span><span class="s2">"asm2"</span><span class="p">],</span> <span class="n">L</span><span class="p">[</span><span class="s2">"r_asm2"</span><span class="p">],</span> <span class="n">L</span><span class="p">[</span><span class="s2">"d2"</span><span class="p">],</span> <span class="n">a2</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
+        <span class="n">acts</span><span class="o">.</span><span class="n">append</span><span class="p">(([</span><span class="n">L</span><span class="p">[</span><span class="s2">"asm2"</span><span class="p">],</span> <span class="s2">"S1"</span><span class="p">],</span> <span class="s2">"t26"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">a2</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">b4</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
+        <span class="n">transport</span><span class="p">(</span><span class="n">L</span><span class="p">[</span><span class="s2">"asm2"</span><span class="p">],</span> <span class="n">L</span><span class="p">[</span><span class="s2">"end"</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">b4</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">b9</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"a</span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">acts</span><span class="p">))]</span>
+    <span class="n">nodes</span> <span class="o">=</span> <span class="p">([</span><span class="sa">f</span><span class="s2">"O</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">)]</span> <span class="o">+</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"R</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">)]</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"AGV"</span><span class="p">]</span>
+             <span class="o">+</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"M</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">)]</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"E1"</span><span class="p">,</span> <span class="s2">"E6"</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"D1"</span><span class="p">,</span> <span class="s2">"D2"</span><span class="p">,</span> <span class="s2">"D3"</span><span class="p">]</span>
+             <span class="o">+</span> <span class="p">[</span><span class="s2">"C1"</span><span class="p">,</span> <span class="s2">"C3"</span><span class="p">,</span> <span class="s2">"C6"</span><span class="p">,</span> <span class="s2">"C7"</span><span class="p">,</span> <span class="s2">"C8"</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"S1"</span><span class="p">,</span> <span class="s2">"S2"</span><span class="p">,</span> <span class="s2">"S3"</span><span class="p">])</span>
+    <span class="n">H</span> <span class="o">=</span> <span class="n">Hypergraph</span><span class="p">([</span><span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">acts</span><span class="p">],</span> <span class="n">edge_labels</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="n">nodes</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"wire harness ICMS"</span><span class="p">)</span>
+    <span class="n">H</span><span class="o">.</span><span class="n">edge_data</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">acts</span><span class="p">]</span>
+    <span class="n">H</span><span class="o">.</span><span class="n">edge_data</span><span class="p">[</span><span class="s2">"description"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">_WH_TYPES</span><span class="p">[</span><span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">acts</span><span class="p">]</span>
+    <span class="n">H</span><span class="o">.</span><span class="n">edge_data</span><span class="p">[</span><span class="s2">"step"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">a</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">acts</span><span class="p">]</span>
+    <span class="n">H</span><span class="o">.</span><span class="n">edge_data</span><span class="p">[</span><span class="s2">"line"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">a</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">acts</span><span class="p">]</span>
+    <span class="n">kinds</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"O"</span><span class="p">:</span> <span class="s2">"operator"</span><span class="p">,</span> <span class="s2">"R"</span><span class="p">:</span> <span class="s2">"robot"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">:</span> <span class="s2">"AGV"</span><span class="p">,</span> <span class="s2">"M"</span><span class="p">:</span> <span class="s2">"machine"</span><span class="p">,</span> <span class="s2">"E"</span><span class="p">:</span> <span class="s2">"tool"</span><span class="p">,</span> <span class="s2">"D"</span><span class="p">:</span> <span class="s2">"screwdriver"</span><span class="p">,</span>
+             <span class="s2">"C"</span><span class="p">:</span> <span class="s2">"competence"</span><span class="p">,</span> <span class="s2">"S"</span><span class="p">:</span> <span class="s2">"sensor"</span><span class="p">}</span>
+    <span class="n">H</span><span class="o">.</span><span class="n">node_data</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">kinds</span><span class="p">[</span><span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">nodes</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">H</span></div>
+
+
+
+<span class="n">_THEMES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"climate"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"CLIMATE"</span><span class="p">,</span> <span class="s2">"EMISSIONS"</span><span class="p">,</span> <span class="s2">"TEMPERATURE"</span><span class="p">,</span> <span class="s2">"IPCC"</span><span class="p">],</span>
+    <span class="s2">"energy"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"ENERGY"</span><span class="p">,</span> <span class="s2">"COAL"</span><span class="p">,</span> <span class="s2">"RENEWABLES"</span><span class="p">,</span> <span class="s2">"OIL_GAS"</span><span class="p">],</span>
+    <span class="s2">"finance"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"FINANCE"</span><span class="p">,</span> <span class="s2">"LOSS_DAMAGE"</span><span class="p">,</span> <span class="s2">"AID"</span><span class="p">,</span> <span class="s2">"DEVELOPING"</span><span class="p">],</span>
+    <span class="s2">"policy"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"SUMMIT"</span><span class="p">,</span> <span class="s2">"AGREEMENT"</span><span class="p">,</span> <span class="s2">"NEGOTIATION"</span><span class="p">,</span> <span class="s2">"PLEDGE"</span><span class="p">],</span>
+    <span class="s2">"impacts"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"FLOOD"</span><span class="p">,</span> <span class="s2">"DROUGHT"</span><span class="p">,</span> <span class="s2">"WILDFIRE"</span><span class="p">,</span> <span class="s2">"HEATWAVE"</span><span class="p">],</span>
+    <span class="s2">"society"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"PROTEST"</span><span class="p">,</span> <span class="s2">"YOUTH"</span><span class="p">,</span> <span class="s2">"HEALTH"</span><span class="p">,</span> <span class="s2">"MIGRATION"</span><span class="p">],</span>
+<span class="p">}</span>
+
+
+<div class="viewcode-block" id="make_news_transactions">
+<a class="viewcode-back" href="../../api/generated/hatvis.datasets.make_news_transactions.html#hatvis.datasets.make_news_transactions">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">make_news_transactions</span><span class="p">(</span><span class="n">n_per_period</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">120</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="p">(</span><span class="s2">"2021"</span><span class="p">,</span> <span class="s2">"2022"</span><span class="p">,</span> <span class="s2">"2023"</span><span class="p">),</span> <span class="n">random_state</span><span class="o">=</span><span class="kc">None</span>
+                           <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TemporalHypergraph</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Synthetic news articles described by their themes (a stand-in for GDELT-type data).</span>
+
+<span class="sd">    Each article (hyperedge) mixes one or two *narratives* (theme groups) and</span>
+<span class="sd">    some background themes; the popularity of the narratives changes over the</span>
+<span class="sd">    periods (e.g. finance and loss-and-damage grow, energy shifts), so frequent</span>
+<span class="sd">    patterns, communities and their evolution can be studied. Returns a</span>
+<span class="sd">    :class:`~hatvis.core.TemporalHypergraph` with ``edge_data["time"]`` and the</span>
+<span class="sd">    planted ``narrative`` of each article.</span>
+<span class="sd">    """</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">random_state</span><span class="p">)</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">_THEMES</span><span class="p">)</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
+    <span class="n">trend</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">])</span>
+    <span class="n">all_themes</span> <span class="o">=</span> <span class="p">[</span><span class="n">t</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">_THEMES</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">g</span><span class="p">]</span>
+    <span class="n">edges</span><span class="p">,</span> <span class="n">times</span><span class="p">,</span> <span class="n">narr</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">period</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">periods</span><span class="p">):</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">base</span> <span class="o">+</span> <span class="n">trend</span> <span class="o">*</span> <span class="n">p</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">w</span> <span class="o">/</span> <span class="n">w</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_per_period</span><span class="p">):</span>
+            <span class="n">k</span> <span class="o">=</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">0.6</span> <span class="k">else</span> <span class="mi">2</span>
+            <span class="n">groups</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">),</span> <span class="n">size</span><span class="o">=</span><span class="n">k</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="n">w</span><span class="p">)</span>
+            <span class="n">themes</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">groups</span><span class="p">:</span>
+                <span class="n">pool</span> <span class="o">=</span> <span class="n">_THEMES</span><span class="p">[</span><span class="n">names</span><span class="p">[</span><span class="n">g</span><span class="p">]]</span>
+                <span class="n">themes</span> <span class="o">|=</span> <span class="nb">set</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">pool</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">pool</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">0.35</span><span class="p">:</span>
+                <span class="n">themes</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">all_themes</span><span class="p">)))</span>
+            <span class="n">edges</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">themes</span><span class="p">))</span>
+            <span class="n">times</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">period</span><span class="p">)</span>
+            <span class="n">narr</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"+"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">names</span><span class="p">[</span><span class="n">g</span><span class="p">]</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">groups</span><span class="p">)))</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"A</span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">edges</span><span class="p">))]</span>
+    <span class="n">T</span> <span class="o">=</span> <span class="n">TemporalHypergraph</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">times</span><span class="o">=</span><span class="n">times</span><span class="p">,</span> <span class="n">edge_labels</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span> <span class="n">nodes</span><span class="o">=</span><span class="n">all_themes</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"news themes"</span><span class="p">)</span>
+    <span class="n">T</span><span class="o">.</span><span class="n">edge_data</span><span class="p">[</span><span class="s2">"narrative"</span><span class="p">]</span> <span class="o">=</span> <span class="n">narr</span>
+    <span class="n">T</span><span class="o">.</span><span class="n">node_data</span><span class="p">[</span><span class="s2">"group"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">g</span> <span class="k">for</span> <span class="n">g</span><span class="p">,</span> <span class="n">ts</span> <span class="ow">in</span> <span class="n">_THEMES</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">ts</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">T</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, János Abonyi, Tímea Czvetkó, Attila Ficsor.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

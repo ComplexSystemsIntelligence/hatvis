@@ -1,0 +1,12 @@
+﻿hatvis.centrality.edge\_strength
+================================
+
+.. currentmodule:: hatvis.centrality
+
+.. autofunction:: edge_strength
+
+.. include:: hatvis.centrality.edge_strength.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

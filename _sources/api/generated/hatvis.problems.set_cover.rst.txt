@@ -1,0 +1,12 @@
+﻿hatvis.problems.set\_cover
+==========================
+
+.. currentmodule:: hatvis.problems
+
+.. autofunction:: set_cover
+
+.. include:: hatvis.problems.set_cover.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

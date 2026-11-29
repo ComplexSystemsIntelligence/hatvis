@@ -1,0 +1,12 @@
+﻿hatvis.learning.label\_spreading
+================================
+
+.. currentmodule:: hatvis.learning
+
+.. autofunction:: label_spreading
+
+.. include:: hatvis.learning.label_spreading.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿hatvis.partition.fm\_bisection
+==============================
+
+.. currentmodule:: hatvis.partition
+
+.. autofunction:: fm_bisection
+
+.. include:: hatvis.partition.fm_bisection.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

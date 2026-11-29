@@ -1,0 +1,12 @@
+﻿hatvis.patterns.inclusion\_lattice
+==================================
+
+.. currentmodule:: hatvis.patterns
+
+.. autofunction:: inclusion_lattice
+
+.. include:: hatvis.patterns.inclusion_lattice.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

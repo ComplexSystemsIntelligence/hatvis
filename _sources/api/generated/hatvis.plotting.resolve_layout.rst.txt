@@ -1,0 +1,12 @@
+﻿hatvis.plotting.resolve\_layout
+===============================
+
+.. currentmodule:: hatvis.plotting
+
+.. autofunction:: resolve_layout
+
+.. include:: hatvis.plotting.resolve_layout.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

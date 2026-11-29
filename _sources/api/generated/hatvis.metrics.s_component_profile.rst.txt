@@ -1,0 +1,12 @@
+﻿hatvis.metrics.s\_component\_profile
+====================================
+
+.. currentmodule:: hatvis.metrics
+
+.. autofunction:: s_component_profile
+
+.. include:: hatvis.metrics.s_component_profile.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

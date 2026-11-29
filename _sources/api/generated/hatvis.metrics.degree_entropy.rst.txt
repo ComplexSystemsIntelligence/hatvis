@@ -1,0 +1,12 @@
+﻿hatvis.metrics.degree\_entropy
+==============================
+
+.. currentmodule:: hatvis.metrics
+
+.. autofunction:: degree_entropy
+
+.. include:: hatvis.metrics.degree_entropy.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

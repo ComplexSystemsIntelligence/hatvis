@@ -1,0 +1,12 @@
+﻿hatvis.representations.clique\_expansion
+========================================
+
+.. currentmodule:: hatvis.representations
+
+.. autofunction:: clique_expansion
+
+.. include:: hatvis.representations.clique_expansion.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

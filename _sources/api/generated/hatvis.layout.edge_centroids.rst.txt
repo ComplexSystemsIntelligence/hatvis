@@ -1,0 +1,12 @@
+﻿hatvis.layout.edge\_centroids
+=============================
+
+.. currentmodule:: hatvis.layout
+
+.. autofunction:: edge_centroids
+
+.. include:: hatvis.layout.edge_centroids.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿hatvis.patterns.maximal\_itemsets
+=================================
+
+.. currentmodule:: hatvis.patterns
+
+.. autofunction:: maximal_itemsets
+
+.. include:: hatvis.patterns.maximal_itemsets.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

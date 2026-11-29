@@ -1,0 +1,12 @@
+﻿hatvis.representations.degree\_tensor
+=====================================
+
+.. currentmodule:: hatvis.representations
+
+.. autofunction:: degree_tensor
+
+.. include:: hatvis.representations.degree_tensor.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

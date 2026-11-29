@@ -1,0 +1,12 @@
+﻿hatvis.representations.from\_graph\_edges
+=========================================
+
+.. currentmodule:: hatvis.representations
+
+.. autofunction:: from_graph_edges
+
+.. include:: hatvis.representations.from_graph_edges.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

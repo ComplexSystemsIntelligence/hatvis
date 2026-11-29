@@ -1,0 +1,12 @@
+﻿hatvis.centrality.s\_harmonic\_closeness
+========================================
+
+.. currentmodule:: hatvis.centrality
+
+.. autofunction:: s_harmonic_closeness
+
+.. include:: hatvis.centrality.s_harmonic_closeness.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿hatvis.qfd.correlation\_hypergraph
+==================================
+
+.. currentmodule:: hatvis.qfd
+
+.. autofunction:: correlation_hypergraph
+
+.. include:: hatvis.qfd.correlation_hypergraph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

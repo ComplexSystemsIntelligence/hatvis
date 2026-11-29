@@ -1,0 +1,12 @@
+﻿hatvis.plotting.padded\_hull
+============================
+
+.. currentmodule:: hatvis.plotting
+
+.. autofunction:: padded_hull
+
+.. include:: hatvis.plotting.padded_hull.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

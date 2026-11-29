@@ -1,0 +1,12 @@
+﻿hatvis.io.to\_xgi
+=================
+
+.. currentmodule:: hatvis.io
+
+.. autofunction:: to_xgi
+
+.. include:: hatvis.io.to_xgi.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

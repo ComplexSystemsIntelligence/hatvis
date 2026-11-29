@@ -1,0 +1,151 @@
+
+:orphan:
+
+.. _sphx_glr_sg_execution_times:
+
+
+Computation times
+=================
+**01:32.158** total execution time for 39 files **from all galleries**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_auto_examples_08_higher_order_plot_28_h_motifs.py` (``../examples/08_higher_order/plot_28_h_motifs.py``)
+     - 00:33.889
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_10_dynamics_learning_plot_36_contagion.py` (``../examples/10_dynamics_learning/plot_36_contagion.py``)
+     - 00:30.649
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_similarity_plot_16_membership_layout.py` (``../examples/04_similarity/plot_16_membership_layout.py``)
+     - 00:03.257
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_10_dynamics_learning_plot_37_learning.py` (``../examples/10_dynamics_learning/plot_37_learning.py``)
+     - 00:03.086
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_10_dynamics_learning_plot_35_diffusion_consensus.py` (``../examples/10_dynamics_learning/plot_35_diffusion_consensus.py``)
+     - 00:02.495
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_08_higher_order_plot_30_null_models.py` (``../examples/08_higher_order/plot_30_null_models.py``)
+     - 00:01.664
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_clustering_plot_22_cell_formation.py` (``../examples/06_clustering/plot_22_cell_formation.py``)
+     - 00:01.646
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_07_patterns_plot_25_itemset_hypergraph.py` (``../examples/07_patterns/plot_25_itemset_hypergraph.py``)
+     - 00:01.443
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_09_problems_plot_31_sensor_placement.py` (``../examples/09_problems/plot_31_sensor_placement.py``)
+     - 00:01.241
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_clustering_plot_21_planted_communities.py` (``../examples/06_clustering/plot_21_planted_communities.py``)
+     - 00:01.201
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_node_link_plot_10_hyperedge_styles.py` (``../examples/03_node_link/plot_10_hyperedge_styles.py``)
+     - 00:00.955
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_node_link_plot_09_layouts.py` (``../examples/03_node_link/plot_09_layouts.py``)
+     - 00:00.808
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_matrix_views_plot_05_seriation.py` (``../examples/02_matrix_views/plot_05_seriation.py``)
+     - 00:00.731
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_clustering_plot_23_partitioning.py` (``../examples/06_clustering/plot_23_partitioning.py``)
+     - 00:00.654
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_01_representations_plot_04_interchange.py` (``../examples/01_representations/plot_04_interchange.py``)
+     - 00:00.575
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_matrix_views_plot_06_biclusters.py` (``../examples/02_matrix_views/plot_06_biclusters.py``)
+     - 00:00.541
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_structure_plot_17_s_walks.py` (``../examples/05_structure/plot_17_s_walks.py``)
+     - 00:00.538
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_01_representations_plot_03_expansions_and_spectra.py` (``../examples/01_representations/plot_03_expansions_and_spectra.py``)
+     - 00:00.524
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_node_link_plot_13_circular_and_interactive.py` (``../examples/03_node_link/plot_13_circular_and_interactive.py``)
+     - 00:00.489
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_structure_plot_19_centrality_family.py` (``../examples/05_structure/plot_19_centrality_family.py``)
+     - 00:00.464
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_clustering_plot_24_coclustering.py` (``../examples/06_clustering/plot_24_coclustering.py``)
+     - 00:00.459
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_01_representations_plot_01_quickstart.py` (``../examples/01_representations/plot_01_quickstart.py``)
+     - 00:00.398
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_07_patterns_plot_27_validated_hyperedges.py` (``../examples/07_patterns/plot_27_validated_hyperedges.py``)
+     - 00:00.380
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_similarity_plot_15_electric_car.py` (``../examples/04_similarity/plot_15_electric_car.py``)
+     - 00:00.359
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_structure_plot_18_wire_harness_centrality.py` (``../examples/05_structure/plot_18_wire_harness_centrality.py``)
+     - 00:00.338
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_11_temporal_plot_38_evolving_narratives.py` (``../examples/11_temporal/plot_38_evolving_narratives.py``)
+     - 00:00.312
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_11_temporal_plot_39_comparing_systems.py` (``../examples/11_temporal/plot_39_comparing_systems.py``)
+     - 00:00.309
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_matrix_views_plot_07_paoh.py` (``../examples/02_matrix_views/plot_07_paoh.py``)
+     - 00:00.283
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_matrix_views_plot_08_upset.py` (``../examples/02_matrix_views/plot_08_upset.py``)
+     - 00:00.281
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_01_representations_plot_02_projection_loss.py` (``../examples/01_representations/plot_02_projection_loss.py``)
+     - 00:00.271
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_similarity_plot_14_hatvis_pipeline.py` (``../examples/04_similarity/plot_14_hatvis_pipeline.py``)
+     - 00:00.261
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_node_link_plot_12_primal_dual.py` (``../examples/03_node_link/plot_12_primal_dual.py``)
+     - 00:00.255
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_09_problems_plot_32_acyclicity.py` (``../examples/09_problems/plot_32_acyclicity.py``)
+     - 00:00.228
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_node_link_plot_11_groups.py` (``../examples/03_node_link/plot_11_groups.py``)
+     - 00:00.228
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_09_problems_plot_34_qfd_optimization.py` (``../examples/09_problems/plot_34_qfd_optimization.py``)
+     - 00:00.226
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_structure_plot_20_hypercores.py` (``../examples/05_structure/plot_20_hypercores.py``)
+     - 00:00.216
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_08_higher_order_plot_29_simpliciality.py` (``../examples/08_higher_order/plot_29_simpliciality.py``)
+     - 00:00.204
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_07_patterns_plot_26_association_rules.py` (``../examples/07_patterns/plot_26_association_rules.py``)
+     - 00:00.190
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_09_problems_plot_33_directed_assembly.py` (``../examples/09_problems/plot_33_directed_assembly.py``)
+     - 00:00.111
+     - 0.0

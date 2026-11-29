@@ -1,0 +1,12 @@
+﻿hatvis.metrics.is\_s\_connected
+===============================
+
+.. currentmodule:: hatvis.metrics
+
+.. autofunction:: is_s_connected
+
+.. include:: hatvis.metrics.is_s_connected.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

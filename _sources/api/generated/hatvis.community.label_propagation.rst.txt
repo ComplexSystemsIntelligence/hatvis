@@ -1,0 +1,12 @@
+﻿hatvis.community.label\_propagation
+===================================
+
+.. currentmodule:: hatvis.community
+
+.. autofunction:: label_propagation
+
+.. include:: hatvis.community.label_propagation.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

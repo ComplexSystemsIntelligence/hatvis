@@ -1,0 +1,12 @@
+﻿hatvis.interactive.to\_html
+===========================
+
+.. currentmodule:: hatvis.interactive
+
+.. autofunction:: to_html
+
+.. include:: hatvis.interactive.to_html.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

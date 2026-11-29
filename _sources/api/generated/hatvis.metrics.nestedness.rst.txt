@@ -1,0 +1,12 @@
+﻿hatvis.metrics.nestedness
+=========================
+
+.. currentmodule:: hatvis.metrics
+
+.. autofunction:: nestedness
+
+.. include:: hatvis.metrics.nestedness.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

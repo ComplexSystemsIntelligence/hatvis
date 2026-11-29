@@ -1,0 +1,12 @@
+﻿hatvis.layout.sammon
+====================
+
+.. currentmodule:: hatvis.layout
+
+.. autofunction:: sammon
+
+.. include:: hatvis.layout.sammon.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

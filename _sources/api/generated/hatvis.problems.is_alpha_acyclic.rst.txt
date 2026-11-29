@@ -1,0 +1,12 @@
+﻿hatvis.problems.is\_alpha\_acyclic
+==================================
+
+.. currentmodule:: hatvis.problems
+
+.. autofunction:: is_alpha_acyclic
+
+.. include:: hatvis.problems.is_alpha_acyclic.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

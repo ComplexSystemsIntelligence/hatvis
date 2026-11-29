@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>1 Introduction · Hypergraph Analysis and Visualization in Python</title>
+<meta name="description" content="Open-access book on hypergraph analysis and visualization in Python with the hatvis toolbox: representations and interchange, matrix and node-link views, similarity-based layouts (HAT-VIS, HyperGodot), s-walk centralities, clustering, frequent patterns, motifs, combinatorial problems, QFD, dynamics and learning, with runnable Colab examples." />
+<meta name="author" content="János Abonyi, Tímea Czvetkó, Attila Ficsor" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/hatvis/book/01-introduction.html" />
+<meta property="og:title" content="1 Introduction · Hypergraph Analysis and Visualization in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/hatvis/book/01-introduction.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/hatvis/book/cover.png" />
+<meta property="og:description" content="Open-access book on hypergraph analysis and visualization in Python with the hatvis toolbox: representations and interchange, matrix and node-link views, similarity-based layouts (HAT-VIS, HyperGodot), s-walk centralities, clustering, frequent patterns, motifs, combinatorial problems, QFD, dynamics and learning, with runnable Colab examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Hypergraph Analysis and Visualization in Python</b><small>The hatvis toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../hatvis-book.pdf'>PDF</a><a href='../hatvis-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/hatvis' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li class='current'><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-representations-and-interchange.html'><span class='num'>2</span>Representations and interchange</a></li><li><a href='03-matrix-views.html'><span class='num'>3</span>Matrix views</a></li><li><a href='04-node-link-and-set-views.html'><span class='num'>4</span>Node-link and set views</a></li><li><a href='05-similarity-based-visualization.html'><span class='num'>5</span>Similarity-based visualization</a></li><li><a href='06-walks-connectivity-and-centrality.html'><span class='num'>6</span>Walks, connectivity, and centrality</a></li><li><a href='07-clustering-and-partitioning.html'><span class='num'>7</span>Clustering and partitioning</a></li><li><a href='08-frequent-patterns-and-association-rules.html'><span class='num'>8</span>Frequent patterns and association rules</a></li><li><a href='09-higher-order-structure-and-null.html'><span class='num'>9</span>Higher-order structure and null models</a></li><li><a href='10-combinatorial-problem-solving.html'><span class='num'>10</span>Combinatorial problem solving</a></li><li><a href='11-dynamics-and-learning.html'><span class='num'>11</span>Dynamics and learning</a></li><li><a href='12-temporal-and-comparative-analysis.html'><span class='num'>12</span>Temporal and comparative analysis</a></li><li><a href='13-what-the-hypergraph-view-buys.html'><span class='num'>13</span>What the hypergraph view buys</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-migrating-from-hat-vis-hypergodot.html'><span class='num'>B</span>Migrating from HAT-VIS, HyperGodot, and other packages</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 1</span><br/><a id="x3-70001"></a>Introduction</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   This chapter explains why group interactions call for a representation of their
+own, shows on a four-vertex example how much a graph forgets, and maps the
+rest of the book onto the questions a hypergraph helps to answer. It then places
+<span class="ec-lmtt-10x-x-109">hatvis </span>among the existing hypergraph software, fixes the notation used in
+every chapter, describes the conventions shared by all functions of the
+package, and ends with a first session that builds, prints, and draws a
+hypergraph.
+</p>
+</div>
+<h3 class="sectionHead"><span class="titlemark">1.1   </span> <a id="x3-80001.1"></a>Problem and idea</h3>
+<!-- l. 8 --><p class="noindent">Network science describes a system by its parts and by the pairs of parts that
+interact. The description is powerful because the pair is the simplest
+relation that still has structure: from pairs one obtains paths, distances,
+degrees, clusters, flows, and the whole apparatus of graph algorithms. Many
+relations, however, are not pairs. A machining step needs an operator, a
+machine, and a fixture at the same time; a scientific paper has a set of
+authors; a chemical reaction consumes a set of reactants; a customer
+requirement of a product is satisfied by a combination of engineering
+solutions; a news article mentions a set of themes; a shopping basket
+holds a set of items. The natural object in each case is a <span class="ec-lmri-10x-x-109">set </span>of parts,
+and the system is a family of such sets. Recent reviews have argued in
+detail that these higher-order interactions change the structure and the
+dynamics of complex systems, not only their bookkeeping [<a id="x3-8001"></a><a href="bibliography.html#cite.0@battiston:2020:physrep">11</a>, <a id="x3-8002"></a><a href="bibliography.html#cite.0@battiston:2021:natphys">12</a>, <a id="x3-8003"></a><a href="bibliography.html#cite.0@bick:2023:siam">13</a>,
+<a id="x3-8004"></a><a href="bibliography.html#cite.0@torres:2021:siam">14</a>].
+</p><!-- l. 10 --><p class="indent">   A family of subsets of a vertex set is a <span class="ec-lmri-10x-x-109">hypergraph </span>[<a id="x3-8005"></a><a href="bibliography.html#cite.0@berge:1973">15</a>, <a id="x3-8006"></a><a href="bibliography.html#cite.0@berge:1989">16</a>, <a id="x3-8007"></a><a href="bibliography.html#cite.0@bretto:2013">17</a>]. The usual way
+to analyze it with graph tools is to project it: either onto a graph on the vertices,
+linking two vertices whenever they appear together in some set (the clique
+expansion), or onto a bipartite graph whose two kinds of nodes are the vertices
+and the sets (the star expansion). Both projections are useful, and much of
+this book uses them, but the first one loses information that cannot be
+recovered. Figure <a href="#x3-8008r1">1.1</a> shows the simplest case. A team of three people
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">{</mo><mi>a</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>b</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>c</mi><mo class="MathClass-close" stretchy="false">}</mo></mrow></math> and three
+                                                                     
+
+                                                                     
+separate pairs <!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">{</mo><mi>a</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>b</mi><mo class="MathClass-close" stretchy="false">}</mo><mo class="MathClass-punc" stretchy="false">,</mo><mo class="MathClass-open" stretchy="false">{</mo><mi>b</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>c</mi><mo class="MathClass-close" stretchy="false">}</mo><mo class="MathClass-punc" stretchy="false">,</mo><mo class="MathClass-open" stretchy="false">{</mo><mi>a</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>c</mi><mo class="MathClass-close" stretchy="false">}</mo></mrow></math>
+have the same clique expansion, a triangle; so do a team of four and the six
+pairs inside it, or a team of four and four teams of three. Whether the
+three people ever worked together, whether a requirement needs all three
+solutions or any two of them, whether a basket contained the three items at
+once or never more than two, is exactly the information the projection
+discards.
+</p>
+<figure class="figure">
+<!-- l. 13 --><p class="noindent"><img alt="Figure 1.1" src="main_web0x.svg"/>
+<a id="x3-8008r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 1.1. </span></span><span class="content"><span class="ec-lmr-10">Two hypergraphs with the same clique expansion. A single group
+of three (left) and three separate pairs (middle) produce the same triangle when
+every hyperedge is replaced by the clique of its members (right). Every pairwise
+statistic computed on the triangle (degree, clustering coefficient, shortest paths,
+modularity) is therefore the same for the two systems, although in the first the
+three vertices always act together and in the second never. Section </span><a href="02-representations-and-interchange.html#x4-210002.2.4"><span class="ec-lmr-10">2.2.4</span></a> <span class="ec-lmr-10">gives a
+general characterization of when a projection loses information.</span>
+</span></figcaption><!-- tex4ht:label?: x3-8008r1  -->
+</figure>
+<!-- l. 50 --><p class="indent">   The idea of the book follows from this example. Instead of choosing one
+projection and forgetting the hypergraph, we keep the hypergraph as the primary
+object and derive from it, explicitly and with known losses, whatever representation
+a question needs: the incidence matrix for seriation and biclustering, the bipartite
+graph for drawing and for partitioning, the clique expansion for spectral methods,
+the <!-- l. 50 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-line
+graphs for walks that require a minimum overlap, the adjacency tensor for
+centralities that respect the group, the transaction database for pattern mining.
+Each of these is a view of the same data, and the analysis is honest when the
+reader knows which view produced which number.
+</p>
+<h3 class="sectionHead"><span class="titlemark">1.2   </span> <a id="x3-90001.2"></a>What the hypergraph view buys</h3>
+<!-- l. 54 --><p class="noindent">The chapters of the book are organized by the question asked, not by the
+mathematical object. Figure <a href="#x3-9001r2">1.2</a> shows the flow: data become a hypergraph, the
+hypergraph is represented in several ways, the representations feed the views and
+the analyses, and the analyses feed decisions. Five advantages of the hypergraph
+view recur throughout and are summarized in chapter <a href="13-what-the-hypergraph-view-buys.html#x15-21800013">13</a>.
+     </p><dl class="description"><dt class="description">
+<span class="ec-lmbx-10x-x-109">Lossless storage.</span> </dt><dd class="description">
+<!-- l. 57 --><p class="noindent"> The incidence matrix <!-- l. 57 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>B</mi></mstyle></math>
+     stores the groups exactly, with weights, multiplicities, and attributes.
+     Every other representation is computed from it, and the losses of each
+     are known (chapter <a href="02-representations-and-interchange.html#x4-150002">2</a>).
+     </p></dd><dt class="description">
+<span class="ec-lmbx-10x-x-109">Group-aware distances.</span> </dt><dd class="description">
+<!-- l. 58 --><p class="noindent"> Two hyperedges are adjacent in the <!-- l. 58 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-line
+     graph only if they share at least <!-- l. 58 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>
+     vertices. Walks and centralities parametrized by <!-- l. 58 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>
+     distinguish a strongly connected cell from a chain of weak contacts,
+     which no pairwise distance can do (chapter <a href="06-walks-connectivity-and-centrality.html#x8-970006">6</a>).
+     </p></dd><dt class="description">
+<span class="ec-lmbx-10x-x-109">Group-aware objectives.</span> </dt><dd class="description">
+<!-- l. 59 --><p class="noindent"> Hypergraph modularity, cut, and covering objectives count a group
+     once,  as  a  whole,  rather  than  once  per  pair;  a  graph  objective
+                                                                     
+
+                                                                     
+     over-weights large groups quadratically (chapters <a href="07-clustering-and-partitioning.html#x9-1160007">7</a> and <a href="10-combinatorial-problem-solving.html#x12-17200010">10</a>).
+     </p></dd><dt class="description">
+<span class="ec-lmbx-10x-x-109">Patterns as hyperedges.</span> </dt><dd class="description">
+<!-- l. 60 --><p class="noindent"> A frequent itemset, a validated group, or a motif is a hyperedge of
+     a derived hypergraph; mining, validation, and visualization therefore
+     use the same machinery (chapters <a href="08-frequent-patterns-and-association-rules.html#x10-1360008">8</a> and <a href="09-higher-order-structure-and-null.html#x11-1530009">9</a>).
+     </p></dd><dt class="description">
+<span class="ec-lmbx-10x-x-109">Nonlinear group effects.</span> </dt><dd class="description">
+<!-- l. 61 --><p class="noindent"> Contagion that requires a critical mass in a group, and consensus
+     that depends on the agreement within a group, produce phenomena
+     (hysteresis, bistability, accelerated or slowed convergence) that have
+     no pairwise analogue (chapter <a href="11-dynamics-and-learning.html#x13-19100011">11</a>).</p></dd></dl>
+<figure class="figure">
+<!-- l. 65 --><p class="noindent"><img alt="Figure 1.2" src="main_web1x.svg"/>
+<a id="x3-9001r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 1.2. </span></span><span class="content"><span class="ec-lmr-10">The organization of the book. The hypergraph is the primary object;
+the representations of chapter </span><a href="02-representations-and-interchange.html#x4-150002"><span class="ec-lmr-10">2</span></a> <span class="ec-lmr-10">are derived from it with known losses, and every
+view  and  analysis  states  which  representation  it  uses.  Interchange  with  other
+packages goes through the Hypergraph Interchange Format and direct converters.</span>
+</span></figcaption><!-- tex4ht:label?: x3-9001r2  -->
+</figure>
+<h3 class="sectionHead"><span class="titlemark">1.3   </span> <a id="x3-100001.3"></a>The software landscape</h3>
+<!-- l. 83 --><p class="noindent">Hypergraph software has grown quickly in the last five years, and the packages
+differ more in their purpose than in their data structures. Table <a href="#x3-10012r1">1.1</a> lists the
+packages that <span class="ec-lmtt-10x-x-109">hatvis </span>interoperates with or builds upon.
+</p><!-- l. 85 --><p class="indent">   The <span class="ec-lmri-10x-x-109">Hypergraph Analysis Toolbox </span>(HAT) [<a id="x3-10001"></a><a href="bibliography.html#cite.0@pickard:2023:hat">18</a>], available for MATLAB and
+Python, was the first general package to base hypergraph analysis on tensor
+algebra; it contains the hypergraph similarity measures of Surana, Chen, and
+Rajapakse [<a id="x3-10002"></a><a href="bibliography.html#cite.0@surana:2023">19</a>] and methods for controllability and dynamics. <span class="ec-lmri-10x-x-109">HyperNetX </span>[<a id="x3-10003"></a><a href="bibliography.html#cite.0@praggastis:2024:hnx">20</a>],
+developed at the Pacific Northwest National Laboratory, implements the
+<!-- l. 85 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-walk
+framework of Aksoy et al. [<a id="x3-10004"></a><a href="bibliography.html#cite.0@aksoy:2020:epj">21</a>] and draws hypergraphs as Euler-type diagrams in
+Matplotlib and in an interactive widget. <span class="ec-lmri-10x-x-109">XGI </span>[<a id="x3-10005"></a><a href="bibliography.html#cite.0@landry:2023:xgi">22</a>] represents higher-order interaction
+networks with a rich statistics interface, a collection of empirical data sets, and
+drawing functions for hypergraphs and simplicial complexes. <span class="ec-lmri-10x-x-109">Hypergraphx </span>[<a id="x3-10006"></a><a href="bibliography.html#cite.0@lotito:2023:hgx">23</a>]
+gathers many recent methods of the network-physics community, among them
+higher-order motifs, statistically validated hyperedges, community models, and
+dynamical processes. <span class="ec-lmri-10x-x-109">EasyHypergraph </span>[<a id="x3-10007"></a><a href="bibliography.html#cite.0@ye:2025:easyhypergraph">24</a>], a module of the EasyGraph
+framework, aims at speed and memory efficiency for both analysis and
+hypergraph neural networks, and the DeepHypergraph library accompanies the
+HGNN<!-- l. 85 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow></mrow><mrow><mo class="MathClass-bin" stretchy="false">+</mo></mrow></msup></math>
+family of neural models [<a id="x3-10008"></a><a href="bibliography.html#cite.0@gao:2023:hgnnplus">25</a>]. The Hypergraph Interchange Format (HIF) [<a id="x3-10009"></a><a href="bibliography.html#cite.0@coll:2025:hif">26</a>],
+written jointly by maintainers of several of these packages, defines a JSON
+schema for undirected and directed hypergraphs and simplicial complexes with
+attributes on vertices, hyperedges, and incidences; it is the natural way to move
+data between them.
+</p><!-- l. 87 --><p class="indent">   Two tools of the authors’ group are the direct ancestors of <span class="ec-lmtt-10x-x-109">hatvis</span>. <span class="ec-lmri-10x-x-109">HAT-VIS</span>
+[<a id="x3-10010"></a><a href="bibliography.html#cite.0@czvetko:2024:hatvis">1</a>] is a MATLAB tool for the similarity-based visualization of hypergraphs; its
+pipeline (weighted Jaccard similarity, transitive closure, multidimensional scaling,
+minimal-spanning-tree hyperedges, seriated incidence matrix) is the subject of
+chapter <a href="05-similarity-based-visualization.html#x7-820005">5</a>. <span class="ec-lmri-10x-x-109">HyperGodot </span>[<a id="x3-10011"></a><a href="bibliography.html#cite.0@ficsor:2025:hypergodot">2</a>] is an interactive viewer built on the Godot engine with
+force-directed and circular layouts, padded convex hulls, and comparative views
+of several system variants; its layout and drawing model is the subject of
+chapter <a href="04-node-link-and-set-views.html#x6-580004">4</a>.
+</p>
+<div class="table">
+<!-- l. 89 --><p class="indent"> </p><figure class="float">
+<a id="x3-10012r1"></a>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 1.1. </span></span><span class="content"><span class="ec-lmr-10">Hypergraph software related to </span><span class="ec-lmtt-10">hatvis</span><span class="ec-lmr-10">. “Interop” lists how </span><span class="ec-lmtt-10">hatvis
+</span><span class="ec-lmr-10">exchanges data with the package.</span> </span></figcaption><!-- tex4ht:label?: x3-10012r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-2"><colgroup id="TBL-2-1g"><col id="TBL-2-1"/><col id="TBL-2-2"/><col id="TBL-2-3"/><col id="TBL-2-4"/></colgroup><tr id="TBL-2-1-" style="vertical-align:baseline;"><td class="td01" id="TBL-2-1-1" style="text-align:left;"><!-- l. 94 --><p class="noindent"><span class="ec-lmr-10">Package</span> </p></td><td class="td11" id="TBL-2-1-2" style="text-align:left;"> <!-- l. 94 --><p class="noindent"><span class="ec-lmr-10">Language</span> </p></td><td class="td11" id="TBL-2-1-3" style="text-align:left;"> <!-- l. 94 --><p class="noindent"><span class="ec-lmr-10">Main
+  focus</span> </p></td><td class="td10" id="TBL-2-1-4" style="text-align:left;"> <!-- l. 94 --><p class="noindent"><span class="ec-lmr-10">Interop</span> </p></td>
+</tr><tr id="TBL-2-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-2-2-1" style="text-align:left;"><!-- l. 95 --><p class="noindent"><span class="ec-lmr-10">HAT
+[</span><a id="x3-10013"></a><a href="bibliography.html#cite.0@pickard:2023:hat"><span class="ec-lmr-10">18</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-2-2-2" style="text-align:left;"> <!-- l. 95 --><p class="noindent"><span class="ec-lmr-10">MATLAB,
+  Python</span> </p></td><td class="td11" id="TBL-2-2-3" style="text-align:left;"> <!-- l. 95 --><p class="noindent"><span class="ec-lmr-10">tensor
+  methods,
+  similarity,
+  controllability</span> </p></td><td class="td10" id="TBL-2-2-4" style="text-align:left;"> <!-- l. 95 --><p class="noindent"><span class="ec-lmr-10">HIF</span> </p></td>
+</tr><tr id="TBL-2-3-" style="vertical-align:baseline;"><td class="td01" id="TBL-2-3-1" style="text-align:left;"><!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">HyperNetX
+[</span><a id="x3-10014"></a><a href="bibliography.html#cite.0@praggastis:2024:hnx"><span class="ec-lmr-10">20</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-2-3-2" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">Python</span> </p></td><td class="td11" id="TBL-2-3-3" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><!-- l. 96 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-10">-walks,
+  Euler-type
+  drawings,
+  widget</span> </p></td><td class="td10" id="TBL-2-3-4" style="text-align:left;"> <!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">converter,
+  HIF</span> </p></td>
+</tr><tr id="TBL-2-4-" style="vertical-align:baseline;"><td class="td01" id="TBL-2-4-1" style="text-align:left;"><!-- l. 97 --><p class="noindent"><span class="ec-lmr-10">XGI
+[</span><a id="x3-10015"></a><a href="bibliography.html#cite.0@landry:2023:xgi"><span class="ec-lmr-10">22</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-2-4-2" style="text-align:left;"> <!-- l. 97 --><p class="noindent"><span class="ec-lmr-10">Python</span> </p></td><td class="td11" id="TBL-2-4-3" style="text-align:left;"> <!-- l. 97 --><p class="noindent"><span class="ec-lmr-10">statistics,
+  data
+  sets,
+  drawing</span> </p></td><td class="td10" id="TBL-2-4-4" style="text-align:left;"> <!-- l. 97 --><p class="noindent"><span class="ec-lmr-10">converter,
+  HIF</span> </p></td>
+</tr><tr id="TBL-2-5-" style="vertical-align:baseline;"><td class="td01" id="TBL-2-5-1" style="text-align:left;"><!-- l. 98 --><p class="noindent"><span class="ec-lmr-10">Hypergraphx
+[</span><a id="x3-10016"></a><a href="bibliography.html#cite.0@lotito:2023:hgx"><span class="ec-lmr-10">23</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-2-5-2" style="text-align:left;"> <!-- l. 98 --><p class="noindent"><span class="ec-lmr-10">Python</span> </p></td><td class="td11" id="TBL-2-5-3" style="text-align:left;"> <!-- l. 98 --><p class="noindent"><span class="ec-lmr-10">motifs,
+  validation,
+  communities,
+  dynamics</span> </p></td><td class="td10" id="TBL-2-5-4" style="text-align:left;"> <!-- l. 98 --><p class="noindent"><span class="ec-lmr-10">converter,
+  HIF</span> </p></td>
+</tr><tr id="TBL-2-6-" style="vertical-align:baseline;"><td class="td01" id="TBL-2-6-1" style="text-align:left;"><!-- l. 99 --><p class="noindent"><span class="ec-lmr-10">EasyHypergraph
+[</span><a id="x3-10017"></a><a href="bibliography.html#cite.0@ye:2025:easyhypergraph"><span class="ec-lmr-10">24</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-2-6-2" style="text-align:left;"> <!-- l. 99 --><p class="noindent"><span class="ec-lmr-10">Python</span> </p></td><td class="td11" id="TBL-2-6-3" style="text-align:left;"> <!-- l. 99 --><p class="noindent"><span class="ec-lmr-10">fast
+  analysis
+  and
+  learning</span> </p></td><td class="td10" id="TBL-2-6-4" style="text-align:left;"> <!-- l. 99 --><p class="noindent"><span class="ec-lmr-10">incidence
+  /
+  edge
+  list</span> </p></td>
+</tr><tr id="TBL-2-7-" style="vertical-align:baseline;"><td class="td01" id="TBL-2-7-1" style="text-align:left;"><!-- l. 100 --><p class="noindent"><span class="ec-lmr-10">HAT-VIS
+[</span><a id="x3-10018"></a><a href="bibliography.html#cite.0@czvetko:2024:hatvis"><span class="ec-lmr-10">1</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-2-7-2" style="text-align:left;"> <!-- l. 100 --><p class="noindent"><span class="ec-lmr-10">MATLAB</span> </p></td><td class="td11" id="TBL-2-7-3" style="text-align:left;"> <!-- l. 100 --><p class="noindent"><span class="ec-lmr-10">similarity-based
+  visualization</span> </p></td><td class="td10" id="TBL-2-7-4" style="text-align:left;"> <!-- l. 100 --><p class="noindent"><span class="ec-lmr-10">reimplemented</span> </p></td>
+</tr><tr id="TBL-2-8-" style="vertical-align:baseline;"><td class="td01" id="TBL-2-8-1" style="text-align:left;"><!-- l. 101 --><p class="noindent"><span class="ec-lmr-10">HyperGodot
+[</span><a id="x3-10019"></a><a href="bibliography.html#cite.0@ficsor:2025:hypergodot"><span class="ec-lmr-10">2</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-2-8-2" style="text-align:left;"> <!-- l. 101 --><p class="noindent"><span class="ec-lmr-10">Godot
+  (GDScript)</span> </p> </td><td class="td11" id="TBL-2-8-3" style="text-align:left;"> <!-- l. 101 --><p class="noindent"><span class="ec-lmr-10">interactive
+  layouts
+  and
+  comparison</span> </p></td><td class="td10" id="TBL-2-8-4" style="text-align:left;"> <!-- l. 101 --><p class="noindent"><span class="ec-lmr-10">text
+  format,
+  reimplemented</span> </p></td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 106 --><p class="indent"> <span class="ec-lmtt-10x-x-109">hatvis </span>does not try to replace these packages. Its aims are narrower and
+complementary: to put the visualization methods of HAT-VIS and HyperGodot,
+the manufacturing and quality-engineering applications of the group, and the
+most useful analysis methods of the literature into one consistent, documented,
+and tested Python API; to make every representation explicit; and to give each
+method a worked example and a chapter that explains when it should be
+used.
+</p>
+<h3 class="sectionHead"><span class="titlemark">1.4   </span> <a id="x3-110001.4"></a>Notation</h3>
+<!-- l. 110 --><p class="noindent">The notation of table <a href="#x3-11001r2">1.2</a> is used in every chapter, in the
+docstrings of the package, and in the online documentation. Index
+<!-- l. 110 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>i</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>j</mi></mrow></math> always runs over
+vertices and <!-- l. 110 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>e</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>f</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>g</mi></mrow></math>
+over hyperedges. A vertex is also called a node; the book says <span class="ec-lmri-10x-x-109">vertex</span>, the code
+says <span class="ec-lmtt-10x-x-109">node</span>, as in NetworkX, HyperNetX, and XGI.
+</p>
+<div class="table">
+<!-- l. 112 --><p class="indent"> </p><figure class="float">
+<a id="x3-11001r2"></a>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 1.2. </span></span><span class="content"><span class="ec-lmr-10">Notation used throughout the book and in the docstrings of </span><span class="ec-lmtt-10">hatvis</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x3-11001r2  -->
+<div class="tabular">
+<table class="tabular" id="TBL-3"><colgroup id="TBL-3-1g"><col id="TBL-3-1"/><col id="TBL-3-2"/><col id="TBL-3-3"/></colgroup><tr id="TBL-3-1-" style="vertical-align:baseline;"><td class="td01" id="TBL-3-1-1" style="text-align:left;"><!-- l. 117 --><p class="noindent"><span class="ec-lmr-10">Symbol</span> </p></td><td class="td11" id="TBL-3-1-2" style="text-align:left;"> <!-- l. 117 --><p class="noindent"><span class="ec-lmr-10">Meaning</span> </p></td><td class="td10" id="TBL-3-1-3" style="text-align:left;"> <!-- l. 117 --><p class="noindent"><span class="ec-lmr-10">Code</span> </p></td>
+</tr><tr id="TBL-3-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-3-2-1" style="text-align:left;"><!-- l. 118 --><p class="noindent"><!-- l. 118 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>H</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">(</mo><mi>V</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>E</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>w</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> </p></td><td class="td11" id="TBL-3-2-2" style="text-align:left;"> <!-- l. 118 --><p class="noindent"><span class="ec-lmr-10">hypergraph:
+  vertices,
+  hyperedges,
+  weights</span> </p></td><td class="td10" id="TBL-3-2-3" style="text-align:left;"> <!-- l. 118 --><p class="noindent"><span class="ec-lmtt-10">Hypergraph</span> </p></td>
+</tr><tr id="TBL-3-3-" style="vertical-align:baseline;"><td class="td01" id="TBL-3-3-1" style="text-align:left;"><!-- l. 119 --><p class="noindent"><!-- l. 119 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-rel" stretchy="false">|</mo><mi>V</mi> <mo class="MathClass-rel" stretchy="false">|</mo></mrow></math><span class="ec-lmr-10">,</span>
+<!-- l. 119 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-rel" stretchy="false">|</mo><mi>E</mi><mo class="MathClass-rel" stretchy="false">|</mo></mrow></math> </p></td><td class="td11" id="TBL-3-3-2" style="text-align:left;"> <!-- l. 119 --><p class="noindent"><span class="ec-lmr-10">numbers
+  of
+  vertices
+  and
+  hyperedges</span> </p></td><td class="td10" id="TBL-3-3-3" style="text-align:left;"> <!-- l. 119 --><p class="noindent"><span class="ec-lmtt-10">H.n_nodes</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">H.n_edges</span> </p></td>
+</tr><tr id="TBL-3-4-" style="vertical-align:baseline;"><td class="td01" id="TBL-3-4-1" style="text-align:left;"><!-- l. 120 --><p class="noindent"><!-- l. 120 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>B</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">[</mo><msub><mrow><mi>b</mi></mrow><mrow><mi mathvariant="italic">ie</mi></mrow></msub><mo class="MathClass-close" stretchy="false">]</mo> <mo class="MathClass-rel" stretchy="false">∈</mo><msup><mrow><mi>ℝ</mi></mrow><mrow><mi>n</mi><mo class="MathClass-bin" stretchy="false">×</mo><mi>m</mi></mrow></msup></mrow></math> </p></td><td class="td11" id="TBL-3-4-2" style="text-align:left;"> <!-- l. 120 --><p class="noindent"><span class="ec-lmr-10">incidence
+  matrix,</span>
+<!-- l. 120 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>b</mi></mrow><mrow><mi mathvariant="italic">ie</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">&gt;</mo> <mn>0</mn></mrow></math>
+<span class="ec-lmr-10">iff</span>
+<!-- l. 120 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>v</mi></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">∈</mo><mi>e</mi></mrow></math> </p></td><td class="td10" id="TBL-3-4-3" style="text-align:left;"> <!-- l. 120 --><p class="noindent"><span class="ec-lmtt-10">H.incidence</span> </p></td>
+</tr><tr id="TBL-3-5-" style="vertical-align:baseline;"><td class="td01" id="TBL-3-5-1" style="text-align:left;"><!-- l. 121 --><p class="noindent"><!-- l. 121 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub></math><span class="ec-lmr-10">,</span>
+<!-- l. 121 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>W</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo><mtext class="qopname"> diag</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> </p></td><td class="td11" id="TBL-3-5-2" style="text-align:left;"> <!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">hyperedge
+  weights</span> </p></td><td class="td10" id="TBL-3-5-3" style="text-align:left;"> <!-- l. 121 --><p class="noindent"><span class="ec-lmtt-10">H.weights</span> </p></td>
+</tr><tr id="TBL-3-6-" style="vertical-align:baseline;"><td class="td01" id="TBL-3-6-1" style="text-align:left;"><!-- l. 122 --><p class="noindent"><!-- l. 122 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-rel" stretchy="false">|</mo><mi>e</mi><mo class="MathClass-rel" stretchy="false">|</mo></mrow></math> </p></td><td class="td11" id="TBL-3-6-2" style="text-align:left;"> <!-- l. 122 --><p class="noindent"><span class="ec-lmr-10">size
+  (cardinality)
+  of
+  hyperedge</span>
+<!-- l. 122 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>e</mi></math> </p></td><td class="td10" id="TBL-3-6-3" style="text-align:left;"> <!-- l. 122 --><p class="noindent"><span class="ec-lmtt-10">H.edge_sizes()</span> </p></td>
+</tr><tr id="TBL-3-7-" style="vertical-align:baseline;"><td class="td01" id="TBL-3-7-1" style="text-align:left;"><!-- l. 123 --><p class="noindent"><!-- l. 123 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow> <mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
+<!-- nolimits --></mrow><mrow><mi>e</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><msub><mrow><mi>b</mi></mrow><mrow><mi mathvariant="italic">ie</mi></mrow></msub></mrow></math> </p></td><td class="td11" id="TBL-3-7-2" style="text-align:left;"> <!-- l. 123 --><p class="noindent"><span class="ec-lmr-10">(weighted)
+  degree
+  of
+  vertex</span>
+<!-- l. 123 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math> </p></td><td class="td10" id="TBL-3-7-3" style="text-align:left;"> <!-- l. 123 --><p class="noindent"><span class="ec-lmtt-10">H.degrees()</span> </p></td>
+</tr><tr id="TBL-3-8-" style="vertical-align:baseline;"><td class="td01" id="TBL-3-8-1" style="text-align:left;"><!-- l. 124 --><p class="noindent"><!-- l. 124 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mstyle mathvariant="bold"><mi>D</mi></mstyle></mrow><mrow><mi>v</mi></mrow></msub></math><span class="ec-lmr-10">,</span>
+<!-- l. 124 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mstyle mathvariant="bold"><mi>D</mi></mstyle></mrow><mrow><mi>e</mi></mrow></msub></math> </p></td><td class="td11" id="TBL-3-8-2" style="text-align:left;"> <!-- l. 124 --><p class="noindent"><span class="ec-lmr-10">diagonal
+  degree
+  and
+  size
+  matrices</span> </p></td><td class="td10" id="TBL-3-8-3" style="text-align:left;"> <!-- l. 125 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-3-9-" style="vertical-align:baseline;"><td class="td01" id="TBL-3-9-1" style="text-align:left;"><!-- l. 125 --><p class="noindent"><!-- l. 125 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>H</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">∗</mo></mrow></msup></math> </p></td><td class="td11" id="TBL-3-9-2" style="text-align:left;"> <!-- l. 125 --><p class="noindent"><span class="ec-lmr-10">dual
+  hypergraph,
+  incidence</span>
+<!-- l. 125 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mstyle mathvariant="bold"><mi>B</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup></math> </p></td><td class="td10" id="TBL-3-9-3" style="text-align:left;"> <!-- l. 125 --><p class="noindent"><span class="ec-lmtt-10">H.dual()</span> </p></td>
+</tr><tr id="TBL-3-10-" style="vertical-align:baseline;"><td class="td01" id="TBL-3-10-1" style="text-align:left;"><!-- l. 126 --><p class="noindent"><!-- l. 126 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>L</mi></mrow><mrow><mi>s</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>H</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> </p></td><td class="td11" id="TBL-3-10-2" style="text-align:left;"> <!-- l. 126 --><p class="noindent"><!-- l. 126 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-10">-line
+  graph:</span>
+<!-- l. 126 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>e</mi> <mo class="MathClass-rel" stretchy="false">∼</mo><mi>f</mi><mspace class="thickpace" width="0.28em"></mspace><mo class="MathClass-rel" stretchy="false">⟺</mo><mspace class="thickpace" width="0.28em"></mspace><mo class="MathClass-rel" stretchy="false">|</mo><mi>e</mi> <mo class="MathClass-bin" stretchy="false">∩</mo><mi>f</mi><mo class="MathClass-rel" stretchy="false">|</mo><mo class="MathClass-rel" stretchy="false">≥</mo><mi>s</mi></mrow></math> </p></td><td class="td10" id="TBL-3-10-3" style="text-align:left;"> <!-- l. 126 --><p class="noindent"><span class="ec-lmtt-10">s_line_graph(H,
+ s)</span> </p></td>
+</tr><tr id="TBL-3-11-" style="vertical-align:baseline;"><td class="td01" id="TBL-3-11-1" style="text-align:left;"><!-- l. 127 --><p class="noindent"><!-- l. 127 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>B</mi></mstyle><mstyle mathvariant="bold"><mi>W</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>B</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mstyle mathvariant="bold"><mi>D</mi></mstyle></mrow><mrow><mi>v</mi></mrow></msub></mrow></math> </p></td><td class="td11" id="TBL-3-11-2" style="text-align:left;"> <!-- l. 127 --><p class="noindent"><span class="ec-lmr-10">clique-expansion
+  adjacency</span> </p></td><td class="td10" id="TBL-3-11-3" style="text-align:left;"> <!-- l. 127 --><p class="noindent"><span class="ec-lmtt-10">clique_adjacency(H)</span> </p> </td>
+</tr><tr id="TBL-3-12-" style="vertical-align:baseline;"><td class="td01" id="TBL-3-12-1" style="text-align:left;"><!-- l. 128 --><p class="noindent"><!-- l. 128 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>L</mi></mstyle></math> </p></td><td class="td11" id="TBL-3-12-2" style="text-align:left;"> <!-- l. 128 --><p class="noindent"><span class="ec-lmr-10">a
+  hypergraph
+  Laplacian</span> </p></td><td class="td10" id="TBL-3-12-3" style="text-align:left;"> <!-- l. 128 --><p class="noindent"><span class="ec-lmtt-10">laplacian(H,
+ kind)</span> </p></td>
+</tr><tr id="TBL-3-13-" style="vertical-align:baseline;"><td class="td01" id="TBL-3-13-1" style="text-align:left;"><!-- l. 129 --><p class="noindent"><!-- l. 129 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>S</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">[</mo><msub><mrow><mi>s</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub><mo class="MathClass-close" stretchy="false">]</mo></mrow></math><span class="ec-lmr-10">,</span>
+<!-- l. 129 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Δ</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mn>1</mn></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>S</mi></mstyle></mrow></math> </p></td><td class="td11" id="TBL-3-13-2" style="text-align:left;"> <!-- l. 129 --><p class="noindent"><span class="ec-lmr-10">vertex
+  similarity
+  and
+  dissimilarity</span> </p></td><td class="td10" id="TBL-3-13-3" style="text-align:left;"> <!-- l. 129 --><p class="noindent"><span class="ec-lmtt-10">vertex_similarity(H)</span> </p> </td>
+</tr><tr id="TBL-3-14-" style="vertical-align:baseline;"><td class="td01" id="TBL-3-14-1" style="text-align:left;"><!-- l. 130 --><p class="noindent"><!-- l. 130 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">∈</mo><msup><mrow><mi>ℝ</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></math><span class="ec-lmr-10">,</span>
+<!-- l. 130 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>Y</mi></mstyle></math> </p></td><td class="td11" id="TBL-3-14-2" style="text-align:left;"> <!-- l. 130 --><p class="noindent"><span class="ec-lmr-10">layout
+  coordinates</span> </p></td><td class="td10" id="TBL-3-14-3" style="text-align:left;"> <!-- l. 130 --><p class="noindent"><span class="ec-lmr-10">dict
+  </span><span class="ec-lmtt-10">label
+ -&gt;
+ (x,
+ y)</span> </p></td>
+</tr><tr id="TBL-3-15-" style="vertical-align:baseline;"><td class="td01" id="TBL-3-15-1" style="text-align:left;"><!-- l. 131 --><p class="noindent"><!-- l. 131 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="script"><mi>T</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">{</mo><msub><mrow><mi>T</mi></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mi>…</mi><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>T</mi></mrow><mrow><mi>N</mi></mrow></msub><mo class="MathClass-close" stretchy="false">}</mo></mrow></math> </p></td><td class="td11" id="TBL-3-15-2" style="text-align:left;"> <!-- l. 131 --><p class="noindent"><span class="ec-lmr-10">transaction
+  database</span> </p></td><td class="td10" id="TBL-3-15-3" style="text-align:left;"> <!-- l. 131 --><p class="noindent"><span class="ec-lmtt-10">hypergraph_to_transactions</span> </p> </td>
+</tr><tr id="TBL-3-16-" style="vertical-align:baseline;"><td class="td01" id="TBL-3-16-1" style="text-align:left;"><!-- l. 132 --><p class="noindent"><!-- l. 132 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname">supp</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mi>X</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> </p></td><td class="td11" id="TBL-3-16-2" style="text-align:left;"> <!-- l. 132 --><p class="noindent"><span class="ec-lmr-10">relative
+  support
+  of
+  itemset</span>
+<!-- l. 132 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi></math> </p></td><td class="td10" id="TBL-3-16-3" style="text-align:left;"> <!-- l. 132 --><p class="noindent"><span class="ec-lmtt-10">frequent_itemsets</span> </p></td>
+</tr><tr id="TBL-3-17-" style="vertical-align:baseline;"><td class="td01" id="TBL-3-17-1" style="text-align:left;"><!-- l. 133 --><p class="noindent"><!-- l. 133 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>σ</mi></mstyle></math> </p></td><td class="td11" id="TBL-3-17-2" style="text-align:left;"> <!-- l. 133 --><p class="noindent"><span class="ec-lmr-10">partition
+  (community
+  labels)</span> </p></td><td class="td10" id="TBL-3-17-3" style="text-align:left;"> <!-- l. 133 --><p class="noindent"><span class="ec-lmtt-10">pandas.Series
+ </span><span class="ec-lmr-10">of
+  </span><span class="ec-lmtt-10">int</span> </p></td>
+</tr></table> </div>
+</figure>
+</div>
+<h3 class="sectionHead"><span class="titlemark">1.5   </span> <a id="x3-120001.5"></a>Conventions of the package</h3>
+<!-- l. 140 --><p class="noindent">Every function of <span class="ec-lmtt-10x-x-109">hatvis </span>follows the same small set of rules, so that the results
+of one method can be passed to another without conversion.
+</p>
+<ul class="itemize1">
+<li class="itemize">Functions    take    the    hypergraph    as    their    first    argument:
+     <code class="lstinline"><span style="color:#000000">hv.s_betweenness(H, s=2)</span></code>, <code class="lstinline"><span style="color:#000000">hv.modularity(H, partition)</span></code>.
+     </li>
+<li class="itemize">Results  at  the  level  of  vertices  or  hyperedges  are  <span class="ec-lmtt-10x-x-109">pandas.Series</span>
+     indexed  by  the  labels;  tables  are  <span class="ec-lmtt-10x-x-109">pandas.DataFrame</span>;  matrices  are
+     NumPy arrays aligned with <span class="ec-lmtt-10x-x-109">H.nodes </span>and <span class="ec-lmtt-10x-x-109">H.edges</span>, or SciPy sparse
+     arrays where this is stated.
+     </li>
+<li class="itemize">Partitions are <span class="ec-lmtt-10x-x-109">pandas.Series </span>of consecutive integers <!-- l. 145 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><mi>…</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>k</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></math>
+     indexed by the vertex labels.
+     </li>
+<li class="itemize">Randomness  is  controlled  by  a  <span class="ec-lmtt-10x-x-109">random_state </span>argument  (<span class="ec-lmtt-10x-x-109">None</span>,  an
+     integer, or a NumPy <span class="ec-lmtt-10x-x-109">Generator</span>); all examples use <span class="ec-lmtt-10x-x-109">random_state=0</span>.
+     </li>
+<li class="itemize">Layout functions are called <span class="ec-lmtt-10x-x-109">layout_* </span>and return a dictionary from
+     vertex  label  to  a  NumPy  array  of  two  coordinates;  every  drawing
+     function accepts such a dictionary as <span class="ec-lmtt-10x-x-109">pos</span>.
+     </li>
+<li class="itemize">Plotting  functions  are  called  <span class="ec-lmtt-10x-x-109">plot_* </span>or,  for  node-link  drawings,
+     <span class="ec-lmtt-10x-x-109">draw_*</span>; they take an optional Matplotlib <span class="ec-lmtt-10x-x-109">ax</span>, return it, and never call
+     <span class="ec-lmtt-10x-x-109">plt.show()</span>. Categorical colors come from the Okabe–Ito palette [<a id="x3-12001"></a><a href="bibliography.html#cite.0@okabe:2008:cud">27</a>],
+     which remains distinguishable for the common forms of color-vision
+                                                                     
+
+                                                                     
+     deficiency.
+     </li>
+<li class="itemize">Optional  dependencies  (HyperNetX,  XGI,  Hypergraphx,  openpyxl)
+     are imported only inside the functions that need them.
+     </li>
+<li class="itemize">Hypergraphs are immutable in spirit: every transformation (restriction,
+     dual, collapse, filtering, <!-- l. 150 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>α</mi></math>-cut)
+     returns a new object and leaves the original unchanged.</li></ul>
+<!-- l. 153 --><p class="indent">   The package depends on NumPy, SciPy, pandas, NetworkX, scikit-learn, and
+Matplotlib. The integer programs of chapter <a href="10-combinatorial-problem-solving.html#x12-17200010">10</a> use the HiGHS solver [<a id="x3-12002"></a><a href="bibliography.html#cite.0@huangfu:2018:highs">28</a>]
+through <span class="ec-lmtt-10x-x-109">scipy.optimize.milp</span>.
+</p><!-- l. 155 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">1.6   </span> <a id="x3-130001.6"></a>A first session</h3>
+<!-- l. 157 --><p class="noindent">The smallest example of the HAT-VIS paper [<a id="x3-13001"></a><a href="bibliography.html#cite.0@czvetko:2024:hatvis">1</a>] has five vertices and three
+hyperedges of three vertices each. It is built from a dictionary that maps
+hyperedge labels to member lists; lists of member sets, incidence matrices, and
+long-format data frames are accepted as well (section <a href="02-representations-and-interchange.html#x4-330002.4">2.4</a>).
+</p>
+<!-- l. 159 --><pre class="lstinputlisting" id="listing-3"><span class="label"><a id="x3-13003r20"></a></span><span style="color:#000000"><span class="ec-lmtt-9">H</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.Hypergraph({</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">e1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">v1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">v2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">v3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">e2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">v1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">v2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">v4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">e3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">v3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">v4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">v5</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]})</span></span> 
+<span class="label"><a id="x3-13004r21"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">H</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_dataframe</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">astype</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">int</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x3-13005r22"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">H</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">degrees</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_dict</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">H.edge_sizes().to_dict())</span> 
+</span><span class="label"><a id="x3-13006r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">D</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= H.dual()</span> 
+</span><span class="label"><a id="x3-13007r24"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">D</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">edge_dict</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 161 --><p class="indent">   The incidence matrix has a row per vertex and a column per hyperedge. The degrees
+are <!-- l. 161 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>d</mi></mrow><mrow><msub><mrow><mi>v</mi></mrow><mrow><mn>1</mn></mrow></msub></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-rel" stretchy="false">⋯</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>d</mi></mrow><mrow><msub><mrow><mi>v</mi></mrow><mrow><mn>4</mn></mrow></msub></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>2</mn></mrow></math> and
+<!-- l. 161 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>d</mi></mrow><mrow><msub><mrow><mi>v</mi></mrow><mrow><mn>5</mn></mrow></msub></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn></mrow></math>; all three
+hyperedges have size 3. The dual hypergraph exchanges the two roles: its vertices are
+<!-- l. 161 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>e</mi></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>e</mi></mrow><mrow><mn>2</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>e</mi></mrow><mrow><mn>3</mn></mrow></msub></mrow></math>, and
+every original vertex becomes a hyperedge listing the hyperedges that contain it, so
+<!-- l. 161 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>1</mn></mrow></msub></math> becomes
+<!-- l. 161 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">{</mo><msub><mrow><mi>e</mi></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>e</mi></mrow><mrow><mn>2</mn></mrow></msub><mo class="MathClass-close" stretchy="false">}</mo></mrow></math> and
+                                                                     
+
+                                                                     
+<!-- l. 161 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>5</mn></mrow></msub></math> the
+singleton <!-- l. 161 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">{</mo><msub><mrow><mi>e</mi></mrow><mrow><mn>3</mn></mrow></msub><mo class="MathClass-close" stretchy="false">}</mo></mrow></math>.
+The two views of fig. <a href="#x3-13010r3">1.3</a> are complete descriptions of the same object: the
+matrix shows every incidence explicitly and scales to thousands of rows,
+while the drawing shows at a glance which groups overlap. Neither is
+a projection; both can be computed back into the other. Already this
+small example has a feature that the following chapters return to:
+<!-- l. 161 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>1</mn></mrow></msub></math> and
+<!-- l. 161 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow></msub></math>
+belong to exactly the same hyperedges, so no analysis based on incidences alone
+can tell them apart, and a similarity-based layout places them on top of each
+other (chapter <a href="05-similarity-based-visualization.html#x7-820005">5</a>).
+</p>
+<figure class="figure">
+<!-- l. 163 --><p class="noindent"><img alt="Figure 1.3" class="exfig" src="figures/01_representations/plot_01_quickstart_1.png"/> <a id="x3-13010r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 1.3.  </span></span><span class="content"><span class="ec-lmr-10">A  first  hypergraph  and  its  dual.  Left:  the  incidence  matrix
+of   the   five-vertex   example   of   HAT-VIS.   Middle:   the   hypergraph   drawn
+with   padded   convex   hulls   on   the   force-directed   layout   of   HyperGodot.
+Right:   the   dual   hypergraph,   whose   vertices   are   the   original   hyperedges;</span>
+<!-- l. 163 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
+<span class="ec-lmr-10">and</span>
+<!-- l. 163 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow></msub></math>
+<span class="ec-lmr-10">become                       two                       identical                       hyperedges</span>
+<!-- l. 163 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">{</mo><msub><mrow><mi>e</mi></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>e</mi></mrow><mrow><mn>2</mn></mrow></msub><mo class="MathClass-close" stretchy="false">}</mo></mrow></math>
+<span class="ec-lmr-10">and</span>
+<!-- l. 163 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>5</mn></mrow></msub></math>
+<span class="ec-lmr-10">a singleton.</span> </span></figcaption><!-- tex4ht:label?: x3-13010r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/01_representations/plot_01_quickstart.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/01_representations/plot_01_quickstart.html" target="_blank" rel="noopener">Example <code>plot_01_quickstart.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead"><span class="titlemark">1.7   </span> <a id="x3-140001.7"></a>Further reading</h3>
+<!-- l. 167 --><p class="noindent">Berge’s monographs [<a id="x3-14001"></a><a href="bibliography.html#cite.0@berge:1973">15</a>, <a id="x3-14002"></a><a href="bibliography.html#cite.0@berge:1989">16</a>] remain the standard reference for the combinatorics
+of hypergraphs, and Bretto [<a id="x3-14003"></a><a href="bibliography.html#cite.0@bretto:2013">17</a>] gives a modern introduction. The review of
+Battiston et al. [<a id="x3-14004"></a><a href="bibliography.html#cite.0@battiston:2020:physrep">11</a>] surveys the structure and dynamics of networks beyond
+pairwise interactions; Bick et al. [<a id="x3-14005"></a><a href="bibliography.html#cite.0@bick:2023:siam">13</a>] compare hypergraphs, simplicial
+complexes, and other higher-order models from a mathematical viewpoint, and
+Torres et al. [<a id="x3-14006"></a><a href="bibliography.html#cite.0@torres:2021:siam">14</a>] discuss when each representation of a complex system is
+appropriate. Lee et al. [<a id="x3-14007"></a><a href="bibliography.html#cite.0@lee:2025:survey">29</a>] survey the structural patterns observed in
+real-world hypergraphs and the tools and generators used to find them. For
+visualization, the surveys of Alsallakh et al. on set visualization [<a id="x3-14008"></a><a href="bibliography.html#cite.0@alsallakh:2016">30</a>] and
+of Fischer et al. on hypergraph visualization [<a id="x3-14009"></a><a href="bibliography.html#cite.0@fischer:2021">31</a>] are the best starting
+points.
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch1.html"></a> </p>
+<nav class='pager'><a class='prev' href='preface.html'><small>Previous</small>Preface</a><a class='next' href='02-representations-and-interchange.html'><small>Next</small>Representations and interchange</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x3-80001.1'>1.1 Problem and idea</a></li><li><a href='#x3-90001.2'>1.2 What the hypergraph view buys</a></li><li><a href='#x3-100001.3'>1.3 The software landscape</a></li><li><a href='#x3-110001.4'>1.4 Notation</a></li><li><a href='#x3-120001.5'>1.5 Conventions of the package</a></li><li><a href='#x3-130001.6'>1.6 A first session</a></li><li><a href='#x3-140001.7'>1.7 Further reading</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Tímea Czvetkó, and Attila Ficsor, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../hatvis-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/hatvis' target="_blank" rel="noopener">hatvis</a> (MIT) · <code>pip install hatvis</code></footer>
+</body>
+</html>

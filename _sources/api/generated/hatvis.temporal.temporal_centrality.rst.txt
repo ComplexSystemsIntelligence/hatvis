@@ -1,0 +1,12 @@
+﻿hatvis.temporal.temporal\_centrality
+====================================
+
+.. currentmodule:: hatvis.temporal
+
+.. autofunction:: temporal_centrality
+
+.. include:: hatvis.temporal.temporal_centrality.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

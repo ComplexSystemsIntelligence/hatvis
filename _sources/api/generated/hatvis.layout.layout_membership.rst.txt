@@ -1,0 +1,12 @@
+﻿hatvis.layout.layout\_membership
+================================
+
+.. currentmodule:: hatvis.layout
+
+.. autofunction:: layout_membership
+
+.. include:: hatvis.layout.layout_membership.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

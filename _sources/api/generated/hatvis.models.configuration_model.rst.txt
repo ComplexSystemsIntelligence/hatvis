@@ -1,0 +1,12 @@
+﻿hatvis.models.configuration\_model
+==================================
+
+.. currentmodule:: hatvis.models
+
+.. autofunction:: configuration_model
+
+.. include:: hatvis.models.configuration_model.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

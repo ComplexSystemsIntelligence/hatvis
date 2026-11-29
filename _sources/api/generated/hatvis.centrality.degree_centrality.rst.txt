@@ -1,0 +1,12 @@
+﻿hatvis.centrality.degree\_centrality
+====================================
+
+.. currentmodule:: hatvis.centrality
+
+.. autofunction:: degree_centrality
+
+.. include:: hatvis.centrality.degree_centrality.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

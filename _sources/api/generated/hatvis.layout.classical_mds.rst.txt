@@ -1,0 +1,12 @@
+﻿hatvis.layout.classical\_mds
+============================
+
+.. currentmodule:: hatvis.layout
+
+.. autofunction:: classical_mds
+
+.. include:: hatvis.layout.classical_mds.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

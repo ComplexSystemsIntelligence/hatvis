@@ -1,0 +1,12 @@
+﻿hatvis.layout.layout\_similarity
+================================
+
+.. currentmodule:: hatvis.layout
+
+.. autofunction:: layout_similarity
+
+.. include:: hatvis.layout.layout_similarity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

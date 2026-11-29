@@ -1,0 +1,12 @@
+﻿hatvis.problems.has\_helly\_property
+====================================
+
+.. currentmodule:: hatvis.problems
+
+.. autofunction:: has_helly_property
+
+.. include:: hatvis.problems.has_helly_property.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

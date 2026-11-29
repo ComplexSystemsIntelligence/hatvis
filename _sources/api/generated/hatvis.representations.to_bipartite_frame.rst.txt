@@ -1,0 +1,12 @@
+﻿hatvis.representations.to\_bipartite\_frame
+===========================================
+
+.. currentmodule:: hatvis.representations
+
+.. autofunction:: to_bipartite_frame
+
+.. include:: hatvis.representations.to_bipartite_frame.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

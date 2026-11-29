@@ -1,0 +1,12 @@
+﻿hatvis.plotting.draw\_bipartite
+===============================
+
+.. currentmodule:: hatvis.plotting
+
+.. autofunction:: draw_bipartite
+
+.. include:: hatvis.plotting.draw_bipartite.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

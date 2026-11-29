@@ -1,0 +1,12 @@
+﻿hatvis.layout.layout\_bipartite
+===============================
+
+.. currentmodule:: hatvis.layout
+
+.. autofunction:: layout_bipartite
+
+.. include:: hatvis.layout.layout_bipartite.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

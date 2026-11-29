@@ -1,0 +1,12 @@
+﻿hatvis.plotting.convex\_hull
+============================
+
+.. currentmodule:: hatvis.plotting
+
+.. autofunction:: convex_hull
+
+.. include:: hatvis.plotting.convex_hull.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

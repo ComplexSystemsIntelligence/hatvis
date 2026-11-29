@@ -1,0 +1,12 @@
+﻿hatvis.problems.hitting\_set
+============================
+
+.. currentmodule:: hatvis.problems
+
+.. autofunction:: hitting_set
+
+.. include:: hatvis.problems.hitting_set.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

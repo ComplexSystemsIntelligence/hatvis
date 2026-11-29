@@ -1,0 +1,12 @@
+﻿hatvis.representations.tensor\_apply
+====================================
+
+.. currentmodule:: hatvis.representations
+
+.. autofunction:: tensor_apply
+
+.. include:: hatvis.representations.tensor_apply.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

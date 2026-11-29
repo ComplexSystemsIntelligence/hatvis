@@ -1,0 +1,12 @@
+﻿hatvis.spectral.fiedler\_vector
+===============================
+
+.. currentmodule:: hatvis.spectral
+
+.. autofunction:: fiedler_vector
+
+.. include:: hatvis.spectral.fiedler_vector.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

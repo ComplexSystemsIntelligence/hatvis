@@ -1,0 +1,12 @@
+﻿hatvis.community.modularity
+===========================
+
+.. currentmodule:: hatvis.community
+
+.. autofunction:: modularity
+
+.. include:: hatvis.community.modularity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

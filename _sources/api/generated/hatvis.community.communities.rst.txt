@@ -1,0 +1,12 @@
+﻿hatvis.community.communities
+============================
+
+.. currentmodule:: hatvis.community
+
+.. autofunction:: communities
+
+.. include:: hatvis.community.communities.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

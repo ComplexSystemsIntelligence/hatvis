@@ -1,0 +1,12 @@
+﻿hatvis.metrics.simpliciality
+============================
+
+.. currentmodule:: hatvis.metrics
+
+.. autofunction:: simpliciality
+
+.. include:: hatvis.metrics.simpliciality.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

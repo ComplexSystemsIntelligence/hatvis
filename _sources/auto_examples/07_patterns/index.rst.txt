@@ -1,0 +1,86 @@
+
+
+.. _sphx_glr_auto_examples_07_patterns:
+
+Frequent patterns and association rules
+---------------------------------------
+
+Itemset hypergraphs, rule hyperarcs and statistically validated hyperedges (chapter 8).
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Frequent theme combinations of the news articles form a weighted hypergraph: every frequent itemset is a hyperedge, its support the weight. Eclat and Apriori give identical results; closed and maximal itemsets compress the pattern set, and the inclusion lattice (Hasse diagram) of the closed itemsets shows how the combinations nest.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_patterns/images/thumb/sphx_glr_plot_25_itemset_hypergraph_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_patterns/plot_25_itemset_hypergraph`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Frequent itemsets as a hypergraph</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Rules A\Rightarrow C are hyperarcs from the antecedent to the consequent set. Their confidence, lift and Zhang&#x27;s metric quantify the strength of the association; the weights of association-rule hypergraph partitioning (Han et al. 1997) turn the frequent itemsets into a weighted hypergraph whose clusters group mutually predictive themes.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_patterns/images/thumb/sphx_glr_plot_26_association_rules_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_patterns/plot_26_association_rules`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Association rules as a directed hypergraph</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Frequent is not the same as significant: groups of very active vertices co-occur often by chance. Testing every observed group against the iterated hypergeometric null model (after Musciotto et al. 2021) keeps only the over-expressed hyperedges. A planted set of repeated groups among random noise is recovered.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_patterns/images/thumb/sphx_glr_plot_27_validated_hyperedges_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_patterns/plot_27_validated_hyperedges`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Statistically validated hyperedges</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/07_patterns/plot_25_itemset_hypergraph
+   /auto_examples/07_patterns/plot_26_association_rules
+   /auto_examples/07_patterns/plot_27_validated_hyperedges
+

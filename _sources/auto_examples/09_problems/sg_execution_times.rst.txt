@@ -1,0 +1,46 @@
+
+:orphan:
+
+.. _sphx_glr_auto_examples_09_problems_sg_execution_times:
+
+
+Computation times
+=================
+**00:01.805** total execution time for 4 files **from auto_examples/09_problems**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_auto_examples_09_problems_plot_31_sensor_placement.py` (``plot_31_sensor_placement.py``)
+     - 00:01.241
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_09_problems_plot_32_acyclicity.py` (``plot_32_acyclicity.py``)
+     - 00:00.228
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_09_problems_plot_34_qfd_optimization.py` (``plot_34_qfd_optimization.py``)
+     - 00:00.226
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_09_problems_plot_33_directed_assembly.py` (``plot_33_directed_assembly.py``)
+     - 00:00.111
+     - 0.0

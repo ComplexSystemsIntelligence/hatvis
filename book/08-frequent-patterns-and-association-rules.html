@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>8 Frequent patterns and association rules · Hypergraph Analysis and Visualization in Python</title>
+<meta name="description" content="Open-access book on hypergraph analysis and visualization in Python with the hatvis toolbox: representations and interchange, matrix and node-link views, similarity-based layouts (HAT-VIS, HyperGodot), s-walk centralities, clustering, frequent patterns, motifs, combinatorial problems, QFD, dynamics and learning, with runnable Colab examples." />
+<meta name="author" content="János Abonyi, Tímea Czvetkó, Attila Ficsor" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/hatvis/book/08-frequent-patterns-and-association-rules.html" />
+<meta property="og:title" content="8 Frequent patterns and association rules · Hypergraph Analysis and Visualization in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/hatvis/book/08-frequent-patterns-and-association-rules.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/hatvis/book/cover.png" />
+<meta property="og:description" content="Open-access book on hypergraph analysis and visualization in Python with the hatvis toolbox: representations and interchange, matrix and node-link views, similarity-based layouts (HAT-VIS, HyperGodot), s-walk centralities, clustering, frequent patterns, motifs, combinatorial problems, QFD, dynamics and learning, with runnable Colab examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Hypergraph Analysis and Visualization in Python</b><small>The hatvis toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../hatvis-book.pdf'>PDF</a><a href='../hatvis-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/hatvis' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-representations-and-interchange.html'><span class='num'>2</span>Representations and interchange</a></li><li><a href='03-matrix-views.html'><span class='num'>3</span>Matrix views</a></li><li><a href='04-node-link-and-set-views.html'><span class='num'>4</span>Node-link and set views</a></li><li><a href='05-similarity-based-visualization.html'><span class='num'>5</span>Similarity-based visualization</a></li><li><a href='06-walks-connectivity-and-centrality.html'><span class='num'>6</span>Walks, connectivity, and centrality</a></li><li><a href='07-clustering-and-partitioning.html'><span class='num'>7</span>Clustering and partitioning</a></li><li class='current'><a href='08-frequent-patterns-and-association-rules.html'><span class='num'>8</span>Frequent patterns and association rules</a></li><li><a href='09-higher-order-structure-and-null.html'><span class='num'>9</span>Higher-order structure and null models</a></li><li><a href='10-combinatorial-problem-solving.html'><span class='num'>10</span>Combinatorial problem solving</a></li><li><a href='11-dynamics-and-learning.html'><span class='num'>11</span>Dynamics and learning</a></li><li><a href='12-temporal-and-comparative-analysis.html'><span class='num'>12</span>Temporal and comparative analysis</a></li><li><a href='13-what-the-hypergraph-view-buys.html'><span class='num'>13</span>What the hypergraph view buys</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-migrating-from-hat-vis-hypergodot.html'><span class='num'>B</span>Migrating from HAT-VIS, HyperGodot, and other packages</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 8</span><br/><a id="x10-1360008"></a>Frequent patterns and association rules</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   A transaction database and a hypergraph are the same object seen from
+two sides: every transaction is a set of items, every hyperedge a set of
+vertices. This chapter uses the correspondence in both directions. Frequent
+itemsets mined from the hyperedges are themselves the hyperedges of a
+weighted pattern hypergraph, closed and maximal itemsets compress it, and
+the inclusion lattice orders it; association rules become hyperarcs of a
+directed hypergraph, and the weights of association-rule hypergraph
+partitioning turn the patterns into clusters of mutually predictive items.
+Because frequent is not the same as significant, the chapter ends with a
+statistical test that keeps only the groups that occur more often than the
+activity of their members explains. The examples use the synthetic news
+data with planted narratives and a hypergraph with planted repeated
+groups.
+</p>
+</div>
+<h3 class="sectionHead"><span class="titlemark">8.1   </span> <a id="x10-1370008.1"></a>Problem and idea</h3>
+<!-- l. 8 --><p class="noindent">Market-basket analysis, the mining of co-occurring symptoms, the search for
+recurring teams, and the analysis of themes in news articles share one question:
+which combinations of items occur together often, and which items predict
+others? The classical answer is frequent-itemset mining [<a id="x10-137001"></a><a href="bibliography.html#cite.0@agrawal:1994">110</a>]: count the
+transactions that contain each candidate set and keep the sets whose relative
+frequency exceeds a threshold. The result is a list, often thousands of sets long,
+sorted by support. It is hard to read because the sets overlap and nest: if
+<!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">{</mo><mi>a</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>b</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>c</mi><mo class="MathClass-close" stretchy="false">}</mo></mrow></math> is frequent,
+so are <!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">{</mo><mi>a</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>b</mi><mo class="MathClass-close" stretchy="false">}</mo></mrow></math>,
+<!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">{</mo><mi>a</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>c</mi><mo class="MathClass-close" stretchy="false">}</mo></mrow></math>,
+<!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">{</mo><mi>b</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>c</mi><mo class="MathClass-close" stretchy="false">}</mo></mrow></math>, and
+the three singletons.
+</p><!-- l. 10 --><p class="indent">   The idea of this chapter is to treat the patterns as a hypergraph
+and to apply the tools of the previous chapters to it (fig. <a href="#x10-137002r1">8.1</a>). Every
+frequent itemset is a hyperedge weighted by its support; the drawings of
+chapter <a href="04-node-link-and-set-views.html#x6-580004">4</a>, the UpSet view of section <a href="03-matrix-views.html#x5-470003.2.6">3.2.6</a>, and the clustering methods
+                                                                     
+
+                                                                     
+of chapter <a href="07-clustering-and-partitioning.html#x9-1160007">7</a> then show and group the patterns. Association rules
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi> <mo class="MathClass-rel" stretchy="false">⇒</mo><mi>C</mi></mrow></math> are
+naturally directed hyperarcs from the antecedent set to the consequent set. In the
+other direction, any hypergraph can be mined: its hyperedges are the
+transactions, and its frequent itemsets are the vertex groups that recur across
+hyperedges, the higher-order counterpart of a pair of vertices with a large
+co-occurrence count. Since the most active vertices co-occur often by chance
+alone, a frequent group must be tested against a null model before it is
+interpreted.
+</p>
+<figure class="figure">
+<!-- l. 13 --><p class="noindent"><img alt="Figure 8.1" src="main_web14x.svg"/>
+<a id="x10-137002r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.1.  </span></span><span class="content"><span class="ec-lmr-10">Patterns  as  hypergraphs.  Five  transactions  (equivalently,  five
+hyperedges)  yield  frequent  itemsets  with  their  supports;  the  itemsets  are
+the   hyperedges   of   a   weighted   pattern   hypergraph,   and   association   rules
+are  hyperarcs  from  an  antecedent  set  to  a  consequent  set.  In  the  example</span>
+<!-- l. 22 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">{</mo><mi>a</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>b</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>c</mi><mo class="MathClass-close" stretchy="false">}</mo></mrow></math>
+<span class="ec-lmr-10">occurs in two of five transactions and </span><!-- l. 22 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">{</mo><mi>a</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>c</mi><mo class="MathClass-close" stretchy="false">}</mo></mrow></math>
+<span class="ec-lmr-10">in two, so the rule </span><!-- l. 22 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">{</mo><mi>a</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>c</mi><mo class="MathClass-close" stretchy="false">}</mo><mo class="MathClass-rel" stretchy="false">⇒</mo><mo class="MathClass-open" stretchy="false">{</mo><mi>b</mi><mo class="MathClass-close" stretchy="false">}</mo></mrow></math>
+<span class="ec-lmr-10">has confidence </span><!-- l. 22 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math><span class="ec-lmr-10">,
+and since </span><!-- l. 22 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname">supp</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">{</mo><mi>b</mi><mo class="MathClass-close" stretchy="false">}</mo><mo class="MathClass-rel" stretchy="false">=</mo> <mn>0.8</mn></mrow></math>
+<span class="ec-lmr-10">its lift is </span><!-- l. 22 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1.25</mn></mrow></math><span class="ec-lmr-10">.</span>
+</span></figcaption><!-- tex4ht:label?: x10-137002r1  -->
+</figure>
+<h3 class="sectionHead"><span class="titlemark">8.2   </span> <a id="x10-1380008.2"></a>Theory</h3>
+<!-- l. 28 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">8.2.1   </span> <a id="x10-1390008.2.1"></a>Support and the itemset lattice</h4>
+<!-- l. 30 --><p class="noindent">Let <!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="script"><mi>T</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>T</mi></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mi>…</mi><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>T</mi></mrow><mrow><mi>N</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+be a database of transactions over an item set
+<!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>V</mi> </mrow></math>, with optional
+weights <!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>w</mi></mrow><mrow><mi>T</mi> </mrow></msub></math>;
+for a hypergraph, the transactions are the hyperedges and the weights the hyperedge
+weights, so that a collapsed multi-hyperedge counts with its multiplicity. The <span class="ec-lmri-10x-x-109">support </span>of
+an itemset <!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>X</mi> <mo class="MathClass-rel" stretchy="false">⊆</mo><mi>V</mi> </mrow></math>
+is </p><table class="equation"><tr><td>
+<!-- l. 31 --><p class="indent">
+</p><!-- l. 31 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x10-139001r1"></mstyle><!-- endlabel --><mtext class="qopname">supp</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mi>X</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><msub><mrow><mo>∑</mo>
+</mrow><mrow><mi>T</mi><mo class="MathClass-rel" stretchy="false">⊇</mo><mi>X</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi>T</mi> </mrow></msub></mrow>
+<mrow><msub><mrow><mo> ∑</mo>
+</mrow><mrow><mi>T</mi> </mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi>T</mi> </mrow></msub></mrow></mfrac> <mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(8.1)</td></tr></table>
+<!-- l. 35 --><p class="indent">   and <!-- l. 35 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi></math> is <span class="ec-lmri-10x-x-109">frequent</span>
+if <!-- l. 35 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname">supp</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mi>X</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">≥</mo><msub><mrow><mi>σ</mi></mrow><mrow><mtext class="qopname">min</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo></mrow></msub></mrow></math>. Support is
+anti-monotone: <!-- l. 35 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>X</mi> <mo class="MathClass-rel" stretchy="false">⊆</mo><mi>Y</mi> </mrow></math>
+implies <!-- l. 35 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname">supp</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mi>X</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">≥</mo><mtext class="qopname">supp</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mi>Y</mi> <mo class="MathClass-close" stretchy="false">)</mo></mrow></math>,
+so every subset of a frequent itemset is frequent, and every superset of an infrequent
+itemset is infrequent. This <span class="ec-lmri-10x-x-109">downward closure </span>property makes the search over the
+<!-- l. 35 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mn>2</mn></mrow><mrow><mo class="MathClass-rel" stretchy="false">|</mo><mi>V</mi> <mo class="MathClass-rel" stretchy="false">|</mo></mrow></msup></math>
+subsets feasible.
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 37 --><p class="noindent"><span class="paragraphHead"><a id="x10-140000"></a><span class="ec-lmbx-10x-x-109">Apriori.</span></span>
+   Agrawal and Srikant [<a id="x10-140001"></a><a href="bibliography.html#cite.0@agrawal:1994">110</a>] generate the frequent itemsets level by level: the candidates of size
+<!-- l. 37 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>k</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn></mrow></math> are the unions of two
+frequent <!-- l. 37 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>-itemsets that
+share <!-- l. 37 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>k</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></math> items, a candidate is
+pruned if any of its <!-- l. 37 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>-subsets
+is infrequent, and the survivors are counted in one pass over the database.
+</p>
+<!-- l. 39 --><p class="noindent"><span class="paragraphHead"><a id="x10-141000"></a><span class="ec-lmbx-10x-x-109">Eclat.</span></span>
+   Zaki [<a id="x10-141001"></a><a href="bibliography.html#cite.0@zaki:2000">111</a>] stores for every itemset its <span class="ec-lmri-10x-x-109">tid-list</span>, the set of transactions
+that contain it, and explores the lattice depth first: the tid-list of
+<!-- l. 39 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>X</mi> <mo class="MathClass-bin" stretchy="false">∪</mo><mo class="MathClass-open" stretchy="false">{</mo><mi>i</mi><mo class="MathClass-close" stretchy="false">}</mo></mrow></math> is the intersection
+of the tid-lists of <!-- l. 39 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi></math>
+and <!-- l. 39 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">{</mo><mi>i</mi><mo class="MathClass-close" stretchy="false">}</mo></mrow></math>,
+and its size is the support. Eclat needs no candidate counting passes and is
+usually faster than Apriori on dense data; both produce the same itemsets
+(algorithm <a href="#x10-141002r1">8.1</a>).
+</p>
+<p><img alt="Algorithm" class="algobox" src="main_web15x.svg"/><a id="x10-141002r1"></a><a id="x10-141003r7"></a><a id="x10-141004r1"></a><a id="x10-141005r2"></a><a id="x10-141006r3"></a><a id="x10-141007r4"></a><a id="x10-141008r5"></a><a id="x10-141009r6"></a><a id="x10-141010r7"></a>
+</p><!-- l. 60 --><p class="noindent"><span class="paragraphHead"><a id="x10-142000"></a><span class="ec-lmbx-10x-x-109">Closed and maximal itemsets.</span></span>
+   The frequent itemsets are redundant. An itemset is <span class="ec-lmri-10x-x-109">closed </span>if no proper superset
+has the same support, and <span class="ec-lmri-10x-x-109">maximal </span>if no proper superset is frequent [<a id="x10-142001"></a><a href="bibliography.html#cite.0@pasquier:1999">112</a>]. The
+closed itemsets determine the supports of all frequent itemsets (the support of
+<!-- l. 60 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi></math> is the
+largest support of a closed superset), so they are a lossless compression; the
+maximal itemsets determine only which sets are frequent. The closed itemsets
+have a second meaning: they are the <span class="ec-lmri-10x-x-109">intents </span>of the formal concepts of the
+incidence relation [<a id="x10-142002"></a><a href="bibliography.html#cite.0@ganter:1999">113</a>]. A formal concept is a pair (extent, intent) of a set of
+hyperedges and a set of vertices such that the intent is the set of vertices shared
+by all hyperedges of the extent and the extent is the set of all hyperedges that
+contain the intent. The concepts, ordered by inclusion of their extents, form the
+concept lattice, and the frequent closed itemsets are the intents of the concepts
+with large extents.
+</p>
+<!-- l. 62 --><p class="noindent"><span class="paragraphHead"><a id="x10-143000"></a><span class="ec-lmbx-10x-x-109">The inclusion lattice.</span></span>
+   The itemsets, ordered by inclusion, form a partially ordered set. Its Hasse
+diagram has an arc from every set to each of its covers (minimal proper
+supersets) and is drawn in levels by size. Drawn for the frequent itemsets of one
+group of items, it shows at a glance how the support decays as items are added
+and which combinations are missing.
+</p><!-- l. 64 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">8.2.2   </span> <a id="x10-1440008.2.2"></a>Association rules as hyperarcs</h4>
+<!-- l. 66 --><p class="noindent">An association rule <!-- l. 66 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi> <mo class="MathClass-rel" stretchy="false">⇒</mo><mi>C</mi></mrow></math>
+with disjoint itemsets <!-- l. 66 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math>
+(antecedent) and <!-- l. 66 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>C</mi></math>
+(consequent) states that transactions containing
+<!-- l. 66 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math> tend to
+contain <!-- l. 66 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>C</mi></math>. Its
+support is <!-- l. 66 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname">supp</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mi>A</mi> <mo class="MathClass-bin" stretchy="false">∪</mo><mi>C</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+                                                                     
+
+                                                                     
+and its strength is measured by several interestingness measures [<a id="x10-144001"></a><a href="bibliography.html#cite.0@tan:2004">114</a>]:
+</p><!-- tex4ht:inline --><!-- l. 73 --><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mtable class="align" columnalign="left" displaystyle="true">
+<mtr><mtd class="align-odd" columnalign="right"><mstyle class="text"><mtext>conf</mtext></mstyle></mtd> <mtd class="align-even"> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><mtext class="qopname">supp</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mi>A</mi> <mo class="MathClass-bin" stretchy="false">∪</mo><mi>C</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow>
+<mrow><mtext class="qopname">supp</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mi>A</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></mfrac> <mo class="MathClass-punc" stretchy="false">,</mo><mspace class="quad" width="1em"></mspace><mstyle class="text"><mtext>lift</mtext></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><mstyle class="text"><mtext>conf</mtext></mstyle></mrow>
+<mrow><mtext class="qopname">supp</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mi>C</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></mfrac><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="quad" width="1em"></mspace><mstyle class="text"><mtext>conviction</mtext></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mtext class="qopname">supp</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mi>C</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow>
+<mrow><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle class="text"><mtext>conf</mtext></mstyle></mrow></mfrac> <mo class="MathClass-punc" stretchy="false">,</mo><mspace width="2em"></mspace></mtd> <mtd class="align-label" columnalign="right"></mtd><mtd class="align-label">
+<mspace width="2em"></mspace></mtd></mtr><mtr><mtd class="align-odd" columnalign="right"><mstyle class="text"><mtext>leverage</mtext></mstyle></mtd><mtd class="align-even"> <mo class="MathClass-rel" stretchy="false">=</mo><mtext class="qopname"> supp</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mi>A</mi> <mo class="MathClass-bin" stretchy="false">∪</mo><mi>C</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-bin" stretchy="false">−</mo><mtext class="qopname">supp</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mi>A</mi><mo class="MathClass-close" stretchy="false">)</mo><mspace class="thinspace" width="0.17em"></mspace><mtext class="qopname">supp</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mi>C</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo><mspace width="2em"></mspace></mtd> <mtd class="align-label" columnalign="right"><mstyle class="label" id="x10-144002r2"></mstyle><!-- endlabel --><mstyle class="maketag"><mtext>(8.2)</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace>
+</mtd></mtr><mtr><mtd class="align-odd" columnalign="right"><mstyle class="text"><mtext>Zhang</mtext></mstyle></mtd> <mtd class="align-even"> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><mstyle class="text"><mtext>leverage</mtext></mstyle></mrow>
+<mrow><mtext class="qopname">max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo> <mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> {</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mtext class="qopname">supp</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mi mathvariant="italic">AC</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mtext class="qopname">supp</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mi>A</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="thinspace" width="0.17em"></mspace><mtext class="qopname">supp</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mi>A</mi><mo class="MathClass-close" stretchy="false">)</mo><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> (</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mtext class="qopname">supp</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mi>C</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-bin" stretchy="false">−</mo><mtext class="qopname">supp</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mi mathvariant="italic">AC</mi><mo class="MathClass-close" stretchy="false">)</mo><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> )</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> }</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle></mrow></mfrac><mo class="MathClass-punc" stretchy="false">,</mo><mspace width="2em"></mspace></mtd><mtd class="align-label" columnalign="right"></mtd><mtd class="align-label">
+<mspace width="2em"></mspace></mtd></mtr></mtable></math>
+<!-- l. 74 --><p class="noindent">with <!-- l. 74 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname">supp</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mi mathvariant="italic">AC</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo><mtext class="qopname"> supp</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mi>A</mi> <mo class="MathClass-bin" stretchy="false">∪</mo><mi>C</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>. Confidence is the
+conditional probability of <!-- l. 74 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>C</mi></math>
+given <!-- l. 74 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math>;
+lift compares it with the unconditional probability, so lift above 1 means a positive
+association; leverage is the difference between the observed and the expected joint
+support; conviction is large when the rule rarely fails. Zhang’s measure [<a id="x10-144003"></a><a href="bibliography.html#cite.0@zhang:2000">115</a>] lies
+in <!-- l. 74 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">[</mo><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">]</mo></mrow></math>, is
+positive for association and negative for dissociation, and is less sensitive than
+lift to the support of the consequent. A rule is a <span class="ec-lmri-10x-x-109">hyperarc </span>from the tail
+<!-- l. 74 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math> to the
+head <!-- l. 74 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>C</mi></math>,
+so a set of rules is a directed hypergraph (section <a href="02-representations-and-interchange.html#x4-180002.2.1">2.2.1</a>); its weights can be any
+of the measures above, and its drawings and walks follow the general
+machinery of directed hypergraphs, including the reachability analysis of
+section <a href="10-combinatorial-problem-solving.html#x12-17900010.2.4">10.2.4</a>.
+</p><!-- l. 76 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">8.2.3   </span> <a id="x10-1450008.2.3"></a>Association-rule hypergraph partitioning</h4>
+<!-- l. 78 --><p class="noindent">Han, Karypis, Kumar, and Mobasher [<a id="x10-145001"></a><a href="bibliography.html#cite.0@han:1997:arhp">116</a>, <a id="x10-145002"></a><a href="bibliography.html#cite.0@han:1998:arhp">117</a>] proposed to cluster
+                                                                     
+
+                                                                     
+items through their association rules. Every frequent itemset
+<!-- l. 78 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi></math>
+of size at least two becomes a hyperedge whose weight is the average
+confidence of the rules that predict one of its items from the others,
+</p><table class="equation"><tr><td>
+<!-- l. 79 --><p class="indent">
+</p><!-- l. 79 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x10-145003r3"></mstyle><!-- endlabel --><mi>w</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>X</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><mn>1</mn></mrow>
+<mrow><mo class="MathClass-rel" stretchy="false">|</mo><mi>X</mi><mo class="MathClass-rel" stretchy="false">|</mo></mrow></mfrac><msub><mrow><mo>∑</mo>
+</mrow><mrow><mi>i</mi><mo class="MathClass-rel" stretchy="false">∈</mo><mi>X</mi></mrow></msub><mstyle class="text"><mtext>conf</mtext></mstyle><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> (</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mi>X</mi> <mo class="MathClass-bin" stretchy="false">∖</mo><mo class="MathClass-open" stretchy="false">{</mo><mi>i</mi><mo class="MathClass-close" stretchy="false">}</mo><mo class="MathClass-rel" stretchy="false">⇒</mo><mo class="MathClass-open" stretchy="false">{</mo><mi>i</mi><mo class="MathClass-close" stretchy="false">}</mo><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> )</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(8.3)</td></tr></table>
+<!-- l. 83 --><p class="indent">   and the weighted hypergraph is partitioned so that the cut weight is small.
+Items in the same part predict each other strongly; items in different parts are
+associated only weakly. The original work used the multilevel partitioner
+hMETIS; <span class="ec-lmtt-10x-x-109">hatvis </span>computes the weights with <span class="ec-lmtt-10x-x-109">arhp_weights </span>and clusters the
+weighted itemset hypergraph with the hypergraph Louvain method of
+section <a href="07-clustering-and-partitioning.html#x9-1200007.2.2">7.2.2</a>, which does not need the number of clusters.
+</p><!-- l. 85 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">8.2.4   </span> <a id="x10-1460008.2.4"></a>Statistically validated hyperedges</h4>
+<!-- l. 87 --><p class="noindent">A frequent group may simply consist of very active vertices. Musciotto, Battiston,
+and Mantegna [<a id="x10-146001"></a><a href="bibliography.html#cite.0@musciotto:2021">118</a>] test every observed group against a null model that preserves
+the activity of each vertex and destroys everything else. The hyperedges of each size
+<!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math> are treated
+separately: among the <!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>N</mi></mrow><mrow><mi>k</mi></mrow></msub></math>
+hyperedges of size <!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>,
+vertex <!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math>
+appears <!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>d</mi></mrow><mrow><mi>i</mi></mrow><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></msubsup></math>
+times. Under the null hypothesis each vertex chooses its
+<!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>d</mi></mrow><mrow><mi>i</mi></mrow><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></msubsup></math> hyperedges uniformly
+                                                                     
+
+                                                                     
+at random among the <!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>N</mi></mrow><mrow><mi>k</mi></mrow></msub></math>,
+independently of the other vertices. For a group
+<!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>g</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">{</mo><msub><mrow><mi>i</mi></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mi>…</mi><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>i</mi></mrow><mrow><mi>k</mi></mrow></msub><mo class="MathClass-close" stretchy="false">}</mo></mrow></math> the
+number <!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>X</mi></mrow><mrow><mi>g</mi></mrow></msub></math>
+of hyperedges that contain all its members is then the size of the intersection of
+<!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math> independent random
+subsets of sizes <!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mrow><mi>d</mi></mrow><mrow><msub><mrow><mi>i</mi></mrow><mrow><mn>1</mn></mrow></msub></mrow><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></msubsup><mo class="MathClass-punc" stretchy="false">,</mo><mi>…</mi><mo class="MathClass-punc" stretchy="false">,</mo><msubsup><mrow><mi>d</mi></mrow><mrow><msub><mrow><mi>i</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></msubsup></mrow></math>
+of an <!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>N</mi></mrow><mrow><mi>k</mi></mrow></msub></math>-element
+set. Its distribution is computed iteratively: the intersection of the first two
+subsets is hypergeometric, and each further subset intersects the current
+intersection hypergeometrically, </p><table class="equation"><tr><td>
+<!-- l. 88 --><p class="indent">
+</p><!-- l. 88 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x10-146002r4"></mstyle><!-- endlabel --><mi>P</mi><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> (</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msup><mrow><mi>X</mi></mrow><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>r</mi><mo class="MathClass-bin" stretchy="false">+</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></msup> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>x</mi><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> )</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow><mtext> ∑</mtext></mrow><mrow>
+<mi>y</mi></mrow></msub><mi>P</mi><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> (</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msup><mrow><mi>X</mi></mrow><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>r</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></msup> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>y</mi><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> )</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mspace class="thinspace" width="0.17em"></mspace><mfrac><mrow><mrow><mo fence="true" form="prefix">(</mo><mfrac linethickness="0.0pt"><mrow><mi>y</mi></mrow>
+<mrow><mi>x</mi></mrow></mfrac><mo fence="true" form="postfix">)</mo></mrow><mrow><mo fence="true" form="prefix">(</mo><mfrac linethickness="0.0pt"><mrow> <msub><mrow><mi>N</mi></mrow><mrow><mi>k</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">−</mo><mi>y</mi></mrow>
+<mrow><msub><mrow><mi>d</mi></mrow><mrow><msub><mrow><mi>i</mi></mrow><mrow><mi>r</mi><mo class="MathClass-bin" stretchy="false">+</mo><mn>1</mn></mrow></msub></mrow></msub><mo class="MathClass-bin" stretchy="false">−</mo><mi>x</mi></mrow></mfrac><mo fence="true" form="postfix">)</mo></mrow></mrow>
+<mrow><mrow><mo fence="true" form="prefix">(</mo><mfrac linethickness="0.0pt"><mrow> <msub><mrow><mi>N</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow>
+<mrow><msub><mrow><mi>d</mi></mrow><mrow><msub><mrow><mi>i</mi></mrow><mrow><mi>r</mi><mo class="MathClass-bin" stretchy="false">+</mo><mn>1</mn></mrow></msub></mrow></msub></mrow></mfrac><mo fence="true" form="postfix">)</mo></mrow></mrow></mfrac> <mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(8.4)</td></tr></table>
+<!-- l. 92 --><p class="indent">   starting from <!-- l. 92 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mi>X</mi></mrow><mrow><mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></msup> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>d</mi></mrow><mrow><msub><mrow><mi>i</mi></mrow><mrow><mn>1</mn></mrow></msub></mrow></msub></mrow></math>. A
+group observed <!-- l. 92 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>n</mi></mrow><mrow><mstyle mathvariant="normal"><mi>obs</mi></mstyle></mrow></msub></math> times
+receives the <!-- l. 92 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math>-value
+<!-- l. 92 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>X</mi></mrow><mrow><mi>g</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">≥</mo><msub><mrow><mi>n</mi></mrow><mrow><mstyle mathvariant="normal"><mi>obs</mi></mstyle></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> and is <span class="ec-lmri-10x-x-109">validated</span>
+if the <!-- l. 92 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math>-value
+is below the significance level after correction for multiple testing. The conservative
+Bonferroni correction divides the level by the number of groups that could have been
+tested, <!-- l. 92 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo fence="true" form="prefix">(</mo><mfrac linethickness="0.0pt"><mrow><msub><mrow><mi>n</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow>
+<mrow><mi>k</mi></mrow></mfrac><mo fence="true" form="postfix">)</mo></mrow> </mrow></math> for
+the <!-- l. 92 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>n</mi></mrow><mrow><mi>k</mi></mrow></msub></math> vertices
+active at size <!-- l. 92 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>;
+the Benjamini–Hochberg procedure [<a id="x10-146003"></a><a href="bibliography.html#cite.0@benjamini:1995">119</a>] controls the false discovery rate over the
+observed groups instead and is less strict. Validation separates two situations
+that frequency confounds: a group of very active vertices that meets a few times
+by chance, and a group of moderately active vertices that meets more often than
+their activity explains.
+                                                                     
+
+                                                                     
+</p>
+<div class="box summarybox">
+<!-- l. 94 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Patterns as hypergraphs</span>
+</p>
+<ul class="itemize1">
+<li class="itemize">Hyperedges are transactions and transactions are hyperedges; support
+     (<a href="#x10-139001r1">8.1<!-- tex4ht:ref: eq:patterns:support  --></a>) is anti-monotone.
+     </li>
+<li class="itemize">Apriori  (level-wise)  and  Eclat  (depth-first,  tid-lists)  give  the  same
+     frequent  itemsets;  closed  itemsets  compress  losslessly  and  are  the
+     intents  of  formal  concepts;  maximal  itemsets  bound  the  frequent
+     family; the inclusion lattice orders it.
+     </li>
+<li class="itemize">Rules <!-- l. 98 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi> <mo class="MathClass-rel" stretchy="false">⇒</mo><mi>C</mi></mrow></math>
+     are hyperarcs; confidence, lift, leverage, conviction, Zhang (<a href="#x10-144002r2">8.2<!-- tex4ht:ref: eq:patterns:measures  --></a>).
+     </li>
+<li class="itemize">ARHP: weight frequent itemsets by mean rule confidence (<a href="#x10-145003r3">8.3<!-- tex4ht:ref: eq:patterns:arhp  --></a>), cluster
+     the weighted hypergraph.
+     </li>
+<li class="itemize">Validation:  iterated  hypergeometric  null  (<a href="#x10-146002r4">8.4<!-- tex4ht:ref: eq:patterns:hypergeometric  --></a>)  per  hyperedge  size,
+     Bonferroni or FDR; frequent is not significant.</li></ul>
+</div>
+<!-- l. 104 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">8.3   </span> <a id="x10-1470008.3"></a>Using it in <span class="ec-lmtt-10x-x-109">hatvis</span></h3>
+<div class="box apibox">
+<!-- l. 106 --><p class="noindent"><span class="ec-lmtk-10x-x-109">frequent_itemsets(data, min_support=0.1, max_size=None,
+algorithm="eclat", weights=None, min_size=1)</span>
+</p><dl class="description"><dt class="description">
+<span class="ec-lmtk-10x-x-109">data</span> </dt><dd class="description">
+<!-- l. 108 --><p class="noindent"> a  hypergraph  (its  hyperedges  are  the  transactions)  or  a  list  of
+     transactions.
+     </p></dd><dt class="description">
+<span class="ec-lmtk-10x-x-109">min_support</span> </dt><dd class="description">
+<!-- l. 109 --><p class="noindent"> relative if at most 1, otherwise an absolute (weighted) count.
+     </p></dd><dt class="description">
+<span class="ec-lmbx-10x-x-109">Returns</span> </dt><dd class="description">
+<!-- l. 110 --><p class="noindent">  a  <span class="ec-lmtt-10x-x-109">DataFrame </span>with  columns  <span class="ec-lmtt-10x-x-109">itemset </span>(frozenset),  <span class="ec-lmtt-10x-x-109">size</span>,  <span class="ec-lmtt-10x-x-109">count</span>,
+     <span class="ec-lmtt-10x-x-109">support</span>, sorted by decreasing support.
+     </p></dd><dt class="description">
+<span class="ec-lmbx-10x-x-109">Related</span> </dt><dd class="description">
+<!-- l. 111 --><p class="noindent"> <span class="ec-lmtt-10x-x-109">closed_itemsets</span>,                    <span class="ec-lmtt-10x-x-109">maximal_itemsets</span>,
+     <span class="ec-lmtt-10x-x-109">association_rules(itemsets, min_confidence)</span>,
+     <span class="ec-lmtt-10x-x-109">itemset_hypergraph(itemsets, min_size)</span>,
+     <span class="ec-lmtt-10x-x-109">patterns.rule_hypergraph(rules)</span>,
+     <span class="ec-lmtt-10x-x-109">patterns.arhp_weights(itemsets)</span>,
+     <span class="ec-lmtt-10x-x-109">patterns.inclusion_lattice(sets)</span>,
+     <span class="ec-lmtt-10x-x-109">patterns.formal_concepts(H)</span>,
+     <span class="ec-lmtt-10x-x-109">patterns.validated_hyperedges(H, alpha, correction)</span>,
+     <span class="ec-lmtt-10x-x-109">transactions_to_hypergraph</span>,
+     <span class="ec-lmtt-10x-x-109">hypergraph_to_transactions</span>;  plots  <span class="ec-lmtt-10x-x-109">plot_upset</span>,  <span class="ec-lmtt-10x-x-109">plot_lattice</span>;
+     SPMF input and output in <span class="ec-lmtt-10x-x-109">hatvis.io</span>.</p></dd></dl>
+</div>
+<!-- l. 115 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">8.4   </span> <a id="x10-1480008.4"></a>Examples</h3>
+<!-- l. 117 --><p class="noindent"><span class="paragraphHead"><a id="x10-149000"></a><span class="ec-lmbx-10x-x-109">Frequent theme combinations.</span></span>
+   With 150 synthetic articles per period (450 in total; the data are described in
+section <a href="03-matrix-views.html#x5-510003.4">3.4</a>), all theme combinations with a support of at least 5% are
+mined.
+</p>
+<!-- l. 119 --><pre class="lstinputlisting" id="listing-28"><span class="label"><a id="x10-149002r20"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fi</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.frequent_itemsets(T, min_support=0.05)</span> 
+</span><span class="label"><a id="x10-149003r21"></a></span><span style="color:#000000"><span class="ec-lmtt-9">same</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= fi.equals(hv.frequent_itemsets(T, min_support=0.05, algorithm=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">apriori</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x10-149004r22"></a></span><span style="color:#000000"><span class="ec-lmtt-9">closed</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.closed_itemsets(fi)</span> 
+</span><span class="label"><a id="x10-149005r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">maximal</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.maximal_itemsets(fi)</span> 
+</span><span class="label"><a id="x10-149006r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">IH</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.itemset_hypergraph(closed[closed[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">support</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">&gt;= 0.08], min_size=2)</span></span>
+   </pre>
+<!-- l. 121 --><p class="indent">   There are 88 frequent itemsets, Eclat and Apriori agree, and all 88 are closed:
+in these data no frequent combination always occurs together with an additional
+theme, so closure does not compress. The eight maximal itemsets are
+much more informative. The five largest are exactly the four-theme cores
+of five planted narratives (climate science with support 0.096, finance
+and impacts with 0.082 each, policy with 0.080, and energy with 0.073),
+and the sixth is a three-theme subset of the society narrative (<span class="ec-lmcsc-10x-x-109">youth</span>,
+<span class="ec-lmcsc-10x-x-109">migration</span>, <span class="ec-lmcsc-10x-x-109">protest</span>, 0.056), whose fourth theme does not reach the threshold
+together with the other three. The pattern hypergraph of the closed
+itemsets with support of at least 8% (fig. <a href="#x10-149009r2">8.2</a>) shows each narrative as
+a nest of overlapping hyperedges, the four-theme itemset enclosing its
+triples and pairs; the absence of hyperedges between the nests is the visual
+signature of themes that rarely combine across narratives at this support
+level.
+</p>
+<figure class="figure">
+<!-- l. 123 --><p class="noindent"><img alt="Figure 8.2" class="exfig" src="figures/07_patterns/plot_25_itemset_hypergraph_1.png"/> <a id="x10-149009r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.2. </span></span><span class="content"><span class="ec-lmr-10">The pattern hypergraph of the synthetic news data: closed itemsets
+with support of at least 8% drawn as rounded hulls on the force-directed layout,
+line widths by support. Each narrative appears as a nest of itemsets.</span> </span></figcaption><!-- tex4ht:label?: x10-149009r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/07_patterns/plot_25_itemset_hypergraph.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/07_patterns/plot_25_itemset_hypergraph.html" target="_blank" rel="noopener">Example <code>plot_25_itemset_hypergraph.py</code> in the gallery</a></p></figure>
+<!-- l. 125 --><p class="indent">   The inclusion lattice of the frequent itemsets of the climate narrative
+(fig. <a href="#x10-149010r3">8.3</a>) has all four singletons, all six pairs, all four triples, and the full set,
+which means that every combination of the four themes is frequent; the vertex
+sizes show how the support decreases level by level.
+</p>
+<figure class="figure">
+<!-- l. 127 --><p class="noindent"><img alt="Figure 8.3" class="exfig" src="figures/07_patterns/plot_25_itemset_hypergraph_2.png"/> <a id="x10-149010r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.3.  </span></span><span class="content"><span class="ec-lmr-10">Inclusion  lattice  (Hasse  diagram)  of  the  frequent  itemsets  of  the
+climate-science narrative, levels by size, vertex sizes by support.</span> </span></figcaption><!-- tex4ht:label?: x10-149010r3  -->
+</figure>
+<!-- l. 129 --><p class="noindent"><span class="paragraphHead"><a id="x10-150000"></a><span class="ec-lmbx-10x-x-109">Rules and clusters.</span></span>
+   The rules with confidence at least 0.6 are mined from the itemsets with
+support of at least 4%, the top thirty become a directed hypergraph, and the
+ARHP weights are used to cluster the itemset hypergraph.
+</p>
+<!-- l. 131 --><pre class="lstinputlisting" id="listing-29"><span class="label"><a id="x10-150002r20"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rules</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.association_rules(fi, min_confidence=0.6)</span> 
+</span><span class="label"><a id="x10-150003r21"></a></span><span style="color:#000000"><span class="ec-lmtt-9">D</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.patterns.rule_hypergraph(rules.head(30))</span> 
+</span><span class="label"><a id="x10-150004r22"></a></span><span style="color:#000000"><span class="ec-lmtt-9">w</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.patterns.arhp_weights(fi)</span> 
+</span><span class="label"><a id="x10-150005r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">W</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.itemset_hypergraph(fi, min_size=2).with_weights(w.reindex(fi[fi[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">size</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">&gt;= 2][</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">itemset</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_numpy</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x10-150006r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">clusters</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.hypergraph_louvain(W, random_state=0)</span></span>
+   </pre>
+<!-- l. 133 --><p class="indent">   The strongest rule is <!-- l. 133 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">{</mo><mstyle class="text"><mtext class="textsc" mathvariant="normal">finance</mtext></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle class="text"><mtext class="textsc" mathvariant="normal">loss_damage</mtext></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle class="text"><mtext class="textsc" mathvariant="normal">aid</mtext></mstyle><mo class="MathClass-close" stretchy="false">}</mo><mo class="MathClass-rel" stretchy="false">⇒</mo><mo class="MathClass-open" stretchy="false">{</mo><mstyle class="text"><mtext class="textsc" mathvariant="normal">developing</mtext></mstyle><mo class="MathClass-close" stretchy="false">}</mo></mrow></math>
+with confidence 0.925 and lift 5.34: articles that discuss finance, loss and damage,
+and aid almost always mention developing countries, and they do so 5.3 times
+more often than articles in general. The following rules predict the fourth
+theme of a narrative from the other three (drought from wildfire and
+heatwave, confidence 0.90; summit from agreement, negotiation, and
+pledge, 0.88; coal from energy, oil and gas, and renewables, 0.87). The
+thirty strongest rules form a directed hypergraph with 30 hyperarcs on
+the 24 themes. The scatter plot of fig. <a href="#x10-150009r4">8.4</a> shows the usual trade-off:
+the rules with the highest lift have small support, because they involve
+three-theme antecedents. ARHP clustering of the itemset hypergraph
+returns six clusters that coincide exactly with the six planted narratives,
+including the society narrative, which the maximal itemsets had captured
+only partially: the clustering uses the pairwise and triple associations
+of the fourth theme even where the full four-theme combination is not
+frequent.
+</p>
+<figure class="figure">
+<!-- l. 135 --><p class="noindent"><img alt="Figure 8.4" class="exfig" src="figures/07_patterns/plot_26_association_rules_1.png"/> <a id="x10-150009r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.4. </span></span><span class="content"><span class="ec-lmr-10">Support and confidence of the association rules of the news data with
+confidence at least 0.6, colored by lift.</span> </span></figcaption><!-- tex4ht:label?: x10-150009r4  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/07_patterns/plot_26_association_rules.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/07_patterns/plot_26_association_rules.html" target="_blank" rel="noopener">Example <code>plot_26_association_rules.py</code> in the gallery</a></p></figure>
+<!-- l. 137 --><p class="noindent"><span class="paragraphHead"><a id="x10-151000"></a><span class="ec-lmbx-10x-x-109">Frequent versus significant.</span></span>
+   The last example plants four groups,
+<!-- l. 137 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">{</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>3</mn></mrow></msub><mo class="MathClass-close" stretchy="false">}</mo></mrow></math>,
+<!-- l. 137 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">{</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>4</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>5</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>6</mn></mrow></msub><mo class="MathClass-close" stretchy="false">}</mo></mrow></math>,
+<!-- l. 137 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">{</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>7</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>8</mn></mrow></msub><mo class="MathClass-close" stretchy="false">}</mo></mrow></math>, and
+<!-- l. 137 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">{</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>9</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>10</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>11</mn></mrow></msub><mo class="MathClass-close" stretchy="false">}</mo></mrow></math>, each
+repeated six times, among 300 random hyperedges of two to four of forty vertices,
+and validates every observed vertex set.
+</p>
+<!-- l. 139 --><pre class="lstinputlisting" id="listing-30"><span class="label"><a id="x10-151002r25"></a></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.patterns.validated_hyperedges(H, alpha=0.01, correction=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">bonferroni</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 141 --><p class="indent">   Exactly the four planted groups are validated (fig. <a href="#x10-151005r5">8.5</a>). The four-vertex group
+<!-- l. 141 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">{</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>9</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>10</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>11</mn></mrow></msub><mo class="MathClass-close" stretchy="false">}</mo></mrow></math> has the
+smallest <!-- l. 141 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math>-value
+(<!-- l. 141 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>8.7</mn> <mo class="MathClass-bin" stretchy="false">×</mo><mn>1</mn><msup><mrow><mn>0</mn></mrow><mrow><mo class="MathClass-bin" stretchy="false">−</mo><mn>14</mn></mrow></msup></mrow></math>;
+its expected multiplicity under the null is 0.042, and Bonferroni counts
+<!-- l. 141 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo fence="true" form="prefix">(</mo><mfrac linethickness="0.0pt"><mrow><mn>40</mn></mrow>
+<mrow><mn>4</mn></mrow></mfrac><mo fence="true" form="postfix">)</mo></mrow> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>91</mn><mspace class="thinspace" width="0.17em"></mspace><mn>390</mn></mrow></math>
+possible tests), followed by the two triples and the pair
+(<!-- l. 141 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>9.0</mn> <mo class="MathClass-bin" stretchy="false">×</mo><mn>1</mn><msup><mrow><mn>0</mn></mrow><mrow><mo class="MathClass-bin" stretchy="false">−</mo><mn>6</mn></mrow></msup></mrow></math> against an expected
+multiplicity of 0.88 and <!-- l. 141 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo fence="true" form="prefix">(</mo><mfrac linethickness="0.0pt"><mrow><mn>39</mn></mrow>
+<mrow><mn>2</mn></mrow></mfrac><mo fence="true" form="postfix">)</mo></mrow> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>741</mn></mrow></math>
+tests). Groups that occur twice by chance have
+<!-- l. 141 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math>-values
+around <!-- l. 141 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><msup><mrow><mn>0</mn></mrow><mrow><mo class="MathClass-bin" stretchy="false">−</mo><mn>3</mn></mrow></msup></mrow></math>,
+far above the Bonferroni threshold. The order of significance is not the order of
+frequency, since all planted groups occur six times: a repeated pair is much less
+surprising than a repeated quadruple, and the test accounts for this. The vertex
+<!-- l. 141 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>n</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
+belongs to two planted groups and is therefore very active; a frequency-based
+method would rank many of its chance co-occurrences highly, while the validation
+discounts them.
+</p>
+<figure class="figure">
+<!-- l. 143 --><p class="noindent"><img alt="Figure 8.5" class="exfig" src="figures/07_patterns/plot_27_validated_hyperedges_1.png"/> <a id="x10-151005r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.5. </span></span><span class="content"><span class="ec-lmr-10">Multiplicity and significance (</span><!-- l. 143 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mtext class="qopname">log</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --></mrow><mrow><mn>10</mn></mrow></msub><mi>p</mi></mrow></math><span class="ec-lmr-10">)
+of  every  distinct  vertex  set  of  a  hypergraph  with  four  planted  groups  among
+random hyperedges; the validated sets (orange) are exactly the planted ones.</span> </span></figcaption><!-- tex4ht:label?: x10-151005r5  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/07_patterns/plot_27_validated_hyperedges.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/07_patterns/plot_27_validated_hyperedges.html" target="_blank" rel="noopener">Example <code>plot_27_validated_hyperedges.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead"><span class="titlemark">8.5   </span> <a id="x10-1520008.5"></a>Further reading</h3>
+<!-- l. 147 --><p class="noindent">Agrawal and Srikant [<a id="x10-152001"></a><a href="bibliography.html#cite.0@agrawal:1994">110</a>] and Zaki [<a id="x10-152002"></a><a href="bibliography.html#cite.0@zaki:2000">111</a>] are the classical references for Apriori
+and Eclat, Pasquier et al. [<a id="x10-152003"></a><a href="bibliography.html#cite.0@pasquier:1999">112</a>] for closed itemsets, and Ganter and Wille [<a id="x10-152004"></a><a href="bibliography.html#cite.0@ganter:1999">113</a>]
+for formal concept analysis. Tan, Kumar, and Srivastava [<a id="x10-152005"></a><a href="bibliography.html#cite.0@tan:2004">114</a>] compare the
+interestingness measures of rules. The association-rule hypergraph of Han et
+al. [<a id="x10-152006"></a><a href="bibliography.html#cite.0@han:1997:arhp">116</a>, <a id="x10-152007"></a><a href="bibliography.html#cite.0@han:1998:arhp">117</a>] is the earliest systematic use of hypergraphs for pattern clustering.
+Musciotto et al. [<a id="x10-152008"></a><a href="bibliography.html#cite.0@musciotto:2021">118</a>] introduce statistically validated hypergraphs and apply
+them to social and biological data. The SPMF library [<a id="x10-152009"></a><a href="bibliography.html#cite.0@fournierviger:2016:spmf">43</a>] implements more
+than two hundred pattern-mining algorithms whose output <span class="ec-lmtt-10x-x-109">hatvis </span>reads
+directly.
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch8.html"></a> </p>
+<nav class='pager'><a class='prev' href='07-clustering-and-partitioning.html'><small>Previous</small>Clustering and partitioning</a><a class='next' href='09-higher-order-structure-and-null.html'><small>Next</small>Higher-order structure and null models</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x10-1370008.1'>8.1 Problem and idea</a></li><li><a href='#x10-1380008.2'>8.2 Theory</a></li><li><a href='#x10-1470008.3'>8.3 Using it in hatvis</a></li><li><a href='#x10-1480008.4'>8.4 Examples</a></li><li><a href='#x10-1520008.5'>8.5 Further reading</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Tímea Czvetkó, and Attila Ficsor, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../hatvis-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/hatvis' target="_blank" rel="noopener">hatvis</a> (MIT) · <code>pip install hatvis</code></footer>
+</body>
+</html>

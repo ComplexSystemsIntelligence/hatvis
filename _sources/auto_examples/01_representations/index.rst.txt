@@ -1,0 +1,104 @@
+
+
+.. _sphx_glr_auto_examples_01_representations:
+
+Representations and interchange
+-------------------------------
+
+Incidence matrices, expansions, line graphs, Laplacians and the interchange with other packages (book chapter 2).
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A hypergraph H=(V,E) consists of vertices and hyperedges, where every hyperedge is an arbitrary subset of the vertices. This script builds the five-vertex example of the HAT-VIS paper, prints its incidence matrix \mathbf{B}, the dual hypergraph H^* (incidence \mathbf{B}^\mathsf{T}) and the basic statistics, and draws the two views side by side.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_representations/images/thumb/sphx_glr_plot_01_quickstart_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_representations/plot_01_quickstart`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A first hypergraph: incidence matrix, dual and degrees</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two different hypergraphs can have the same clique expansion: a single three-vertex hyperedge and a triangle of three pairwise hyperedges both project to the same triangle graph. The star expansion (bipartite graph) and the incidence matrix keep the difference; conformality tells whether a hypergraph can be recovered from its clique expansion.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_representations/images/thumb/sphx_glr_plot_02_projection_loss_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_representations/plot_02_projection_loss`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">What the clique expansion forgets</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The same hypergraph seen through four graphs — clique expansion, star expansion, 1-line graph and 2-line graph — and through the spectra of three Laplacians. The example is the cyber-physical production system of the HyperGodot paper: 15 entities and 7 tasks.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_representations/images/thumb/sphx_glr_plot_03_expansions_and_spectra_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_representations/plot_03_expansions_and_spectra`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Expansions, line graphs and Laplacian spectra</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="hatvis reads and writes the Hypergraph Interchange Format (HIF), the text format of HyperGodot, SPMF itemsets, CSV and Excel incidence data, and converts to and from HyperNetX, XGI and Hypergraphx. A round trip through every format must give back the same hypergraph.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_representations/images/thumb/sphx_glr_plot_04_interchange_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_representations/plot_04_interchange`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Interchange: HIF, HyperGodot files and other Python libraries</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/01_representations/plot_01_quickstart
+   /auto_examples/01_representations/plot_02_projection_loss
+   /auto_examples/01_representations/plot_03_expansions_and_spectra
+   /auto_examples/01_representations/plot_04_interchange
+

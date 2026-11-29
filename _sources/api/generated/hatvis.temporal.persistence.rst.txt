@@ -1,0 +1,12 @@
+﻿hatvis.temporal.persistence
+===========================
+
+.. currentmodule:: hatvis.temporal
+
+.. autofunction:: persistence
+
+.. include:: hatvis.temporal.persistence.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

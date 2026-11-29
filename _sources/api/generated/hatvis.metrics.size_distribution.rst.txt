@@ -1,0 +1,12 @@
+﻿hatvis.metrics.size\_distribution
+=================================
+
+.. currentmodule:: hatvis.metrics
+
+.. autofunction:: size_distribution
+
+.. include:: hatvis.metrics.size_distribution.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

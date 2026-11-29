@@ -1,0 +1,12 @@
+﻿hatvis.representations.from\_cliques
+====================================
+
+.. currentmodule:: hatvis.representations
+
+.. autofunction:: from_cliques
+
+.. include:: hatvis.representations.from_cliques.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

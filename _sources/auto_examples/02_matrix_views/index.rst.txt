@@ -1,0 +1,104 @@
+
+
+.. _sphx_glr_auto_examples_02_matrix_views:
+
+Matrix views
+------------
+
+Seriated incidence matrices, biclusters, PAOH and UpSet views (chapter 3).
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The incidence matrix of the wire harness manufacturing space (31 resources, 70 activities) is unreadable in its original order. The iterative barycentric seriation of HAT-VIS, correspondence analysis and hierarchical clustering with optimal leaf ordering reorder rows and columns so that co-occurring resources and activities form blocks. The Moore stress (lower is better) and the bond energy (higher is better) quantify the improvement.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_matrix_views/images/thumb/sphx_glr_plot_05_seriation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_matrix_views/plot_05_seriation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Seriation of the incidence matrix</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Spectral co-clustering finds groups of resources that are used together by groups of activities. Outlined on the seriated incidence matrix (activities in rows, as in the figure of Nagy et al. 2022), the blocks correspond to the transport (AGV) activities, the crimping stations and the assembly stations. Vertex labels are colored by resource type.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_matrix_views/images/thumb/sphx_glr_plot_06_biclusters_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_matrix_views/plot_06_biclusters`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Biclusters of the manufacturing space</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The Parallel Aggregated Ordered Hypergraph view (Valdivia et al. 2021) draws vertices as rows and hyperedges as vertical segments, grouped by time. Here a sample of synthetic news articles is shown: each article is a hyperedge of themes, and the three periods reveal how the mix of narratives changes.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_matrix_views/images/thumb/sphx_glr_plot_07_paoh_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_matrix_views/plot_07_paoh`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">PAOH: a dynamic hypergraph without clutter</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="UpSet plots (Lex et al. 2014) list set intersections as columns of a dot matrix with bar charts. Applied to a hypergraph of frequent itemsets, every column is a combination of themes and its bar is the support.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_matrix_views/images/thumb/sphx_glr_plot_08_upset_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_matrix_views/plot_08_upset`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">UpSet view of frequent theme combinations</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/02_matrix_views/plot_05_seriation
+   /auto_examples/02_matrix_views/plot_06_biclusters
+   /auto_examples/02_matrix_views/plot_07_paoh
+   /auto_examples/02_matrix_views/plot_08_upset
+

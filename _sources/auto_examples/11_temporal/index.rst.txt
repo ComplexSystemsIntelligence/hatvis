@@ -1,0 +1,68 @@
+
+
+.. _sphx_glr_auto_examples_11_temporal:
+
+Temporal and comparative analysis
+---------------------------------
+
+Evolving news narratives and the comparison of two system designs (chapter 12).
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The synthetic news hypergraph has three periods. Snapshot turnover, persistence of theme combinations, vertex activity over time and the frequent itemsets per period show how the narratives change — the questions that the hypergraph analysis of climate-change news coverage asks.">
+
+.. only:: html
+
+  .. image:: /auto_examples/11_temporal/images/thumb/sphx_glr_plot_38_evolving_narratives_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/11_temporal/plot_38_evolving_narratives`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Evolving narratives in a temporal hypergraph</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The suggestions of the HyperGodot case study — drop the redundant final inspection (E7) and automate the manual assembly (E5) — define a redesigned system. The difference hypergraph marks the hyperedges kept, removed and added; group statistics compare human and machine work before and after.">
+
+.. only:: html
+
+  .. image:: /auto_examples/11_temporal/images/thumb/sphx_glr_plot_39_comparing_systems_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/11_temporal/plot_39_comparing_systems`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Comparing two versions of a production system</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/11_temporal/plot_38_evolving_narratives
+   /auto_examples/11_temporal/plot_39_comparing_systems
+

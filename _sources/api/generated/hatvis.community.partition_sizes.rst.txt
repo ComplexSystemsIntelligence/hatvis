@@ -1,0 +1,12 @@
+﻿hatvis.community.partition\_sizes
+=================================
+
+.. currentmodule:: hatvis.community
+
+.. autofunction:: partition_sizes
+
+.. include:: hatvis.community.partition_sizes.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

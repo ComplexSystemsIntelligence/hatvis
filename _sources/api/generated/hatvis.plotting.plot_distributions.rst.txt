@@ -1,0 +1,12 @@
+﻿hatvis.plotting.plot\_distributions
+===================================
+
+.. currentmodule:: hatvis.plotting
+
+.. autofunction:: plot_distributions
+
+.. include:: hatvis.plotting.plot_distributions.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿hatvis.plotting.draw\_hypergraph
+================================
+
+.. currentmodule:: hatvis.plotting
+
+.. autofunction:: draw_hypergraph
+
+.. include:: hatvis.plotting.draw_hypergraph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

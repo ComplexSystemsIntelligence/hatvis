@@ -1,0 +1,12 @@
+﻿hatvis.seriation.seriation\_quality
+===================================
+
+.. currentmodule:: hatvis.seriation
+
+.. autofunction:: seriation_quality
+
+.. include:: hatvis.seriation.seriation_quality.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

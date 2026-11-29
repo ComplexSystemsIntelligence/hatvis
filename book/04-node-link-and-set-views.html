@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>4 Node-link and set views · Hypergraph Analysis and Visualization in Python</title>
+<meta name="description" content="Open-access book on hypergraph analysis and visualization in Python with the hatvis toolbox: representations and interchange, matrix and node-link views, similarity-based layouts (HAT-VIS, HyperGodot), s-walk centralities, clustering, frequent patterns, motifs, combinatorial problems, QFD, dynamics and learning, with runnable Colab examples." />
+<meta name="author" content="János Abonyi, Tímea Czvetkó, Attila Ficsor" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/hatvis/book/04-node-link-and-set-views.html" />
+<meta property="og:title" content="4 Node-link and set views · Hypergraph Analysis and Visualization in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/hatvis/book/04-node-link-and-set-views.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/hatvis/book/cover.png" />
+<meta property="og:description" content="Open-access book on hypergraph analysis and visualization in Python with the hatvis toolbox: representations and interchange, matrix and node-link views, similarity-based layouts (HAT-VIS, HyperGodot), s-walk centralities, clustering, frequent patterns, motifs, combinatorial problems, QFD, dynamics and learning, with runnable Colab examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Hypergraph Analysis and Visualization in Python</b><small>The hatvis toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../hatvis-book.pdf'>PDF</a><a href='../hatvis-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/hatvis' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-representations-and-interchange.html'><span class='num'>2</span>Representations and interchange</a></li><li><a href='03-matrix-views.html'><span class='num'>3</span>Matrix views</a></li><li class='current'><a href='04-node-link-and-set-views.html'><span class='num'>4</span>Node-link and set views</a></li><li><a href='05-similarity-based-visualization.html'><span class='num'>5</span>Similarity-based visualization</a></li><li><a href='06-walks-connectivity-and-centrality.html'><span class='num'>6</span>Walks, connectivity, and centrality</a></li><li><a href='07-clustering-and-partitioning.html'><span class='num'>7</span>Clustering and partitioning</a></li><li><a href='08-frequent-patterns-and-association-rules.html'><span class='num'>8</span>Frequent patterns and association rules</a></li><li><a href='09-higher-order-structure-and-null.html'><span class='num'>9</span>Higher-order structure and null models</a></li><li><a href='10-combinatorial-problem-solving.html'><span class='num'>10</span>Combinatorial problem solving</a></li><li><a href='11-dynamics-and-learning.html'><span class='num'>11</span>Dynamics and learning</a></li><li><a href='12-temporal-and-comparative-analysis.html'><span class='num'>12</span>Temporal and comparative analysis</a></li><li><a href='13-what-the-hypergraph-view-buys.html'><span class='num'>13</span>What the hypergraph view buys</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-migrating-from-hat-vis-hypergodot.html'><span class='num'>B</span>Migrating from HAT-VIS, HyperGodot, and other packages</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 4</span><br/><a id="x6-580004"></a>Node-link and set views</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   A node-link drawing of a hypergraph has two independent parts: the positions
+of the vertices (the layout) and the shapes that show the hyperedges around
+them. This chapter treats them separately. It presents the force-directed and
+circular layouts of HyperGodot together with the classical spectral, radial, and
+bipartite layouts, defines two measures that make layouts comparable for
+hypergraph drawing (stress and intrusions), and then discusses seven ways to
+draw a hyperedge, from the padded convex hull to implicit isocontours, ellipses,
+stars, and minimum spanning trees. Comparative views by groups and
+line styles, linked primal and dual views, a circular hub drawing, and
+an interactive HTML viewer complete the toolkit. The similarity-based
+layouts of HAT-VIS and the membership-aware layout are the subject of
+chapter <a href="05-similarity-based-visualization.html#x7-820005">5</a>.
+</p>
+</div>
+<h3 class="sectionHead"><span class="titlemark">4.1   </span> <a id="x6-590004.1"></a>Problem and idea</h3>
+<!-- l. 8 --><p class="noindent">Drawing a graph means placing vertices and drawing line segments between
+them; the segments are unambiguous because each connects exactly two points.
+A hyperedge connects an arbitrary number of points, and every way of drawing it
+is a compromise. A closed curve around the members (the <span class="ec-lmri-10x-x-109">subset standard </span>of
+Euler-type diagrams [<a id="x6-59001"></a><a href="bibliography.html#cite.0@makinen:1990">55</a>, <a id="x6-59002"></a><a href="bibliography.html#cite.0@bertault:2000">56</a>]) is the most direct encoding, but it can enclose
+vertices that do not belong to the hyperedge, and with many overlapping
+hyperedges the curves become hard to follow. Johnson and Pollak [<a id="x6-59003"></a><a href="bibliography.html#cite.0@johnson:1987">57</a>] showed
+that deciding whether a hypergraph admits a planar drawing of this kind is
+NP-complete, so perfect drawings cannot be expected in general. An extra node
+per hyperedge with spokes to the members (the drawing of the star expansion)
+avoids false enclosures but turns a hypergraph into a graph again and
+doubles the number of nodes. Trees or polygons through the members
+are light but suggest an internal structure that the hyperedge does not
+have.
+</p><!-- l. 10 --><p class="indent">   The idea of this chapter, inherited from HyperGodot [<a id="x6-59004"></a><a href="bibliography.html#cite.0@ficsor:2025:hypergodot">2</a>], is to decouple the
+two decisions. The layout is computed from the hypergraph alone and evaluated
+by explicit measures; the hyperedge style is chosen afterwards for the question at
+                                                                     
+
+                                                                     
+hand and can be changed without moving a single vertex (fig. <a href="#x6-59005r1">4.1</a>). Attributes
+enter through visual variables that do not interfere with the layout: line style for
+a group, line width for a weight, vertex size for a degree or a centrality, color for
+a category.
+</p>
+<figure class="figure">
+<!-- l. 13 --><p class="noindent"><img alt="Figure 4.1" src="main_web6x.svg"/>
+<a id="x6-59005r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.1.  </span></span><span class="content"><span class="ec-lmr-10">Four  ways  to  draw  the  same  four-vertex  hyperedge  on  the
+same  layout.  The  padded  convex  hull  (HyperGodot)  encloses  the  non-member</span>
+<!-- l. 51 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math><span class="ec-lmr-10">;
+an implicit isocontour (Bubble Sets) bends around it; the star with a hub node
+never  encloses  anything  but  adds  a  node;  the  minimum  spanning  tree  of  the
+members (HAT-VIS) is the lightest mark but looks like a path structure inside the
+group.</span>
+</span></figcaption><!-- tex4ht:label?: x6-59005r1  -->
+</figure>
+<h3 class="sectionHead"><span class="titlemark">4.2   </span> <a id="x6-600004.2"></a>Theory</h3>
+<!-- l. 57 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">4.2.1   </span> <a id="x6-610004.2.1"></a>Force-directed layout</h4>
+<!-- l. 59 --><p class="noindent">Force-directed layouts treat the drawing as a physical system whose equilibrium
+is a good picture [<a id="x6-61001"></a><a href="bibliography.html#cite.0@fruchterman:1991">58</a>]. For hypergraphs the attraction has to act on groups, not
+on pairs; one option is to run a graph layout on the star expansion, where every
+hyperedge node pulls its members together [<a id="x6-61002"></a><a href="bibliography.html#cite.0@arafat:2017">59</a>], another is to attract every vertex
+to the centroid of each of its hyperedges. HyperGodot [<a id="x6-61003"></a><a href="bibliography.html#cite.0@ficsor:2025:hypergodot">2</a>] uses the second. With
+<!-- l. 59 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mstyle mathvariant="bold"><mi>p</mi></mstyle></mrow><mrow><mi>i</mi></mrow></msub></math> the position
+of vertex <!-- l. 59 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math> and
+<!-- l. 59 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mstyle mathvariant="bold"><mi>c</mi></mstyle></mrow><mrow><mi>e</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><mn>1</mn></mrow>
+<mrow><mo class="MathClass-rel" stretchy="false">|</mo><mi>e</mi><mo class="MathClass-rel" stretchy="false">|</mo></mrow></mfrac><msub><mrow><mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
+<!-- nolimits --></mrow><mrow><mi>j</mi><mo class="MathClass-rel" stretchy="false">∈</mo><mi>e</mi></mrow></msub><msub><mrow><mstyle mathvariant="bold"><mi>p</mi></mstyle></mrow><mrow><mi>j</mi></mrow></msub></mrow></math> the centroid of
+hyperedge <!-- l. 59 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>e</mi></math>, the
+force on vertex <!-- l. 59 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math>
+is </p><table class="equation"><tr><td>
+<!-- l. 60 --><p class="indent">
+</p><!-- l. 60 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x6-61004r1"></mstyle><!-- endlabel --><msub><mrow><mstyle mathvariant="bold"><mi>F</mi></mstyle></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow><mo> ∑</mo>
+</mrow><mrow><mi>e</mi><mo class="MathClass-rel" stretchy="false">∋</mo><mi>i</mi></mrow></msub><msub><mrow><mi>k</mi></mrow><mrow><mi>s</mi></mrow></msub><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> (</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle> <mrow><mo fence="true" form="prefix"> ‖</mo><mrow><msub><mrow><mstyle mathvariant="bold"><mi>c</mi></mstyle></mrow><mrow><mi>e</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mstyle mathvariant="bold"><mi>p</mi></mstyle></mrow><mrow><mi>i</mi></mrow></msub></mrow><mo fence="true" form="postfix">‖</mo></mrow> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>l</mi></mrow><mrow><mn>0</mn></mrow></msub><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> )</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mspace class="thinspace" width="0.17em"></mspace> <mfrac><mrow><msub><mrow><mstyle mathvariant="bold"><mi>c</mi></mstyle></mrow><mrow><mi>e</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mstyle mathvariant="bold"><mi>p</mi></mstyle></mrow><mrow><mi>i</mi></mrow></msub></mrow>
+<mrow> <mrow><mo fence="true" form="prefix"> ‖</mo><mrow><msub><mrow><mstyle mathvariant="bold"><mi>c</mi></mstyle></mrow><mrow><mi>e</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mstyle mathvariant="bold"><mi>p</mi></mstyle></mrow><mrow><mi>i</mi></mrow></msub></mrow><mo fence="true" form="postfix">‖</mo></mrow> </mrow></mfrac><mspace class="thickpace" width="0.28em"></mspace> <mo class="MathClass-bin" stretchy="false">+</mo> <mspace class="thickpace" width="0.28em"></mspace><msub><mrow><mo>∑</mo>
+</mrow><mrow><mi>j</mi><mo class="MathClass-rel" stretchy="false">≠</mo><mi>i</mi></mrow></msub> <mfrac><mrow><msub><mrow><mi>k</mi></mrow><mrow><mi>r</mi></mrow></msub></mrow>
+<mrow><msup><mrow> <mrow><mo fence="true" form="prefix"> ‖</mo><mrow><msub><mrow><mstyle mathvariant="bold"><mi>p</mi></mstyle></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mstyle mathvariant="bold"><mi>p</mi></mstyle></mrow><mrow><mi>j</mi></mrow></msub></mrow><mo fence="true" form="postfix">‖</mo></mrow> </mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mspace class="thinspace" width="0.17em"></mspace> <mfrac><mrow><msub><mrow><mstyle mathvariant="bold"><mi>p</mi></mstyle></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mstyle mathvariant="bold"><mi>p</mi></mstyle></mrow><mrow><mi>j</mi></mrow></msub></mrow>
+<mrow> <mrow><mo fence="true" form="prefix"> ‖</mo><mrow><msub><mrow><mstyle mathvariant="bold"><mi>p</mi></mstyle></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mstyle mathvariant="bold"><mi>p</mi></mstyle></mrow><mrow><mi>j</mi></mrow></msub></mrow><mo fence="true" form="postfix">‖</mo></mrow> </mrow></mfrac><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(4.1)</td></tr></table>
+<!-- l. 65 --><p class="indent">   a Hooke spring of constant <!-- l. 65 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>k</mi></mrow><mrow><mi>s</mi></mrow></msub></math>
+and rest length <!-- l. 65 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>l</mi></mrow><mrow><mn>0</mn></mrow></msub></math>
+toward every centroid and an inverse-square repulsion of strength
+<!-- l. 65 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>k</mi></mrow><mrow><mi>r</mi></mrow></msub></math> from
+every other vertex. Each iteration moves every vertex by the damped force,
+                                                                     
+
+                                                                     
+<!-- l. 65 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mstyle mathvariant="bold"><mi>p</mi></mstyle></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">←</mo><msub><mrow><mstyle mathvariant="bold"><mi>p</mi></mstyle></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <mi>γ</mi><msub><mrow><mstyle mathvariant="bold"><mi>F</mi></mstyle></mrow><mrow><mi>i</mi></mrow></msub></mrow></math>, and <span class="ec-lmtt-10x-x-109">hatvis</span>
+caps a single displacement for numerical safety. The defaults are those of HyperGodot (500
+iterations, <!-- l. 65 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>k</mi></mrow><mrow><mi>r</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>250</mn></mrow></math>,
+<!-- l. 65 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>l</mi></mrow><mrow><mn>0</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>30</mn></mrow></math> in pixel
+units, <!-- l. 65 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>k</mi></mrow><mrow><mi>s</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0.1</mn></mrow></math>,
+<!-- l. 65 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>γ</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0.9</mn></mrow></math>). The
+paper states the repulsion with an inverse-distance magnitude, while
+its source code uses the inverse square; <span class="ec-lmtt-10x-x-109">hatvis </span>follows the code, which
+yields the published pictures. Because the spring acts on the centroid, a
+vertex of many hyperedges is pulled toward the middle of all of them
+and ends up at their junction, which is where a reader expects a shared
+resource; vertices of a single hyperedge orbit its centroid at roughly the rest
+length.
+</p><!-- l. 67 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">4.2.2   </span> <a id="x6-620004.2.2"></a>Other layouts</h4>
+<!-- l. 69 --><p class="noindent">Four classical layouts complete the set. The <span class="ec-lmri-10x-x-109">circular </span>layout places the vertices
+evenly on a circle. In arbitrary order the hyperedges then cut across the disc;
+in the barycentric order of section <a href="03-matrix-views.html#x5-430003.2.2">3.2.2</a> the members of a hyperedge
+tend to be neighbors on the circle and the hyperedges stay short. The
+<span class="ec-lmri-10x-x-109">radial </span>layout of HyperGodot places the vertex of largest degree at the
+center and the others on rings by their breadth-first distance in the clique
+expansion, which shows how far each entity is from the most involved one.
+The <span class="ec-lmri-10x-x-109">spectral </span>layout uses the two leading non-trivial eigenvectors of the
+normalized Laplacian (<a href="02-representations-and-interchange.html#x4-25001r4">2.4<!-- tex4ht:ref: eq:repr:zhou  --></a>) [<a id="x6-62001"></a><a href="bibliography.html#cite.0@zhou:2006:nips">35</a>] as coordinates; it is deterministic and
+reveals the coarse partition, but vertices of the same hyperedges collapse
+onto each other. The <span class="ec-lmri-10x-x-109">bipartite </span>layout runs a spring embedder on the star
+expansion and draws only the vertices, using the hyperedge nodes as hidden
+attractors.
+</p><!-- l. 71 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">4.2.3   </span> <a id="x6-630004.2.3"></a>Measuring a layout</h4>
+<!-- l. 73 --><p class="noindent">Aesthetic criteria for graph drawings (few crossings, uniform edge lengths,
+symmetry) do not transfer directly to hypergraphs. Two properties matter most
+                                                                     
+
+                                                                     
+for the drawings in this book and can be measured.
+</p><!-- l. 75 --><p class="indent">   The first is <span class="ec-lmri-10x-x-109">faithfulness</span>: vertices that are similar in the
+hypergraph should be close in the plane. With the dissimilarities
+<!-- l. 75 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>δ</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub></math> of chapter <a href="05-similarity-based-visualization.html#x7-820005">5</a>
+(by default one minus the transitive weighted Jaccard similarity) and the Euclidean
+distances <!-- l. 75 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>d</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub></math>
+of the layout, the normalized <span class="ec-lmri-10x-x-109">stress </span>after optimal scaling is </p><table class="equation"><tr><td>
+<!-- l. 76 --><p class="indent">
+</p><!-- l. 76 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x6-63001r2"></mstyle><!-- endlabel --><mstyle class="text"><mtext>stress</mtext></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow><mtext class="qopname"> min</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo> </mrow><mrow><mi>α</mi><mo class="MathClass-rel" stretchy="false">&gt;</mo><mn>0</mn></mrow></msub><mfrac><mrow><msub><mrow><mo> ∑</mo>
+</mrow><mrow><mi>i</mi><mo class="MathClass-rel" stretchy="false">&lt;</mo><mi>j</mi></mrow></msub><msup><mrow><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>d</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><mi>α</mi><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>δ</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow>
+<mrow><msub><mrow><mo> ∑</mo>
+</mrow><mrow><mi>i</mi><mo class="MathClass-rel" stretchy="false">&lt;</mo><mi>j</mi></mrow></msub><msubsup><mrow><mi>d</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></mfrac> <mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(4.2)</td></tr></table>
+<!-- l. 80 --><p class="indent">   a scale-free version of Kruskal’s stress [<a id="x6-63002"></a><a href="bibliography.html#cite.0@kruskal:1964">60</a>]; it is zero when the layout
+reproduces the dissimilarities up to scale.
+</p><!-- l. 82 --><p class="indent">   The second is <span class="ec-lmri-10x-x-109">legibility of the hyperedges</span>: a hull should
+contain its members and nothing else. An <span class="ec-lmri-10x-x-109">intrusion </span>is a pair
+<!-- l. 82 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>j</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>e</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> with
+<!-- l. 82 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>j</mi><mo class="MathClass-rel" stretchy="false">∉</mo><mi>e</mi></mrow></math> such that vertex
+<!-- l. 82 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math> lies inside the padded
+convex hull of <!-- l. 82 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>e</mi></math>.
+The number of intrusions, the number of hyperedges with at least one intrusion,
+and the mean hull area summarize how readable the hull drawing of a layout will
+be. A layout with zero intrusions can be drawn with convex hulls without any
+false enclosure; a layout with many intrusions needs non-convex outlines
+(isocontours) or a different hyperedge style. The two measures pull in different
+directions, since a faithful layout may place a non-member between two members
+it resembles, and section <a href="05-similarity-based-visualization.html#x7-890005.2.5">5.2.5</a> presents a layout that trades a little stress for
+fewer intrusions.
+</p><!-- l. 84 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">4.2.4   </span> <a id="x6-640004.2.4"></a>Drawing a hyperedge</h4>
+<!-- l. 86 --><p class="noindent"><span class="ec-lmtt-10x-x-109">hatvis </span>offers seven hyperedge styles on any layout.
+</p>
+<!-- l. 88 --><p class="noindent"><span class="paragraphHead"><a id="x6-65000"></a><span class="ec-lmbx-10x-x-109">Padded convex hull.</span></span>
+   HyperGodot draws a hyperedge as the convex hull of discs around
+its members, computed with Andrew’s monotone-chain algorithm [<a id="x6-65001"></a><a href="bibliography.html#cite.0@andrew:1979">61</a>].
+Where several hyperedges share a vertex, their hulls would coincide at
+that vertex; HyperGodot therefore gives each successive hyperedge a
+slightly larger disc at a shared vertex, so that the outlines form concentric
+rings and every hyperedge remains traceable through the junction. In
+<span class="ec-lmtt-10x-x-109">hatvis </span>the hyperedges are drawn smallest first, and the disc of vertex
+<!-- l. 88 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math> in
+hyperedge <!-- l. 88 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>e</mi></math>
+has radius </p><table class="equation"><tr><td>
+<!-- l. 89 --><p class="indent">
+</p><!-- l. 89 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x6-65002r3"></mstyle><!-- endlabel --><msub><mrow><mi>r</mi></mrow><mrow><mi mathvariant="italic">ie</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>p</mi><mspace class="thinspace" width="0.17em"></mspace><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> (</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mn>1</mn> <mo class="MathClass-bin" stretchy="false">+</mo> <mi>η</mi><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>i</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>e</mi><mo class="MathClass-close" stretchy="false">)</mo><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> )</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(4.3)</td></tr></table>
+<!-- l. 93 --><p class="indent">   where <!-- l. 93 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math>
+is the base padding (3% of the layout extent by default),
+<!-- l. 93 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>η</mi></math> the padding step (0.45),
+and <!-- l. 93 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>i</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>e</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> the number of
+hyperedges containing <!-- l. 93 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math>
+that were drawn before <!-- l. 93 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>e</mi></math>.
+The <span class="ec-lmri-10x-x-109">smooth </span>variant rounds the hull corners by Chaikin’s corner cutting
+[<a id="x6-65003"></a><a href="bibliography.html#cite.0@chaikin:1974">62</a>].
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 95 --><p class="noindent"><span class="paragraphHead"><a id="x6-66000"></a><span class="ec-lmbx-10x-x-109">Implicit isocontour.</span></span>
+   Bubble Sets [<a id="x6-66001"></a><a href="bibliography.html#cite.0@collins:2009:bubblesets">63</a>] draw a set as an isocontour of a potential field that is
+positive near the members and negative near the non-members, so that the
+outline bends around intruders. <span class="ec-lmtt-10x-x-109">hatvis </span>uses the field </p><table class="equation"><tr><td>
+<!-- l. 96 --><p class="indent">
+</p><!-- l. 96 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x6-66002r4"></mstyle><!-- endlabel --><msub><mrow><mi>f</mi></mrow><mrow><mi>e</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow><mo> ∑</mo>
+</mrow><mrow><mi>j</mi><mo class="MathClass-rel" stretchy="false">∈</mo><mi>e</mi></mrow></msub><msub><mrow><mi>k</mi></mrow><mrow><mi>σ</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo><mspace class="thickpace" width="0.28em"></mspace> <mo class="MathClass-bin" stretchy="false">−</mo><mspace class="thickpace" width="0.28em"></mspace><mi>η</mi><msub><mrow><mo>∑</mo>
+</mrow><mrow><mi>j</mi><mo class="MathClass-rel" stretchy="false">∉</mo><mi>e</mi></mrow></msub><msub><mrow><mi>k</mi></mrow><mrow><mi>σ</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mi>k</mi></mrow><mrow><mi>σ</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>u</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo><mtext class="qopname"> exp</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mspace class="negthinspace" width="-0.17em"></mspace><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> (</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><msup><mrow> <mrow><mo fence="true" form="prefix"> ‖</mo><mrow><mstyle mathvariant="bold"><mi>u</mi></mstyle></mrow><mo fence="true" form="postfix">‖</mo></mrow></mrow><mrow><mn>2</mn></mrow></msup><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn><msup><mrow><mi>σ</mi></mrow><mrow><mn>2</mn></mrow></msup><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> )</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(4.4)</td></tr></table>
+<!-- l. 101 --><p class="indent">   thresholded at half the kernel peak, and keeps the contour pieces that contain
+a member. The outline may split into several pieces when the members are
+far apart, which is itself informative: the layout does not support the
+hyperedge.
+</p>
+<!-- l. 103 --><p class="noindent"><span class="paragraphHead"><a id="x6-67000"></a><span class="ec-lmbx-10x-x-109">Minimum-volume ellipse.</span></span>
+   The HAT-VIS scripts outline a hyperedge by the smallest ellipse that contains
+its members. The minimum-volume enclosing ellipse is computed by
+Khachiyan’s algorithm [<a id="x6-67001"></a><a href="bibliography.html#cite.0@khachiyan:1996">64</a>, <a id="x6-67002"></a><a href="bibliography.html#cite.0@todd:2007">65</a>], slightly inflated, and for two members
+replaced by an elongated ellipse around the segment. Ellipses are smooth
+and easy to follow but enclose more area than hulls and therefore more
+intruders.
+</p>
+<!-- l. 105 --><p class="noindent"><span class="paragraphHead"><a id="x6-68000"></a><span class="ec-lmbx-10x-x-109">Polygon, star, and tree.</span></span>
+   A filled convex polygon of the members (the style of XGI and of the polygon
+layouts of Qu et al. [<a id="x6-68001"></a><a href="bibliography.html#cite.0@qu:2022:polygon">66</a>]) is the most compact mark. The star style places a hub
+                                                                     
+
+                                                                     
+at the centroid and draws spokes to the members, the drawing of the star
+expansion. The tree style draws the Euclidean minimum spanning tree of the
+members [<a id="x6-68002"></a><a href="bibliography.html#cite.0@kruskal:1956">67</a>], as HAT-VIS does; it connects the members with the least
+ink. Each of these three can be combined with line widths that encode
+weights.
+</p><!-- l. 107 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">4.2.5   </span> <a id="x6-690004.2.5"></a>Comparative, linked, and interactive views</h4>
+<!-- l. 109 --><p class="noindent"><span class="paragraphHead"><a id="x6-70000"></a><span class="ec-lmbx-10x-x-109">Groups and line styles.</span></span>
+   HyperGodot introduced group tags to overlay several hypergraphs, or several
+versions of one system, in the same drawing: every hyperedge carries a tag,
+and the tag selects the line style (solid, dashed, dotted). In <span class="ec-lmtt-10x-x-109">hatvis </span>any
+hyperedge attribute can serve as the group, and line widths (weights),
+vertex sizes (degrees or centralities), and colors remain free for other
+variables. The vertex filter of HyperGodot, called the ego view in HAT-VIS,
+draws the hyperedges of one chosen vertex in color and all others in light
+gray.
+</p>
+<!-- l. 111 --><p class="noindent"><span class="paragraphHead"><a id="x6-71000"></a><span class="ec-lmbx-10x-x-109">Linked primal and dual views.</span></span>
+   A vertex of <!-- l. 111 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>H</mi></math>
+is a hyperedge of <!-- l. 111 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>H</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">∗</mo></mrow></msup></math>
+and vice versa. Qu et al. [<a id="x6-71001"></a><a href="bibliography.html#cite.0@qu:2022:polygon">66</a>] showed that drawing the two side by side, with the
+color of a hyperedge in one view equal to the color of the corresponding
+vertex in the other, helps users switch between the entity-centered and the
+relation-centered reading. <span class="ec-lmtt-10x-x-109">draw_primal_dual </span>computes both layouts and links
+the colors.
+</p>
+<!-- l. 113 --><p class="noindent"><span class="paragraphHead"><a id="x6-72000"></a><span class="ec-lmbx-10x-x-109">Circular hub drawing.</span></span>
+                                                                     
+
+                                                                     
+   For hypergraphs with up to a few dozen vertices, a circular drawing in which
+every hyperedge is a hub inside the circle with curved spokes to its members on
+the circle gives a compact overview that never encloses a vertex. With the
+seriated vertex order the spokes are short.
+</p>
+<!-- l. 115 --><p class="noindent"><span class="paragraphHead"><a id="x6-73000"></a><span class="ec-lmbx-10x-x-109">Interactive viewer.</span></span>
+<span class="ec-lmtt-10x-x-109">to_html </span>writes a single self-contained HTML file with a vector drawing of
+the hypergraph: vertices can be dragged and the hulls follow, the view
+zooms and pans, a vertex filter highlights the hyperedges of one entity,
+group tags can be switched on and off, the precomputed layouts can be
+exchanged, the padding and the smoothness of the hulls can be adjusted
+with sliders, and the current view can be exported as an SVG file. The
+file needs no server and no installation and can be sent to colleagues
+who do not use Python; it is the browser successor of the HyperGodot
+interface.
+</p>
+<div class="box summarybox">
+<!-- l. 117 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Node-link drawing</span>
+</p>
+<ul class="itemize1">
+<li class="itemize">Layout and hyperedge style are independent; choose the layout by its
+     measures and the style by the question.
+     </li>
+<li class="itemize">Force-directed  (HyperGodot):  springs  toward  hyperedge  centroids,
+     inverse-square repulsion (<a href="#x6-61004r1">4.1<!-- tex4ht:ref: eq:nodelink:force  --></a>); shared vertices end up at junctions.
+     </li>
+<li class="itemize">Measures:  stress  against  the  similarity  dissimilarities  (<a href="#x6-63001r2">4.2<!-- tex4ht:ref: eq:nodelink:stress  --></a>)  and
+     intrusions (non-members inside a padded hull).
+     </li>
+<li class="itemize">Styles:  padded  hull  with  concentric  padding  (<a href="#x6-65002r3">4.3<!-- tex4ht:ref: eq:nodelink:pad  --></a>),  smooth  hull,
+     isocontour  (<a href="#x6-66002r4">4.4<!-- tex4ht:ref: eq:nodelink:bubble  --></a>),  minimum-volume  ellipse,  polygon,  star,  spanning
+                                                                     
+
+                                                                     
+     tree.
+     </li>
+<li class="itemize">Attributes: line style for groups, line width for weights, vertex size for
+     degrees or centralities; vertex filter for one entity.
+     </li>
+<li class="itemize">Linked primal–dual views, circular hub drawing, interactive HTML
+     viewer.</li></ul>
+</div>
+<!-- l. 128 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">4.3   </span> <a id="x6-740004.3"></a>Using it in <span class="ec-lmtt-10x-x-109">hatvis</span></h3>
+<div class="box apibox">
+<!-- l. 130 --><p class="noindent"><span class="ec-lmtk-10x-x-109">draw_hypergraph(H, pos=None, *, layout="similarity", style="hull",
+ax=None, node_color=None, size_by="degree", edge_color=None,
+width_by="weight", group=None, pad=0.03, pad_step=0.45, labels=True,
+edge_labels=False, edges=None, highlight=None)</span>
+</p><dl class="description"><dt class="description">
+<span class="ec-lmtk-10x-x-109">pos</span><span class="ec-lmbx-10x-x-109">, </span><span class="ec-lmtk-10x-x-109">layout</span> </dt><dd class="description">
+<!-- l. 132 --><p class="noindent">              a                      position                      dictionary,
+     or  the  name  of  a  layout:  <span class="ec-lmtt-10x-x-109">"similarity"</span>,  <span class="ec-lmtt-10x-x-109">"force"</span>,  <span class="ec-lmtt-10x-x-109">"membership"</span>,
+     <span class="ec-lmtt-10x-x-109">"circular"</span>, <span class="ec-lmtt-10x-x-109">"spectral"</span>, <span class="ec-lmtt-10x-x-109">"radial"</span>, <span class="ec-lmtt-10x-x-109">"bipartite"</span>, <span class="ec-lmtt-10x-x-109">"grid"</span>.
+     </p></dd><dt class="description">
+<span class="ec-lmtk-10x-x-109">style</span> </dt><dd class="description">
+<!-- l. 133 --><p class="noindent"><span class="ec-lmtt-10x-x-109">"hull"</span>, <span class="ec-lmtt-10x-x-109">"smooth"</span>, <span class="ec-lmtt-10x-x-109">"bubble"</span>, <span class="ec-lmtt-10x-x-109">"ellipse"</span>, <span class="ec-lmtt-10x-x-109">"polygon"</span>, <span class="ec-lmtt-10x-x-109">"star"</span>, <span class="ec-lmtt-10x-x-109">"mst"</span>.
+     </p></dd><dt class="description">
+<span class="ec-lmtk-10x-x-109">group</span> </dt><dd class="description">
+<!-- l. 134 --><p class="noindent"> an <span class="ec-lmtt-10x-x-109">edge_data </span>column whose values select line styles.
+     </p></dd><dt class="description">
+<span class="ec-lmtk-10x-x-109">size_by</span><span class="ec-lmbx-10x-x-109">, </span><span class="ec-lmtk-10x-x-109">width_by</span> </dt><dd class="description">
+<!-- l. 135 --><p class="noindent"> <span class="ec-lmtt-10x-x-109">"degree"</span>, <span class="ec-lmtt-10x-x-109">"weight"</span>, a <span class="ec-lmtt-10x-x-109">Series</span>, or a column name.
+     </p></dd><dt class="description">
+<span class="ec-lmtk-10x-x-109">highlight</span> </dt><dd class="description">
+<!-- l. 136 --><p class="noindent"> a vertex whose hyperedges are drawn in color and all others in gray.
+     </p></dd><dt class="description">
+<span class="ec-lmbx-10x-x-109">Related</span> </dt><dd class="description">
+<!-- l. 137 --><p class="noindent"> <span class="ec-lmtt-10x-x-109">layout_force</span>,         <span class="ec-lmtt-10x-x-109">layout_circular</span>,         <span class="ec-lmtt-10x-x-109">layout_radial</span>,
+     <span class="ec-lmtt-10x-x-109">layout_spectral</span>,   <span class="ec-lmtt-10x-x-109">layout_bipartite</span>,   <span class="ec-lmtt-10x-x-109">layout_quality(H, pos)</span>,
+     <span class="ec-lmtt-10x-x-109">draw_primal_dual</span>, <span class="ec-lmtt-10x-x-109">draw_circular</span>, <span class="ec-lmtt-10x-x-109">draw_bipartite</span>, <span class="ec-lmtt-10x-x-109">draw_clique</span>,
+     <span class="ec-lmtt-10x-x-109">draw_line_graph</span>, <span class="ec-lmtt-10x-x-109">to_html(H, path, layouts, group)</span>.</p></dd></dl>
+</div>
+<!-- l. 141 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">4.4   </span> <a id="x6-750004.4"></a>Examples</h3>
+<!-- l. 143 --><p class="noindent"><span class="paragraphHead"><a id="x6-76000"></a><span class="ec-lmbx-10x-x-109">Six layouts.</span></span>
+   The production example of section <a href="02-representations-and-interchange.html#x4-340002.5">2.5</a> is laid out in six ways and each layout
+is evaluated.
+</p>
+<!-- l. 145 --><pre class="lstinputlisting" id="listing-11"><span class="label"><a id="x6-76002r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">layouts</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {name: resolve_layout(H,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, random_state=0)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">names}</span> 
+</span><span class="label"><a id="x6-76003r25"></a></span><span style="color:#000000"><span class="ec-lmtt-9">quality</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame({name: hv.layout_quality(H, pos)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, pos</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">layouts.items()}).T</span> 
+</span><span class="label"><a id="x6-76004r26"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">quality</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<div class="table">
+<!-- l. 147 --><p class="indent"> </p><figure class="float">
+<a id="x6-76007r1"></a>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 4.1.  </span></span><span class="content"><span class="ec-lmr-10">Quality  of  six  layouts  of  the  production  example  (15  entities,  7
+tasks). Stress is measured against the transitive weighted Jaccard dissimilarities;
+an intrusion is a non-member inside a padded hull.</span> </span></figcaption><!-- tex4ht:label?: x6-76007r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-6"><colgroup id="TBL-6-1g"><col id="TBL-6-1"/><col id="TBL-6-2"/><col id="TBL-6-3"/><col id="TBL-6-4"/><col id="TBL-6-5"/></colgroup><tr id="TBL-6-1-" style="vertical-align:baseline;"><td class="td01" id="TBL-6-1-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">Layout                    </span></td><td class="td11" id="TBL-6-1-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">Stress  </span></td><td class="td11" id="TBL-6-1-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">Intrusions  </span></td><td class="td11" id="TBL-6-1-4" style="text-align:right; white-space:nowrap;"> <table class="tabular" id="TBL-7"><colgroup id="TBL-7-1g"><col id="TBL-7-1"/></colgroup><tr id="TBL-7-1-" style="vertical-align:baseline;"><td class="td00" id="TBL-7-1-1" style="text-align:right; white-space:nowrap;"><span class="ec-lmr-10">Hyperedges with</span></td> </tr><tr id="TBL-7-2-" style="vertical-align:baseline;"><td class="td00" id="TBL-7-2-1" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">intrusions</span></td> </tr></table> </td><td class="td00" id="TBL-6-1-5" style="text-align:right; white-space:nowrap;"> <table class="tabular" id="TBL-8"><colgroup id="TBL-8-1g"><col id="TBL-8-1"/></colgroup><tr id="TBL-8-1-" style="vertical-align:baseline;"><td class="td00" id="TBL-8-1-1" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">Mean</span></td> </tr><tr id="TBL-8-2-" style="vertical-align:baseline;"><td class="td00" id="TBL-8-2-1" style="text-align:right; white-space:nowrap;"><span class="ec-lmr-10">hull area</span></td> </tr></table> </td>
+</tr><tr id="TBL-6-2-" style="vertical-align:baseline;"><td class="td00" id="TBL-6-2-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">similarity (HAT-VIS)  </span></td><td class="td00" id="TBL-6-2-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.080  </span></td><td class="td00" id="TBL-6-2-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">2  </span></td><td class="td00" id="TBL-6-2-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">2  </span></td><td class="td00" id="TBL-6-2-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.034</span></td>
+</tr><tr id="TBL-6-3-" style="vertical-align:baseline;"><td class="td00" id="TBL-6-3-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">force (HyperGodot)    </span></td><td class="td00" id="TBL-6-3-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.126  </span></td><td class="td00" id="TBL-6-3-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1  </span></td><td class="td00" id="TBL-6-3-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1  </span></td><td class="td00" id="TBL-6-3-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.091</span></td>
+</tr><tr id="TBL-6-4-" style="vertical-align:baseline;"><td class="td00" id="TBL-6-4-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">membership-aware      </span></td><td class="td00" id="TBL-6-4-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.051  </span></td><td class="td00" id="TBL-6-4-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0  </span></td><td class="td00" id="TBL-6-4-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0  </span></td><td class="td00" id="TBL-6-4-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.049</span></td>
+</tr><tr id="TBL-6-5-" style="vertical-align:baseline;"><td class="td00" id="TBL-6-5-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">circular                    </span></td><td class="td00" id="TBL-6-5-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.084  </span></td><td class="td00" id="TBL-6-5-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0  </span></td><td class="td00" id="TBL-6-5-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0  </span></td><td class="td00" id="TBL-6-5-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.089</span></td>
+</tr><tr id="TBL-6-6-" style="vertical-align:baseline;"><td class="td00" id="TBL-6-6-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">spectral                    </span></td><td class="td00" id="TBL-6-6-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.100  </span></td><td class="td00" id="TBL-6-6-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">6  </span></td><td class="td00" id="TBL-6-6-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">5  </span></td><td class="td00" id="TBL-6-6-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.037</span></td>
+</tr><tr id="TBL-6-7-" style="vertical-align:baseline;"><td class="td00" id="TBL-6-7-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">bipartite                   </span></td><td class="td00" id="TBL-6-7-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.137  </span></td><td class="td00" id="TBL-6-7-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0  </span></td><td class="td00" id="TBL-6-7-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0  </span></td><td class="td00" id="TBL-6-7-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.026</span></td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 163 --><p class="indent">   Table <a href="#x6-76007r1">4.1</a> and fig. <a href="#x6-76008r2">4.2</a> show that no classical layout wins on both measures.
+The similarity layout of HAT-VIS is faithful (stress 0.080) but places the robot
+<!-- l. 163 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>R</mi></mrow><mrow><mn>2</mn></mrow></msub></math> and the
+inspection system <!-- l. 163 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>I</mi></math>
+on the same point and produces two intrusions. The force-directed layout
+of HyperGodot spreads the vertices evenly, with larger hulls and one
+intrusion. The spectral layout is compact but collapses vertices of the same
+tasks and has six intrusions in five hyperedges. The circular and bipartite
+layouts have no intrusions, the first because convex hulls of points on a
+circle never contain another point of the circle (they may contain parts of
+other hulls), the second because the hidden hyperedge nodes keep the
+members together, but both are less faithful. The membership-aware
+layout of section <a href="05-similarity-based-visualization.html#x7-890005.2.5">5.2.5</a> has both the lowest stress and no intrusions on this
+example.
+</p>
+<figure class="figure">
+<!-- l. 165 --><p class="noindent"><img alt="Figure 4.2" class="exfig" src="figures/03_node_link/plot_09_layouts_1.png"/> <a id="x6-76008r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.2. </span></span><span class="content"><span class="ec-lmr-10">Six layouts of the production example drawn with padded convex
+hulls. The number of intrusions (non-members inside a hull) is given in each title;
+table </span><a href="#x6-76007r1"><span class="ec-lmr-10">4.1</span></a> <span class="ec-lmr-10">lists all measures.</span> </span></figcaption><!-- tex4ht:label?: x6-76008r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/03_node_link/plot_09_layouts.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/03_node_link/plot_09_layouts.html" target="_blank" rel="noopener">Example <code>plot_09_layouts.py</code> in the gallery</a></p></figure>
+<!-- l. 167 --><p class="noindent"><span class="paragraphHead"><a id="x6-77000"></a><span class="ec-lmbx-10x-x-109">Seven styles.</span></span>
+   With the vertex positions fixed (the membership-aware layout), each
+hyperedge style is a single argument.
+</p>
+<!-- l. 169 --><pre class="lstinputlisting" id="listing-12"><span class="label"><a id="x6-77002r24"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">draw_hypergraph(H, pos=pos, style=style, ax=ax, legend=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">title=style, labels=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x6-77003r25"></a></span><span style="color:#000000">    </span>
+   </pre>
+<!-- l. 171 --><p class="indent">   Figure <a href="#x6-77004r3">4.3</a> compares the styles. The padded and smooth
+hulls show the concentric rings at the shared components
+<!-- l. 171 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>C</mi></mrow><mrow><mn>2</mn></mrow></msub></math> and
+<!-- l. 171 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>C</mi></mrow><mrow><mn>3</mn></mrow></msub></math>, so that the four
+tasks meeting at <!-- l. 171 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>C</mi></mrow><mrow><mn>3</mn></mrow></msub></math>
+can be told apart. The isocontours are tighter than the hulls and
+separate the long, thin hyperedges better; the ellipses are easy to
+follow but overlap more. Polygons and trees use the least ink and are
+suitable when the hyperedges are small and numerous; the star style
+makes the tasks visible as nodes, which helps when the tasks themselves
+carry attributes. The last panel applies the vertex filter to the component
+<!-- l. 171 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>C</mi></mrow><mrow><mn>3</mn></mrow></msub></math>: its
+four tasks (assembly, robotic welding, quality control, inspection) are drawn in
+color, the rest in gray.
+</p>
+<figure class="figure">
+<!-- l. 173 --><p class="noindent"><img alt="Figure 4.3" class="exfig" src="figures/03_node_link/plot_10_hyperedge_styles_1.png"/> <a id="x6-77004r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.3. </span></span><span class="content"><span class="ec-lmr-10">The production example drawn with seven hyperedge styles on the
+same membership-aware layout, and with the vertex filter of HyperGodot applied
+to                                           the                                           component</span>
+<!-- l. 173 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>C</mi></mrow><mrow><mn>3</mn></mrow></msub></math>
+<span class="ec-lmr-10">(bottom right).</span> </span></figcaption><!-- tex4ht:label?: x6-77004r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/03_node_link/plot_10_hyperedge_styles.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/03_node_link/plot_10_hyperedge_styles.html" target="_blank" rel="noopener">Example <code>plot_10_hyperedge_styles.py</code> in the gallery</a></p></figure>
+<!-- l. 175 --><p class="noindent"><span class="paragraphHead"><a id="x6-78000"></a><span class="ec-lmbx-10x-x-109">Human and machine work.</span></span>
+   In the production example every task is tagged as human (H) or machine (M)
+work, following the publication, and carries a processing time. The script
+summarizes the two groups and draws them with different line styles, line widths
+proportional to the processing times, and vertex sizes proportional to the number
+of tasks.
+</p>
+<!-- l. 177 --><pre class="lstinputlisting" id="listing-13"><span class="label"><a id="x6-78002r19"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">hv</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">temporal</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">group_statistics</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">H</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">group</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">weight_name=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">minutes</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x6-78003r20"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fig</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ax = plt.subplots(figsize=(8, 6.5))</span> 
+</span><span class="label"><a id="x6-78004r21"></a></span><span style="color:#000000"><span class="ec-lmtt-9">draw_hypergraph</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">H</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">layout=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">force</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">group=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">group</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">width_by=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">weight</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">size_by=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">degree</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">edge_labels=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x6-78005r22"></a></span><span style="color:#000000">                <span class="ec-lmtt-9">random_state=3, ax=ax)</span></span>
+   </pre>
+<!-- l. 179 --><p class="indent">   The human group has five tasks with a total of 85 minutes and the machine group
+two tasks with 45 minutes, which are the totals reported in [<a id="x6-78008"></a><a href="bibliography.html#cite.0@ficsor:2025:hypergodot">2</a>]; only the assembly
+time (30 minutes) is given individually in the paper, and the other individual times
+in the data set are illustrative values that respect the totals. The component
+<!-- l. 179 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>C</mi></mrow><mrow><mn>3</mn></mrow></msub></math> is
+involved in the largest number of tasks (four). In fig. <a href="#x6-78009r4">4.4</a> the dashed machine
+tasks (CNC milling and robotic welding) sit between the design tasks and the
+assembly-and-inspection cluster, so the drawing shows that the automated steps
+are the bridge between the two human-dominated phases of the process.
+Section <a href="12-temporal-and-comparative-analysis.html#x14-21400012.4">12.4</a> compares this process with a redesigned version in the same
+way.
+</p>
+<figure class="figure">
+<!-- l. 181 --><p class="noindent"><img alt="Figure 4.4" class="exfig" src="figures/03_node_link/plot_11_groups_1.png"/> <a id="x6-78009r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.4. </span></span><span class="content"><span class="ec-lmr-10">Human (solid) and machine (dashed) tasks of the production example
+on the force-directed layout of HyperGodot. Line widths are processing times, vertex
+sizes the number of tasks of each entity.</span> </span></figcaption><!-- tex4ht:label?: x6-78009r4  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/03_node_link/plot_11_groups.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/03_node_link/plot_11_groups.html" target="_blank" rel="noopener">Example <code>plot_11_groups.py</code> in the gallery</a></p></figure>
+<!-- l. 183 --><p class="noindent"><span class="paragraphHead"><a id="x6-79000"></a><span class="ec-lmbx-10x-x-109">Primal and dual.</span></span>
+   Figure <a href="#x6-79005r5">4.5</a> shows the production example and its dual side by side with
+linked colors.
+</p>
+<!-- l. 185 --><pre class="lstinputlisting" id="listing-14"><span class="label"><a id="x6-79002r20"></a></span><span style="color:#000000"><span class="ec-lmtt-9">axes</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= draw_primal_dual(H, layout=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">similarity</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">style=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">smooth</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">labels=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">pad=0.025)</span></span>
+   </pre>
+<!-- l. 187 --><p class="indent">   In the dual view the seven tasks are the vertices and every entity is a hyperedge
+around the tasks it takes part in. Entities that take part in a single task become
+singleton hyperedges (small rings around one task), and the components
+<!-- l. 187 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>C</mi></mrow><mrow><mn>2</mn></mrow></msub></math> and
+<!-- l. 187 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>C</mi></mrow><mrow><mn>3</mn></mrow></msub></math>,
+which connect several tasks, become the large hyperedges that hold the process
+together. The dual makes the question “which tasks would be affected if this
+entity failed” immediate.
+</p>
+<figure class="figure">
+<!-- l. 189 --><p class="noindent"><img alt="Figure 4.5" class="exfig" src="figures/03_node_link/plot_12_primal_dual_1.png"/> <a id="x6-79005r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.5. </span></span><span class="content"><span class="ec-lmr-10">Linked primal (left) and dual (right) views of the production example.
+In the dual the tasks are vertices and every entity is the hyperedge of its tasks; the
+color of a task hyperedge on the left is the color of the task vertex on the right.</span> </span></figcaption><!-- tex4ht:label?: x6-79005r5  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/03_node_link/plot_12_primal_dual.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/03_node_link/plot_12_primal_dual.html" target="_blank" rel="noopener">Example <code>plot_12_primal_dual.py</code> in the gallery</a></p></figure>
+<!-- l. 191 --><p class="noindent"><span class="paragraphHead"><a id="x6-80000"></a><span class="ec-lmbx-10x-x-109">Circular drawing and the interactive viewer.</span></span>
+   The circular hub drawing of fig. <a href="#x6-80006r6">4.6</a> shows the effect of the vertex order: with
+the seriated order, the members of every task are neighbors on the circle and the
+hubs sit close to the rim; in the original order (workers, robots, components,
+software, machines) every task spans the whole circle. The same script writes the
+interactive viewer.
+</p>
+<!-- l. 193 --><pre class="lstinputlisting" id="listing-15"><span class="label"><a id="x6-80002r28"></a></span><span style="color:#000000"><span class="ec-lmtt-9">path</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pathlib.Path(tempfile.mkdtemp()) /</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">production</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">html</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span> 
+<span class="label"><a id="x6-80003r29"></a></span><span style="color:#000000"><span class="ec-lmtt-9">hv</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_html</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">H</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">path, group=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">group</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">title=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Cyber</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">physical</span></span><span style="color:#008662"> <span class="ec-lmtt-9">production (HyperGodot example)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 195 --><p class="indent">   The resulting file of about 13 kB contains the data, four precomputed
+layouts, and the viewer code; it opens in any browser.
+</p>
+<figure class="figure">
+<!-- l. 197 --><p class="noindent"><img alt="Figure 4.6" class="exfig" src="figures/03_node_link/plot_13_circular_and_interactive_1.png"/> <a id="x6-80006r6"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.6. </span></span><span class="content"><span class="ec-lmr-10">Circular hub drawings of the production example with the seriated
+vertex order (left) and the original order (right). Each task is a hub with curved
+spokes to its members.</span> </span></figcaption><!-- tex4ht:label?: x6-80006r6  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/03_node_link/plot_13_circular_and_interactive.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/03_node_link/plot_13_circular_and_interactive.html" target="_blank" rel="noopener">Example <code>plot_13_circular_and_interactive.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead"><span class="titlemark">4.5   </span> <a id="x6-810004.5"></a>Further reading</h3>
+<!-- l. 201 --><p class="noindent">Mäkinen [<a id="x6-81001"></a><a href="bibliography.html#cite.0@makinen:1990">55</a>] and Bertault and Eades [<a id="x6-81002"></a><a href="bibliography.html#cite.0@bertault:2000">56</a>] define the subset and edge
+standards for drawing hypergraphs, and Johnson and Pollak [<a id="x6-81003"></a><a href="bibliography.html#cite.0@johnson:1987">57</a>] prove the
+hardness of planar Venn-type drawings. Rodgers [<a id="x6-81004"></a><a href="bibliography.html#cite.0@rodgers:2014">68</a>] surveys Euler diagrams,
+Alsallakh et al. [<a id="x6-81005"></a><a href="bibliography.html#cite.0@alsallakh:2016">30</a>] set visualization in general, and Fischer et al. [<a id="x6-81006"></a><a href="bibliography.html#cite.0@fischer:2021">31</a>] the
+hypergraph-specific literature. Qu et al. [<a id="x6-81007"></a><a href="bibliography.html#cite.0@qu:2022:polygon">66</a>] optimize polygon layouts jointly for
+the primal and the dual; Oliver et al. extend them to large hypergraphs
+by simplification [<a id="x6-81008"></a><a href="bibliography.html#cite.0@oliver:2024:scalable">69</a>] and preserve cycles, bridges, and branches during
+simplification [<a id="x6-81009"></a><a href="bibliography.html#cite.0@oliver:2025:structure">70</a>]; Zhou et al. [<a id="x6-81010"></a><a href="bibliography.html#cite.0@zhou:2023:topological">71</a>] simplify hypergraphs with tools of topological
+data analysis before drawing them. Bubble Sets are described by Collins et
+al. [<a id="x6-81011"></a><a href="bibliography.html#cite.0@collins:2009:bubblesets">63</a>], and force-directed drawing of hypergraphs through the star expansion by
+Arafat and Bressan [<a id="x6-81012"></a><a href="bibliography.html#cite.0@arafat:2017">59</a>].
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch4.html"></a> </p>
+<nav class='pager'><a class='prev' href='03-matrix-views.html'><small>Previous</small>Matrix views</a><a class='next' href='05-similarity-based-visualization.html'><small>Next</small>Similarity-based visualization</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x6-590004.1'>4.1 Problem and idea</a></li><li><a href='#x6-600004.2'>4.2 Theory</a></li><li><a href='#x6-740004.3'>4.3 Using it in hatvis</a></li><li><a href='#x6-750004.4'>4.4 Examples</a></li><li><a href='#x6-810004.5'>4.5 Further reading</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Tímea Czvetkó, and Attila Ficsor, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../hatvis-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/hatvis' target="_blank" rel="noopener">hatvis</a> (MIT) · <code>pip install hatvis</code></footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+﻿hatvis.motifs.h\_motifs
+=======================
+
+.. currentmodule:: hatvis.motifs
+
+.. autofunction:: h_motifs
+
+.. include:: hatvis.motifs.h_motifs.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

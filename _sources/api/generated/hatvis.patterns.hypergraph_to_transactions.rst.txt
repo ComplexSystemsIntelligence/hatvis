@@ -1,0 +1,12 @@
+﻿hatvis.patterns.hypergraph\_to\_transactions
+============================================
+
+.. currentmodule:: hatvis.patterns
+
+.. autofunction:: hypergraph_to_transactions
+
+.. include:: hatvis.patterns.hypergraph_to_transactions.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿hatvis.patterns.formal\_concepts
+================================
+
+.. currentmodule:: hatvis.patterns
+
+.. autofunction:: formal_concepts
+
+.. include:: hatvis.patterns.formal_concepts.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

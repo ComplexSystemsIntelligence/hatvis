@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>3 Matrix views · Hypergraph Analysis and Visualization in Python</title>
+<meta name="description" content="Open-access book on hypergraph analysis and visualization in Python with the hatvis toolbox: representations and interchange, matrix and node-link views, similarity-based layouts (HAT-VIS, HyperGodot), s-walk centralities, clustering, frequent patterns, motifs, combinatorial problems, QFD, dynamics and learning, with runnable Colab examples." />
+<meta name="author" content="János Abonyi, Tímea Czvetkó, Attila Ficsor" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/hatvis/book/03-matrix-views.html" />
+<meta property="og:title" content="3 Matrix views · Hypergraph Analysis and Visualization in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/hatvis/book/03-matrix-views.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/hatvis/book/cover.png" />
+<meta property="og:description" content="Open-access book on hypergraph analysis and visualization in Python with the hatvis toolbox: representations and interchange, matrix and node-link views, similarity-based layouts (HAT-VIS, HyperGodot), s-walk centralities, clustering, frequent patterns, motifs, combinatorial problems, QFD, dynamics and learning, with runnable Colab examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Hypergraph Analysis and Visualization in Python</b><small>The hatvis toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../hatvis-book.pdf'>PDF</a><a href='../hatvis-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/hatvis' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-representations-and-interchange.html'><span class='num'>2</span>Representations and interchange</a></li><li class='current'><a href='03-matrix-views.html'><span class='num'>3</span>Matrix views</a></li><li><a href='04-node-link-and-set-views.html'><span class='num'>4</span>Node-link and set views</a></li><li><a href='05-similarity-based-visualization.html'><span class='num'>5</span>Similarity-based visualization</a></li><li><a href='06-walks-connectivity-and-centrality.html'><span class='num'>6</span>Walks, connectivity, and centrality</a></li><li><a href='07-clustering-and-partitioning.html'><span class='num'>7</span>Clustering and partitioning</a></li><li><a href='08-frequent-patterns-and-association-rules.html'><span class='num'>8</span>Frequent patterns and association rules</a></li><li><a href='09-higher-order-structure-and-null.html'><span class='num'>9</span>Higher-order structure and null models</a></li><li><a href='10-combinatorial-problem-solving.html'><span class='num'>10</span>Combinatorial problem solving</a></li><li><a href='11-dynamics-and-learning.html'><span class='num'>11</span>Dynamics and learning</a></li><li><a href='12-temporal-and-comparative-analysis.html'><span class='num'>12</span>Temporal and comparative analysis</a></li><li><a href='13-what-the-hypergraph-view-buys.html'><span class='num'>13</span>What the hypergraph view buys</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-migrating-from-hat-vis-hypergodot.html'><span class='num'>B</span>Migrating from HAT-VIS, HyperGodot, and other packages</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 3</span><br/><a id="x5-390003"></a>Matrix views</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   The incidence matrix is the only drawing of a hypergraph that never hides an
+incidence and never needs a layout, but in its original order it is a scatter of dots.
+This chapter treats the reordering of rows and columns (seriation) as an
+optimization problem, presents the iterative barycentric method of HAT-VIS
+together with correspondence analysis and hierarchical clustering with optimal
+leaf ordering, measures the result with the Moore stress and the bond energy, and
+extracts biclusters, groups of vertices used together by groups of hyperedges. Two
+set-oriented matrix views close the chapter: the UpSet plot of intersections and
+the PAOH view of a hypergraph that changes over time. The examples use the
+wire-harness manufacturing space of [<a id="x5-39001"></a><a href="bibliography.html#cite.0@nagy:2022:jms">4</a>] and a synthetic collection of news
+articles.
+</p>
+</div>
+<h3 class="sectionHead"><span class="titlemark">3.1   </span> <a id="x5-400003.1"></a>Problem and idea</h3>
+<!-- l. 8 --><p class="noindent">A node-link drawing of a hypergraph with seventy hyperedges is a tangle of
+overlapping outlines; the incidence matrix of the same hypergraph is a grid of
+<!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>31</mn> <mo class="MathClass-bin" stretchy="false">×</mo><mn>70</mn></mrow></math> cells
+that can be read row by row, column by column, at any size. Its weakness is that
+the rows and columns have no natural order. Resources are listed by type,
+activities by the time they occur, and the blocks that matter (a cell of
+machines and operators that always work together, a group of activities that
+use the same tools) are spread over the whole matrix. Permuting rows
+and columns changes nothing in the data and everything in the picture
+(fig. <a href="#x5-40003r1">3.1</a>).
+</p><!-- l. 10 --><p class="indent">   The idea of <span class="ec-lmri-10x-x-109">seriation </span>is to choose the permutations so that similar rows and
+similar columns are adjacent, which turns co-occurrence into visible blocks and
+bands [<a id="x5-40001"></a><a href="bibliography.html#cite.0@liiv:2010">44</a>, <a id="x5-40002"></a><a href="bibliography.html#cite.0@behrisch:2016">45</a>]. Once the matrix is ordered, a second step can name the
+blocks explicitly: a <span class="ec-lmri-10x-x-109">bicluster </span>is a set of rows and a set of columns whose
+submatrix is dense. In a manufacturing space the biclusters are candidate
+cells; in a document collection they are topics with their documents; in a
+market-basket hypergraph they are product families with their customer
+segments.
+                                                                     
+
+                                                                     
+</p>
+<figure class="figure">
+<!-- l. 13 --><p class="noindent"><img alt="Figure 3.1" src="main_web4x.svg"/>
+<a id="x5-40003r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.1. </span></span><span class="content"><span class="ec-lmr-10">Seriation of an incidence matrix. The two matrices contain the same
+24 incidences (rows: vertices, columns: hyperedges); only the order differs. After
+reordering, groups of co-occurring vertices and hyperedges form dense blocks, and
+a chain of partially overlapping groups forms a band along the diagonal.</span>
+</span></figcaption><!-- tex4ht:label?: x5-40003r1  -->
+</figure>
+<h3 class="sectionHead"><span class="titlemark">3.2   </span> <a id="x5-410003.2"></a>Theory</h3>
+<!-- l. 40 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">3.2.1   </span> <a id="x5-420003.2.1"></a>Seriation as an optimization problem</h4>
+<!-- l. 42 --><p class="noindent">Let <!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>X</mi></mstyle> <mo class="MathClass-rel" stretchy="false">∈</mo> <msup><mrow><mi>ℝ</mi></mrow><mrow><mi>n</mi><mo class="MathClass-bin" stretchy="false">×</mo><mi>m</mi></mrow></msup></mrow></math>
+be the incidence matrix (or its 0/1 pattern) and let
+<!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>π</mi></math> and
+<!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>ρ</mi></math>
+be permutations of the rows and columns. Seriation chooses
+<!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>π</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>ρ</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+to minimize a loss or maximize a merit of the reordered matrix
+<!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mstyle mathvariant="bold"><mi>X</mi></mstyle></mrow><mrow><mi mathvariant="italic">πρ</mi></mrow></msub></math>. Two
+measures are standard for binary matrices. The <span class="ec-lmri-10x-x-109">Moore stress </span>[<a id="x5-42001"></a><a href="bibliography.html#cite.0@niermann:2005">46</a>] sums the
+squared differences between neighboring cells, </p><table class="equation"><tr><td>
+<!-- l. 43 --><p class="indent">
+</p><!-- l. 43 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x5-42002r1"></mstyle><!-- endlabel --><mstyle class="text"><mtext>MS</mtext></mstyle><mo class="MathClass-open" stretchy="false">(</mo><mi>π</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>ρ</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo><munderover accent="false" accentunder="false"><mrow><mo> ∑</mo>
+</mrow><mrow><mi>i</mi><mo class="MathClass-rel" stretchy="false">=</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></munderover><munderover accent="false" accentunder="false"><mrow><mtext> ∑</mtext></mrow><mrow>
+<mi>k</mi><mo class="MathClass-rel" stretchy="false">=</mo><mn>1</mn></mrow><mrow><mi>m</mi></mrow></munderover><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> (</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msub><mrow><mi>x</mi></mrow><mrow>
+<mi>π</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>i</mi><mo class="MathClass-close" stretchy="false">)</mo><mi>ρ</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></msub><mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>π</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>i</mi><mo class="MathClass-bin" stretchy="false">+</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo><mi>ρ</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></msub><msup><mrow><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> )</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle></mrow><mrow><mn>2</mn></mrow></msup><mo class="MathClass-bin" stretchy="false">+</mo><munderover accent="false" accentunder="false"><mrow><mtext>∑</mtext></mrow><mrow>
+<mi>i</mi><mo class="MathClass-rel" stretchy="false">=</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><munderover accent="false" accentunder="false"><mrow><mtext> ∑</mtext></mrow><mrow>
+<mi>k</mi><mo class="MathClass-rel" stretchy="false">=</mo><mn>1</mn></mrow><mrow><mi>m</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></munderover><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> (</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msub><mrow><mi>x</mi></mrow><mrow>
+<mi>π</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>i</mi><mo class="MathClass-close" stretchy="false">)</mo><mi>ρ</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></msub><mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>π</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>i</mi><mo class="MathClass-close" stretchy="false">)</mo><mi>ρ</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-bin" stretchy="false">+</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></msub><msup><mrow><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> )</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle></mrow><mrow><mn>2</mn></mrow></msup><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(3.1)</td></tr></table>
+<!-- l. 47 --><p class="indent">   and counts the boundaries between filled and empty cells; it is small when the
+ones form compact blocks. The <span class="ec-lmri-10x-x-109">bond energy </span>of McCormick, Schweitzer, and
+White [<a id="x5-42003"></a><a href="bibliography.html#cite.0@mccormick:1972">47</a>], </p><table class="equation"><tr><td>
+<!-- l. 48 --><p class="indent">
+</p><!-- l. 48 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x5-42004r2"></mstyle><!-- endlabel --><mstyle class="text"><mtext>BE</mtext></mstyle><mo class="MathClass-open" stretchy="false">(</mo><mi>π</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>ρ</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow><mo> ∑</mo>
+</mrow><mrow><mi>i</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>k</mi></mrow></msub><msub><mrow><mi>x</mi></mrow><mrow><mi>π</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>i</mi><mo class="MathClass-close" stretchy="false">)</mo><mi>ρ</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></msub><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> (</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msub><mrow><mi>x</mi></mrow><mrow><mi>π</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>i</mi><mo class="MathClass-bin" stretchy="false">+</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo><mi>ρ</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <msub><mrow><mi>x</mi></mrow><mrow><mi>π</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>i</mi><mo class="MathClass-close" stretchy="false">)</mo><mi>ρ</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-bin" stretchy="false">+</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></msub><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> )</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(3.2)</td></tr></table>
+<!-- l. 52 --><p class="indent">   counts the pairs of filled cells that touch and is large for the same
+arrangements. For a 0/1 matrix the two are related: every incidence has four
+sides, each either shared with another incidence or a boundary, so maximizing
+the bonds and minimizing the boundaries pull in the same direction, although
+the treatment of the matrix border makes them differ in detail. Finding the
+optimal permutations is NP-hard for both measures (the row problem
+alone contains the traveling salesman problem), so practical methods
+are heuristics or relaxations [<a id="x5-42005"></a><a href="bibliography.html#cite.0@liiv:2010">44</a>, <a id="x5-42006"></a><a href="bibliography.html#cite.0@hahsler:2008">48</a>]. Three of them are implemented in
+<span class="ec-lmtt-10x-x-109">hatvis</span>.
+</p><!-- l. 54 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">3.2.2   </span> <a id="x5-430003.2.2"></a>Barycentric seriation</h4>
+<!-- l. 56 --><p class="noindent">The HAT-VIS scripts [<a id="x5-43001"></a><a href="bibliography.html#cite.0@czvetko:2024:hatvis">1</a>] order the vertices by an iteration on the co-occurrence matrix
+<!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>C</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>X</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>X</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup></mrow></math> of (<a href="02-representations-and-interchange.html#x4-19001r1">2.1<!-- tex4ht:ref: eq:repr:products  --></a>). Starting from
+the current rank vector <!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>x</mi></mstyle></math>
+(initially <!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>i</mi></mrow></math>),
+every row receives the weighted average of the ranks of the rows it co-occurs
+with, </p><table class="equation"><tr><td>
+<!-- l. 57 --><p class="indent">
+</p><!-- l. 57 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x5-43002r3"></mstyle><!-- endlabel --><msub><mrow><mi>b</mi></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><msub><mrow><mo>∑</mo>
+</mrow><mrow><mi>j</mi></mrow></msub><msub><mrow><mi>c</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow>
+<mrow><msub><mrow><mo> ∑</mo>
+</mrow><mrow><mi>j</mi></mrow></msub><msub><mrow><mi>c</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub></mrow></mfrac> <mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(3.3)</td></tr></table>
+<!-- l. 61 --><p class="indent">   and the rows are re-ranked by <!-- l. 61 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>b</mi></math>;
+the columns are ordered in the same way with
+<!-- l. 61 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mstyle mathvariant="bold"><mi>X</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi>X</mi></mstyle></mrow></math>. The
+iteration is a discrete form of <span class="ec-lmri-10x-x-109">reciprocal averaging</span>: rows that share many
+hyperedges pull each other’s ranks together, and after a few rounds tightly
+co-occurring rows are adjacent. HAT-VIS runs ten iterations; <span class="ec-lmtt-10x-x-109">hatvis </span>uses the
+same default and stops earlier when the order no longer changes (algorithm <a href="#x5-43003r1">3.1</a>).
+The method is fast, needs only the sparse co-occurrence matrix, and tends to
+produce a clean order inside the dominant group of rows, at the price of being
+sensitive to the initial order.
+</p>
+<p><img alt="Algorithm" class="algobox" src="main_web5x.svg"/><a id="x5-43003r1"></a><a id="x5-43004r2"></a><a id="x5-43005r1"></a><a id="x5-43006r2"></a><a id="x5-43007r3"></a><a id="x5-43008r4"></a><a id="x5-43009r5"></a><a id="x5-43010r6"></a><a id="x5-43011r7"></a>
+</p><!-- l. 77 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">3.2.3   </span> <a id="x5-440003.2.3"></a>Correspondence analysis</h4>
+<!-- l. 79 --><p class="noindent">Reciprocal averaging, iterated to convergence with continuous scores instead of
+ranks, converges to the first non-trivial axis of <span class="ec-lmri-10x-x-109">correspondence analysis </span>[<a id="x5-44001"></a><a href="bibliography.html#cite.0@hill:1974">49</a>]. Let
+<!-- l. 79 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>P</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>X</mi></mstyle><mo class="MathClass-bin" stretchy="false">∕</mo><msub><mrow><mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
+<!-- nolimits --></mrow><mrow><mi mathvariant="italic">ik</mi></mrow></msub><msub><mrow><mi>x</mi></mrow><mrow><mi mathvariant="italic">ik</mi></mrow></msub></mrow></math>, with row
+                                                                     
+
+                                                                     
+sums <!-- l. 79 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>r</mi></mstyle></math> and
+column sums <!-- l. 79 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>c</mi></mstyle></math>,
+and <!-- l. 79 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mstyle mathvariant="bold"><mi>D</mi></mstyle></mrow><mrow><mi>r</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo><mtext class="qopname"> diag</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>r</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>,
+<!-- l. 79 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mstyle mathvariant="bold"><mi>D</mi></mstyle></mrow><mrow><mi>c</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo><mtext class="qopname"> diag</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>c</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>.
+The singular value decomposition of the standardized residual matrix
+</p><table class="equation"><tr><td>
+<!-- l. 80 --><p class="indent">
+</p><!-- l. 80 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x5-44002r4"></mstyle><!-- endlabel --><msubsup><mrow><mstyle mathvariant="bold"><mi>D</mi></mstyle></mrow><mrow><mi>r</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn></mrow></msubsup><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> (</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mstyle mathvariant="bold"><mi>P</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>r</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>c</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> )</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msubsup><mrow><mstyle mathvariant="bold"><mi>D</mi></mstyle></mrow><mrow>
+<mi>c</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn></mrow></msubsup> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>U</mi></mstyle><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>V</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup>
+</mrow></math></td><td class="eq-no">(3.4)</td></tr></table>
+<!-- l. 84 --><p class="indent">   gives row scores <!-- l. 84 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mrow><mstyle mathvariant="bold"><mi>D</mi></mstyle></mrow><mrow><mi>r</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mi>u</mi></mstyle></mrow><mrow><mn>1</mn></mrow></msub></mrow></math>
+and column scores <!-- l. 84 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mrow><mstyle mathvariant="bold"><mi>D</mi></mstyle></mrow><mrow><mi>c</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mi>v</mi></mstyle></mrow><mrow><mn>1</mn></mrow></msub></mrow></math>
+from the leading singular vectors; sorting by them yields simultaneous row and
+column orders. The scores solve a relaxation of the seriation problem in
+which the ranks are allowed to be real numbers, and they place a row
+at the weighted average of the columns it touches and a column at the
+weighted average of its rows, which is exactly the fixed point of (<a href="#x5-43002r3">3.3<!-- tex4ht:ref: eq:matrix:barycenter  --></a>).
+Correspondence analysis is the method of choice when the matrix has
+a single dominant gradient, such as the sequence of activities along a
+production line; when the matrix consists of several unrelated blocks, a single
+axis can only order them one after another and may interleave their
+members.
+</p><!-- l. 86 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">3.2.4   </span> <a id="x5-450003.2.4"></a>Hierarchical clustering with optimal leaf ordering</h4>
+<!-- l. 88 --><p class="noindent">The third method clusters the rows (and separately the columns) hierarchically,
+here with the Jaccard distance between the 0/1 rows and average linkage, and
+reads the order off the leaves of the dendrogram. A dendrogram with
+                                                                     
+
+                                                                     
+<!-- l. 88 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math> leaves
+admits <!-- l. 88 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mn>2</mn></mrow><mrow><mi>n</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msup></math>
+leaf orders, since the two children of every internal node can be swapped;
+Bar-Joseph, Gifford, and Jaakkola [<a id="x5-45001"></a><a href="bibliography.html#cite.0@barjoseph:2001">50</a>] gave a polynomial algorithm that finds
+the swap pattern minimizing the sum of distances between adjacent leaves.
+The result keeps every cluster contiguous at every level of the hierarchy,
+so blocks appear as nested rectangles, and it adapts well to matrices
+composed of several blocks of different shapes. Its weakness is the opposite of
+correspondence analysis: a global gradient may be broken at the boundaries of
+the clusters.
+</p><!-- l. 90 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">3.2.5   </span> <a id="x5-460003.2.5"></a>Biclusters</h4>
+<!-- l. 92 --><p class="noindent">A seriated matrix suggests blocks; <span class="ec-lmri-10x-x-109">spectral co-clustering </span>names them. Dhillon
+[<a id="x5-46001"></a><a href="bibliography.html#cite.0@dhillon:2001">51</a>] treats the incidence matrix as the biadjacency matrix of the star
+expansion and looks for a partition of its vertices <span class="ec-lmri-10x-x-109">and </span>hyperedges into
+<!-- l. 92 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>
+groups that minimizes the normalized cut of the bipartite graph. The
+relaxed problem is solved by the singular vectors of the normalized matrix
+</p><table class="equation"><tr><td>
+<!-- l. 93 --><p class="indent">
+</p><!-- l. 93 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x5-46002r5"></mstyle><!-- endlabel --><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>X</mi></mstyle></mrow><mo accent="true">~</mo></mover> <mo class="MathClass-rel" stretchy="false">=</mo><msubsup><mrow> <mstyle mathvariant="bold"><mi>D</mi></mstyle></mrow><mrow><mn>1</mn></mrow><mrow><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn></mrow></msubsup><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="bold"><mi>X</mi></mstyle><mspace class="thinspace" width="0.17em"></mspace><msubsup><mrow><mstyle mathvariant="bold"><mi>D</mi></mstyle></mrow><mrow>
+<mn>2</mn></mrow><mrow><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn></mrow></msubsup><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mstyle mathvariant="bold"><mi>D</mi></mstyle></mrow><mrow>
+<mn>1</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo><mtext class="qopname"> diag</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>X</mi></mstyle><mstyle mathvariant="bold"><mn>1</mn></mstyle><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="nbsp" width="0.33em"></mspace><msub><mrow><mstyle mathvariant="bold"><mi>D</mi></mstyle></mrow><mrow><mn>2</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo><mtext class="qopname"> diag</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><msup><mrow><mstyle mathvariant="bold"><mi>X</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mn>1</mn></mstyle><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">;</mo>
+</mrow></math></td><td class="eq-no">(3.5)</td></tr></table>
+<!-- l. 97 --><p class="indent">   the singular vectors <!-- l. 97 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mo class="MathClass-punc" stretchy="false">,</mo><mi>…</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>ℓ</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn></mrow></math>
+with <!-- l. 97 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ℓ</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">⌈</mo><msub><mrow><mtext class="qopname">log</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --></mrow><mrow><mn>2</mn></mrow></msub><mi>k</mi><mo class="MathClass-close" stretchy="false">⌉</mo></mrow></math>, rescaled
+by <!-- l. 97 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mstyle mathvariant="bold"><mi>D</mi></mstyle></mrow><mrow><mn>1</mn></mrow><mrow><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn></mrow></msubsup></math> and
+<!-- l. 97 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mstyle mathvariant="bold"><mi>D</mi></mstyle></mrow><mrow><mn>2</mn></mrow><mrow><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn></mrow></msubsup></math>, are stacked for rows and
+                                                                     
+
+                                                                     
+columns, and <!-- l. 97 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>-means
+on the stacked embedding assigns every vertex and every hyperedge to one of
+<!-- l. 97 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>
+co-clusters. Every co-cluster is a candidate bicluster; <span class="ec-lmtt-10x-x-109">hatvis </span>reports it with its
+<span class="ec-lmri-10x-x-109">density</span>, the fraction of ones in its submatrix, and drops blocks below a chosen
+density. Because rows and columns are clustered together, a block of resources
+comes with the activities that use it, which is the form in which cells of a
+manufacturing system or topics of a document collection are needed. The same
+method reappears as a community detection method for vertices and hyperedges
+in eq. (<a href="07-clustering-and-partitioning.html#x9-125000doc">7.3</a>).
+</p><!-- l. 99 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">3.2.6   </span> <a id="x5-470003.2.6"></a>Set-oriented matrix views</h4>
+<!-- l. 101 --><p class="noindent">Two further matrix layouts are designed for specific questions about
+sets.
+</p>
+<!-- l. 103 --><p class="noindent"><span class="paragraphHead"><a id="x5-48000"></a><span class="ec-lmbx-10x-x-109">UpSet.</span></span>
+   Lex et al. [<a id="x5-48001"></a><a href="bibliography.html#cite.0@lex:2014:upset">52</a>] replaced Venn and Euler diagrams of many sets by a matrix in
+which every column is a set <span class="ec-lmri-10x-x-109">intersection</span>, drawn as a vertical line of dots over the
+participating sets, with a bar chart of the intersection sizes above and a bar
+chart of the set sizes on the side. Applied to a hypergraph, the natural
+reading is that every column is a distinct hyperedge (a combination of
+vertices) and the bar is its weight or multiplicity; the horizontal bars are the
+weighted vertex degrees. The view is ideal for frequent itemsets, where the
+question is which combinations occur and how often (chapter <a href="08-frequent-patterns-and-association-rules.html#x10-1360008">8</a>), and it
+scales to dozens of combinations where a Venn diagram fails beyond four
+sets.
+</p>
+<!-- l. 105 --><p class="noindent"><span class="paragraphHead"><a id="x5-49000"></a><span class="ec-lmbx-10x-x-109">PAOH.</span></span>
+   The <span class="ec-lmri-10x-x-109">Parallel Aggregated Ordered Hypergraph </span>view of Valdivia et al. [<a id="x5-49001"></a><a href="bibliography.html#cite.0@valdivia:2021:paoh">53</a>] draws
+vertices as horizontal lines and every hyperedge as a vertical segment with dots
+                                                                     
+
+                                                                     
+at its members. For a temporal hypergraph the columns are grouped by time
+stamp and the groups separated by gaps, so the evolution of the groups
+can be followed without any node-link clutter. The row order is again a
+seriation problem; <span class="ec-lmtt-10x-x-109">hatvis </span>uses the barycentric order of the aggregated
+hypergraph so that vertices that often appear together are adjacent in every
+period.
+</p>
+<div class="box summarybox">
+<!-- l. 107 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Matrix views</span>
+</p>
+<ul class="itemize1">
+<li class="itemize">Seriation permutes rows and columns of the incidence matrix to reveal
+     blocks and bands; quality: Moore stress (<a href="#x5-42002r1">3.1<!-- tex4ht:ref: eq:matrix:moore  --></a>) (lower is better) and
+     bond energy (<a href="#x5-42004r2">3.2<!-- tex4ht:ref: eq:matrix:bond  --></a>) (higher is better). The exact problem is NP-hard.
+     </li>
+<li class="itemize">Barycentric (HAT-VIS): iterated co-occurrence-weighted averaging of
+     ranks; fast, sparse, depends on the start.
+     </li>
+<li class="itemize">Correspondence analysis: first non-trivial singular vectors of (<a href="#x5-44002r4">3.4<!-- tex4ht:ref: eq:matrix:ca  --></a>); best
+     for one dominant gradient.
+     </li>
+<li class="itemize">Hierarchical with optimal leaf ordering: nested contiguous clusters;
+     best for several blocks.
+     </li>
+<li class="itemize">Spectral co-clustering (<a href="#x5-46002r5">3.5<!-- tex4ht:ref: eq:matrix:coclust  --></a>) assigns vertices and hyperedges jointly to
+     <!-- l. 113 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>
+     biclusters; report densities.
+     </li>
+<li class="itemize">UpSet: columns are combinations, bars their weights. PAOH: rows are
+     vertices, columns hyperedges grouped by time.</li></ul>
+</div>
+<!-- l. 118 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">3.3   </span> <a id="x5-500003.3"></a>Using it in <span class="ec-lmtt-10x-x-109">hatvis</span></h3>
+<div class="box apibox">
+<!-- l. 120 --><p class="noindent"><span class="ec-lmtk-10x-x-109">seriate(H, method="barycentric", weighted=False, n_iter=10)</span>
+</p><dl class="description"><dt class="description">
+<span class="ec-lmtk-10x-x-109">method</span> </dt><dd class="description">
+<!-- l. 122 --><p class="noindent"> <span class="ec-lmtt-10x-x-109">"barycentric" </span>(HAT-VIS),  <span class="ec-lmtt-10x-x-109">"correspondence"</span>,  <span class="ec-lmtt-10x-x-109">"hierarchical"</span>
+     (optimal leaf ordering), or <span class="ec-lmtt-10x-x-109">"none"</span>.
+     </p></dd><dt class="description">
+<span class="ec-lmbx-10x-x-109">Returns</span> </dt><dd class="description">
+<!-- l. 123 --><p class="noindent"> two label lists: the vertex order and the hyperedge order.
+     </p></dd><dt class="description">
+<span class="ec-lmbx-10x-x-109">Related</span> </dt><dd class="description">
+<!-- l. 124 --><p class="noindent"> <span class="ec-lmtt-10x-x-109">seriation_quality(H, rows, cols) </span>returns the Moore stress and
+     the       bond       energy;       <span class="ec-lmtt-10x-x-109">bicluster_blocks(H, n_clusters,
+     random_state, min_density) </span>returns a list of blocks with <span class="ec-lmtt-10x-x-109">nodes</span>,
+     <span class="ec-lmtt-10x-x-109">edges</span>, and <span class="ec-lmtt-10x-x-109">density</span>; the lower-level functions <span class="ec-lmtt-10x-x-109">barycentric_order</span>,
+     <span class="ec-lmtt-10x-x-109">correspondence_order</span>,  and  <span class="ec-lmtt-10x-x-109">hierarchical_order </span>work  on  any
+     matrix.</p></dd></dl>
+</div>
+<div class="box apibox">
+<!-- l. 128 --><p class="noindent"><span class="ec-lmtk-10x-x-109">plot_incidence(H, order="barycentric", ax=None, transpose=False,
+biclusters=None, node_groups=None, labels=True)</span>
+</p><dl class="description"><dt class="description">
+<span class="ec-lmtk-10x-x-109">order</span> </dt><dd class="description">
+<!-- l. 130 --><p class="noindent"> a seriation method name, a pair of label lists, or <span class="ec-lmtt-10x-x-109">None </span>for the stored
+     order.
+     </p></dd><dt class="description">
+<span class="ec-lmtk-10x-x-109">transpose</span> </dt><dd class="description">
+<!-- l. 131 --><p class="noindent"> hyperedges in rows (as in the figures of [<a id="x5-50001"></a><a href="bibliography.html#cite.0@nagy:2022:jms">4</a>]).
+     </p></dd><dt class="description">
+<span class="ec-lmtk-10x-x-109">biclusters</span> </dt><dd class="description">
+<!-- l. 132 --><p class="noindent"> the output of <span class="ec-lmtt-10x-x-109">bicluster_blocks</span>, drawn as dashed rectangles.
+     </p></dd><dt class="description">
+<span class="ec-lmtk-10x-x-109">node_groups</span> </dt><dd class="description">
+<!-- l. 133 --><p class="noindent"> a <span class="ec-lmtt-10x-x-109">node_data </span>column whose values color the vertex labels.
+     </p></dd><dt class="description">
+<span class="ec-lmbx-10x-x-109">Related</span> </dt><dd class="description">
+<!-- l. 134 --><p class="noindent"> <span class="ec-lmtt-10x-x-109">plot_paoh(H, time=None, row_order="barycentric")</span>,
+     <span class="ec-lmtt-10x-x-109">plot_upset(H, by="edges", max_bars=20)</span>,
+     <span class="ec-lmtt-10x-x-109">plot_similarity_matrix(S, order)</span>.</p></dd></dl>
+</div>
+<!-- l. 138 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">3.4   </span> <a id="x5-510003.4"></a>Examples</h3>
+<!-- l. 140 --><p class="noindent"><span class="paragraphHead"><a id="x5-52000"></a><span class="ec-lmbx-10x-x-109">The wire-harness manufacturing space.</span></span>
+   Nagy et al. [<a id="x5-52001"></a><a href="bibliography.html#cite.0@nagy:2022:jms">4</a>] model an intelligent collaborative manufacturing space as a
+hypergraph whose vertices are resources and whose hyperedges are activities.
+Their benchmark is a wire-harness assembly with two parallel production lines;
+each line takes wires from a Kanban storage through buffers to two crimping and
+two assembly stations, and an automated guided vehicle (AGV) transports the
+material between them. The thirty-one resources are seven operators
+<!-- l. 140 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>O</mi></mrow><mrow><mn>1</mn></mrow></msub></math>–<!-- l. 140 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>O</mi></mrow><mrow><mn>7</mn></mrow></msub></math>,
+six robots <!-- l. 140 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>R</mi></mrow><mrow><mn>1</mn></mrow></msub></math>–<!-- l. 140 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>R</mi></mrow><mrow><mn>6</mn></mrow></msub></math>,
+the  AGV,  four  crimping  machines
+<!-- l. 140 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>M</mi></mrow><mrow><mn>1</mn></mrow></msub></math>–<!-- l. 140 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>M</mi></mrow><mrow><mn>4</mn></mrow></msub></math>,
+two shared tools <!-- l. 140 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>E</mi></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>E</mi></mrow><mrow><mn>6</mn></mrow></msub></mrow></math>, three screwdrivers
+<!-- l. 140 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>D</mi></mrow><mrow><mn>1</mn></mrow></msub></math>–<!-- l. 140 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>D</mi></mrow><mrow><mn>3</mn></mrow></msub></math>,
+five competences <!-- l. 140 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>C</mi></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>C</mi></mrow><mrow><mn>3</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>C</mi></mrow><mrow><mn>6</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>C</mi></mrow><mrow><mn>7</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>C</mi></mrow><mrow><mn>8</mn></mrow></msub></mrow></math>, and three sensors
+<!-- l. 140 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>S</mi></mrow><mrow><mn>1</mn></mrow></msub></math>–<!-- l. 140 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>S</mi></mrow><mrow><mn>3</mn></mrow></msub></math>;
+the seventy activities <!-- l. 140 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>a</mi></mrow><mrow><mn>1</mn></mrow></msub></math>–<!-- l. 140 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>a</mi></mrow><mrow><mn>70</mn></mrow></msub></math>
+cover loading and unloading the AGV, manual handling, positioning crimps in
+vises and fixtures, crimping, assembly with robots and screwdrivers, and
+hand-overs between stations. The original incidence matrix is confidential.
+<span class="ec-lmtt-10x-x-109">hatvis </span>ships a reconstruction (<span class="ec-lmtt-10x-x-109">load_wire_harness</span>) with the same resources,
+                                                                     
+
+                                                                     
+the published activity sequence and types, and resource sets derived from the
+published process description; the results below have the same structure as those
+of the paper but are not its numbers.
+</p>
+<!-- l. 142 --><p class="noindent"><span class="paragraphHead"><a id="x5-53000"></a><span class="ec-lmbx-10x-x-109">Seriation.</span></span>
+   The script of fig. <a href="#x5-53012r2">3.2</a> orders the matrix with the three methods and evaluates
+each order.
+</p>
+<!-- l. 144 --><pre class="lstinputlisting" id="listing-7"><span class="label"><a id="x5-53002r22"></a></span><span style="color:#000000"><span class="ec-lmtt-9">quality</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {}</span> 
+</span><span class="label"><a id="x5-53003r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">orders</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">original</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(H.nodes, H.edges)}</span> 
+</span><span class="label"><a id="x5-53004r24"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">method</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">barycentric</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">correspondence</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">hierarchical</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x5-53005r25"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">orders[method] = hv.seriate(H, method)</span> 
+</span><span class="label"><a id="x5-53006r26"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, (rows, cols)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">orders.items():</span> 
+</span><span class="label"><a id="x5-53007r27"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">quality[name] = hv.seriation.seriation_quality(H, rows, cols)</span> 
+</span><span class="label"><a id="x5-53008r28"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">pd</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">DataFrame</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">quality</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">T</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<div class="table">
+<!-- l. 146 --><p class="indent"> </p><figure class="float">
+<a id="x5-53011r1"></a>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 3.1. </span></span><span class="content"><span class="ec-lmr-10">Seriation quality of the wire-harness incidence matrix (31 resources,
+70 activities). Lower Moore stress and higher bond energy are better.</span> </span></figcaption><!-- tex4ht:label?: x5-53011r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-5"><colgroup id="TBL-5-1g"><col id="TBL-5-1"/><col id="TBL-5-2"/><col id="TBL-5-3"/></colgroup><tr id="TBL-5-1-" style="vertical-align:baseline;"><td class="td01" id="TBL-5-1-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">Order                                 </span></td><td class="td11" id="TBL-5-1-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">Moore stress  </span></td><td class="td10" id="TBL-5-1-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">Bond energy</span></td>
+</tr><tr id="TBL-5-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-5-2-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">original                                </span></td><td class="td11" id="TBL-5-2-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">644  </span></td><td class="td10" id="TBL-5-2-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">162</span></td>
+</tr><tr id="TBL-5-3-" style="vertical-align:baseline;"><td class="td01" id="TBL-5-3-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">barycentric (HAT-VIS)            </span></td><td class="td11" id="TBL-5-3-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">569  </span></td><td class="td10" id="TBL-5-3-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">201</span></td>
+</tr><tr id="TBL-5-4-" style="vertical-align:baseline;"><td class="td01" id="TBL-5-4-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">correspondence analysis           </span></td><td class="td11" id="TBL-5-4-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">579  </span></td><td class="td10" id="TBL-5-4-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">196</span></td>
+</tr><tr id="TBL-5-5-" style="vertical-align:baseline;"><td class="td01" id="TBL-5-5-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">hierarchical, optimal leaf order  </span></td><td class="td11" id="TBL-5-5-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">398  </span></td><td class="td10" id="TBL-5-5-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">289</span></td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 160 --><p class="indent">   Table <a href="#x5-53011r1">3.1</a> and fig. <a href="#x5-53012r2">3.2</a> show the outcome. All three methods improve on the
+original order, in which the activities are listed by time and the resources by
+type, so that the operators of the two lines and the stations they serve are far
+apart. The barycentric and correspondence orders give similar values:
+both lay out a dominant gradient as a band and gather the transport
+activities, which share the AGV, at one end. Hierarchical clustering with
+optimal leaf ordering reduces the Moore stress by 38% and raises the bond
+energy by 78% relative to the original order. The reason is visible in the
+figure: the matrix consists of several nearly separate blocks (transport,
+crimping, assembly, and the per-line stations) of different shapes, which is the
+situation in which a nested, cluster-preserving order beats a single global
+axis.
+</p>
+<figure class="figure">
+<!-- l. 162 --><p class="noindent"><img alt="Figure 3.2" class="exfig" src="figures/02_matrix_views/plot_05_seriation_1.png"/> <a id="x5-53012r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.2. </span></span><span class="content"><span class="ec-lmr-10">Seriation of the wire-harness incidence matrix, activities in rows and
+resources in columns. From left to right: original order, barycentric seriation of
+HAT-VIS, correspondence analysis, and hierarchical clustering with optimal leaf
+ordering. The quality measures are listed in table </span><a href="#x5-53011r1"><span class="ec-lmr-10">3.1</span></a><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x5-53012r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/02_matrix_views/plot_05_seriation.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/02_matrix_views/plot_05_seriation.html" target="_blank" rel="noopener">Example <code>plot_05_seriation.py</code> in the gallery</a></p></figure>
+<!-- l. 164 --><p class="noindent"><span class="paragraphHead"><a id="x5-54000"></a><span class="ec-lmbx-10x-x-109">Biclusters.</span></span>
+   Spectral co-clustering with six co-clusters, keeping the blocks of density at
+least 0.3, finds five biclusters.
+</p>
+<!-- l. 166 --><pre class="lstinputlisting" id="listing-8"><span class="label"><a id="x5-54002r20"></a></span><span style="color:#000000"><span class="ec-lmtt-9">blocks</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.seriation.bicluster_blocks(H, n_clusters=6, random_state=0, min_density=0.3)</span> 
+</span><span class="label"><a id="x5-54003r21"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">b</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">blocks:</span> 
+</span><span class="label"><a id="x5-54004r22"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">len</span></span><span style="color:#008662"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">b</span></span><span style="color:#008662"><span class="ec-lmtt-9">[’</span></span><span style="color:#008662"><span class="ec-lmtt-9">nodes</span></span><span style="color:#008662"><span class="ec-lmtt-9">’])</span></span><span style="color:#008662"><span class="ec-lmtt-9">:2</span></span><span style="color:#008662"><span class="ec-lmtt-9">d</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"> <span class="ec-lmtt-9">resources x {len(b[’edges’]):2d} activities, density {b[’density’]:.2f}:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x5-54005r23"></a></span><span style="color:#000000">          </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">join</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">b</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">nodes</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-54006r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">order</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.seriate(H,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">correspondence</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 168 --><p class="indent">   The densest block (0.86) joins the robot
+<!-- l. 168 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>R</mi></mrow><mrow><mn>2</mn></mrow></msub></math> and the crimping
+machine <!-- l. 168 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>M</mi></mrow><mrow><mn>2</mn></mrow></msub></math>
+with the seven activities of the second crimping station of line 1, from
+taking the wire out of the buffer to handing the crimped wire over to
+assembly; the second (density 0.83) is the transport cell, the operator
+<!-- l. 168 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>O</mi></mrow><mrow><mn>1</mn></mrow></msub></math>, the AGV, the
+loading competence <!-- l. 168 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>C</mi></mrow><mrow><mn>8</mn></mrow></msub></math>,
+and the sensor <!-- l. 168 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>S</mi></mrow><mrow><mn>1</mn></mrow></msub></math>,
+with the twelve loading and unloading activities of the six AGV transports. A third, smaller
+block joins <!-- l. 168 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>O</mi></mrow><mrow><mn>4</mn></mrow></msub></math>,
+<!-- l. 168 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>R</mi></mrow><mrow><mn>3</mn></mrow></msub></math>, and the
+screwdriver <!-- l. 168 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>D</mi></mrow><mrow><mn>2</mn></mrow></msub></math>
+with the five activities of the second assembly station of line 1. The two remaining
+blocks are larger and sparser: a crimping group of eight resources (operators, robots,
+and machines of the other crimping stations with the crimping competence
+<!-- l. 168 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>C</mi></mrow><mrow><mn>7</mn></mrow></msub></math> and the
+machine-log sensor <!-- l. 168 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>S</mi></mrow><mrow><mn>3</mn></mrow></msub></math>)
+and an assembly group of fourteen resources. Figure <a href="#x5-54009r3">3.3</a> outlines the blocks on
+the correspondence-ordered matrix. The structure matches the reading of the
+paper: the AGV transport, the crimping stations, and the assembly stations are
+the modules of the system, and the less dense blocks are the places where
+resources are shared between stations or lines, the natural candidates for
+reorganization.
+</p>
+<figure class="figure">
+<!-- l. 170 --><p class="noindent"><img alt="Figure 3.3" class="exfig" src="figures/02_matrix_views/plot_06_biclusters_1.png"/> <a id="x5-54009r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.3. </span></span><span class="content"><span class="ec-lmr-10">Biclusters of the wire-harness space found by spectral co-clustering,
+outlined on the incidence matrix ordered by correspondence analysis (activities in
+rows). The resource labels are colored by type.</span> </span></figcaption><!-- tex4ht:label?: x5-54009r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/02_matrix_views/plot_06_biclusters.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/02_matrix_views/plot_06_biclusters.html" target="_blank" rel="noopener">Example <code>plot_06_biclusters.py</code> in the gallery</a></p></figure>
+<!-- l. 172 --><p class="noindent"><span class="paragraphHead"><a id="x5-55000"></a><span class="ec-lmbx-10x-x-109">A dynamic hypergraph without clutter.</span></span>
+   The collection of news articles used in chapters <a href="08-frequent-patterns-and-association-rules.html#x10-1360008">8</a> and <a href="12-temporal-and-comparative-analysis.html#x14-20600012">12</a> is synthetic, a
+stand-in for event data of the GDELT type [<a id="x5-55001"></a><a href="bibliography.html#cite.0@leetaru:2013:gdelt">54</a>]. Each article is a hyperedge
+whose vertices are its themes; there are twenty-four themes in six planted
+narratives (climate science, energy, finance, policy, impacts, and society, four
+themes each). An article mixes one or, with probability 0.4, two narratives, takes
+between two and four themes from each, and with probability 0.35 adds a
+random background theme. The popularity of the narratives changes over three
+periods (2021–2023): finance and loss-and-damage grow strongly, impacts and
+society grow more slowly, and energy declines. Figure <a href="#x5-55006r4">3.4</a> shows fourteen articles
+per period in the PAOH view.
+</p>
+<!-- l. 174 --><pre class="lstinputlisting" id="listing-9"><span class="label"><a id="x5-55003r20"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ax</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= plot_paoh(T, time=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">time</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 176 --><p class="indent">   The barycentric row order places the themes of every narrative next to each
+other, so each article appears as one or two short vertical runs, and the periods
+can be compared at a glance: the climate-science, energy, and policy
+combinations dominate the first period, while articles that combine finance,
+aid, loss and damage, and developing countries become frequent in the
+last.
+</p>
+<figure class="figure">
+<!-- l. 178 --><p class="noindent"><img alt="Figure 3.4" class="exfig" src="figures/02_matrix_views/plot_07_paoh_1.png"/> <a id="x5-55006r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.4. </span></span><span class="content"><span class="ec-lmr-10">PAOH view of 42 synthetic news articles over three periods. Rows
+are the 24 themes in barycentric order, columns the articles grouped by year; each
+vertical segment is one article with dots at its themes.</span> </span></figcaption><!-- tex4ht:label?: x5-55006r4  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/02_matrix_views/plot_07_paoh.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/02_matrix_views/plot_07_paoh.html" target="_blank" rel="noopener">Example <code>plot_07_paoh.py</code> in the gallery</a></p></figure>
+<!-- l. 180 --><p class="noindent"><span class="paragraphHead"><a id="x5-56000"></a><span class="ec-lmbx-10x-x-109">Frequent combinations.</span></span>
+   With 150 articles per period, the frequent theme combinations of size at least
+two are mined (chapter <a href="08-frequent-patterns-and-association-rules.html#x10-1360008">8</a>) and the eighteen most frequent are shown as an UpSet
+plot (fig. <a href="#x5-56007r5">3.5</a>).
+</p>
+<!-- l. 182 --><pre class="lstinputlisting" id="listing-10"><span class="label"><a id="x5-56002r16"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fi</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.frequent_itemsets(T, min_support=0.06, min_size=2)</span> 
+</span><span class="label"><a id="x5-56003r17"></a></span><span style="color:#000000"><span class="ec-lmtt-9">IH</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.itemset_hypergraph(fi.head(18))</span> 
+</span><span class="label"><a id="x5-56004r18"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fig</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">axes = plot_upset(IH, title=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">the</span></span><span style="color:#008662"> <span class="ec-lmtt-9">18 most frequent theme combinations"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 184 --><p class="indent">   The most frequent combinations are pairs from the climate-science narrative
+(<!-- l. 184 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">{</mo><mstyle class="text"><mtext class="textsc" mathvariant="normal">emissions</mtext></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle class="text"><mtext class="textsc" mathvariant="normal">temperature</mtext></mstyle><mo class="MathClass-close" stretchy="false">}</mo></mrow></math> with support 0.18,
+<!-- l. 184 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">{</mo><mstyle class="text"><mtext class="textsc" mathvariant="normal">emissions</mtext></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle class="text"><mtext class="textsc" mathvariant="normal">climate</mtext></mstyle><mo class="MathClass-close" stretchy="false">}</mo></mrow></math> with 0.17), followed
+by pairs from energy (<!-- l. 184 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">{</mo><mstyle class="text"><mtext class="textsc" mathvariant="normal">oil_gas</mtext></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle class="text"><mtext class="textsc" mathvariant="normal">coal</mtext></mstyle><mo class="MathClass-close" stretchy="false">}</mo></mrow></math>,
+0.16) and impacts (<!-- l. 184 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">{</mo><mstyle class="text"><mtext class="textsc" mathvariant="normal">drought</mtext></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle class="text"><mtext class="textsc" mathvariant="normal">flood</mtext></mstyle><mo class="MathClass-close" stretchy="false">}</mo></mrow></math>,
+0.16). The dot matrix shows at once that almost all frequent combinations stay
+inside one narrative, the signature of the planted structure, whereas the vertex
+bars on the left show which themes take part in many combinations. Exactly this
+table is hard to read from a node-link drawing, where eighteen overlapping
+hyperedges on the same few vertices are indistinguishable.
+</p>
+<figure class="figure">
+<!-- l. 186 --><p class="noindent"><img alt="Figure 3.5" class="exfig" src="figures/02_matrix_views/plot_08_upset_1.png"/> <a id="x5-56007r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.5. </span></span><span class="content"><span class="ec-lmr-10">UpSet view of the eighteen most frequent theme combinations in 450
+synthetic news articles. Each column is a frequent itemset with its support as the
+bar height; the horizontal bars give the total support of the combinations each
+theme takes part in.</span> </span></figcaption><!-- tex4ht:label?: x5-56007r5  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/02_matrix_views/plot_08_upset.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/02_matrix_views/plot_08_upset.html" target="_blank" rel="noopener">Example <code>plot_08_upset.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead"><span class="titlemark">3.5   </span> <a id="x5-570003.5"></a>Further reading</h3>
+<!-- l. 190 --><p class="noindent">Liiv [<a id="x5-57001"></a><a href="bibliography.html#cite.0@liiv:2010">44</a>] traces the history of seriation from archaeology to bioinformatics, and
+Behrisch et al. [<a id="x5-57002"></a><a href="bibliography.html#cite.0@behrisch:2016">45</a>] survey and compare matrix reordering algorithms for
+visualization; the R package <span class="ec-lmri-10x-x-109">seriation </span>[<a id="x5-57003"></a><a href="bibliography.html#cite.0@hahsler:2008">48</a>] implements many of them with a
+common interface and quality measures. Hill [<a id="x5-57004"></a><a href="bibliography.html#cite.0@hill:1974">49</a>] explains the connection between
+reciprocal averaging and correspondence analysis. Spectral co-clustering is due to
+Dhillon [<a id="x5-57005"></a><a href="bibliography.html#cite.0@dhillon:2001">51</a>]. UpSet [<a id="x5-57006"></a><a href="bibliography.html#cite.0@lex:2014:upset">52</a>] and PAOH [<a id="x5-57007"></a><a href="bibliography.html#cite.0@valdivia:2021:paoh">53</a>] are described with extensive user studies
+in their original papers, and Alsallakh et al. [<a id="x5-57008"></a><a href="bibliography.html#cite.0@alsallakh:2016">30</a>] place them among the set
+visualization techniques.
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch3.html"></a> </p>
+<nav class='pager'><a class='prev' href='02-representations-and-interchange.html'><small>Previous</small>Representations and interchange</a><a class='next' href='04-node-link-and-set-views.html'><small>Next</small>Node-link and set views</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x5-400003.1'>3.1 Problem and idea</a></li><li><a href='#x5-410003.2'>3.2 Theory</a></li><li><a href='#x5-500003.3'>3.3 Using it in hatvis</a></li><li><a href='#x5-510003.4'>3.4 Examples</a></li><li><a href='#x5-570003.5'>3.5 Further reading</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Tímea Czvetkó, and Attila Ficsor, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../hatvis-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/hatvis' target="_blank" rel="noopener">hatvis</a> (MIT) · <code>pip install hatvis</code></footer>
+</body>
+</html>

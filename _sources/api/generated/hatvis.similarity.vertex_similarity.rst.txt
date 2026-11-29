@@ -1,0 +1,12 @@
+﻿hatvis.similarity.vertex\_similarity
+====================================
+
+.. currentmodule:: hatvis.similarity
+
+.. autofunction:: vertex_similarity
+
+.. include:: hatvis.similarity.vertex_similarity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿hatvis.learning.propagation\_operator
+=====================================
+
+.. currentmodule:: hatvis.learning
+
+.. autofunction:: propagation_operator
+
+.. include:: hatvis.learning.propagation_operator.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

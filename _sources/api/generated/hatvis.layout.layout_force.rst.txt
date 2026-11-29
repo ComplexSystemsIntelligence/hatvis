@@ -1,0 +1,12 @@
+﻿hatvis.layout.layout\_force
+===========================
+
+.. currentmodule:: hatvis.layout
+
+.. autofunction:: layout_force
+
+.. include:: hatvis.layout.layout_force.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

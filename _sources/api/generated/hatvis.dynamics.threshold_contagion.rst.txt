@@ -1,0 +1,12 @@
+﻿hatvis.dynamics.threshold\_contagion
+====================================
+
+.. currentmodule:: hatvis.dynamics
+
+.. autofunction:: threshold_contagion
+
+.. include:: hatvis.dynamics.threshold_contagion.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

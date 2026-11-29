@@ -1,0 +1,12 @@
+﻿hatvis.centrality.s\_centrality\_table
+======================================
+
+.. currentmodule:: hatvis.centrality
+
+.. autofunction:: s_centrality_table
+
+.. include:: hatvis.centrality.s_centrality_table.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

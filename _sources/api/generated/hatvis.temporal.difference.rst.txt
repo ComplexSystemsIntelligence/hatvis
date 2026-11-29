@@ -1,0 +1,12 @@
+﻿hatvis.temporal.difference
+==========================
+
+.. currentmodule:: hatvis.temporal
+
+.. autofunction:: difference
+
+.. include:: hatvis.temporal.difference.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿hatvis.representations.laplacian\_tensor
+========================================
+
+.. currentmodule:: hatvis.representations
+
+.. autofunction:: laplacian_tensor
+
+.. include:: hatvis.representations.laplacian_tensor.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

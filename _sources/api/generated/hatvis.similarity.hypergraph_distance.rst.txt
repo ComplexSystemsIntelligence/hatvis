@@ -1,0 +1,12 @@
+﻿hatvis.similarity.hypergraph\_distance
+======================================
+
+.. currentmodule:: hatvis.similarity
+
+.. autofunction:: hypergraph_distance
+
+.. include:: hatvis.similarity.hypergraph_distance.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

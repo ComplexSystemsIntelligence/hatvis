@@ -1,0 +1,12 @@
+﻿hatvis.patterns.itemset\_hypergraph
+===================================
+
+.. currentmodule:: hatvis.patterns
+
+.. autofunction:: itemset_hypergraph
+
+.. include:: hatvis.patterns.itemset_hypergraph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

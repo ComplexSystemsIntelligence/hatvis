@@ -1,0 +1,12 @@
+﻿hatvis.problems.b\_reachable
+============================
+
+.. currentmodule:: hatvis.problems
+
+.. autofunction:: b_reachable
+
+.. include:: hatvis.problems.b_reachable.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

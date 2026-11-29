@@ -1,0 +1,12 @@
+﻿hatvis.metrics.spectral\_entropy
+================================
+
+.. currentmodule:: hatvis.metrics
+
+.. autofunction:: spectral_entropy
+
+.. include:: hatvis.metrics.spectral_entropy.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

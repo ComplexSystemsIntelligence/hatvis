@@ -1,0 +1,12 @@
+﻿hatvis.centrality.hypercoreness
+===============================
+
+.. currentmodule:: hatvis.centrality
+
+.. autofunction:: hypercoreness
+
+.. include:: hatvis.centrality.hypercoreness.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿hatvis.plotting.draw\_primal\_dual
+==================================
+
+.. currentmodule:: hatvis.plotting
+
+.. autofunction:: draw_primal_dual
+
+.. include:: hatvis.plotting.draw_primal_dual.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

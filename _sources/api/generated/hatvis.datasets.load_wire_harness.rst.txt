@@ -1,0 +1,12 @@
+﻿hatvis.datasets.load\_wire\_harness
+===================================
+
+.. currentmodule:: hatvis.datasets
+
+.. autofunction:: load_wire_harness
+
+.. include:: hatvis.datasets.load_wire_harness.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

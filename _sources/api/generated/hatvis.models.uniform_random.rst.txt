@@ -1,0 +1,12 @@
+﻿hatvis.models.uniform\_random
+=============================
+
+.. currentmodule:: hatvis.models
+
+.. autofunction:: uniform_random
+
+.. include:: hatvis.models.uniform_random.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿hatvis.plotting.plot\_motif\_profile
+====================================
+
+.. currentmodule:: hatvis.plotting
+
+.. autofunction:: plot_motif_profile
+
+.. include:: hatvis.plotting.plot_motif_profile.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿hatvis.centrality.node\_edge\_eigenvector
+=========================================
+
+.. currentmodule:: hatvis.centrality
+
+.. autofunction:: node_edge_eigenvector
+
+.. include:: hatvis.centrality.node_edge_eigenvector.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

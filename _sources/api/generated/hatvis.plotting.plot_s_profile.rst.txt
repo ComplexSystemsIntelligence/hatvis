@@ -1,0 +1,12 @@
+﻿hatvis.plotting.plot\_s\_profile
+================================
+
+.. currentmodule:: hatvis.plotting
+
+.. autofunction:: plot_s_profile
+
+.. include:: hatvis.plotting.plot_s_profile.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

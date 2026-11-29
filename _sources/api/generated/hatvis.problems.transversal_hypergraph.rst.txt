@@ -1,0 +1,12 @@
+﻿hatvis.problems.transversal\_hypergraph
+=======================================
+
+.. currentmodule:: hatvis.problems
+
+.. autofunction:: transversal_hypergraph
+
+.. include:: hatvis.problems.transversal_hypergraph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

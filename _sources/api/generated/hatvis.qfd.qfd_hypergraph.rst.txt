@@ -1,0 +1,12 @@
+﻿hatvis.qfd.qfd\_hypergraph
+==========================
+
+.. currentmodule:: hatvis.qfd
+
+.. autofunction:: qfd_hypergraph
+
+.. include:: hatvis.qfd.qfd_hypergraph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

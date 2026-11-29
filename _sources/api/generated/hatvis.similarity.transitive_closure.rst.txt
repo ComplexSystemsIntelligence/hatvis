@@ -1,0 +1,12 @@
+﻿hatvis.similarity.transitive\_closure
+=====================================
+
+.. currentmodule:: hatvis.similarity
+
+.. autofunction:: transitive_closure
+
+.. include:: hatvis.similarity.transitive_closure.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿hatvis.representations.cooccurrence\_matrix
+===========================================
+
+.. currentmodule:: hatvis.representations
+
+.. autofunction:: cooccurrence_matrix
+
+.. include:: hatvis.representations.cooccurrence_matrix.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

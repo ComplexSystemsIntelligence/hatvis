@@ -1,0 +1,12 @@
+﻿hatvis.problems.is\_conformal
+=============================
+
+.. currentmodule:: hatvis.problems
+
+.. autofunction:: is_conformal
+
+.. include:: hatvis.problems.is_conformal.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

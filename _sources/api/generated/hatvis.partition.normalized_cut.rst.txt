@@ -1,0 +1,12 @@
+﻿hatvis.partition.normalized\_cut
+================================
+
+.. currentmodule:: hatvis.partition
+
+.. autofunction:: normalized_cut
+
+.. include:: hatvis.partition.normalized_cut.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

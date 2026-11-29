@@ -1,0 +1,12 @@
+﻿hatvis.metrics.s\_distance
+==========================
+
+.. currentmodule:: hatvis.metrics
+
+.. autofunction:: s_distance
+
+.. include:: hatvis.metrics.s_distance.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

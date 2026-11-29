@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>hatvis.community &#8212; hatvis</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=c9a3d132" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../_static/documentation_options.js?v=f2a433a1"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/hatvis/community';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/new-tab.js?v=4c3773f5"></script>
+    <link rel="icon" href="../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">hatvis</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../migration.html">
+    Migration guide
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/hatvis" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../migration.html">
+    Migration guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/hatvis" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">hatvis.community</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for hatvis.community</h1><div class="highlight"><pre>
+<span></span><span class="sa">r</span><span class="sd">"""Community detection and clustering of hypergraphs.</span>
+
+<span class="sd">* hypergraph modularity (strict / all-or-nothing form of Kamiński et al. 2019</span>
+<span class="sd">  and Chodrow, Veldt and Benson 2021) and the graph modularity of projections;</span>
+<span class="sd">* a Louvain-type local-moving and aggregation heuristic that maximizes the</span>
+<span class="sd">  hypergraph modularity directly;</span>
+<span class="sd">* Louvain on the clique expansion or on the line graph (as in Nagy et al. 2022);</span>
+<span class="sd">* label propagation on the vertex–hyperedge incidence structure;</span>
+<span class="sd">* spectral co-clustering of the incidence matrix (simultaneous clusters of</span>
+<span class="sd">  vertices and hyperedges, Dhillon 2001).</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Hypergraph</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.representations</span><span class="w"> </span><span class="kn">import</span> <span class="n">clique_expansion</span><span class="p">,</span> <span class="n">line_graph</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.spectral</span><span class="w"> </span><span class="kn">import</span> <span class="n">_relabel</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"modularity"</span><span class="p">,</span> <span class="s2">"graph_modularity"</span><span class="p">,</span> <span class="s2">"hypergraph_louvain"</span><span class="p">,</span> <span class="s2">"louvain"</span><span class="p">,</span> <span class="s2">"label_propagation"</span><span class="p">,</span>
+           <span class="s2">"spectral_coclustering"</span><span class="p">,</span> <span class="s2">"partition_sizes"</span><span class="p">,</span> <span class="s2">"communities"</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_as_labels</span><span class="p">(</span><span class="n">H</span><span class="p">:</span> <span class="n">Hypergraph</span><span class="p">,</span> <span class="n">partition</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">partition</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">partition</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">partition</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">partition</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">partition</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">))</span> <span class="ow">and</span> <span class="n">partition</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">partition</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="p">(</span><span class="nb">set</span><span class="p">,</span> <span class="nb">frozenset</span><span class="p">,</span> <span class="nb">list</span><span class="p">)):</span>
+        <span class="k">return</span> <span class="p">{</span><span class="n">v</span><span class="p">:</span> <span class="n">c</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">block</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">partition</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">block</span><span class="p">}</span>
+    <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">nodes</span><span class="p">,</span> <span class="n">partition</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+
+
+<div class="viewcode-block" id="modularity">
+<a class="viewcode-back" href="../../api/generated/hatvis.community.modularity.html#hatvis.community.modularity">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">modularity</span><span class="p">(</span><span class="n">H</span><span class="p">:</span> <span class="n">Hypergraph</span><span class="p">,</span> <span class="n">partition</span><span class="p">,</span> <span class="n">resolution</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Strict (all-or-nothing) hypergraph modularity.</span>
+
+<span class="sd">    .. math::</span>
+
+<span class="sd">        Q=\frac{1}{W}\sum_{k\ge2}\Big[\sum_{e\in E_k}w_e\,[e\subseteq A_{\sigma}]</span>
+<span class="sd">          -\gamma\,W_k\sum_{c}\Big(\frac{\mathrm{vol}(A_c)}{\mathrm{vol}(V)}\Big)^{k}\Big],</span>
+
+<span class="sd">    where a hyperedge counts as internal only if *all* its vertices are in the</span>
+<span class="sd">    same community, :math:`W_k` is the total weight of the hyperedges of size</span>
+<span class="sd">    :math:`k`, :math:`W=\sum_k W_k`, :math:`\mathrm{vol}(A)=\sum_{i\in A}d_i` and</span>
+<span class="sd">    :math:`\gamma` is the resolution. This is the strict modularity of Kamiński</span>
+<span class="sd">    et al. (2019); the all-or-nothing modularity of Chodrow et al. (2021) has</span>
+<span class="sd">    the same structure with size-dependent weights. Singletons are ignored.</span>
+<span class="sd">    """</span>
+    <span class="n">lab</span> <span class="o">=</span> <span class="n">_as_labels</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">partition</span><span class="p">)</span>
+    <span class="n">sizes</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">edge_sizes</span><span class="p">()</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">weights</span>
+    <span class="n">keep</span> <span class="o">=</span> <span class="n">sizes</span> <span class="o">&gt;=</span> <span class="mi">2</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">keep</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+    <span class="n">Hb</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">binary_incidence</span><span class="p">()</span>
+    <span class="n">deg</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">Hb</span><span class="p">[:,</span> <span class="n">keep</span><span class="p">]</span> <span class="o">@</span> <span class="n">w</span><span class="p">[</span><span class="n">keep</span><span class="p">])</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+    <span class="n">vol</span> <span class="o">=</span> <span class="n">deg</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="n">comm_vol</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">v</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">nodes</span><span class="p">,</span> <span class="n">deg</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="n">comm_vol</span><span class="p">[</span><span class="n">lab</span><span class="p">[</span><span class="n">v</span><span class="p">]]</span> <span class="o">+=</span> <span class="n">d</span>
+    <span class="n">W</span> <span class="o">=</span> <span class="n">w</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="n">inside</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="k">for</span> <span class="p">(</span><span class="n">_e</span><span class="p">,</span> <span class="n">mem</span><span class="p">),</span> <span class="n">sz</span><span class="p">,</span> <span class="n">we</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">sizes</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">sz</span> <span class="o">&gt;=</span> <span class="mi">2</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">({</span><span class="n">lab</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">mem</span><span class="p">})</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">inside</span> <span class="o">+=</span> <span class="n">we</span>
+    <span class="n">expected</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">sizes</span><span class="p">[</span><span class="n">keep</span><span class="p">]):</span>
+        <span class="n">Wk</span> <span class="o">=</span> <span class="n">w</span><span class="p">[</span><span class="n">keep</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">sizes</span> <span class="o">==</span> <span class="n">k</span><span class="p">)]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="n">expected</span> <span class="o">+=</span> <span class="n">Wk</span> <span class="o">*</span> <span class="nb">sum</span><span class="p">((</span><span class="n">cv</span> <span class="o">/</span> <span class="n">vol</span><span class="p">)</span> <span class="o">**</span> <span class="n">k</span> <span class="k">for</span> <span class="n">cv</span> <span class="ow">in</span> <span class="n">comm_vol</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">((</span><span class="n">inside</span> <span class="o">-</span> <span class="n">resolution</span> <span class="o">*</span> <span class="n">expected</span><span class="p">)</span> <span class="o">/</span> <span class="n">W</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="graph_modularity">
+<a class="viewcode-back" href="../../api/generated/hatvis.community.graph_modularity.html#hatvis.community.graph_modularity">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">graph_modularity</span><span class="p">(</span><span class="n">H</span><span class="p">:</span> <span class="n">Hypergraph</span><span class="p">,</span> <span class="n">partition</span><span class="p">,</span> <span class="n">projection</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"clique"</span><span class="p">,</span> <span class="n">weighting</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"count"</span><span class="p">,</span>
+                     <span class="n">resolution</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Newman–Girvan modularity of a projection (clique expansion of the vertices)."""</span>
+    <span class="n">lab</span> <span class="o">=</span> <span class="n">_as_labels</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">partition</span><span class="p">)</span>
+    <span class="n">G</span> <span class="o">=</span> <span class="n">clique_expansion</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">weighting</span><span class="p">)</span>
+    <span class="n">comms</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">set</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">G</span><span class="o">.</span><span class="n">nodes</span><span class="p">:</span>
+        <span class="n">comms</span><span class="p">[</span><span class="n">lab</span><span class="p">[</span><span class="n">v</span><span class="p">]]</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">nx</span><span class="o">.</span><span class="n">community</span><span class="o">.</span><span class="n">modularity</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">comms</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"weight"</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="n">resolution</span><span class="p">))</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_strict_setup</span><span class="p">(</span><span class="n">H</span><span class="p">):</span>
+    <span class="n">sizes</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">edge_sizes</span><span class="p">()</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">weights</span>
+    <span class="n">keep</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">sizes</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">Hb</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">binary_incidence</span><span class="p">()</span><span class="o">.</span><span class="n">tocsc</span><span class="p">()</span>
+    <span class="n">edges</span> <span class="o">=</span> <span class="p">[(</span><span class="nb">int</span><span class="p">(</span><span class="n">sizes</span><span class="p">[</span><span class="n">k</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="n">k</span><span class="p">]),</span> <span class="n">Hb</span><span class="o">.</span><span class="n">indices</span><span class="p">[</span><span class="n">Hb</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="n">k</span><span class="p">]:</span><span class="n">Hb</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]])</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keep</span><span class="p">]</span>
+    <span class="n">deg</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">n_nodes</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">we</span><span class="p">,</span> <span class="n">mem</span> <span class="ow">in</span> <span class="n">edges</span><span class="p">:</span>
+        <span class="n">deg</span><span class="p">[</span><span class="n">mem</span><span class="p">]</span> <span class="o">+=</span> <span class="n">we</span>
+    <span class="n">W</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">we</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">we</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">edges</span><span class="p">)</span>
+    <span class="n">Wk</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">size</span><span class="p">,</span> <span class="n">we</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">edges</span><span class="p">:</span>
+        <span class="n">Wk</span><span class="p">[</span><span class="n">size</span><span class="p">]</span> <span class="o">+=</span> <span class="n">we</span>
+    <span class="n">node_edges</span> <span class="o">=</span> <span class="p">[[]</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">n_nodes</span><span class="p">)]</span>
+    <span class="k">for</span> <span class="n">eid</span><span class="p">,</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">mem</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">edges</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">mem</span><span class="p">:</span>
+            <span class="n">node_edges</span><span class="p">[</span><span class="n">v</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">eid</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">edges</span><span class="p">,</span> <span class="n">deg</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">Wk</span><span class="p">),</span> <span class="n">node_edges</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_local_moving</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">deg</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="n">Wk</span><span class="p">,</span> <span class="n">node_edges</span><span class="p">,</span> <span class="n">comm</span><span class="p">,</span> <span class="n">resolution</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+    <span class="n">vol</span> <span class="o">=</span> <span class="n">deg</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="n">cvol</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">v</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">comm</span><span class="p">):</span>
+        <span class="n">cvol</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">+=</span> <span class="n">deg</span><span class="p">[</span><span class="n">v</span><span class="p">]</span>
+    <span class="n">ecount</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">mem</span> <span class="ow">in</span> <span class="n">edges</span><span class="p">:</span>
+        <span class="n">cnt</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">mem</span><span class="p">:</span>
+            <span class="n">cnt</span><span class="p">[</span><span class="n">comm</span><span class="p">[</span><span class="n">v</span><span class="p">]]</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">ecount</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cnt</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">vol_term</span><span class="p">(</span><span class="n">a_vol</span><span class="p">,</span> <span class="n">c_vol</span><span class="p">,</span> <span class="n">d</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">Wk</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">*</span> <span class="p">((</span><span class="n">a_vol</span> <span class="o">-</span> <span class="n">d</span><span class="p">)</span> <span class="o">**</span> <span class="n">k</span> <span class="o">+</span> <span class="p">(</span><span class="n">c_vol</span> <span class="o">+</span> <span class="n">d</span><span class="p">)</span> <span class="o">**</span> <span class="n">k</span> <span class="o">-</span> <span class="n">a_vol</span> <span class="o">**</span> <span class="n">k</span> <span class="o">-</span> <span class="n">c_vol</span> <span class="o">**</span> <span class="n">k</span><span class="p">)</span> <span class="o">/</span> <span class="n">vol</span> <span class="o">**</span> <span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">Wk</span><span class="p">)</span>
+
+    <span class="n">moved_any</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">moved</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">rng</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">comm</span><span class="p">)):</span>
+            <span class="n">a</span> <span class="o">=</span> <span class="n">comm</span><span class="p">[</span><span class="n">v</span><span class="p">]</span>
+            <span class="n">d</span> <span class="o">=</span> <span class="n">deg</span><span class="p">[</span><span class="n">v</span><span class="p">]</span>
+            <span class="n">cand</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">eid</span> <span class="ow">in</span> <span class="n">node_edges</span><span class="p">[</span><span class="n">v</span><span class="p">]:</span>
+                <span class="n">cand</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">ecount</span><span class="p">[</span><span class="n">eid</span><span class="p">]</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+            <span class="n">cand</span><span class="o">.</span><span class="n">discard</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">cand</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">base</span> <span class="o">=</span> <span class="o">-</span><span class="nb">sum</span><span class="p">(</span><span class="n">edges</span><span class="p">[</span><span class="n">eid</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">eid</span> <span class="ow">in</span> <span class="n">node_edges</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="k">if</span> <span class="n">ecount</span><span class="p">[</span><span class="n">eid</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="n">edges</span><span class="p">[</span><span class="n">eid</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+            <span class="n">best_gain</span><span class="p">,</span> <span class="n">best_c</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">a</span>
+            <span class="k">for</span> <span class="n">c_</span> <span class="ow">in</span> <span class="n">cand</span><span class="p">:</span>
+                <span class="n">g</span> <span class="o">=</span> <span class="n">base</span> <span class="o">+</span> <span class="nb">sum</span><span class="p">(</span><span class="n">edges</span><span class="p">[</span><span class="n">eid</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">eid</span> <span class="ow">in</span> <span class="n">node_edges</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="k">if</span> <span class="n">ecount</span><span class="p">[</span><span class="n">eid</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">c_</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">==</span> <span class="n">edges</span><span class="p">[</span><span class="n">eid</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+                <span class="n">gain</span> <span class="o">=</span> <span class="p">(</span><span class="n">g</span> <span class="o">-</span> <span class="n">resolution</span> <span class="o">*</span> <span class="n">vol_term</span><span class="p">(</span><span class="n">cvol</span><span class="p">[</span><span class="n">a</span><span class="p">],</span> <span class="n">cvol</span><span class="p">[</span><span class="n">c_</span><span class="p">],</span> <span class="n">d</span><span class="p">))</span> <span class="o">/</span> <span class="n">W</span>
+                <span class="k">if</span> <span class="n">gain</span> <span class="o">&gt;</span> <span class="n">best_gain</span> <span class="o">+</span> <span class="mf">1e-12</span><span class="p">:</span>
+                    <span class="n">best_gain</span><span class="p">,</span> <span class="n">best_c</span> <span class="o">=</span> <span class="n">gain</span><span class="p">,</span> <span class="n">c_</span>
+            <span class="k">if</span> <span class="n">best_c</span> <span class="o">!=</span> <span class="n">a</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">eid</span> <span class="ow">in</span> <span class="n">node_edges</span><span class="p">[</span><span class="n">v</span><span class="p">]:</span>
+                    <span class="n">ec</span> <span class="o">=</span> <span class="n">ecount</span><span class="p">[</span><span class="n">eid</span><span class="p">]</span>
+                    <span class="n">ec</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">-=</span> <span class="mi">1</span>
+                    <span class="k">if</span> <span class="n">ec</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                        <span class="k">del</span> <span class="n">ec</span><span class="p">[</span><span class="n">a</span><span class="p">]</span>
+                    <span class="n">ec</span><span class="p">[</span><span class="n">best_c</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="n">cvol</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">-=</span> <span class="n">d</span>
+                <span class="n">cvol</span><span class="p">[</span><span class="n">best_c</span><span class="p">]</span> <span class="o">+=</span> <span class="n">d</span>
+                <span class="n">comm</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">=</span> <span class="n">best_c</span>
+                <span class="n">moved</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="n">moved</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">comm</span><span class="p">,</span> <span class="n">moved_any</span>
+        <span class="n">moved_any</span> <span class="o">=</span> <span class="kc">True</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_greedy_merge</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">deg</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="n">Wk</span><span class="p">,</span> <span class="n">comm</span><span class="p">,</span> <span class="n">resolution</span><span class="p">):</span>
+    <span class="n">vol</span> <span class="o">=</span> <span class="n">deg</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="n">merged_any</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">cvol</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">v</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">comm</span><span class="p">):</span>
+            <span class="n">cvol</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">+=</span> <span class="n">deg</span><span class="p">[</span><span class="n">v</span><span class="p">]</span>
+        <span class="n">gain_edges</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">we</span><span class="p">,</span> <span class="n">mem</span> <span class="ow">in</span> <span class="n">edges</span><span class="p">:</span>
+            <span class="n">cs</span> <span class="o">=</span> <span class="p">{</span><span class="n">comm</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">mem</span><span class="p">}</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">cs</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+                <span class="n">gain_edges</span><span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">cs</span><span class="p">))]</span> <span class="o">+=</span> <span class="n">we</span>
+        <span class="n">best</span><span class="p">,</span> <span class="n">pair</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="kc">None</span>
+        <span class="k">for</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="n">ge</span> <span class="ow">in</span> <span class="n">gain_edges</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">dv</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">Wk</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">*</span> <span class="p">((</span><span class="n">cvol</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">+</span> <span class="n">cvol</span><span class="p">[</span><span class="n">b</span><span class="p">])</span> <span class="o">**</span> <span class="n">k</span> <span class="o">-</span> <span class="n">cvol</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">**</span> <span class="n">k</span> <span class="o">-</span> <span class="n">cvol</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">**</span> <span class="n">k</span><span class="p">)</span> <span class="o">/</span> <span class="n">vol</span> <span class="o">**</span> <span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">Wk</span><span class="p">)</span>
+            <span class="n">gain</span> <span class="o">=</span> <span class="p">(</span><span class="n">ge</span> <span class="o">-</span> <span class="n">resolution</span> <span class="o">*</span> <span class="n">dv</span><span class="p">)</span> <span class="o">/</span> <span class="n">W</span>
+            <span class="k">if</span> <span class="n">gain</span> <span class="o">&gt;</span> <span class="n">best</span> <span class="o">+</span> <span class="mf">1e-12</span><span class="p">:</span>
+                <span class="n">best</span><span class="p">,</span> <span class="n">pair</span> <span class="o">=</span> <span class="n">gain</span><span class="p">,</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">pair</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">comm</span><span class="p">,</span> <span class="n">merged_any</span>
+        <span class="n">comm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">comm</span> <span class="o">==</span> <span class="n">pair</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">pair</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">comm</span><span class="p">)</span>
+        <span class="n">merged_any</span> <span class="o">=</span> <span class="kc">True</span>
+
+
+<div class="viewcode-block" id="hypergraph_louvain">
+<a class="viewcode-back" href="../../api/generated/hatvis.community.hypergraph_louvain.html#hatvis.community.hypergraph_louvain">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">hypergraph_louvain</span><span class="p">(</span><span class="n">H</span><span class="p">:</span> <span class="n">Hypergraph</span><span class="p">,</span> <span class="n">resolution</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">init</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"clique"</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                       <span class="n">max_rounds</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Maximize the strict hypergraph modularity (:func:`modularity`) by local moving and merging.</span>
+
+<span class="sd">    Under the strict definition a hyperedge counts as internal only when all</span>
+<span class="sd">    its vertices are in the same community, so single-vertex moves from a</span>
+<span class="sd">    singleton start rarely pay off. The heuristic therefore (1) starts from</span>
+<span class="sd">    the Louvain partition of the clique expansion (``init="clique"``) or from</span>
+<span class="sd">    singletons (``init="singletons"``), (2) moves single vertices to the</span>
+<span class="sd">    neighbouring community with the largest exact modularity gain and (3)</span>
+<span class="sd">    greedily merges pairs of communities as long as :math:`Q` increases</span>
+<span class="sd">    (the aggregation idea of Blondel et al. 2008 and the CNM-type merging</span>
+<span class="sd">    considered for hypergraph modularity by Kamiński et al.). Steps 2–3 are</span>
+<span class="sd">    repeated until nothing changes.</span>
+<span class="sd">    """</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">random_state</span><span class="p">)</span>
+    <span class="n">edges</span><span class="p">,</span> <span class="n">deg</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="n">Wk</span><span class="p">,</span> <span class="n">node_edges</span> <span class="o">=</span> <span class="n">_strict_setup</span><span class="p">(</span><span class="n">H</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">W</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">n_nodes</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="n">H</span><span class="o">.</span><span class="n">nodes</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"community"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">init</span> <span class="o">==</span> <span class="s2">"clique"</span><span class="p">:</span>
+        <span class="n">comm</span> <span class="o">=</span> <span class="n">louvain</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">weighting</span><span class="o">=</span><span class="s2">"pairs"</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="n">resolution</span><span class="p">,</span>
+                       <span class="n">random_state</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">31</span><span class="p">)))</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="k">elif</span> <span class="n">init</span> <span class="o">==</span> <span class="s2">"singletons"</span><span class="p">:</span>
+        <span class="n">comm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">n_nodes</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"init must be 'clique' or 'singletons'"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_rounds</span><span class="p">):</span>
+        <span class="n">comm</span><span class="p">,</span> <span class="n">moved</span> <span class="o">=</span> <span class="n">_local_moving</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">deg</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="n">Wk</span><span class="p">,</span> <span class="n">node_edges</span><span class="p">,</span> <span class="n">comm</span><span class="p">,</span> <span class="n">resolution</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span>
+        <span class="n">comm</span><span class="p">,</span> <span class="n">merged</span> <span class="o">=</span> <span class="n">_greedy_merge</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">deg</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="n">Wk</span><span class="p">,</span> <span class="n">comm</span><span class="p">,</span> <span class="n">resolution</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">moved</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">merged</span><span class="p">:</span>
+            <span class="k">break</span>
+    <span class="k">return</span> <span class="n">_relabel</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">comm</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">H</span><span class="o">.</span><span class="n">nodes</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"community"</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="louvain">
+<a class="viewcode-back" href="../../api/generated/hatvis.community.louvain.html#hatvis.community.louvain">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">louvain</span><span class="p">(</span><span class="n">H</span><span class="p">:</span> <span class="n">Hypergraph</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"nodes"</span><span class="p">,</span> <span class="n">weighting</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"count"</span><span class="p">,</span> <span class="n">resolution</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+            <span class="n">s</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Louvain communities of a projection (networkx implementation).</span>
+
+<span class="sd">    ``target="nodes"``: communities of the vertices in the clique expansion;</span>
+<span class="sd">    ``target="edges"``: communities of the hyperedges in the weighted</span>
+<span class="sd">    :math:`s`-line graph (equivalently, vertex communities of the dual</span>
+<span class="sd">    hypergraph). Nagy et al. (2022) used both views to find activity-based and</span>
+<span class="sd">    element-based modules of a manufacturing space.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">target</span> <span class="o">==</span> <span class="s2">"nodes"</span><span class="p">:</span>
+        <span class="n">G</span> <span class="o">=</span> <span class="n">clique_expansion</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">weighting</span><span class="p">)</span>
+        <span class="n">labels</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">nodes</span>
+    <span class="k">elif</span> <span class="n">target</span> <span class="o">==</span> <span class="s2">"edges"</span><span class="p">:</span>
+        <span class="n">G</span> <span class="o">=</span> <span class="n">line_graph</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="n">s</span><span class="p">,</span> <span class="n">weighted</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">labels</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">edges</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"target must be 'nodes' or 'edges'"</span><span class="p">)</span>
+    <span class="n">comms</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">community</span><span class="o">.</span><span class="n">louvain_communities</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"weight"</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="n">resolution</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">random_state</span><span class="p">)</span>
+    <span class="n">comms</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">comms</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="p">(</span><span class="o">-</span><span class="nb">len</span><span class="p">(</span><span class="n">c</span><span class="p">),</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">c</span><span class="p">))))</span>
+    <span class="n">lab</span> <span class="o">=</span> <span class="p">{</span><span class="n">v</span><span class="p">:</span> <span class="n">c</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">block</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">comms</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">block</span><span class="p">}</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="n">lab</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">labels</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"community"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">out</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>  <span class="c1"># elements missing from the projection (e.g. |e| &lt; s): own communities</span>
+        <span class="n">nxt</span> <span class="o">=</span> <span class="n">out</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">out</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">out</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">]:</span>
+            <span class="n">out</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">=</span> <span class="n">nxt</span>
+            <span class="n">nxt</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">out</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="label_propagation">
+<a class="viewcode-back" href="../../api/generated/hatvis.community.label_propagation.html#hatvis.community.label_propagation">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">label_propagation</span><span class="p">(</span><span class="n">H</span><span class="p">:</span> <span class="n">Hypergraph</span><span class="p">,</span> <span class="n">max_iter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Label propagation through the incidence structure (after Raghavan et al. 2007).</span>
+
+<span class="sd">    Each hyperedge adopts the weighted majority label of its vertices, then</span>
+<span class="sd">    each vertex adopts the weighted majority label of its hyperedges (weights</span>
+<span class="sd">    :math:`w_e b_{ie}`); ties are broken at random. Iterates until stable.</span>
+<span class="sd">    """</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">random_state</span><span class="p">)</span>
+    <span class="n">B</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">incidence</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span>
+    <span class="n">Bc</span> <span class="o">=</span> <span class="n">B</span><span class="o">.</span><span class="n">tocsc</span><span class="p">()</span>
+    <span class="n">lab</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">n_nodes</span><span class="p">)</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">weights</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_iter</span><span class="p">):</span>
+        <span class="n">elab</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">n_edges</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">n_edges</span><span class="p">):</span>
+            <span class="n">rows</span> <span class="o">=</span> <span class="n">Bc</span><span class="o">.</span><span class="n">indices</span><span class="p">[</span><span class="n">Bc</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="n">k</span><span class="p">]:</span><span class="n">Bc</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]]</span>
+            <span class="n">vals</span> <span class="o">=</span> <span class="n">Bc</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="n">Bc</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="n">k</span><span class="p">]:</span><span class="n">Bc</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]]</span>
+            <span class="n">elab</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">_vote</span><span class="p">(</span><span class="n">lab</span><span class="p">[</span><span class="n">rows</span><span class="p">],</span> <span class="n">vals</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span> <span class="k">if</span> <span class="n">rows</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span>
+        <span class="n">changed</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">rng</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">n_nodes</span><span class="p">):</span>
+            <span class="n">cols</span> <span class="o">=</span> <span class="n">B</span><span class="o">.</span><span class="n">indices</span><span class="p">[</span><span class="n">B</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span><span class="n">B</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]]</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">cols</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">vals</span> <span class="o">=</span> <span class="n">B</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="n">B</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span><span class="n">B</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]]</span> <span class="o">*</span> <span class="n">w</span><span class="p">[</span><span class="n">cols</span><span class="p">]</span>
+            <span class="n">new</span> <span class="o">=</span> <span class="n">_vote</span><span class="p">(</span><span class="n">elab</span><span class="p">[</span><span class="n">cols</span><span class="p">],</span> <span class="n">vals</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">new</span> <span class="o">!=</span> <span class="n">lab</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span>
+                <span class="n">lab</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">new</span>
+                <span class="n">changed</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="n">changed</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">break</span>
+    <span class="k">return</span> <span class="n">_relabel</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">lab</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">H</span><span class="o">.</span><span class="n">nodes</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"community"</span><span class="p">))</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_vote</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="n">score</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">lb</span><span class="p">,</span> <span class="n">wt</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="n">score</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">lb</span><span class="p">)]</span> <span class="o">+=</span> <span class="nb">float</span><span class="p">(</span><span class="n">wt</span><span class="p">)</span>
+    <span class="n">best</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">score</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="n">winners</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">score</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">s</span> <span class="o">&gt;=</span> <span class="n">best</span> <span class="o">-</span> <span class="mf">1e-12</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">winners</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">winners</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">winners</span><span class="p">))</span>
+
+
+<div class="viewcode-block" id="spectral_coclustering">
+<a class="viewcode-back" href="../../api/generated/hatvis.community.spectral_coclustering.html#hatvis.community.spectral_coclustering">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">spectral_coclustering</span><span class="p">(</span><span class="n">H</span><span class="p">:</span> <span class="n">Hypergraph</span><span class="p">,</span> <span class="n">n_clusters</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">]:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Simultaneous clustering of vertices and hyperedges (spectral co-clustering, Dhillon 2001).</span>
+
+<span class="sd">    Bipartite spectral partitioning of the (weighted) incidence matrix, as</span>
+<span class="sd">    implemented in scikit-learn. Returns ``(vertex labels, hyperedge labels)``;</span>
+<span class="sd">    a pair of equal labels defines a bicluster — a block of the incidence</span>
+<span class="sd">    matrix that the seriated matrix plot can highlight. Empty rows or columns</span>
+<span class="sd">    receive the label ``-1``.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.cluster</span><span class="w"> </span><span class="kn">import</span> <span class="n">SpectralCoclustering</span>
+    <span class="n">X</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">incidence</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span> <span class="o">*</span> <span class="n">H</span><span class="o">.</span><span class="n">weights</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">cols</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">SpectralCoclustering</span><span class="p">(</span><span class="n">n_clusters</span><span class="o">=</span><span class="n">n_clusters</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">random_state</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ix_</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">)])</span>
+    <span class="n">rl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">n_nodes</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">cl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">n_edges</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">rl</span><span class="p">[</span><span class="n">rows</span><span class="p">]</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">row_labels_</span>
+    <span class="n">cl</span><span class="p">[</span><span class="n">cols</span><span class="p">]</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">column_labels_</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">rl</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">H</span><span class="o">.</span><span class="n">nodes</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"vertex bicluster"</span><span class="p">),</span>
+            <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">cl</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">H</span><span class="o">.</span><span class="n">edges</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"hyperedge bicluster"</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="partition_sizes">
+<a class="viewcode-back" href="../../api/generated/hatvis.community.partition_sizes.html#hatvis.community.partition_sizes">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">partition_sizes</span><span class="p">(</span><span class="n">partition</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Number of members per community, largest first."""</span>
+    <span class="k">return</span> <span class="n">partition</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="communities">
+<a class="viewcode-back" href="../../api/generated/hatvis.community.communities.html#hatvis.community.communities">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">communities</span><span class="p">(</span><span class="n">partition</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Partition as a list of member lists (community 0 first)."""</span>
+    <span class="k">return</span> <span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="n">partition</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">partition</span> <span class="o">==</span> <span class="n">c</span><span class="p">])</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">partition</span><span class="o">.</span><span class="n">unique</span><span class="p">())]</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, János Abonyi, Tímea Czvetkó, Attila Ficsor.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

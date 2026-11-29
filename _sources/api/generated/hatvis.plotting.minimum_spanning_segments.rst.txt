@@ -1,0 +1,12 @@
+﻿hatvis.plotting.minimum\_spanning\_segments
+===========================================
+
+.. currentmodule:: hatvis.plotting
+
+.. autofunction:: minimum_spanning_segments
+
+.. include:: hatvis.plotting.minimum_spanning_segments.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

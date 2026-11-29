@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>6 Walks, connectivity, and centrality · Hypergraph Analysis and Visualization in Python</title>
+<meta name="description" content="Open-access book on hypergraph analysis and visualization in Python with the hatvis toolbox: representations and interchange, matrix and node-link views, similarity-based layouts (HAT-VIS, HyperGodot), s-walk centralities, clustering, frequent patterns, motifs, combinatorial problems, QFD, dynamics and learning, with runnable Colab examples." />
+<meta name="author" content="János Abonyi, Tímea Czvetkó, Attila Ficsor" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/hatvis/book/06-walks-connectivity-and-centrality.html" />
+<meta property="og:title" content="6 Walks, connectivity, and centrality · Hypergraph Analysis and Visualization in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/hatvis/book/06-walks-connectivity-and-centrality.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/hatvis/book/cover.png" />
+<meta property="og:description" content="Open-access book on hypergraph analysis and visualization in Python with the hatvis toolbox: representations and interchange, matrix and node-link views, similarity-based layouts (HAT-VIS, HyperGodot), s-walk centralities, clustering, frequent patterns, motifs, combinatorial problems, QFD, dynamics and learning, with runnable Colab examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Hypergraph Analysis and Visualization in Python</b><small>The hatvis toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../hatvis-book.pdf'>PDF</a><a href='../hatvis-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/hatvis' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-representations-and-interchange.html'><span class='num'>2</span>Representations and interchange</a></li><li><a href='03-matrix-views.html'><span class='num'>3</span>Matrix views</a></li><li><a href='04-node-link-and-set-views.html'><span class='num'>4</span>Node-link and set views</a></li><li><a href='05-similarity-based-visualization.html'><span class='num'>5</span>Similarity-based visualization</a></li><li class='current'><a href='06-walks-connectivity-and-centrality.html'><span class='num'>6</span>Walks, connectivity, and centrality</a></li><li><a href='07-clustering-and-partitioning.html'><span class='num'>7</span>Clustering and partitioning</a></li><li><a href='08-frequent-patterns-and-association-rules.html'><span class='num'>8</span>Frequent patterns and association rules</a></li><li><a href='09-higher-order-structure-and-null.html'><span class='num'>9</span>Higher-order structure and null models</a></li><li><a href='10-combinatorial-problem-solving.html'><span class='num'>10</span>Combinatorial problem solving</a></li><li><a href='11-dynamics-and-learning.html'><span class='num'>11</span>Dynamics and learning</a></li><li><a href='12-temporal-and-comparative-analysis.html'><span class='num'>12</span>Temporal and comparative analysis</a></li><li><a href='13-what-the-hypergraph-view-buys.html'><span class='num'>13</span>What the hypergraph view buys</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-migrating-from-hat-vis-hypergodot.html'><span class='num'>B</span>Migrating from HAT-VIS, HyperGodot, and other packages</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 6</span><br/><a id="x8-970006"></a>Walks, connectivity, and centrality</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   Which hyperedges are strongly connected, which vertices hold a
+system together, and which elements would disconnect it if they failed?
+This chapter answers these questions with three families of tools. The
+<!-- l. 3 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-walks
+of Aksoy et al. measure connectivity at a chosen strength of overlap and yield
+<!-- l. 3 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-components,
+<!-- l. 3 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-distances, and
+the <!-- l. 3 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-betweenness
+and <!-- l. 3 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-closeness
+centralities that Nagy et al. used to find the critical elements of a manufacturing
+space. Random walks on hypergraphs lead to stationary distributions and
+PageRank. Eigenvector centralities defined on the adjacency tensor and
+the nonlinear node–edge centralities of Tudisco and Higham make the
+importance of a group depend on all of its members, and the hyper-core
+decomposition identifies the densely interacting nucleus of a hypergraph. The
+examples compare these measures on the wire-harness space and on synthetic
+hypergraphs.
+</p>
+</div>
+<h3 class="sectionHead"><span class="titlemark">6.1   </span> <a id="x8-980006.1"></a>Problem and idea</h3>
+<!-- l. 8 --><p class="noindent">In a graph, two edges either share a vertex or not, and a path is a sequence of
+edges that share vertices. In a hypergraph two hyperedges may share one vertex
+or ten, and the difference matters. Two production activities that share only the
+AGV are connected in a weak sense: material passes from one to the other.
+Two activities that share an operator, a robot, a tool, and a sensor are
+connected in a strong sense: they form a cell, and a disturbance in one
+propagates immediately to the other. A path through the hypergraph that
+uses only single shared vertices is a chain of weak contacts; a path that
+uses large overlaps is a chain of strong ones. A graph-based distance
+on the clique expansion or on the ordinary line graph cannot tell them
+apart.
+</p><!-- l. 10 --><p class="indent">   The idea of Aksoy et al. [<a id="x8-98001"></a><a href="bibliography.html#cite.0@aksoy:2020:epj">21</a>] is to make the required overlap a parameter. An
+                                                                     
+
+                                                                     
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-walk
+is a sequence of hyperedges in which consecutive hyperedges share at least
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math> vertices (fig. <a href="#x8-98002r1">6.1</a>). For
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn></mrow></math> this is the usual notion
+of connectivity; as <!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>
+grows, only strong overlaps count, the hypergraph falls apart into
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-components,
+and distances and centralities computed at several values of
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math> describe the
+system at several strengths of interaction. The same idea applies to vertices, which are
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-adjacent when
+they share at least <!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>
+hyperedges.
+</p>
+<figure class="figure">
+<!-- l. 13 --><p class="noindent"><img alt="Figure 6.1" src="main_web9x.svg"/>
+<a id="x8-98002r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.1. </span></span><span class="content"><!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-10">-walks
+and </span><!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-10">-components.
+Five hyperedges form a chain; consecutive hyperedges share two vertices except</span>
+<!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>e</mi></mrow><mrow><mn>3</mn></mrow></msub></math>
+<span class="ec-lmr-10">and </span><!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>e</mi></mrow><mrow><mn>4</mn></mrow></msub></math><span class="ec-lmr-10">,
+which share one. All five form one 1-component, but the 2-walks stop at the weak
+link, and the chain splits into two 2-components. The weak link is invisible in the
+clique expansion, where every overlap produces the same kind of edge.</span>
+</span></figcaption><!-- tex4ht:label?: x8-98002r1  -->
+</figure>
+<h3 class="sectionHead"><span class="titlemark">6.2   </span> <a id="x8-990006.2"></a>Theory</h3>
+<!-- l. 36 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">6.2.1   </span> <a id="x8-1000006.2.1"></a>Degrees and distributions</h4>
+<!-- l. 38 --><p class="noindent">The simplest centralities are local. The degree
+<!-- l. 38 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>d</mi></mrow><mrow><mi>i</mi></mrow></msub></math> of a
+vertex, weighted or not, counts its hyperedges; the <span class="ec-lmri-10x-x-109">strength </span>of a hyperedge,
+<!-- l. 38 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><msub><mrow> <mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
+<!-- nolimits --></mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>b</mi></mrow><mrow><mi mathvariant="italic">ie</mi></mrow></msub></mrow></math>, is its
+weighted size. Their distributions, together with the distribution of the overlaps
+<!-- l. 38 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-rel" stretchy="false">|</mo><mi>e</mi> <mo class="MathClass-bin" stretchy="false">∩</mo><mi>f</mi><mo class="MathClass-rel" stretchy="false">|</mo></mrow></math> of
+intersecting hyperedges, are the first fingerprint of a hypergraph (fig. <a href="02-representations-and-interchange.html#x4-37010r5">2.5</a>);
+empirical hypergraphs typically have heavy-tailed degree distributions, a few
+typical hyperedge sizes, and overlaps concentrated on one or two vertices [<a id="x8-100001"></a><a href="bibliography.html#cite.0@lee:2025:survey">29</a>,
+<a id="x8-100002"></a><a href="bibliography.html#cite.0@do:2020:kdd">85</a>].
+</p><!-- l. 40 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">6.2.2   </span> <a id="x8-1010006.2.2"></a><!-- l. 40 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-walks,
+<!-- l. 40 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-distances, and
+<!-- l. 40 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-components</h4>
+<!-- l. 42 --><p class="noindent">An <!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmri-10x-x-109">-walk </span>of length
+<!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>ℓ</mi></math> is a sequence
+of hyperedges <!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>e</mi></mrow><mrow><mn>0</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>e</mi></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mi>…</mi><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>e</mi></mrow><mrow><mi>ℓ</mi></mrow></msub></mrow></math>
+with <!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-rel" stretchy="false">|</mo><msub><mrow><mi>e</mi></mrow><mrow><mi>t</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">∩</mo><msub><mrow><mi>e</mi></mrow><mrow><mi>t</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">|</mo><mo class="MathClass-rel" stretchy="false">≥</mo><mi>s</mi></mrow></math> for
+<!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>t</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mi>…</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>ℓ</mi></mrow></math>; equivalently, a
+walk in the <!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-line
+graph <!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>L</mi></mrow><mrow><mi>s</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>H</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> of (<a href="02-representations-and-interchange.html#x4-20003r3">2.3<!-- tex4ht:ref: eq:repr:sline  --></a>).
+The <!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmri-10x-x-109">-distance</span>
+<!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi>s</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>e</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>f</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> is the length of
+the shortest <!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-walk
+from <!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>e</mi></math> to
+                                                                     
+
+                                                                     
+<!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>f</mi></math> (infinite if there is none),
+the <!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmri-10x-x-109">-components </span>are the
+connected components of <!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>L</mi></mrow><mrow><mi>s</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>H</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>,
+and the <!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmri-10x-x-109">-diameter </span>is the
+largest finite <!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-distance
+[<a id="x8-101001"></a><a href="bibliography.html#cite.0@aksoy:2020:epj">21</a>]. Only hyperedges of size at least
+<!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math> take part. The vertex
+versions use the <!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-line
+graph of the dual: vertices <!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
+and <!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mi>j</mi></mrow></msub></math> are
+<!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-adjacent
+when <!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>c</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">≥</mo><mi>s</mi></mrow></math>
+in (<a href="02-representations-and-interchange.html#x4-19001r1">2.1<!-- tex4ht:ref: eq:repr:products  --></a>).
+</p><!-- l. 44 --><p class="indent">   The <!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-components are
+nested: every <!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>s</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>-component
+lies inside an <!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-component,
+so increasing <!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>
+refines the partition. <span class="ec-lmtt-10x-x-109">hatvis </span>summarizes the refinement in two ways. The
+<!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmri-10x-x-109">-component
+profile </span>lists, for <!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>2</mn><mo class="MathClass-punc" stretchy="false">,</mo><mi>…</mi><mspace class="thinspace" width="0.17em"></mspace></mrow></math>,
+the number of elements that take part, the number of components,
+the size and diameter of the largest one, and the number of links of
+<!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>L</mi></mrow><mrow><mi>s</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>H</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>; it is
+a compact fingerprint of how strong the overlaps of a hypergraph are. The
+<!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmri-10x-x-109">-profile plot </span>draws one
+column per value of <!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>
+and one row per hyperedge, colored by the
+<!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-component
+the hyperedge belongs to, with the rows in an order that keeps components
+contiguous at every level; the plot reads like a dendrogram in which the merging
+height is the overlap strength.
+</p><!-- l. 46 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">6.2.3   </span> <a id="x8-1020006.2.3"></a><!-- l. 46 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-centralities</h4>
+<!-- l. 48 --><p class="noindent">Any centrality of the <!-- l. 48 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-line
+graph is an <!-- l. 48 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-centrality
+                                                                     
+
+                                                                     
+of the hypergraph [<a id="x8-102001"></a><a href="bibliography.html#cite.0@aksoy:2020:epj">21</a>]. Three are used here. The
+<!-- l. 48 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmri-10x-x-109">-betweenness </span>of a hyperedge
+is the share of shortest <!-- l. 48 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-walks
+between other hyperedges that pass through it, </p><table class="equation"><tr><td>
+<!-- l. 49 --><p class="indent">
+</p><!-- l. 49 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x8-102002r1"></mstyle><!-- endlabel --><mi>B</mi><msub><mrow><mi>C</mi></mrow><mrow><mi>s</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>e</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow><mo> ∑</mo>
+</mrow><mrow><mi>f</mi><mo class="MathClass-rel" stretchy="false">≠</mo><mi>e</mi><mo class="MathClass-rel" stretchy="false">≠</mo><mi>g</mi></mrow></msub><mfrac><mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mi mathvariant="italic">fg</mi></mrow><mrow><mi>s</mi></mrow></msubsup><mo class="MathClass-open" stretchy="false">(</mo><mi>e</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow>
+<mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mi mathvariant="italic">fg</mi></mrow><mrow><mi>s</mi></mrow></msubsup></mrow></mfrac> <mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(6.1)</td></tr></table>
+<!-- l. 53 --><p class="indent">   with <!-- l. 53 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>σ</mi></mrow><mrow><mi mathvariant="italic">fg</mi></mrow><mrow><mi>s</mi></mrow></msubsup></math> the number
+of shortest <!-- l. 53 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-walks
+from <!-- l. 53 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>f</mi></math> to
+<!-- l. 53 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>g</mi></math> and
+<!-- l. 53 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mi mathvariant="italic">fg</mi></mrow><mrow><mi>s</mi></mrow></msubsup><mo class="MathClass-open" stretchy="false">(</mo><mi>e</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> the number of
+those through <!-- l. 53 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>e</mi></math>
+[<a id="x8-102003"></a><a href="bibliography.html#cite.0@freeman:1977">86</a>], normalized by the number of pairs. The
+<!-- l. 53 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmri-10x-x-109">-closeness </span>is the
+reciprocal mean <!-- l. 53 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-distance
+to the reachable elements. Because a hypergraph usually becomes disconnected for
+<!-- l. 53 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi> <mo class="MathClass-rel" stretchy="false">≥</mo><mn>2</mn></mrow></math>, the <span class="ec-lmri-10x-x-109">harmonic</span>
+<!-- l. 53 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmri-10x-x-109">-closeness</span>
+</p><table class="equation"><tr><td>
+<!-- l. 54 --><p class="indent">
+</p><!-- l. 54 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x8-102004r2"></mstyle><!-- endlabel --><mi mathvariant="italic">HC</mi><msub><mrow><mi>C</mi></mrow><mrow><mi>s</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>e</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><mn>1</mn></mrow>
+<mrow><mo class="MathClass-rel" stretchy="false">|</mo><msub><mrow><mi>E</mi></mrow><mrow><mi>s</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">|</mo><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></mfrac><msub><mrow><mo>∑</mo>
+</mrow><mrow><mi>f</mi><mo class="MathClass-rel" stretchy="false">∈</mo><msub><mrow><mi>E</mi></mrow><mrow><mi>s</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="thinspace" width="0.17em"></mspace><mi>f</mi><mo class="MathClass-rel" stretchy="false">≠</mo><mi>e</mi></mrow></msub> <mfrac><mrow><mn>1</mn></mrow>
+<mrow><msub><mrow><mi>d</mi></mrow><mrow><mi>s</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>e</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>f</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></mfrac><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mi>E</mi></mrow><mrow><mi>s</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">{</mo><mi>e</mi> <mo class="MathClass-punc" stretchy="false">:</mo> <mo class="MathClass-rel" stretchy="false">|</mo><mi>e</mi><mo class="MathClass-rel" stretchy="false">|</mo><mo class="MathClass-rel" stretchy="false">≥</mo><mi>s</mi><mo class="MathClass-close" stretchy="false">}</mo><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(6.2)</td></tr></table>
+<!-- l. 58 --><p class="indent">   is preferable: unreachable elements contribute zero instead of making the measure undefined
+[<a id="x8-102005"></a><a href="bibliography.html#cite.0@marchiori:2000">87</a>]. The <!-- l. 58 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmri-10x-x-109">-eigenvector
+centrality </span>is the principal eigenvector of the weighted adjacency of
+<!-- l. 58 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>L</mi></mrow><mrow><mi>s</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>H</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>.
+Applied to the dual, all three rank vertices.
+</p><!-- l. 60 --><p class="indent">   Nagy et al. [<a id="x8-102006"></a><a href="bibliography.html#cite.0@nagy:2022:jms">4</a>] proposed to rank the elements of a manufacturing space by averaging
+an <!-- l. 60 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-centrality
+over the strengths of interaction, </p><table class="equation"><tr><td>
+<!-- l. 61 --><p class="indent">
+</p><!-- l. 61 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x8-102007r3"></mstyle><!-- endlabel --><msub><mrow><mover accent="false" class="mml-overline"><mrow><mi>C</mi></mrow><mo accent="true">¯</mo></mover></mrow><mrow><msub><mrow><mi>s</mi></mrow><mrow><mtext class="qopname">max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo></mrow></msub></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>v</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><mn>1</mn></mrow>
+<mrow><msub><mrow><mi>s</mi></mrow><mrow><mtext class="qopname">max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo></mrow></msub></mrow></mfrac><munderover accent="false" accentunder="false"><mrow><mo> ∑</mo>
+</mrow><mrow><mi>s</mi><mo class="MathClass-rel" stretchy="false">=</mo><mn>1</mn></mrow><mrow><msub><mrow><mi>s</mi></mrow><mrow><mtext class="qopname">max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo></mrow></msub>
+</mrow></munderover><msub><mrow><mi>C</mi></mrow><mrow><mi>s</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>v</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(6.3)</td></tr></table>
+<!-- l. 65 --><p class="indent">   with <!-- l. 65 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>C</mi></math> the
+<!-- l. 65 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-betweenness or the harmonic
+<!-- l. 65 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-closeness. An element
+that is central only at <!-- l. 65 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn></mrow></math>
+is a broker of weak contacts (a shared transport resource); an element that remains
+central at <!-- l. 65 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>2</mn></mrow></math>
+and <!-- l. 65 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>3</mn></mrow></math>
+is embedded in strongly overlapping activities (a shared competence of a cell).
+The average rewards both, and the individual values tell them apart.
+Algorithm <a href="#x8-102008r1">6.1</a> summarizes the computation.
+</p>
+<p><img alt="Algorithm" class="algobox" src="main_web10x.svg"/><a id="x8-102008r1"></a><a id="x8-102009r4"></a><a id="x8-102010r1"></a><a id="x8-102011r2"></a><a id="x8-102012r3"></a><a id="x8-102013r4"></a><a id="x8-102014r5"></a><a id="x8-102015r6"></a><a id="x8-102016r7"></a>
+</p><!-- l. 82 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">6.2.4   </span> <a id="x8-1030006.2.4"></a>Random walks and PageRank</h4>
+<!-- l. 84 --><p class="noindent">A random walk on a hypergraph moves between vertices through
+hyperedges. In the walk of Zhou et al. [<a id="x8-103001"></a><a href="bibliography.html#cite.0@zhou:2006:nips">35</a>], a walker at vertex
+<!-- l. 84 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi></math>
+chooses one of its hyperedges with probability proportional to the weight,
+<!-- l. 84 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">∕</mo><msub><mrow><mi>d</mi></mrow><mrow><mi>u</mi></mrow></msub></mrow></math>, and
+then a vertex of that hyperedge uniformly at random. The transition matrix is
+</p><table class="equation"><tr><td>
+<!-- l. 85 --><p class="indent">
+</p><!-- l. 85 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x8-103002r4"></mstyle><!-- endlabel --><mstyle mathvariant="bold"><mi>P</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo><msubsup><mrow> <mstyle mathvariant="bold"><mi>D</mi></mstyle></mrow><mrow><mi>v</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msubsup><mstyle mathvariant="bold"><mi>B</mi></mstyle><mstyle mathvariant="bold"><mi>W</mi></mstyle><msubsup><mrow><mstyle mathvariant="bold"><mi>D</mi></mstyle></mrow><mrow>
+<mi>e</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msubsup><msup><mrow><mstyle mathvariant="bold"><mi>B</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(6.4)</td></tr></table>
+<!-- l. 89 --><p class="indent">   the operator of the random-walk Laplacian (<a href="02-representations-and-interchange.html#x4-25002r5">2.5<!-- tex4ht:ref: eq:repr:rw  --></a>). The walker may stay at
+its vertex (it can choose itself in the second step), and on a connected
+hypergraph the stationary distribution is proportional to the weighted degree,
+<!-- l. 89 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>π</mi></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>d</mi></mrow><mrow><mi>i</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">∕</mo><msub><mrow><mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
+<!-- nolimits --></mrow><mrow><mi>j</mi></mrow></msub><msub><mrow><mi>d</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></math>.
+Two generalizations matter in practice. Chitra and Raphael [<a id="x8-103003"></a><a href="bibliography.html#cite.0@chitra:2019">40</a>]
+let the second step depend on <span class="ec-lmri-10x-x-109">edge-dependent vertex weights</span>
+<!-- l. 89 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>γ</mi></mrow><mrow><mi>e</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>v</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>,
+so that a vertex can be more important in one hyperedge than in
+another (an author’s contribution to a paper, the relationship score of a
+requirement in a QFD hyperedge); they showed that with edge-independent
+weights every hypergraph walk is equivalent to a walk on a weighted
+clique expansion, so that only edge-dependent weights add genuinely
+higher-order information. Carletti et al. [<a id="x8-103004"></a><a href="bibliography.html#cite.0@carletti:2020">88</a>] weight the step from
+<!-- l. 89 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi></math> to
+<!-- l. 89 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>v</mi></math> by
+<!-- l. 89 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
+<!-- nolimits --></mrow><mrow><mi>e</mi><mo class="MathClass-rel" stretchy="false">∋</mo><mi>u</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>v</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mo class="MathClass-rel" stretchy="false">|</mo><mi>e</mi><mo class="MathClass-rel" stretchy="false">|</mo><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>,
+which favors moves inside large hyperedges. <span class="ec-lmtt-10x-x-109">hatvis </span>provides all of them and the
+simple walk on the clique expansion.
+</p><!-- l. 91 --><p class="indent">   The <span class="ec-lmri-10x-x-109">PageRank </span>[<a id="x8-103005"></a><a href="bibliography.html#cite.0@brin:1998">89</a>] of a hypergraph walk is the stationary distribution of the walk that
+follows <!-- l. 91 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>P</mi></mstyle></math> with
+probability <!-- l. 91 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>α</mi></math>
+and teleports to a random vertex (or to a personalization distribution) with probability
+<!-- l. 91 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mi>α</mi></mrow></math>.
+With the Zhou walk on an unweighted hypergraph, PageRank is close to the
+normalized degree; with edge-dependent weights it can differ substantially,
+because a vertex with a high weight in a few important hyperedges collects more
+probability than a vertex with low weights in many.
+</p><!-- l. 93 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">6.2.5   </span> <a id="x8-1040006.2.5"></a>Eigenvector centralities</h4>
+<!-- l. 95 --><p class="noindent">An eigenvector centrality declares a vertex important if it is connected to
+                                                                     
+
+                                                                     
+important vertices. On a graph the definition is the Perron vector of the
+adjacency matrix; on a hypergraph there are several choices, and they differ in
+how the importance of the co-members of a hyperedge is combined [<a id="x8-104001"></a><a href="bibliography.html#cite.0@tudisco:2021:centrality">83</a>,
+<a id="x8-104002"></a><a href="bibliography.html#cite.0@benson:2019:centrality">90</a>].
+</p>
+<!-- l. 97 --><p class="noindent"><span class="paragraphHead"><a id="x8-105000"></a><span class="ec-lmbx-10x-x-109">Clique-expansion eigenvector centrality (CEC).</span></span>
+   The Perron vector of the clique adjacency
+<!-- l. 97 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>A</mi></mstyle></math> of (<a href="02-representations-and-interchange.html#x4-19002r2">2.2<!-- tex4ht:ref: eq:repr:clique  --></a>),
+<!-- l. 97 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>λ</mi><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow></math>,
+adds the importance of the co-members: in a hyperedge
+<!-- l. 97 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">{</mo><mi>u</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>v</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>w</mi><mo class="MathClass-close" stretchy="false">}</mo></mrow></math>, vertex
+<!-- l. 97 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi></math> receives
+<!-- l. 97 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>v</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <msub><mrow><mi>x</mi></mrow><mrow><mi>w</mi></mrow></msub></mrow></math>.
+</p>
+<!-- l. 99 --><p class="noindent"><span class="paragraphHead"><a id="x8-106000"></a><span class="ec-lmbx-10x-x-109">Z- and H-eigenvector centralities (ZEC, HEC).</span></span>
+   Benson [<a id="x8-106001"></a><a href="bibliography.html#cite.0@benson:2019:centrality">90</a>] used the adjacency tensor of a
+<!-- l. 99 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>-uniform
+hypergraph (<a href="02-representations-and-interchange.html#x4-26002r8">2.8<!-- tex4ht:ref: eq:repr:tensor  --></a>). The tensor–vector product (<a href="02-representations-and-interchange.html#x4-26003r9">2.9<!-- tex4ht:ref: eq:repr:tensorapply  --></a>) <span class="ec-lmri-10x-x-109">multiplies </span>the importance of the
+co-members, so in <!-- l. 99 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">{</mo><mi>u</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>v</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>w</mi><mo class="MathClass-close" stretchy="false">}</mo></mrow></math>
+vertex <!-- l. 99 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi></math>
+receives <!-- l. 99 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>v</mi></mrow></msub><msub><mrow><mi>x</mi></mrow><mrow><mi>w</mi></mrow></msub></mrow></math>,
+and a hyperedge contributes only if all its other members are important. The
+Z-eigenvector centrality solves </p><table class="equation"><tr><td>
+<!-- l. 100 --><p class="indent">
+</p><!-- l. 100 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x8-106002r5"></mstyle><!-- endlabel --><mstyle mathvariant="script"><mi>A</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msup> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>λ</mi><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow> <mrow><mo fence="true" form="prefix"> ‖</mo><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mo fence="true" form="postfix">‖</mo></mrow></mrow><mrow>
+<mn>1</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="quad" width="1em"></mspace><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-rel" stretchy="false">&gt;</mo> <mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(6.5)</td></tr></table>
+<!-- l. 104 --><p class="indent">   and the H-eigenvector centrality solves </p><table class="equation"><tr><td>
+<!-- l. 105 --><p class="indent">
+</p><!-- l. 105 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x8-106003r6"></mstyle><!-- endlabel --><mstyle mathvariant="script"><mi>A</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msup> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>λ</mi><msup><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mo class="MathClass-open" stretchy="false">[</mo><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">]</mo></mrow></msup><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-rel" stretchy="false">&gt;</mo> <mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(6.6)</td></tr></table>
+<!-- l. 109 --><p class="indent">   where <!-- l. 109 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mo class="MathClass-open" stretchy="false">[</mo><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">]</mo></mrow></msup></math>
+is the entrywise power. The H-eigenvector of a connected hypergraph is unique by the
+Perron–Frobenius theory of nonnegative tensors and is found by the iteration of Ng, Qi, and
+Zhou [<a id="x8-106004"></a><a href="bibliography.html#cite.0@ng:2009:tensor">91</a>], <!-- l. 109 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-rel" stretchy="false">←</mo><msup><mrow><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="script"><mi>A</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msup><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mo class="MathClass-open" stretchy="false">[</mo><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-close" stretchy="false">]</mo></mrow></msup></mrow></math>,
+normalized. Z-eigenvectors need not be unique; <span class="ec-lmtt-10x-x-109">hatvis </span>computes one with the
+shifted symmetric higher-order power method of Kolda and Mayo [<a id="x8-106005"></a><a href="bibliography.html#cite.0@kolda:2011">92</a>],
+<!-- l. 109 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-rel" stretchy="false">←</mo><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="script"><mi>A</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msup> <mo class="MathClass-bin" stretchy="false">+</mo> <mi>α</mi><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-bin" stretchy="false">∕</mo><msub><mrow> <mrow><mo fence="true" form="prefix"> ‖</mo><mrow><mo class="MathClass-bin" stretchy="false">⋅</mo></mrow><mo fence="true" form="postfix">‖</mo></mrow></mrow><mrow><mn>1</mn></mrow></msub></mrow></math>, from
+the uniform start. Both are defined for uniform hypergraphs; <span class="ec-lmtt-10x-x-109">hatvis </span>evaluates
+(<a href="02-representations-and-interchange.html#x4-26003r9">2.9<!-- tex4ht:ref: eq:repr:tensorapply  --></a>) from the incidence lists without forming the tensor.
+</p>
+<!-- l. 111 --><p class="noindent"><span class="paragraphHead"><a id="x8-107000"></a><span class="ec-lmbx-10x-x-109">Nonlinear node and edge centralities.</span></span>
+   Tudisco and Higham [<a id="x8-107001"></a><a href="bibliography.html#cite.0@tudisco:2021:centrality">83</a>] rank vertices and hyperedges simultaneously. With positive vectors
+<!-- l. 111 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-rel" stretchy="false">∈</mo> <msup><mrow><mi>ℝ</mi></mrow><mrow><mi>n</mi></mrow></msup></mrow></math> (vertices) and
+<!-- l. 111 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-rel" stretchy="false">∈</mo> <msup><mrow><mi>ℝ</mi></mrow><mrow><mi>m</mi></mrow></msup></mrow></math> (hyperedges) and
+four positive maps <!-- l. 111 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>f</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>g</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>φ</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>ψ</mi></mrow></math>
+applied entrywise, they look for </p><table class="equation"><tr><td>
+<!-- l. 112 --><p class="indent">
+</p><!-- l. 112 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x8-107002r7"></mstyle><!-- endlabel --><mi>λ</mi><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>g</mi><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> (</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mstyle mathvariant="bold"><mi>B</mi></mstyle><mstyle mathvariant="bold"><mi>W</mi></mstyle><mi>f</mi><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>y</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> )</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><mi>μ</mi><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>ψ</mi><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> (</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>B</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mi>φ</mi><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> )</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mo class="MathClass-punc" stretchy="false">.</mo>
+</mrow></math></td><td class="eq-no">(6.7)</td></tr></table>
+<!-- l. 117 --><p class="indent">   A vertex is important if it belongs to important hyperedges, and a
+hyperedge is important if it contains important vertices; the maps decide how.
+With all maps the identity, (<a href="#x8-107002r7">6.7<!-- tex4ht:ref: eq:structure:nec  --></a>) is the pair of leading singular vectors of
+<!-- l. 117 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>B</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>W</mi></mstyle></mrow><mrow><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn></mrow></msup></mrow></math>, the
+hypergraph analogue of the hubs and authorities of HITS (<span class="ec-lmtt-10x-x-109">kind="linear"</span>).
+With <!-- l. 117 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>φ</mi> <mo class="MathClass-rel" stretchy="false">=</mo><mtext class="qopname"> ln</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --></mrow></math>
+and <!-- l. 117 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ψ</mi> <mo class="MathClass-rel" stretchy="false">=</mo><mtext class="qopname"> exp</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --></mrow></math>
+the importance of a hyperedge is the geometric mean of its members, so a single
+unimportant member pulls the whole hyperedge down (<span class="ec-lmtt-10x-x-109">"log-exp"</span>); with
+<!-- l. 117 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>φ</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>x</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <msup><mrow><mi>x</mi></mrow><mrow><mi>p</mi></mrow></msup></mrow></math>,
+<!-- l. 117 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ψ</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>x</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <msup><mrow><mi>x</mi></mrow><mrow><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mi>p</mi></mrow></msup></mrow></math> and
+large <!-- l. 117 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math>
+it approaches the maximum, so a hyperedge is as important as its most
+important member (<span class="ec-lmtt-10x-x-109">"max"</span>). Tudisco and Higham prove that, under conditions on
+the homogeneity degrees of the maps, the positive solution of (<a href="#x8-107002r7">6.7<!-- tex4ht:ref: eq:structure:nec  --></a>) is unique and
+a nonlinear power iteration converges to it; <span class="ec-lmtt-10x-x-109">hatvis </span>uses the damped form
+<!-- l. 117 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-rel" stretchy="false">←</mo><msqrt><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-bin" stretchy="false">⊙</mo> <mi>g</mi><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>B</mi></mstyle> <mstyle mathvariant="bold"> <mi>W</mi></mstyle> <mi>f</mi><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-close" stretchy="false">)</mo></mrow></msqrt></mrow></math>,
+<!-- l. 117 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-rel" stretchy="false">←</mo><msqrt><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-bin" stretchy="false">⊙</mo> <mi>ψ</mi><mo class="MathClass-open" stretchy="false">(</mo><msup><mrow><mstyle mathvariant="bold"><mi>B</mi></mstyle> </mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle> </mrow> </msup> <mi>φ</mi><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-close" stretchy="false">)</mo></mrow></msqrt></mrow></math> with
+normalization. The linear version was used for the electric-car house of quality in
+section <a href="05-similarity-based-visualization.html#x7-920005.4">5.4</a>, where the vertex and the hyperedge centralities rank the
+requirements and the specifications at the same time.
+</p><!-- l. 119 --><p class="noindent">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">6.2.6   </span> <a id="x8-1080006.2.6"></a>Hyper-cores</h4>
+<!-- l. 121 --><p class="noindent">The <!-- l. 121 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>-core
+of a graph is its largest subgraph in which every vertex has degree at least
+<!-- l. 121 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>.
+Mancastroppa et al. [<a id="x8-108001"></a><a href="bibliography.html#cite.0@mancastroppa:2023">93</a>] generalized it to hypergraphs with a
+                                                                     
+
+                                                                     
+second parameter that controls the size of the interactions. The
+<!-- l. 121 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>m</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math><span class="ec-lmri-10x-x-109">-hyper-core</span>
+is the maximal subhypergraph in which every vertex belongs to at least
+<!-- l. 121 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math> hyperedges that
+have at least <!-- l. 121 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi></math>
+members <span class="ec-lmri-10x-x-109">inside the core</span>; it is found by repeatedly removing vertices that violate the
+condition, shrinking the hyperedges accordingly, and discarding hyperedges with fewer than
+<!-- l. 121 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi></math> remaining
+members. The <!-- l. 121 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi></math>-core
+number <!-- l. 121 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>C</mi></mrow><mrow><mi>m</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>i</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> is the
+largest <!-- l. 121 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math> for which
+vertex <!-- l. 121 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math> belongs to
+the <!-- l. 121 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>m</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>-hyper-core,
+and the <span class="ec-lmri-10x-x-109">hyper-coreness</span> </p><table class="equation"><tr><td>
+<!-- l. 122 --><p class="indent">
+</p><!-- l. 122 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x8-108002r8"></mstyle><!-- endlabel --><mi>R</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>i</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo><munderover accent="false" accentunder="false"><mrow><mo> ∑</mo>
+</mrow><mrow><mi>m</mi><mo class="MathClass-rel" stretchy="false">=</mo><mn>2</mn></mrow><mrow><mi>M</mi></mrow></munderover> <mfrac><mrow><msub><mrow><mi>C</mi></mrow><mrow><mi>m</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>i</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow>
+<mrow><msub><mrow><mi>k</mi></mrow><mrow><mtext class="qopname">max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>m</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></mfrac><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mi>k</mi></mrow><mrow><mtext class="qopname">max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>m</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow><mtext class="qopname"> max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo> </mrow><mrow><mi>j</mi></mrow></msub><msub><mrow><mi>C</mi></mrow><mrow><mi>m</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>j</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(6.8)</td></tr></table>
+<!-- l. 126 --><p class="indent">   combines the core numbers over all interaction sizes. Mancastroppa et
+al. showed that higher-order processes such as threshold contagion localize in the
+hyper-cores and that seeding a process in the vertices of highest hyper-coreness is
+more efficient than seeding by degree.
+</p>
+<div class="box summarybox">
+<!-- l. 128 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Connectivity and centrality</span>
+</p>
+<ul class="itemize1">
+<li class="itemize"><!-- l. 130 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-walks:
+                                                                     
+
+                                                                     
+     consecutive hyperedges share at least <!-- l. 130 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>
+     vertices; <!-- l. 130 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-distance,
+     <!-- l. 130 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-components
+     (nested in <!-- l. 130 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>),
+     <!-- l. 130 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-diameter;
+     <!-- l. 130 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-component
+     profile and <!-- l. 130 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-profile
+     plot.
+     </li>
+<li class="itemize"><!-- l. 131 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-centralities:
+     betweenness (<a href="#x8-102002r1">6.1<!-- tex4ht:ref: eq:structure:sbc  --></a>), harmonic closeness (<a href="#x8-102004r2">6.2<!-- tex4ht:ref: eq:structure:hcc  --></a>), eigenvector of <!-- l. 131 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>L</mi></mrow><mrow><mi>s</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>H</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>;
+     averages over <!-- l. 131 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>
+     (<a href="#x8-102007r3">6.3<!-- tex4ht:ref: eq:structure:average  --></a>) (Nagy et al.); vertices via the dual.
+     </li>
+<li class="itemize">Random walks: Zhou (<a href="#x8-103002r4">6.4<!-- tex4ht:ref: eq:structure:zhouwalk  --></a>) (<!-- l. 132 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>π</mi> <mo class="MathClass-rel" stretchy="false">∝</mo><mi>d</mi></mrow></math>),
+     edge-dependent (Chitra–Raphael), Carletti; PageRank.
+     </li>
+<li class="itemize">Eigenvector  family:  CEC  (sum  of  co-members),  ZEC  and  HEC
+     (product of co-members, uniform hypergraphs), nonlinear node–edge
+     (<a href="#x8-107002r7">6.7<!-- tex4ht:ref: eq:structure:nec  --></a>) (linear, log-exp, max).
+     </li>
+<li class="itemize">Hyper-cores: <!-- l. 134 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>m</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>-cores
+     and hyper-coreness (<a href="#x8-108002r8">6.8<!-- tex4ht:ref: eq:structure:hypercoreness  --></a>).</li></ul>
+</div>
+<!-- l. 138 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">6.3   </span> <a id="x8-1090006.3"></a>Using it in <span class="ec-lmtt-10x-x-109">hatvis</span></h3>
+<div class="box apibox">
+<!-- l. 140 --><p class="noindent"><span class="ec-lmtk-10x-x-109">s_betweenness(H, s=1, edges=True, normalized=True)</span>
+</p><dl class="description"><dt class="description">
+<span class="ec-lmtk-10x-x-109">edges</span> </dt><dd class="description">
+<!-- l. 142 --><p class="noindent"> <span class="ec-lmtt-10x-x-109">True </span>ranks hyperedges, <span class="ec-lmtt-10x-x-109">False </span>ranks vertices (through the dual).
+     </p></dd><dt class="description">
+<span class="ec-lmbx-10x-x-109">Related</span> </dt><dd class="description">
+<!-- l. 143 --><p class="noindent"> <span class="ec-lmtt-10x-x-109">s_closeness</span>,                    <span class="ec-lmtt-10x-x-109">s_harmonic_closeness</span>,
+     <span class="ec-lmtt-10x-x-109">s_eigenvector</span>, <span class="ec-lmtt-10x-x-109">average_s_centrality(H, func, s_max, edges)</span>,
+     <span class="ec-lmtt-10x-x-109">s_centrality_table(H, s_values, edges)</span>;
+     <span class="ec-lmtt-10x-x-109">s_connected_components</span>,      <span class="ec-lmtt-10x-x-109">s_distance</span>,      <span class="ec-lmtt-10x-x-109">s_distance_matrix</span>,
+     <span class="ec-lmtt-10x-x-109">s_diameter</span>,     <span class="ec-lmtt-10x-x-109">s_component_profile</span>;     plots     <span class="ec-lmtt-10x-x-109">plot_s_profile</span>,
+     <span class="ec-lmtt-10x-x-109">plot_s_walks</span>, <span class="ec-lmtt-10x-x-109">plot_ranking</span>.</p></dd></dl>
+</div>
+<div class="box apibox">
+<!-- l. 147 --><p class="noindent"><span class="ec-lmtk-10x-x-109">node_edge_eigenvector(H, kind="linear", p=10)</span>
+</p><dl class="description"><dt class="description">
+<span class="ec-lmtk-10x-x-109">kind</span> </dt><dd class="description">
+<!-- l. 149 --><p class="noindent"> <span class="ec-lmtt-10x-x-109">"linear"</span>, <span class="ec-lmtt-10x-x-109">"log-exp"</span>, <span class="ec-lmtt-10x-x-109">"max"</span>; returns the vertex and the hyperedge
+     centralities as two <span class="ec-lmtt-10x-x-109">Series</span>.
+     </p></dd><dt class="description">
+<span class="ec-lmbx-10x-x-109">Related</span> </dt><dd class="description">
+<!-- l. 150 --><p class="noindent"> <span class="ec-lmtt-10x-x-109">degree_centrality</span>,                     <span class="ec-lmtt-10x-x-109">edge_strength</span>,
+     <span class="ec-lmtt-10x-x-109">clique_eigenvector</span>, <span class="ec-lmtt-10x-x-109">z_eigenvector</span>, <span class="ec-lmtt-10x-x-109">h_eigenvector</span>, <span class="ec-lmtt-10x-x-109">pagerank(H,
+     alpha=0.85, edge_dependent=False)</span>, <span class="ec-lmtt-10x-x-109">hypercore_numbers(H, m)</span>,
+     <span class="ec-lmtt-10x-x-109">hypercoreness(H)</span>;         <span class="ec-lmtt-10x-x-109">spectral.transition_matrix(H, kind)</span>,
+     <span class="ec-lmtt-10x-x-109">spectral.stationary_distribution</span>.</p></dd></dl>
+</div>
+<!-- l. 154 --><p class="noindent">
+</p>
+<h3 class="sectionHead"><span class="titlemark">6.4   </span> <a id="x8-1100006.4"></a>Examples</h3>
+<!-- l. 156 --><p class="noindent"><span class="paragraphHead"><a id="x8-111000"></a><span class="ec-lmbx-10x-x-109">How strongly are the activities connected?</span></span>
+   The <!-- l. 156 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-component
+profile of the wire-harness space is computed for hyperedges and for vertices.
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 158 --><pre class="lstinputlisting" id="listing-20"><span class="label"><a id="x8-111002r21"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">hv</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">s_component_profile</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">H</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s_values=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(1,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">5)))</span> 
+</span><span class="label"><a id="x8-111003r22"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">hv</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">s_component_profile</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">H</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s_values=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(1,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">5), edges=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<div class="table">
+<!-- l. 160 --><p class="indent"> </p><figure class="float">
+<a id="x8-111006r1"></a>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 6.1. </span></span><span class="content"><!-- l. 161 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-10">-component
+profile         of         the         wire-harness         space:         number         of
+participating         elements         (size         or         degree         at         least</span>
+<!-- l. 161 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-10">),
+number of </span><!-- l. 161 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-10">-components,
+size  and  diameter  of  the  largest  component,  and  number  of  links  of  the</span>
+<!-- l. 161 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-10">-line
+graph.</span> </span></figcaption><!-- tex4ht:label?: x8-111006r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-11"><colgroup id="TBL-11-1g"><col id="TBL-11-1"/><col id="TBL-11-2"/><col id="TBL-11-3"/><col id="TBL-11-4"/><col id="TBL-11-5"/><col id="TBL-11-6"/><col id="TBL-11-7"/><col id="TBL-11-8"/><col id="TBL-11-9"/><col id="TBL-11-10"/><col id="TBL-11-11"/></colgroup><tr id="TBL-11-1-" style="vertical-align:baseline;"><td class="td01" id="TBL-11-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" colspan="3" id="TBL-11-1-2" style="text-align:right; white-space:nowrap;"></td> <div class="multicolumn" style="text-align:center; white-space:nowrap;"><span class="ec-lmr-10">activities (hyperedges)</span></div> <td class="td01" colspan="3" id="TBL-11-1-7" style="text-align:right; white-space:nowrap;"></td> <div class="multicolumn" style="text-align:center; white-space:nowrap;"><span class="ec-lmr-10">resources (vertices)</span></div>
+</tr><tr id="TBL-11-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-11-2-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" colspan="3" id="TBL-11-2-2" style="text-align:right; white-space:nowrap;"></td><span class="cmidrule"><!--  enable post-processing of cmidrule --></span></tr><tr id="TBL-11-3-" style="vertical-align:baseline;"><td class="td01" colspan="3" id="TBL-11-3-1" style="text-align:left; white-space:nowrap;"></td> <td class="td01" colspan="3" id="TBL-11-3-7" style="text-align:right; white-space:nowrap;"></td><span class="cmidrule"><!--  enable post-processing of cmidrule --></span>
+</tr><tr id="TBL-11-4-" style="vertical-align:baseline;"><td class="td01" id="TBL-11-4-1" style="text-align:left; white-space:nowrap;"><!-- l. 167 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math> </td><td class="td11" id="TBL-11-4-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">elem.  </span></td><td class="td11" id="TBL-11-4-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">comp.  </span></td><td class="td11" id="TBL-11-4-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">largest  </span></td><td class="td11" id="TBL-11-4-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">diam.  </span></td><td class="td10" id="TBL-11-4-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">links      </span></td><td class="td01" id="TBL-11-4-7" style="text-align:right; white-space:nowrap;"><span class="ec-lmr-10">elem.  </span></td><td class="td11" id="TBL-11-4-8" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">comp.  </span></td><td class="td11" id="TBL-11-4-9" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">largest  </span></td><td class="td11" id="TBL-11-4-10" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">diam.  </span></td><td class="td10" id="TBL-11-4-11" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">links</span></td>
+</tr><tr id="TBL-11-5-" style="vertical-align:baseline;"><td class="td01" id="TBL-11-5-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">1                                                                                                            </span></td><td class="td11" id="TBL-11-5-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">70  </span></td><td class="td11" id="TBL-11-5-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1  </span></td><td class="td11" id="TBL-11-5-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">70  </span></td><td class="td11" id="TBL-11-5-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">2  </span></td><td class="td10" id="TBL-11-5-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1031      </span></td><td class="td01" id="TBL-11-5-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">31  </span></td><td class="td11" id="TBL-11-5-8" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1  </span></td><td class="td11" id="TBL-11-5-9" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">31  </span></td><td class="td11" id="TBL-11-5-10" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">3  </span></td><td class="td10" id="TBL-11-5-11" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">141</span></td>
+</tr><tr id="TBL-11-6-" style="vertical-align:baseline;"><td class="td01" id="TBL-11-6-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">2                                                                                                            </span></td><td class="td11" id="TBL-11-6-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">70  </span></td><td class="td11" id="TBL-11-6-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">4  </span></td><td class="td11" id="TBL-11-6-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">24  </span></td><td class="td11" id="TBL-11-6-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">3  </span></td><td class="td10" id="TBL-11-6-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">253      </span></td><td class="td01" id="TBL-11-6-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">29  </span></td><td class="td11" id="TBL-11-6-8" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1  </span></td><td class="td11" id="TBL-11-6-9" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">29  </span></td><td class="td11" id="TBL-11-6-10" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">4  </span></td><td class="td10" id="TBL-11-6-11" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">73</span></td>
+</tr><tr id="TBL-11-7-" style="vertical-align:baseline;"><td class="td01" id="TBL-11-7-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">3                                                                                                            </span></td><td class="td11" id="TBL-11-7-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">56  </span></td><td class="td11" id="TBL-11-7-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">17  </span></td><td class="td11" id="TBL-11-7-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">12  </span></td><td class="td11" id="TBL-11-7-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1  </span></td><td class="td10" id="TBL-11-7-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">143      </span></td><td class="td01" id="TBL-11-7-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">28  </span></td><td class="td11" id="TBL-11-7-8" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1  </span></td><td class="td11" id="TBL-11-7-9" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">28  </span></td><td class="td11" id="TBL-11-7-10" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">5  </span></td><td class="td10" id="TBL-11-7-11" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">47</span></td>
+</tr><tr id="TBL-11-8-" style="vertical-align:baseline;"><td class="td01" id="TBL-11-8-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">4                                                                                                            </span></td><td class="td11" id="TBL-11-8-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">40  </span></td><td class="td11" id="TBL-11-8-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">29  </span></td><td class="td11" id="TBL-11-8-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">4  </span></td><td class="td11" id="TBL-11-8-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1  </span></td><td class="td10" id="TBL-11-8-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">14      </span></td><td class="td01" id="TBL-11-8-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">28  </span></td><td class="td11" id="TBL-11-8-8" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1  </span></td><td class="td11" id="TBL-11-8-9" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">28  </span></td><td class="td11" id="TBL-11-8-10" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">5  </span></td><td class="td10" id="TBL-11-8-11" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">35</span></td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 176 --><p class="indent">   Table <a href="#x8-111006r1">6.1</a> shows two very different behaviors. The activities are all
+1-connected, with diameter 2: any two activities are linked through at most one
+intermediate activity, because the sensors and the AGV touch almost everything.
+At <!-- l. 176 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>2</mn></mrow></math>
+they split into four components, the largest with 24 activities, and at
+<!-- l. 176 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>3</mn></mrow></math>
+into seventeen, so the strong overlaps are local: the stations are
+cells, connected to each other only through single shared resources.
+The resources, in contrast, stay connected for all four values of
+<!-- l. 176 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>
+while their diameter grows from 3 to 5: they are linked by chains of
+resources that share several activities, but these chains become long. The
+<!-- l. 176 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-profile
+plot of fig. <a href="#x8-111007r2">6.2</a> shows the refinement for every activity; the vertex
+<!-- l. 176 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-line
+graphs of fig. <a href="#x8-111008r3">6.3</a> show how the links between resources thin out from
+<!-- l. 176 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn></mrow></math> to
+<!-- l. 176 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>2</mn></mrow></math> while
+the sensors and the crimping competence become the brokers of the remaining
+strong links.
+</p>
+<figure class="figure">
+<!-- l. 178 --><p class="noindent"><img alt="Figure 6.2" class="exfig" src="figures/05_structure/plot_17_s_walks_1.png"/> <a id="x8-111007r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.2. </span></span><span class="content"><!-- l. 178 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-10">-profile
+of       the       70       activities       of       the       wire-harness       space       for</span>
+<!-- l. 178 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mi>…</mi><mo class="MathClass-punc" stretchy="false">,</mo><mn>4</mn></mrow></math><span class="ec-lmr-10">.
+Each      row      is      an      activity,      each      column      a      value      of</span>
+<!-- l. 178 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-10">;
+the color identifies the </span><!-- l. 178 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-10">-component,
+and      white      means      that      the      activity      is      smaller      than</span>
+<!-- l. 178 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>
+<span class="ec-lmr-10">or isolated at that level.</span> </span></figcaption><!-- tex4ht:label?: x8-111007r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/05_structure/plot_17_s_walks.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_structure/plot_17_s_walks.html" target="_blank" rel="noopener">Example <code>plot_17_s_walks.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 180 --><p class="noindent"><img alt="Figure 6.3" class="exfig" src="figures/05_structure/plot_17_s_walks_2.png"/> <a id="x8-111008r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.3. </span></span><span class="content"><span class="ec-lmr-10">Vertex </span><!-- l. 180 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-10">-line
+graphs of the wire-harness resources for </span><!-- l. 180 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn></mrow></math>
+<span class="ec-lmr-10">(left) and </span><!-- l. 180 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>2</mn></mrow></math>
+<span class="ec-lmr-10">(right):     two     resources     are     linked     if     they     share     at     least</span>
+<!-- l. 180 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>
+<span class="ec-lmr-10">activities. Vertex sizes show the betweenness in the line graph, edge widths the
+number of shared activities.</span> </span></figcaption><!-- tex4ht:label?: x8-111008r3  -->
+</figure>
+<!-- l. 182 --><p class="noindent"><span class="paragraphHead"><a id="x8-112000"></a><span class="ec-lmbx-10x-x-109">Critical elements of the manufacturing space.</span></span>
+   Following Nagy et al. [<a id="x8-112001"></a><a href="bibliography.html#cite.0@nagy:2022:jms">4</a>], the resources are ranked by
+<!-- l. 182 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-betweenness and
+harmonic <!-- l. 182 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-closeness
+for <!-- l. 182 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>2</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>3</mn></mrow></math>
+and by their averages.
+</p>
+<!-- l. 184 --><pre class="lstinputlisting" id="listing-21"><span class="label"><a id="x8-112003r21"></a></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.s_centrality_table(H, s_values=(1, 2, 3), edges=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x8-112004r22"></a></span><span style="color:#000000"><span class="ec-lmtt-9">avg_bc</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.average_s_centrality(H, hv.s_betweenness, s_max=3, edges=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x8-112005r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">avg_hc</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.average_s_centrality(H, hv.s_harmonic_closeness, s_max=3, edges=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 186 --><p class="indent">   At <!-- l. 186 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn></mrow></math> the
+two sensors <!-- l. 186 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>S</mi></mrow><mrow><mn>3</mn></mrow></msub></math>
+and <!-- l. 186 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>S</mi></mrow><mrow><mn>2</mn></mrow></msub></math>
+have by far the largest betweenness (0.185 and 0.177), followed
+by the operators of the assembly stations; the handling sensor
+<!-- l. 186 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>S</mi></mrow><mrow><mn>1</mn></mrow></msub></math>, although it
+takes part in 24 activities, has a small betweenness at this level, because it is adjacent
+to almost every other resource and therefore rarely needed as an intermediary. At
+<!-- l. 186 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>2</mn></mrow></math> the ranking changes:
+<!-- l. 186 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>S</mi></mrow><mrow><mn>2</mn></mrow></msub></math> rises to 0.395, and the
+crimping competence <!-- l. 186 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>C</mi></mrow><mrow><mn>7</mn></mrow></msub></math>
+jumps from rank 11 to rank 2 (0.287), followed by
+<!-- l. 186 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>S</mi></mrow><mrow><mn>1</mn></mrow></msub></math> (0.266).
+The competence is not a broker of weak contacts; it is the element through which the
+strongly overlapping crimping activities of the four stations are connected. The averages
+over <!-- l. 186 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>2</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>3</mn></mrow></math>
+rank <!-- l. 186 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>S</mi></mrow><mrow><mn>2</mn></mrow></msub></math>,
+<!-- l. 186 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>C</mi></mrow><mrow><mn>7</mn></mrow></msub></math>,
+<!-- l. 186 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>S</mi></mrow><mrow><mn>1</mn></mrow></msub></math>, and
+<!-- l. 186 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>S</mi></mrow><mrow><mn>3</mn></mrow></msub></math> highest by
+betweenness and <!-- l. 186 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>S</mi></mrow><mrow><mn>2</mn></mrow></msub></math>,
+<!-- l. 186 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>S</mi></mrow><mrow><mn>1</mn></mrow></msub></math>,
+<!-- l. 186 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>C</mi></mrow><mrow><mn>7</mn></mrow></msub></math>,
+<!-- l. 186 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>S</mi></mrow><mrow><mn>3</mn></mrow></msub></math>
+                                                                     
+
+                                                                     
+by harmonic closeness (fig. <a href="#x8-112008r4">6.4</a>). The result agrees with the conclusion
+of the original study that the information and competence elements,
+not the physical machines, hold the collaborative space together;
+it also shows why the analysis must be done at several values of
+<!-- l. 186 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>, since
+<!-- l. 186 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>C</mi></mrow><mrow><mn>7</mn></mrow></msub></math> would have
+been missed at <!-- l. 186 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn></mrow></math>.
+</p>
+<figure class="figure">
+<!-- l. 188 --><p class="noindent"><img alt="Figure 6.4" class="exfig" src="figures/05_structure/plot_18_wire_harness_centrality_1.png"/> <a id="x8-112008r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.4.      </span></span><span class="content"><span class="ec-lmr-10">Critical      elements      of      the      wire-harness      space:</span>
+<!-- l. 188 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-10">-betweenness
+of the resources for </span><!-- l. 188 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn></mrow></math>
+<span class="ec-lmr-10">(left) and </span><!-- l. 188 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>2</mn></mrow></math>
+<span class="ec-lmr-10">(middle), and harmonic </span><!-- l. 188 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-10">-closeness
+averaged over </span><!-- l. 188 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>2</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>3</mn></mrow></math>
+<span class="ec-lmr-10">(right). The crimping competence </span><!-- l. 188 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>C</mi></mrow><mrow><mn>7</mn></mrow></msub></math>
+<span class="ec-lmr-10">is marginal at </span><!-- l. 188 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn></mrow></math>
+<span class="ec-lmr-10">and second at </span><!-- l. 188 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>2</mn></mrow></math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x8-112008r4  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/05_structure/plot_18_wire_harness_centrality.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_structure/plot_18_wire_harness_centrality.html" target="_blank" rel="noopener">Example <code>plot_18_wire_harness_centrality.py</code> in the gallery</a></p></figure>
+<!-- l. 190 --><p class="noindent"><span class="paragraphHead"><a id="x8-113000"></a><span class="ec-lmbx-10x-x-109">A family of centralities.</span></span>
+   The eight vertex centralities of sections 6.2.4 to 6.2.6 are compared on
+a 3-uniform Chung–Lu hypergraph (section <a href="09-higher-order-structure-and-null.html#x11-1560009.2.1">9.2.1</a>) with 40 vertices of
+heterogeneous expected degree and 70 hyperedges.
+</p>
+<!-- l. 192 --><pre class="lstinputlisting" id="listing-22"><span class="label"><a id="x8-113002r21"></a></span><span style="color:#000000"><span class="ec-lmtt-9">C</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame({</span> 
+</span><span class="label"><a id="x8-113003r22"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">degree</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hv.degree_centrality(H),</span> 
+</span><span class="label"><a id="x8-113004r23"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">CEC</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hv.clique_eigenvector(H),</span> 
+</span><span class="label"><a id="x8-113005r24"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ZEC</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hv.z_eigenvector(H),</span> 
+</span><span class="label"><a id="x8-113006r25"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">HEC</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hv.h_eigenvector(H),</span> 
+</span><span class="label"><a id="x8-113007r26"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">linear</span></span><span style="color:#008662"> <span class="ec-lmtt-9">NEC"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hv.node_edge_eigenvector(H,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">linear</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">[0],</span></span> 
+<span class="label"><a id="x8-113008r27"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">max</span></span><span style="color:#008662"> <span class="ec-lmtt-9">NEC"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hv.node_edge_eigenvector(H,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">max</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">[0],</span></span> 
+<span class="label"><a id="x8-113009r28"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">PageRank</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hv.pagerank(H),</span> 
+</span><span class="label"><a id="x8-113010r29"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">hyper</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">coreness</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hv.hypercoreness(H),</span> 
+</span><span class="label"><a id="x8-113011r30"></a></span><span style="color:#000000"><span class="ec-lmtt-9">})</span></span> 
+<span class="label"><a id="x8-113012r31"></a></span><span style="color:#000000"><span class="ec-lmtt-9">corr</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= C.corr(method=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">spearman</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 194 --><p class="indent">   The Spearman correlations in fig. <a href="#x8-113015r5">6.5</a> show three groups. Degree,
+PageRank, and hyper-coreness agree almost perfectly (degree–PageRank 0.99,
+degree–hyper-coreness 0.97): on a uniform hypergraph the Zhou walk has the
+degree as stationary distribution, and PageRank only adds teleportation. CEC,
+HEC, and the two node–edge centralities form a second group (pairwise
+correlations 0.93–0.99). ZEC stands apart: its correlation with PageRank is only
+0.70 and with degree 0.77. Because ZEC multiplies the importance of the
+co-members, a vertex of moderate degree whose hyperedges contain other
+central vertices can outrank a vertex of high degree whose hyperedges are
+formed with peripheral ones. Which centrality is “right” depends on
+the process: if a hyperedge contributes only when all its members act
+(a team that needs everyone, a reaction that needs all reactants), the
+multiplicative ZEC or the log-exp node–edge centrality is the appropriate
+model; if any member can transmit (gossip in a group), CEC or PageRank
+is.
+</p>
+<figure class="figure">
+<!-- l. 196 --><p class="noindent"><img alt="Figure 6.5" class="exfig" src="figures/05_structure/plot_19_centrality_family_1.png"/> <a id="x8-113015r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.5.  </span></span><span class="content"><span class="ec-lmr-10">Spearman  correlations  of  eight  vertex  centralities  on  a  3-uniform
+Chung–Lu hypergraph with 40 vertices and 70 hyperedges.</span> </span></figcaption><!-- tex4ht:label?: x8-113015r5  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/05_structure/plot_19_centrality_family.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_structure/plot_19_centrality_family.html" target="_blank" rel="noopener">Example <code>plot_19_centrality_family.py</code> in the gallery</a></p></figure>
+<!-- l. 198 --><p class="noindent"><span class="paragraphHead"><a id="x8-114000"></a><span class="ec-lmbx-10x-x-109">Hyper-cores.</span></span>
+   The last example plants a nucleus: eight core vertices
+<!-- l. 198 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>c</mi></mrow><mrow><mn>0</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mi>…</mi><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>c</mi></mrow><mrow><mn>7</mn></mrow></msub></mrow></math> form
+25 hyperedges of three to five members among themselves, and 60 further
+hyperedges of two or three members are drawn from the core and forty peripheral
+vertices <!-- l. 198 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>p</mi></mrow><mrow><mn>0</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mi>…</mi><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>p</mi></mrow><mrow><mn>39</mn></mrow></msub></mrow></math>.
+</p>
+<!-- l. 200 --><pre class="lstinputlisting" id="listing-23"><span class="label"><a id="x8-114002r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">cores</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame({f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">m</span></span><span style="color:#008662"><span class="ec-lmtt-9">={</span></span><span style="color:#008662"><span class="ec-lmtt-9">m</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hv.hypercore_numbers(H, m)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">m</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">6)})</span> 
+</span><span class="label"><a id="x8-114003r27"></a></span><span style="color:#000000"><span class="ec-lmtt-9">R</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.hypercoreness(H)</span></span>
+   </pre>
+<!-- l. 202 --><p class="indent">   The core numbers separate the two groups at every interaction size (fig. <a href="#x8-114006r6">6.6</a>). For
+<!-- l. 202 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>2</mn></mrow></math> most core
+vertices have core number 14 (two of them 9 and 10), and the peripheral vertices at
+most 4; for <!-- l. 202 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>5</mn></mrow></math>
+only the core vertices remain, with core number 4, because no peripheral vertex
+takes part in hyperedges of five members. The hyper-coreness ranks exactly the
+eight core vertices at the top. A degree ranking would mix in peripheral
+vertices that happen to take part in many small hyperedges; the hyper-core
+decomposition distinguishes many small interactions from fewer large
+ones.
+</p>
+<figure class="figure">
+<!-- l. 204 --><p class="noindent"><img alt="Figure 6.6" class="exfig" src="figures/05_structure/plot_20_hypercores_1.png"/> <a id="x8-114006r6"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.6.        </span></span><span class="content"><span class="ec-lmr-10">Hyper-core        numbers        of        all        vertices        for</span>
+<!-- l. 204 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>2</mn><mo class="MathClass-punc" stretchy="false">,</mo><mi>…</mi><mo class="MathClass-punc" stretchy="false">,</mo><mn>5</mn></mrow></math><span class="ec-lmr-10">,
+sorted  (left),  and  the  twelve  vertices  of  largest  hyper-coreness  (right)  in  a
+hypergraph with a planted core of eight vertices.</span> </span></figcaption><!-- tex4ht:label?: x8-114006r6  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/05_structure/plot_20_hypercores.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_structure/plot_20_hypercores.html" target="_blank" rel="noopener">Example <code>plot_20_hypercores.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead"><span class="titlemark">6.5   </span> <a id="x8-1150006.5"></a>Further reading</h3>
+<!-- l. 208 --><p class="noindent">Aksoy et al. [<a id="x8-115001"></a><a href="bibliography.html#cite.0@aksoy:2020:epj">21</a>] develop the <!-- l. 208 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-walk
+framework with many applications; HyperNetX [<a id="x8-115002"></a><a href="bibliography.html#cite.0@praggastis:2024:hnx">20</a>] implements it. Nagy et al. [<a id="x8-115003"></a><a href="bibliography.html#cite.0@nagy:2022:jms">4</a>] apply
+<!-- l. 208 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-centralities
+to the analysis and design of manufacturing spaces. Benson [<a id="x8-115004"></a><a href="bibliography.html#cite.0@benson:2019:centrality">90</a>] compares the
+clique, Z-, and H-eigenvector centralities, and Tudisco and Higham [<a id="x8-115005"></a><a href="bibliography.html#cite.0@tudisco:2021:centrality">83</a>] introduce
+the nonlinear node and edge centralities with their existence and uniqueness
+theory. Random walks on hypergraphs are studied by Zhou et al. [<a id="x8-115006"></a><a href="bibliography.html#cite.0@zhou:2006:nips">35</a>], Chitra
+and Raphael [<a id="x8-115007"></a><a href="bibliography.html#cite.0@chitra:2019">40</a>], Carletti et al. [<a id="x8-115008"></a><a href="bibliography.html#cite.0@carletti:2020">88</a>], and Hayashi et al. [<a id="x8-115009"></a><a href="bibliography.html#cite.0@hayashi:2020">39</a>]. Mancastroppa et
+al. [<a id="x8-115010"></a><a href="bibliography.html#cite.0@mancastroppa:2023">93</a>] introduce hyper-cores and their role in higher-order processes. Estrada
+and Rodríguez-Velázquez [<a id="x8-115011"></a><a href="bibliography.html#cite.0@estrada:2006">94</a>] defined early subgraph centralities and
+clustering coefficients for hypernetworks.
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch6.html"></a> </p>
+<nav class='pager'><a class='prev' href='05-similarity-based-visualization.html'><small>Previous</small>Similarity-based visualization</a><a class='next' href='07-clustering-and-partitioning.html'><small>Next</small>Clustering and partitioning</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x8-980006.1'>6.1 Problem and idea</a></li><li><a href='#x8-990006.2'>6.2 Theory</a></li><li><a href='#x8-1090006.3'>6.3 Using it in hatvis</a></li><li><a href='#x8-1100006.4'>6.4 Examples</a></li><li><a href='#x8-1150006.5'>6.5 Further reading</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Tímea Czvetkó, and Attila Ficsor, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../hatvis-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/hatvis' target="_blank" rel="noopener">hatvis</a> (MIT) · <code>pip install hatvis</code></footer>
+</body>
+</html>

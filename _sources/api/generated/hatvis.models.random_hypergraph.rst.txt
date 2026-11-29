@@ -1,0 +1,12 @@
+﻿hatvis.models.random\_hypergraph
+================================
+
+.. currentmodule:: hatvis.models
+
+.. autofunction:: random_hypergraph
+
+.. include:: hatvis.models.random_hypergraph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

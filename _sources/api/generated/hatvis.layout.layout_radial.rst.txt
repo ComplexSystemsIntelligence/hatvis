@@ -1,0 +1,12 @@
+﻿hatvis.layout.layout\_radial
+============================
+
+.. currentmodule:: hatvis.layout
+
+.. autofunction:: layout_radial
+
+.. include:: hatvis.layout.layout_radial.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

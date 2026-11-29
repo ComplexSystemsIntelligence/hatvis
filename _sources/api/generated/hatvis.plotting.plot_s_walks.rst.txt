@@ -1,0 +1,12 @@
+﻿hatvis.plotting.plot\_s\_walks
+==============================
+
+.. currentmodule:: hatvis.plotting
+
+.. autofunction:: plot_s_walks
+
+.. include:: hatvis.plotting.plot_s_walks.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

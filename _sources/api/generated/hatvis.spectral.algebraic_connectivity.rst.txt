@@ -1,0 +1,12 @@
+﻿hatvis.spectral.algebraic\_connectivity
+=======================================
+
+.. currentmodule:: hatvis.spectral
+
+.. autofunction:: algebraic_connectivity
+
+.. include:: hatvis.spectral.algebraic_connectivity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>
