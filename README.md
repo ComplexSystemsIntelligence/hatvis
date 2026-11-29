@@ -74,7 +74,7 @@ hv.community.hypergraph_louvain(cps, random_state=0)
   with an example gallery of 39 scripts (each can be opened as a Jupyter
   notebook or in Google Colab) and the API reference.
 * **Book**: *Hypergraph Analysis and Visualization in Python: The hatvis
-  toolbox* by János Abonyi and Tímea Czvetkó, 13 chapters and 3 appendices:
+  toolbox* by János Abonyi, Tímea Czvetkó and Attila Ficsor, 13 chapters and 3 appendices:
   [read online](https://complexsystemsintelligence.github.io/hatvis/book/index.html),
   [PDF](https://complexsystemsintelligence.github.io/hatvis/hatvis-book.pdf),
   [EPUB](https://complexsystemsintelligence.github.io/hatvis/hatvis-book.epub).

@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.abspath("../src"))
 import hatvis  # noqa: E402
 
 project = "hatvis"
-author = "János Abonyi, Tímea Czvetkó"
+author = "János Abonyi, Tímea Czvetkó, Attila Ficsor"
 copyright = f"{date.today().year}, {author}"
 release = hatvis.__version__
 version = release

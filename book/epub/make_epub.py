@@ -85,7 +85,7 @@ def make_main() -> str:
         r"\documentclass[11pt]{book}", r"\input{preamble_epub}",
         rf"\newcommand{{\hvversion}}{{{version}}}", rf"\newcommand{{\hvdate}}{{{date}}}", bibs,
         r"\title{Hypergraph Analysis and Visualization in Python: The hatvis Toolbox}",
-        r"\author{J\'anos Abonyi \and T\'imea Czvetk\'o}", rf"\date{{Version {version}, {date}}}",
+        r"\author{J\'anos Abonyi \and T\'imea Czvetk\'o \and Attila Ficsor}", rf"\date{{Version {version}, {date}}}",
         r"\begin{document}", (HERE / "front_epub.tex").read_text(), *body,
         r"\printbibliography[heading=bibintoc]", r"\end{document}", ""])
 

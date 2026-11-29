@@ -5,8 +5,7 @@ Published examples
 * :func:`hatvis_example` – the five-vertex example of the HAT-VIS paper;
 * :func:`icms_example` – the operator/activity example of Nagy et al. (2022);
 * :func:`load_electric_car_qfd` – the house of quality of an autonomous
-  electric car (relationships and importance ratings of Rampal et al. 2022),
-  the case study of HAT-VIS;
+  electric car, the case study of HAT-VIS (Czvetkó and Abonyi 2024);
 * :func:`load_manufacturing_cps` – the cyber-physical production example of
   HyperGodot (incidence matrix and human/machine groups as published);
 * :func:`load_wire_harness` – the intelligent collaborative manufacturing
@@ -84,7 +83,7 @@ def load_electric_car_qfd(short_labels: bool = True) -> Bunch:
 
     Eight customer requirements (CR1–CR8) with importance ratings 2–5, eleven
     engineering specifications (ES1–ES11) and relationship scores 9/3/1/0, as
-    given by Rampal et al. (2022) and used by Czvetkó and Abonyi (2024).
+    used by Czvetkó and Abonyi (2024).
 
     Returns a :class:`Bunch` with ``relationship`` (DataFrame CR x ES),
     ``importance`` (Series), ``names`` (label -> full name), ``hypergraph``
@@ -99,7 +98,7 @@ def load_electric_car_qfd(short_labels: bool = True) -> Bunch:
     from .qfd import qfd_hypergraph
     H = qfd_hypergraph(R, imp, name="electric car QFD")
     return Bunch(relationship=R, importance=imp, names=names, hypergraph=H,
-                 DESCR="Autonomous electric car house of quality (Rampal et al. 2022; HAT-VIS case study).")
+                 DESCR="Autonomous electric car house of quality (HAT-VIS case study, Czvetkó and Abonyi 2024).")
 
 
 _CPS_VERTICES = {"W1": "Engineer1", "W2": "Engineer2", "W3": "Operator1", "W4": "Operator2", "R1": "Robot1",

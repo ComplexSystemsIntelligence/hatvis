@@ -5,13 +5,13 @@ If you use ``hatvis`` in academic work, please cite the toolbox together with
 the original publications of the methods you use; every docstring and every
 chapter of the book lists them.
 
-   J. Abonyi, T. Czvetkó, *hatvis: hypergraph analysis and visualization
+   J. Abonyi, T. Czvetkó, A. Ficsor, *hatvis: hypergraph analysis and visualization
    toolbox for Python*, version 1.0, 2026.
    https://github.com/ComplexSystemsIntelligence/hatvis
 
 The book is
 
-   J. Abonyi, T. Czvetkó, *Hypergraph Analysis and Visualization in Python:
+   J. Abonyi, T. Czvetkó, A. Ficsor, *Hypergraph Analysis and Visualization in Python:
    The hatvis toolbox*, version 1.0, University of Pannonia, 2026.
    `PDF <hatvis-book.pdf>`__.
 

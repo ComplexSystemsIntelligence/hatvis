@@ -12,6 +12,10 @@
     {
       "name": "Czvetkó, Tímea",
       "affiliation": "University of Pannonia, Veszprém, Hungary"
+    },
+    {
+      "name": "Ficsor, Attila",
+      "affiliation": "University of Pannonia, Veszprém, Hungary"
     }
   ],
   "language": "eng",
@@ -30,11 +34,33 @@
     "Python"
   ],
   "related_identifiers": [
-    {"identifier": "https://complexsystemsintelligence.github.io/hatvis", "relation": "isDocumentedBy"},
-    {"identifier": "https://github.com/ComplexSystemsIntelligence/hatvis", "relation": "isSupplementTo"},
-    {"identifier": "10.1016/j.softx.2024.101963", "relation": "isDerivedFrom", "scheme": "doi"},
-    {"identifier": "10.1016/j.softx.2025.102315", "relation": "isDerivedFrom", "scheme": "doi"},
-    {"identifier": "10.1016/j.heliyon.2022.e12263", "relation": "references", "scheme": "doi"},
-    {"identifier": "10.1016/j.jmsy.2022.08.001", "relation": "references", "scheme": "doi"}
+    {
+      "identifier": "https://complexsystemsintelligence.github.io/hatvis",
+      "relation": "isDocumentedBy"
+    },
+    {
+      "identifier": "https://github.com/ComplexSystemsIntelligence/hatvis",
+      "relation": "isSupplementTo"
+    },
+    {
+      "identifier": "10.1016/j.softx.2024.101963",
+      "relation": "isDerivedFrom",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.softx.2025.102315",
+      "relation": "isDerivedFrom",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.heliyon.2022.e12263",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.jmsy.2022.08.001",
+      "relation": "references",
+      "scheme": "doi"
+    }
   ]
 }

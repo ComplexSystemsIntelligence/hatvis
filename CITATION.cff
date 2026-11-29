@@ -15,6 +15,9 @@ authors:
   - family-names: Czvetkó
     given-names: Tímea
     affiliation: "University of Pannonia, Veszprém, Hungary"
+  - family-names: Ficsor
+    given-names: Attila
+    affiliation: "University of Pannonia, Veszprém, Hungary"
 keywords:
   - hypergraph
   - higher-order networks

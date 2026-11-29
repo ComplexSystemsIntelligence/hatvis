@@ -23,12 +23,18 @@ Every chapter contains at least one comparison between a hypergraph method and i
 
 \Cref{tab:synthesis:guide} maps typical questions to the representation, the method, and the function of \code{hatvis} that answers them.
 
-\begin{table}[htbp]\centering\footnotesize
-\caption[From questions to methods.]{From questions to methods: the representation, the method, and the \code{hatvis} function for typical questions about group interactions.}
-\label{tab:synthesis:guide}
-\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}@{}}
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.282\textwidth}@{}}
+\caption[From questions to methods.]{From questions to methods: the representation, the method, and the \code{hatvis} function for typical questions about group interactions.}\label{tab:synthesis:guide}\\
 \toprule
 Question & Representation & Method & Function (chapter) \\ \midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\normalsize\emph{\Cref{tab:synthesis:guide}, continued}}\\[3pt]
+\toprule
+Question & Representation & Method & Function (chapter) \\ \midrule
+\endhead
+\bottomrule
+\endlastfoot
 Can the data be stored without loss and exchanged? & incidence matrix, HIF & interchange, converters & \code{io.\allowbreak{}write\_hif} (\ref{ch:repr}) \\
 Does a projection lose information? & clique expansion & conformality, simpliciality & \code{problems.\allowbreak{}is\_conformal}, \code{simpliciality} (\ref{ch:repr}, \ref{ch:higherorder}) \\
 Which vertices and hyperedges belong together in the matrix? & incidence matrix & seriation, co-clustering & \code{seriate}, \code{seriation.\allowbreak{}bicluster\_blocks} (\ref{ch:matrix}) \\
@@ -48,9 +54,7 @@ Which specifications to develop? & house of quality & MILP, min-cost flow, centr
 How do group processes behave? & Laplacians, hyperedges & diffusion, group consensus, threshold contagion & \code{dynamics.*} (\ref{ch:dynamics}) \\
 How to classify from few labels or predict groups? & propagation operator & label spreading, simplified HGNN, scores & \code{learning.*} (\ref{ch:dynamics}) \\
 How does the system change? & snapshots, difference & turnover, persistence, distances & \code{temporal.*} (\ref{ch:temporal}) \\
-\bottomrule
-\end{tabular}
-\end{table}
+\end{longtable}}
 
 \section{A workflow for a new data set}\label{sec:synthesis:workflow}
 

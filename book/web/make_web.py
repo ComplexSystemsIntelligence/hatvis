@@ -113,7 +113,7 @@ def header_html() -> str:
         "<a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>")
 
 
-FOOTER = ("<footer class='foot'>© 2026 János Abonyi and Tímea Czvetkó, University of Pannonia · licensed under "
+FOOTER = ("<footer class='foot'>© 2026 János Abonyi, Tímea Czvetkó, and Attila Ficsor, University of Pannonia · licensed under "
           "<a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a> · "
           "web edition of the book, generated from the same LaTeX source as the "
           "<a href='../hatvis-book.pdf'>PDF</a> · software: "
@@ -133,6 +133,7 @@ DESCRIPTION = ("Open-access book on hypergraph analysis and visualization in Pyt
 SCHOLAR_META = f"""<meta name="citation_title" content="{TITLE}: {SUBTITLE}" />
 <meta name="citation_author" content="Abonyi, János" />
 <meta name="citation_author" content="Czvetkó, Tímea" />
+<meta name="citation_author" content="Ficsor, Attila" />
 <meta name="citation_author_institution" content="University of Pannonia, Veszprém, Hungary" />
 <meta name="citation_author_orcid" content="0000-0001-8593-1493" />
 <meta name="citation_publication_date" content="2026/11/28" />
@@ -146,7 +147,8 @@ SCHOLAR_META = f"""<meta name="citation_title" content="{TITLE}: {SUBTITLE}" />
 {{"@context": "https://schema.org", "@type": "Book", "name": "{TITLE}", "alternativeHeadline": "{SUBTITLE}",
  "author": [{{"@type": "Person", "name": "János Abonyi", "sameAs": "https://orcid.org/0000-0001-8593-1493",
    "affiliation": {{"@type": "CollegeOrUniversity", "name": "University of Pannonia"}}}},
-   {{"@type": "Person", "name": "Tímea Czvetkó", "affiliation": {{"@type": "CollegeOrUniversity", "name": "University of Pannonia"}}}}],
+   {{"@type": "Person", "name": "Tímea Czvetkó", "affiliation": {{"@type": "CollegeOrUniversity", "name": "University of Pannonia"}}}},
+   {{"@type": "Person", "name": "Attila Ficsor", "affiliation": {{"@type": "CollegeOrUniversity", "name": "University of Pannonia"}}}}],
  "datePublished": "2026-11-28", "inLanguage": "en", "bookFormat": "https://schema.org/EBook", "numberOfPages": 188,
  "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/",
  "url": "{BASE}",
@@ -168,7 +170,7 @@ def wrap(title: str, body: str, left: str, right: str, extra_class: str = "", pa
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{html.escape(title)} · {TITLE}</title>
 <meta name="description" content="{html.escape(DESCRIPTION)}" />
-<meta name="author" content="János Abonyi, Tímea Czvetkó" />
+<meta name="author" content="János Abonyi, Tímea Czvetkó, Attila Ficsor" />
 <link rel="canonical" href="{canonical}" />
 <meta property="og:title" content="{html.escape(title)} · {TITLE}" />
 <meta property="og:type" content="book" />
@@ -216,6 +218,22 @@ def colab_links(soup: BeautifulSoup) -> None:
 def tidy(soup: BeautifulSoup) -> None:
     for div in soup.find_all("div", class_="crosslinks"):
         div.decompose()
+    # longtables: drop the empty rows left by the rules and the repeated page head,
+    # and mark the column-heading row so that it gets the booktabs rules
+    for table in soup.find_all("table", class_="longtable"):
+        rows = table.find_all("tr")
+        for tr in rows:
+            if not tr.get_text(strip=True) and not tr.find("img"):
+                tr.decompose()
+        heads = [tr for tr in table.find_all("tr") if "Question" in tr.get_text() and len(tr.find_all("td")) > 1]
+        for k, tr in enumerate(heads):
+            if k == 0:
+                tr["class"] = "lt-head"
+            else:
+                tr.decompose()
+        last = table.find_all("tr")[-1:]
+        for tr in last:
+            tr["class"] = "lt-last"
     for img in soup.find_all("img"):
         if img.get("src", "").startswith("figures/"):
             for attr in ("width", "height"):
@@ -283,7 +301,7 @@ def build_site() -> None:
 <p class="kicker">Open book · version 1.0 · November 2026</p>
 <h1>{TITLE}</h1>
 <p class="sub">{SUBTITLE}</p>
-<p class="author">János Abonyi · Tímea Czvetkó · University of Pannonia, Veszprém</p>
+<p class="author">János Abonyi · Tímea Czvetkó · Attila Ficsor · University of Pannonia, Veszprém</p>
 <p class="lead">A hypergraph keeps a group of three or more interacting entities together instead of breaking it
 into pairs. This book develops the representations, views, and algorithms of hypergraph analysis in one notation and
 shows, for each of them, how to run it in Python with the <code>hatvis</code> package, what the hypergraph view reveals

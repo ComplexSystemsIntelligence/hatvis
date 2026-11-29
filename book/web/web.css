@@ -89,6 +89,8 @@ p.runbox a.colab:hover { background: var(--navy); text-decoration: none; }
 table.tabular, table.longtable { border-collapse: collapse; margin: 1em auto; font-family: var(--sans); font-size: 14px; }
 td, th { padding: 4px 10px; vertical-align: top; }
 div.tabular, div.longtable { overflow-x: auto; }
+table.longtable tr.lt-head td { border-top: 1.5px solid var(--ink, #222); border-bottom: 1px solid var(--ink, #222); font-weight: 600; }
+table.longtable tr.lt-last td { border-bottom: 1.5px solid var(--ink, #222); }
 math[display="block"] { margin: 0.8em 0; overflow-x: auto; overflow-y: hidden; }
 table.equation, table.equation-star, table.align, table.align-star { width: 100%; }
 .footnotes { font-size: 14px; border-top: 1px solid var(--line); margin-top: 2em; padding-top: 0.6em; }

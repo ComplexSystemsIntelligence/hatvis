@@ -13,6 +13,7 @@ requires-python = ">=3.10"
 authors = [
   { name = "János Abonyi", email = "janos@abonyilab.com" },
   { name = "Tímea Czvetkó" },
+  { name = "Attila Ficsor" },
 ]
 keywords = ["hypergraph", "higher-order networks", "hypergraph visualization", "set visualization",
             "s-walks", "hypergraph clustering", "frequent itemsets", "HAT-VIS", "HyperGodot", "HIF"]

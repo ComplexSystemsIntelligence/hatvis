@@ -2,7 +2,7 @@ r"""
 HAT-VIS case study: developing an autonomous electric car
 =========================================================
 
-The house of quality of Rampal et al. (2022) relates eight customer
+The house of quality of the HAT-VIS case study relates eight customer
 requirements (CR) to eleven engineering specifications (ES). As in the HAT-VIS
 paper, the requirements are the vertices, the specifications the
 hyperedges, and the incidence values are relationship scores multiplied by

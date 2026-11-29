@@ -8,7 +8,7 @@ The book
    :target: hatvis-book.pdf
 
 *Hypergraph Analysis and Visualization in Python: The hatvis toolbox* by
-János Abonyi and Tímea Czvetkó is the companion book of the package. It
+János Abonyi, Tímea Czvetkó and Attila Ficsor is the companion book of the package. It
 develops every method in one notation, keeps theory and experiments apart,
 and illustrates each method with the scripts of the
 :doc:`example gallery <auto_examples/index>`, so the book, the documentation
