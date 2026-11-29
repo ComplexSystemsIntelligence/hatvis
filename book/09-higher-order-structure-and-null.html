@@ -55,7 +55,7 @@ occurs more often than in the randomized ensemble; a high fraction of
 hyperedges contained in other hyperedges is interesting only if chance does not
 produce it. The idea is therefore always the same: compute the statistic,
 compute it on many samples of a suitable null model, and report the z-score
-<!-- l. 10 --><math display="inline"><mrow>z = (<msub><mrow>x</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">obs</mtext></mstyle></mrow></msub> −<msub><mrow><mover accent="true"><mrow>x</mrow><mo accent="true">¯</mo></mover></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">null</mtext></mstyle></mrow></msub>)∕<msub><mrow>s</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">null</mtext></mstyle></mrow></msub></mrow></math> or
+<!-- l. 10 --><math display="inline"><mrow><mi>z</mi><mo>=</mo><mo>(</mo><msub><mrow><mi>x</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">obs</mtext></mstyle></mrow></msub><mo>−</mo><msub><mrow><mover accent="true"><mrow><mi>x</mi></mrow><mo accent="true">¯</mo></mover></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">null</mtext></mstyle></mrow></msub><mo>)</mo><mo>∕</mo><msub><mrow><mi>s</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">null</mtext></mstyle></mrow></msub></mrow></math> or
                                                                      
 
                                                                      
@@ -79,9 +79,9 @@ hypergraph they preserve.
    
 </p>
 <!-- l. 52 --><p class="noindent"><span class="paragraphHead" id="uniform-random-hypergraph"> <a id="x11-157000"></a><span class="ec-lmbx-10x-x-109">Uniform random hypergraph.</span></span>
-   Each of <!-- l. 52 --><math display="inline">m</math> hyperedges is a
-uniformly random <!-- l. 52 --><math display="inline">k</math>-subset
-of <!-- l. 52 --><math display="inline">n</math>
+   Each of <!-- l. 52 --><math display="inline"><mi>m</mi></math> hyperedges is a
+uniformly random <!-- l. 52 --><math display="inline"><mi>k</mi></math>-subset
+of <!-- l. 52 --><math display="inline"><mi>n</mi></math>
 vertices. It is the hypergraph analogue of the Erdős–Rényi graph and the
 generator <span class="ec-lmtt-10x-x-109">uniformErdosRenyi </span>of HAT [<a id="x11-157001"></a><a id="page.261"></a><a href="#X0-pickard_2023_hat">18</a>].
    
@@ -107,7 +107,7 @@ used in section <a href="06-walks-connectivity-and-centrality.html#examples4">6
 preserve the degree of every vertex and the size of every hyperedge, and
 sampled them by Markov chain Monte Carlo. The pairwise reshuffle
 of fig. <a href="#a-pairwise-reshuffle-of-the-configuration-model">9.1</a> is a simple move of this kind: it picks two hyperedges
-<!-- l. 58 --><math display="inline">e,f</math>,
+<!-- l. 58 --><math display="inline"><mi>e</mi><mo>,</mo><mi>f</mi></math>,
 keeps their intersection in both, and redistributes the vertices of the symmetric
 difference at random while keeping both sizes. Every degree and every size is
 preserved, no vertex appears twice in a hyperedge, and after a number of steps
@@ -120,7 +120,7 @@ structure.
 <!-- l. 60 --><p class="noindent"><span class="paragraphHead" id="planted-partition"> <a id="x11-161000"></a><span class="ec-lmbx-10x-x-109">Planted partition.</span></span>
    The hypergraph stochastic block model of section <a href="07-clustering-and-partitioning.html#examples5">7.4</a> draws a
 hyperedge entirely from one random community with probability
-<!-- l. 60 --><math display="inline"><msub><mrow>p</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">in</mtext></mstyle></mrow></msub></math> and
+<!-- l. 60 --><math display="inline"><msub><mrow><mi>p</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">in</mtext></mstyle></mrow></msub></math> and
 from the whole vertex set otherwise; it provides ground truth for community
 detection. Chodrow, Veldt, and Benson [<a id="x11-161001"></a><a href="#X0-chodrow_2021_sciadv">98</a>] discuss degree-corrected versions and
 their relation to modularity.
@@ -139,18 +139,16 @@ by every hyperedge of size three or more, which contributes complete
 triangles regardless of any further structure. Gallagher and Goldberg [<a id="x11-163001"></a><a href="#X0-gallagher_2013">123</a>]
 proposed a <span class="ec-lmri-10x-x-109">two-node clustering coefficient </span>that asks instead how much
 the hyperedge memberships of a vertex and its neighbors overlap. With
-<!-- l. 66 --><math display="inline">M(u)</math> the set of hyperedges
-containing <!-- l. 66 --><math display="inline">u</math>
-and <!-- l. 66 --><math display="inline">N(u)</math>
+<!-- l. 66 --><math display="inline"><mi>M</mi><mo>(</mo><mi>u</mi><mo>)</mo></math> the set of hyperedges
+containing <!-- l. 66 --><math display="inline"><mi>u</mi></math>
+and <!-- l. 66 --><math display="inline"><mi>N</mi><mo>(</mo><mi>u</mi><mo>)</mo></math>
 its neighbors in the clique expansion, </p><table class="equation"><tr><td>
 <!-- l. 67 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x11-163002r1"></mstyle><!-- endlabel -->c(u) =     <mfrac><mrow>1</mrow>
-<mrow>|N(u)|</mrow></mfrac><msub><mrow>∑
-   </mrow><mrow>v∈N(u)</mrow></msub><mfrac><mrow>|M(u) ∩M(v)|</mrow>
-<mrow>|M(u) ∪M(v)|</mrow></mfrac>,
-</mrow></math></td><td class="eq-no">(9.1)</td></tr></table>
+<mstyle class="label" id="x11-163002r1"></mstyle><!-- endlabel --><mi>c</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mo>|</mo><mi>N</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>|</mo></mrow></mfrac><msub><mrow><mo>∑</mo></mrow><mrow><mi>v</mi><mo>∈</mo><mi>N</mi><mo>(</mo><mi>u</mi><mo>)</mo></mrow></msub><mfrac><mrow><mo>|</mo><mi>M</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>∩</mo><mi>M</mi><mo>(</mo><mi>v</mi><mo>)</mo><mo>|</mo></mrow>
+<mrow><mo>|</mo><mi>M</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>∪</mo><mi>M</mi><mo>(</mo><mi>v</mi><mo>)</mo><mo>|</mo></mrow></mfrac><mo>,</mo></mrow></math></td><td class="eq-no">(9.1)</td></tr></table>
 <!-- l. 70 --><p class="noindent">the mean Jaccard similarity of the memberships of
-<!-- l. 71 --><math display="inline">u</math> and
+<!-- l. 71 --><math display="inline"><mi>u</mi></math> and
 each of its neighbors. It is large when a vertex meets its neighbors repeatedly, in
 many of the same hyperedges, and small when every neighbor is met
 once.
@@ -166,32 +164,32 @@ organization.
 <!-- l. 77 --><p class="noindent">Network motifs are small subgraphs that occur significantly more often
 than in randomized networks [<a id="x11-164001"></a><a href="#X0-milo_2002">124</a>]. Lee, Ko, and Shin [<a id="x11-164002"></a><a href="#X0-lee_2020_motifs">125</a>] defined their
 hypergraph counterpart for three connected hyperedges. Three hyperedges
-<!-- l. 77 --><math display="inline">A</math>,
-<!-- l. 77 --><math display="inline">B</math>,
-<!-- l. 77 --><math display="inline">C</math> partition the vertices
-of <!-- l. 77 --><math display="inline">A ∪B ∪C</math> into seven <span class="ec-lmri-10x-x-109">regions</span>:
-the vertices only in <!-- l. 77 --><math display="inline">A</math>,
-only in <!-- l. 77 --><math display="inline">B</math>,
-only in <!-- l. 77 --><math display="inline">C</math>,
-only in <!-- l. 77 --><math display="inline">A</math>
-and <!-- l. 77 --><math display="inline">B</math>,
-only in <!-- l. 77 --><math display="inline">B</math>
-and <!-- l. 77 --><math display="inline">C</math>,
-only in <!-- l. 77 --><math display="inline">A</math>
-and <!-- l. 77 --><math display="inline">C</math>,
+<!-- l. 77 --><math display="inline"><mi>A</mi></math>,
+<!-- l. 77 --><math display="inline"><mi>B</mi></math>,
+<!-- l. 77 --><math display="inline"><mi>C</mi></math> partition the vertices
+of <!-- l. 77 --><math display="inline"><mi>A</mi><mo>∪</mo><mi>B</mi><mo>∪</mo><mi>C</mi></math> into seven <span class="ec-lmri-10x-x-109">regions</span>:
+the vertices only in <!-- l. 77 --><math display="inline"><mi>A</mi></math>,
+only in <!-- l. 77 --><math display="inline"><mi>B</mi></math>,
+only in <!-- l. 77 --><math display="inline"><mi>C</mi></math>,
+only in <!-- l. 77 --><math display="inline"><mi>A</mi></math>
+and <!-- l. 77 --><math display="inline"><mi>B</mi></math>,
+only in <!-- l. 77 --><math display="inline"><mi>B</mi></math>
+and <!-- l. 77 --><math display="inline"><mi>C</mi></math>,
+only in <!-- l. 77 --><math display="inline"><mi>A</mi></math>
+and <!-- l. 77 --><math display="inline"><mi>C</mi></math>,
 and in all three. The emptiness pattern of the seven regions, up to permutations
-of <!-- l. 77 --><math display="inline">A,B,C</math>, is
+of <!-- l. 77 --><math display="inline"><mi>A</mi><mo>,</mo><mi>B</mi><mo>,</mo><mi>C</mi></math>, is
 the <span class="ec-lmri-10x-x-109">h-motif </span>of the triple. Excluding patterns with duplicate hyperedges and
 patterns in which the three hyperedges are not connected leaves 26 h-motifs; 20
 of them are <span class="ec-lmri-10x-x-109">closed </span>(all three pairs intersect) and 6 are <span class="ec-lmri-10x-x-109">open </span>(one pair is disjoint)
 [<a href="#X0-lee_2020_motifs">125</a>]. The definition is independent of the hyperedge sizes, so the motif profile of
 hypergraphs with very different sizes can be compared. <span class="ec-lmtt-10x-x-109">hatvis </span>numbers the motifs
-<!-- l. 77 --><math display="inline"><mrow><msub><mrow>h</mrow><mrow>1</mrow></msub>,…,<msub><mrow>h</mrow><mrow>26</mrow></msub></mrow></math> in
+<!-- l. 77 --><math display="inline"><mrow><msub><mrow><mi>h</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mrow><mi>h</mi></mrow><mrow><mn>26</mn></mrow></msub></mrow></math> in
 the lexicographic order of their canonical patterns, which differs from the figure
 order of the original paper, and lists the patterns with <span class="ec-lmtt-10x-x-109">h_motif_catalog()</span>.
 </p><!-- l. 79 --><p class="indent">   Counting h-motifs requires the connected triples of distinct hyperedges,
 which <span class="ec-lmtt-10x-x-109">hatvis </span>enumerates from the line graph. The significance of motif
-<!-- l. 79 --><math display="inline">k</math> is the
+<!-- l. 79 --><math display="inline"><mi>k</mi></math> is the
 z-score of its count against a null ensemble, usually the configuration model, and
 the vector of z-scores normalized to unit length is the <span class="ec-lmri-10x-x-109">significance profile </span>of Milo
 et al. [<a id="x11-164003"></a><a id="page.264"></a><a href="#X0-milo_2004">126</a>], which makes hypergraphs of different sizes comparable. Lee
@@ -200,7 +198,7 @@ within a domain (co-authorship, contact, e-mail, tags) and different across
 domains.
 </p><!-- l. 81 --><p class="indent">   The complementary view of Lotito et al. [<a id="x11-164004"></a><a href="#X0-lotito_2022_motifs">127</a>] looks at small sets of <span class="ec-lmri-10x-x-109">vertices</span>
 and records which of their subsets are hyperedges. For three vertices
-<!-- l. 81 --><math display="inline">{u,v,w}</math>,
+<!-- l. 81 --><math display="inline"><mo>{</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>,</mo><mi>w</mi><mo>}</mo></math>,
                                                                      
 
                                                                      
@@ -216,10 +214,10 @@ pairs.
 </p>
 <h4 class="subsectionHead" id="simpliciality-and-nestedness"><span class="titlemark">9.2.4   </span> <a id="x11-1650009.2.4"></a>Simpliciality and nestedness</h4>
 <!-- l. 85 --><p class="noindent">A <span class="ec-lmri-10x-x-109">simplicial complex </span>is a hypergraph closed under taking subsets: if
-<!-- l. 85 --><math display="inline">{a,b,c}</math> is a hyperedge,
-so are <!-- l. 85 --><math display="inline">{a,b}</math>,
-<!-- l. 85 --><math display="inline">{a,c}</math>,
-<!-- l. 85 --><math display="inline">{b,c}</math>, and
+<!-- l. 85 --><math display="inline"><mo>{</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>}</mo></math> is a hyperedge,
+so are <!-- l. 85 --><math display="inline"><mo>{</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>}</mo></math>,
+<!-- l. 85 --><math display="inline"><mo>{</mo><mi>a</mi><mo>,</mo><mi>c</mi><mo>}</mo></math>,
+<!-- l. 85 --><math display="inline"><mo>{</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>}</mo></math>, and
 the singletons. Many models of higher-order dynamics are formulated on
 simplicial complexes, and the choice between a hypergraph and a simplicial
 complex as the representation of data should be guided by how much downward
@@ -230,9 +228,9 @@ defined three measures, computed on the hyperedges of size at least two
 <li class="itemize">the <span class="ec-lmri-10x-x-109">simplicial fraction</span>: the fraction of hyperedges (of size at least three)
      all of whose subsets of size at least two are hyperedges;
      </li>
-<li class="itemize">the <span class="ec-lmri-10x-x-109">edit simpliciality</span>: <!-- l. 88 --><math display="inline">|E|∕|Ē|</math>,
-     where <!-- l. 88 --><math display="inline">Ē</math>
-     is the smallest simplicial complex containing <!-- l. 88 --><math display="inline">E</math>,
+<li class="itemize">the <span class="ec-lmri-10x-x-109">edit simpliciality</span>: <!-- l. 88 --><math display="inline"><mo>|</mo><mi>E</mi><mo>|</mo><mo>∕</mo><mo>|</mo><mo>Ē</mo><mo>|</mo></math>,
+     where <!-- l. 88 --><math display="inline"><mo>Ē</mo></math>
+     is the smallest simplicial complex containing <!-- l. 88 --><math display="inline"><mi>E</mi></math>,
      i.e. the fraction of the simplicial closure that is present;
      </li>
 <li class="itemize">the <span class="ec-lmri-10x-x-109">face edit simpliciality</span>: the mean, over the maximal hyperedges, of
@@ -298,25 +296,25 @@ samples of the configuration model.
 </span><span class="label"><a id="x11-168002r21"></a></span><span style="color:#000000"><span class="ec-lmtt-9">z</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.motifs.motif_zscores(H, hv.motifs.h_motifs, n_samples=30, random_state=0)</span></span>
    </pre><p>
    Four motifs are over-represented (fig. <a href="#hmotif-zscores-of-the-wireharness-space">9.2</a>). The strongest is
-<!-- l. 119 --><math display="inline"><msub><mrow>h</mrow><mrow>9</mrow></msub></math> (96 instances against
-21.3 expected, <!-- l. 119 --><math display="inline">z = 7.0</math>):
+<!-- l. 119 --><math display="inline"><msub><mrow><mi>h</mi></mrow><mrow><mn>9</mn></mrow></msub></math> (96 instances against
+21.3 expected, <!-- l. 119 --><math display="inline"><mi>z</mi><mo>=</mo><mn>7.0</mn></math>):
 two of the three activities have no private resources, one of them is contained
 in the other, and all three share a common core, the typical relation
 between a short handling step, the station activity that contains it, and a
 neighboring activity that uses the same sensor or competence. The open motif
-<!-- l. 119 --><math display="inline"><msub><mrow>h</mrow><mrow>8</mrow></msub></math> (96 against
-39.2, <!-- l. 119 --><math display="inline">z = 3.1</math>)
+<!-- l. 119 --><math display="inline"><msub><mrow><mi>h</mi></mrow><mrow><mn>8</mn></mrow></msub></math> (96 against
+39.2, <!-- l. 119 --><math display="inline"><mi>z</mi><mo>=</mo><mn>3.1</mn></math>)
 is the same nesting without the common core: a contained activity, its container,
 and a third activity that overlaps the container but not the contained one. The rare
-motifs <!-- l. 119 --><math display="inline"><msub><mrow>h</mrow><mrow>2</mrow></msub></math>
-and <!-- l. 119 --><math display="inline"><msub><mrow>h</mrow><mrow>4</mrow></msub></math>
+motifs <!-- l. 119 --><math display="inline"><msub><mrow><mi>h</mi></mrow><mrow><mn>2</mn></mrow></msub></math>
+and <!-- l. 119 --><math display="inline"><msub><mrow><mi>h</mi></mrow><mrow><mn>4</mn></mrow></msub></math>
 (4 instances each, against fewer than one expected) are configurations in which
 no activity has a private resource at all. The most under-represented motif is
-<!-- l. 119 --><math display="inline"><msub><mrow>h</mrow><mrow>23</mrow></msub></math>, the open
+<!-- l. 119 --><math display="inline"><msub><mrow><mi>h</mi></mrow><mrow><mn>23</mn></mrow></msub></math>, the open
 chain of three activities that each have private resources (2524 instances against 12 706
-expected, <!-- l. 119 --><math display="inline">z = −17.7</math>),
-followed by <!-- l. 119 --><math display="inline"><msub><mrow>h</mrow><mrow>25</mrow></msub></math>
-and <!-- l. 119 --><math display="inline"><msub><mrow>h</mrow><mrow>19</mrow></msub></math>,
+expected, <!-- l. 119 --><math display="inline"><mi>z</mi><mo>=</mo><mo>−</mo><mn>17.7</mn></math>),
+followed by <!-- l. 119 --><math display="inline"><msub><mrow><mi>h</mi></mrow><mrow><mn>25</mn></mrow></msub></math>
+and <!-- l. 119 --><math display="inline"><msub><mrow><mi>h</mi></mrow><mrow><mn>19</mn></mrow></msub></math>,
 closed triples in which all three pairs overlap but no resource is shared by all
 three, and in which at least two activities have private resources. Together the
 profile says that the activities of the manufacturing space overlap in a nested
@@ -397,14 +395,14 @@ model.
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 9.2. </span></span><span class="content"><span class="ec-lmr-10">Four statistics of the wire-harness space against thirty samples of the
 configuration model (degrees and sizes preserved) and of the random model (sizes
 preserved):                observed                value,                null                mean</span>
-<!-- l. 156 --><math display="inline">±</math>
+<!-- l. 156 --><math display="inline"><mo>±</mo></math>
 <span class="ec-lmr-10">standard deviation.</span> </span></figcaption><!-- tex4ht:label?: x11-170007r2  -->
 <div class="tabular">
 <table class="tabular" id="TBL-17"><colgroup id="TBL-17-1g"><col id="TBL-17-1"/><col id="TBL-17-2"/><col id="TBL-17-3"/><col id="TBL-17-4"/></colgroup><tr id="TBL-17-1-" style="vertical-align:baseline;"><td class="td01" id="TBL-17-1-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">Statistic                                          </span></td><td class="td11" id="TBL-17-1-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">observed  </span></td><td class="td11" id="TBL-17-1-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">configuration  </span></td><td class="td10" id="TBL-17-1-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">random</span></td>
-</tr><tr id="TBL-17-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-17-2-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">two-node clustering                            </span></td><td class="td11" id="TBL-17-2-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.183  </span></td><td class="td11" id="TBL-17-2-3" style="text-align:right; white-space:nowrap;"> <!-- l. 161 --><math display="inline">0.097 ±0.004</math> </td><td class="td10" id="TBL-17-2-4" style="text-align:right; white-space:nowrap;"> <!-- l. 161 --><math display="inline">0.095 ±0.003</math></td>
-</tr><tr id="TBL-17-3-" style="vertical-align:baseline;"><td class="td01" id="TBL-17-3-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">degree assortativity                            </span></td><td class="td11" id="TBL-17-3-2" style="text-align:right; white-space:nowrap;"> <!-- l. 162 --><math display="inline">−0.134</math> </td><td class="td11" id="TBL-17-3-3" style="text-align:right; white-space:nowrap;"> <!-- l. 162 --><math display="inline">−0.079 ±0.038</math> </td><td class="td10" id="TBL-17-3-4" style="text-align:right; white-space:nowrap;"> <!-- l. 162 --><math display="inline">−0.047 ±0.040</math></td>
-</tr><tr id="TBL-17-4-" style="vertical-align:baseline;"><td class="td01" id="TBL-17-4-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">strict modularity (hypergraph Louvain)  </span></td><td class="td11" id="TBL-17-4-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.419  </span></td><td class="td11" id="TBL-17-4-3" style="text-align:right; white-space:nowrap;"> <!-- l. 163 --><math display="inline">0.205 ±0.016</math> </td><td class="td10" id="TBL-17-4-4" style="text-align:right; white-space:nowrap;"> <!-- l. 163 --><math display="inline">0.242 ±0.020</math></td>
-</tr><tr id="TBL-17-5-" style="vertical-align:baseline;"><td class="td01" id="TBL-17-5-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">number of 2-components                     </span></td><td class="td11" id="TBL-17-5-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">4  </span></td><td class="td11" id="TBL-17-5-3" style="text-align:right; white-space:nowrap;"> <!-- l. 164 --><math display="inline">7.5 ±2.1</math> </td><td class="td10" id="TBL-17-5-4" style="text-align:right; white-space:nowrap;"> <!-- l. 164 --><math display="inline">10.0 ±2.3</math></td>
+</tr><tr id="TBL-17-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-17-2-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">two-node clustering                            </span></td><td class="td11" id="TBL-17-2-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.183  </span></td><td class="td11" id="TBL-17-2-3" style="text-align:right; white-space:nowrap;"> <!-- l. 161 --><math display="inline"><mn>0.097</mn><mo>±</mo><mn>0.004</mn></math> </td><td class="td10" id="TBL-17-2-4" style="text-align:right; white-space:nowrap;"> <!-- l. 161 --><math display="inline"><mn>0.095</mn><mo>±</mo><mn>0.003</mn></math></td>
+</tr><tr id="TBL-17-3-" style="vertical-align:baseline;"><td class="td01" id="TBL-17-3-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">degree assortativity                            </span></td><td class="td11" id="TBL-17-3-2" style="text-align:right; white-space:nowrap;"> <!-- l. 162 --><math display="inline"><mo>−</mo><mn>0.134</mn></math> </td><td class="td11" id="TBL-17-3-3" style="text-align:right; white-space:nowrap;"> <!-- l. 162 --><math display="inline"><mo>−</mo><mn>0.079</mn><mo>±</mo><mn>0.038</mn></math> </td><td class="td10" id="TBL-17-3-4" style="text-align:right; white-space:nowrap;"> <!-- l. 162 --><math display="inline"><mo>−</mo><mn>0.047</mn><mo>±</mo><mn>0.040</mn></math></td>
+</tr><tr id="TBL-17-4-" style="vertical-align:baseline;"><td class="td01" id="TBL-17-4-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">strict modularity (hypergraph Louvain)  </span></td><td class="td11" id="TBL-17-4-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.419  </span></td><td class="td11" id="TBL-17-4-3" style="text-align:right; white-space:nowrap;"> <!-- l. 163 --><math display="inline"><mn>0.205</mn><mo>±</mo><mn>0.016</mn></math> </td><td class="td10" id="TBL-17-4-4" style="text-align:right; white-space:nowrap;"> <!-- l. 163 --><math display="inline"><mn>0.242</mn><mo>±</mo><mn>0.020</mn></math></td>
+</tr><tr id="TBL-17-5-" style="vertical-align:baseline;"><td class="td01" id="TBL-17-5-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">number of 2-components                     </span></td><td class="td11" id="TBL-17-5-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">4  </span></td><td class="td11" id="TBL-17-5-3" style="text-align:right; white-space:nowrap;"> <!-- l. 164 --><math display="inline"><mn>7.5</mn><mo>±</mo><mn>2.1</mn></math> </td><td class="td10" id="TBL-17-5-4" style="text-align:right; white-space:nowrap;"> <!-- l. 164 --><math display="inline"><mn>10.0</mn><mo>±</mo><mn>2.3</mn></math></td>
 </tr></table> </div>
 </figure>
 </div>
@@ -415,7 +413,7 @@ means. The modularity of the best partition is twice the null value; a partition
 comparable quality cannot be found in randomized spaces with the same degrees
 and sizes, so the cells of section <a href="07-clustering-and-partitioning.html#examples5">7.4</a> are not an artifact of the degree sequence.
 The degree assortativity is negative in all three, but more so in the real space
-(<!-- l. 169 --><math display="inline"> −0.134</math>),
+(<!-- l. 169 --><math display="inline"><mo>−</mo><mn>0.134</mn></math>),
 reflecting the hub-and-spoke structure in which the sensors and the AGV
 share activities with low-degree operators and tools; the difference is
 about 1.5 null standard deviations from the configuration model, so it

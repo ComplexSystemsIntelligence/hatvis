@@ -51,8 +51,8 @@ Consider a meeting of four people, two from each of two departments
 of which cross the department boundary, so the split costs four. As a
 hyperedge it is one meeting that involves both departments, so the split
 costs one. Larger groups make the difference larger: a hyperedge of size
-<!-- l. 8 --><math display="inline">k</math> split evenly
-contributes <!-- l. 8 --><math display="inline"><mrow><msup><mrow>k</mrow><mrow>2</mrow></msup>∕4</mrow></math>
+<!-- l. 8 --><math display="inline"><mi>k</mi></math> split evenly
+contributes <!-- l. 8 --><math display="inline"><mrow><msup><mrow><mi>k</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>∕</mo><mn>4</mn></mrow></math>
 crossing pairs but one crossing hyperedge. A graph objective therefore
 penalizes splitting a large group much more than splitting a small one,
 while a hypergraph objective treats every group as a unit, whatever its
@@ -87,14 +87,12 @@ than by the software at hand [<a id="x9-117002"></a><a id="page.203"></a><a href
 of a graph compares the weight of the edges inside the communities with the
 weight expected in a random graph with the same degrees [<a id="x9-119001"></a><a href="#X0-newman_2006">96</a>]: </p><table class="equation"><tr><td>
 <!-- l. 45 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x9-119002r1"></mstyle><!-- endlabel --><msub><mrow>Q</mrow><mrow>G</mrow></msub> =   <mfrac><mrow>1</mrow>
-<mrow>2M</mrow></mfrac><msub><mrow>∑
-   </mrow><mrow>i,j</mrow></msub><mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msub><mrow>a</mrow><mrow>ij</mrow></msub> −γ<mfrac><mrow><msub><mrow>k</mrow><mrow>i</mrow></msub><msub><mrow>k</mrow><mrow>j</mrow></msub></mrow>
-<mrow>2M</mrow></mfrac> <mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mspace class="thinspace" width="0.17em"></mspace>[<msub><mrow>σ</mrow><mrow>i</mrow></msub> = <msub><mrow>σ</mrow><mrow>j</mrow></msub>],
-</mrow></math></td><td class="eq-no">(7.1)</td></tr></table>
-<!-- l. 48 --><p class="noindent">with degrees <!-- l. 49 --><math display="inline"><msub><mrow>k</mrow><mrow>i</mrow></msub></math>,
-total weight <!-- l. 49 --><math display="inline">M</math>,
-and resolution <!-- l. 49 --><math display="inline">γ</math>.
+<mstyle class="label" id="x9-119002r1"></mstyle><!-- endlabel --><msub><mrow><mi>Q</mi></mrow><mrow><mi>G</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mn>2</mn><mi>M</mi></mrow></mfrac><msub><mrow><mo>∑</mo></mrow><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></msub><mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msub><mrow><mi>a</mi></mrow><mrow><mi>ij</mi></mrow></msub><mo>−</mo><mi>γ</mi><mfrac><mrow><msub><mrow><mi>k</mi></mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>k</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow>
+<mrow><mn>2</mn><mi>M</mi></mrow></mfrac> <mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mspace class="thinspace" width="0.17em"></mspace><mo>[</mo><msub><mrow><mi>σ</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>=</mo><msub><mrow><mi>σ</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>]</mo><mo>,</mo></mrow></math></td><td class="eq-no">(7.1)</td></tr></table>
+<!-- l. 48 --><p class="noindent">with degrees <!-- l. 49 --><math display="inline"><msub><mrow><mi>k</mi></mrow><mrow><mi>i</mi></mrow></msub></math>,
+total weight <!-- l. 49 --><math display="inline"><mi>M</mi></math>,
+and resolution <!-- l. 49 --><math display="inline"><mi>γ</mi></math>.
 Applied to the clique expansion (<a href="02-representations-and-interchange.html#x4-19002r2">2.2<!-- tex4ht:ref: eq:repr:clique  --></a>), it is the standard way of clustering a
                                                                      
 
@@ -104,37 +102,31 @@ hyperedges described above.
 </p><!-- l. 51 --><p class="indent">   Kamiński et al. [<a id="x9-119003"></a><a id="page.204"></a><a href="#X0-kaminski_2019">97</a>] defined modularity directly on the hypergraph. In their
 <span class="ec-lmri-10x-x-109">strict </span>version a hyperedge counts as internal only if all its vertices are in the
 same community, and the expected number of internal hyperedges of size
-<!-- l. 51 --><math display="inline">k</math>
+<!-- l. 51 --><math display="inline"><mi>k</mi></math>
 is computed from a random hypergraph that preserves the
 degrees, in which the probability that a hyperedge of size
-<!-- l. 51 --><math display="inline">k</math> falls entirely
-into community <!-- l. 51 --><math display="inline"><msub><mrow>A</mrow><mrow>c</mrow></msub></math>
-is <!-- l. 51 --><math display="inline"><msup><mrow>(vol<!-- nolimits --><msub><mrow>A</mrow><mrow>c</mrow></msub>∕vol<!-- nolimits -->V )</mrow><mrow>k</mrow></msup></math>,
-with <!-- l. 51 --><math display="inline"><mrow>vol<!-- nolimits -->A =<msub><mrow> ∑
-  <!-- nolimits --></mrow><mrow>i∈A</mrow></msub><msub><mrow>d</mrow><mrow>i</mrow></msub></mrow></math>:
+<!-- l. 51 --><math display="inline"><mi>k</mi></math> falls entirely
+into community <!-- l. 51 --><math display="inline"><msub><mrow><mi>A</mi></mrow><mrow><mi>c</mi></mrow></msub></math>
+is <!-- l. 51 --><math display="inline"><msup><mrow><mo>(</mo><mi>vol</mi><!-- nolimits --><msub><mrow><mi>A</mi></mrow><mrow><mi>c</mi></mrow></msub><mo>∕</mo><mi>vol</mi><!-- nolimits --><mi>V</mi><mo>)</mo></mrow><mrow><mi>k</mi></mrow></msup></math>,
+with <!-- l. 51 --><math display="inline"><mrow><mi>vol</mi><!-- nolimits --><mi>A</mi><mo>=</mo><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>i</mi><mo>∈</mo><mi>A</mi></mrow></msub><msub><mrow><mi>d</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math>:
 </p><table class="equation"><tr><td>
 <!-- l. 52 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x9-119004r2"></mstyle><!-- endlabel --><msub><mrow>Q</mrow><mrow>H</mrow></msub> =  <mfrac><mrow>1</mrow>
-<mrow>W</mrow></mfrac><msub><mrow>∑
-   </mrow><mrow>k≥2</mrow></msub><mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">[</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msub><mrow> ∑
-   </mrow><mrow>e∈<msub><mrow>E</mrow><mrow>k</mrow></msub></mrow></msub><msub><mrow>w</mrow><mrow>e</mrow></msub><mspace class="thinspace" width="0.17em"></mspace>[e ⊆<msub><mrow>A</mrow><mrow>σ</mrow></msub>]<mspace class="thickpace" width="0.28em"></mspace> −<mspace class="thickpace" width="0.28em"></mspace>γ<mspace class="thinspace" width="0.17em"></mspace><msub><mrow>W</mrow><mrow>k</mrow></msub><msub><mrow> ∑
-   </mrow><mrow>c</mrow></msub><mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mfrac><mrow> vol<!-- nolimits --><msub><mrow>A</mrow><mrow>c</mrow></msub></mrow>
-<mrow> vol<!-- nolimits -->V </mrow></mfrac><msup><mrow> <mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle></mrow><mrow>k</mrow></msup><mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">]</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle>,
-</mrow></math></td><td class="eq-no">(7.2)</td></tr></table>
-<!-- l. 55 --><p class="noindent">where <!-- l. 56 --><math display="inline"><msub><mrow>E</mrow><mrow>k</mrow></msub></math> are the
-hyperedges of size <!-- l. 56 --><math display="inline">k</math>,
-<!-- l. 56 --><math display="inline"><msub><mrow>W</mrow><mrow>k</mrow></msub></math> their total
-weight, <!-- l. 56 --><math display="inline"><mrow>W =<msub><mrow> ∑
-  <!-- nolimits --></mrow><mrow>k</mrow></msub><msub><mrow>W</mrow><mrow>k</mrow></msub></mrow></math>, and
-<!-- l. 56 --><math display="inline"><mrow>[e ⊆<msub><mrow>A</mrow><mrow>σ</mrow></msub>]</mrow></math> indicates that
-<!-- l. 56 --><math display="inline">e</math> lies inside one
-community. For a graph (<!-- l. 56 --><math display="inline">k = 2</math>
+<mstyle class="label" id="x9-119004r2"></mstyle><!-- endlabel --><msub><mrow><mi>Q</mi></mrow><mrow><mi>H</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mi>W</mi></mrow></mfrac><msub><mrow><mo>∑</mo></mrow><mrow><mi>k</mi><mo>≥</mo><mn>2</mn></mrow></msub><mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">[</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msub><mrow><mo>∑</mo></mrow><mrow><mi>e</mi><mo>∈</mo><msub><mrow><mi>E</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><mo>[</mo><mi>e</mi><mo>⊆</mo><msub><mrow><mi>A</mi></mrow><mrow><mi>σ</mi></mrow></msub><mo>]</mo><mspace class="thickpace" width="0.28em"></mspace><mo>−</mo><mspace class="thickpace" width="0.28em"></mspace><mi>γ</mi><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>W</mi></mrow><mrow><mi>k</mi></mrow></msub><msub><mrow><mo>∑</mo></mrow><mrow><mi>c</mi></mrow></msub><mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mfrac><mrow><mi>vol</mi><!-- nolimits --><msub><mrow><mi>A</mi></mrow><mrow><mi>c</mi></mrow></msub></mrow>
+<mrow><mi>vol</mi><!-- nolimits --><mi>V</mi></mrow></mfrac><msup><mrow> <mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle></mrow><mrow><mi>k</mi></mrow></msup><mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">]</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mo>,</mo></mrow></math></td><td class="eq-no">(7.2)</td></tr></table>
+<!-- l. 55 --><p class="noindent">where <!-- l. 56 --><math display="inline"><msub><mrow><mi>E</mi></mrow><mrow><mi>k</mi></mrow></msub></math> are the
+hyperedges of size <!-- l. 56 --><math display="inline"><mi>k</mi></math>,
+<!-- l. 56 --><math display="inline"><msub><mrow><mi>W</mi></mrow><mrow><mi>k</mi></mrow></msub></math> their total
+weight, <!-- l. 56 --><math display="inline"><mrow><mi>W</mi><mo>=</mo><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>k</mi></mrow></msub><msub><mrow><mi>W</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow></math>, and
+<!-- l. 56 --><math display="inline"><mrow><mo>[</mo><mi>e</mi><mo>⊆</mo><msub><mrow><mi>A</mi></mrow><mrow><mi>σ</mi></mrow></msub><mo>]</mo></mrow></math> indicates that
+<!-- l. 56 --><math display="inline"><mi>e</mi></math> lies inside one
+community. For a graph (<!-- l. 56 --><math display="inline"><mi>k</mi><mo>=</mo><mn>2</mn></math>
 only) the expression reduces to the usual modularity up to the treatment of
 self-loops. Chodrow, Veldt, and Benson [<a id="x9-119005"></a><a href="#X0-chodrow_2021_sciadv">98</a>] derived an <span class="ec-lmri-10x-x-109">all-or-nothing </span>modularity
 of the same structure as the maximum-likelihood objective of a degree-corrected
 hypergraph stochastic block model in which a hyperedge is more likely
 when all its members are in one community; in their objective each size
-<!-- l. 56 --><math display="inline">k</math> has
+<!-- l. 56 --><math display="inline"><mi>k</mi></math> has
 its own weight, estimated from the data, which lets the model learn whether
 large groups tend to be homogeneous. Both objectives are <span class="ec-lmri-10x-x-109">all-or-nothing</span>: a
                                                                      
@@ -166,7 +158,7 @@ objective.
 </p><h4 class="subsectionHead" id="other-community-methods"><span class="titlemark">7.2.3   </span> <a id="x9-1210007.2.3"></a>Other community methods</h4>
 <!-- l. 83 --><p class="noindent"><span class="paragraphHead" id="louvain-on-projections"> <a id="x9-122000"></a><span class="ec-lmbx-10x-x-109">Louvain on projections.</span></span>
    Louvain on the clique expansion groups vertices; Louvain on the weighted
-<!-- l. 83 --><math display="inline">s</math>-line
+<!-- l. 83 --><math display="inline"><mi>s</mi></math>-line
 graph groups hyperedges, which is how Nagy et al. [<a id="x9-122001"></a><a id="page.206"></a><a href="#X0-nagy_2022_jms">4</a>] found activity-based
 modules of a manufacturing space in addition to resource-based ones. Both are
 fast and robust; they optimize graph modularity of the chosen projection, not
@@ -182,7 +174,7 @@ every vertex adopt the most frequent label among its neighbors. On a
 hypergraph <span class="ec-lmtt-10x-x-109">hatvis </span>propagates through the incidences: every hyperedge
 adopts the weighted majority label of its members, then every vertex
 adopts the weighted majority label of its hyperedges, with weights
-<!-- l. 85 --><math display="inline"><mrow><msub><mrow>w</mrow><mrow>e</mrow></msub><msub><mrow>b</mrow><mrow>ie</mrow></msub></mrow></math> and
+<!-- l. 85 --><math display="inline"><mrow><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><msub><mrow><mi>b</mi></mrow><mrow><mi>ie</mi></mrow></msub></mrow></math> and
 random tie-breaking, until the labels are stable. It needs no parameter and runs
 in linear time per sweep, but it is sensitive to noise and tends to merge
 communities when many hyperedges cross them.
@@ -190,27 +182,25 @@ communities when many hyperedges cross them.
 </p>
 <!-- l. 87 --><p class="noindent"><span class="paragraphHead" id="spectral-clustering"> <a id="x9-124000"></a><span class="ec-lmbx-10x-x-109">Spectral clustering.</span></span>
    Zhou et al. [<a id="x9-124001"></a><a id="page.207"></a><a href="#X0-zhou_2006_nips">35</a>] generalized the normalized cut to hypergraphs. For a vertex set
-<!-- l. 87 --><math display="inline">S</math> with
-complement <!-- l. 87 --><math display="inline"><msup><mrow>S</mrow><mrow>c</mrow></msup></math>,
+<!-- l. 87 --><math display="inline"><mi>S</mi></math> with
+complement <!-- l. 87 --><math display="inline"><msup><mrow><mi>S</mi></mrow><mrow><mi>c</mi></mrow></msup></math>,
 </p><table class="equation"><tr><td>
 <!-- l. 88 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x9-124002r3"></mstyle><!-- endlabel --><mstyle mathvariant="normal"><mtext mathvariant="normal">Ncut</mtext></mstyle>(S) = vol<!-- nolimits -->∂S<mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle> <mfrac><mrow>1</mrow>
-<mrow>vol<!-- nolimits -->S</mrow></mfrac> +    <mfrac><mrow>1</mrow>
-<mrow>vol<!-- nolimits --><msup><mrow>S</mrow><mrow>c</mrow></msup></mrow></mfrac><mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle>,<mspace class="qquad" width="2em"></mspace>vol<!-- nolimits -->∂S =<msub><mrow> ∑
-   </mrow><mrow>e</mrow></msub><msub><mrow>w</mrow><mrow>e</mrow></msub><mfrac><mrow>|e ∩S|<mspace class="thinspace" width="0.17em"></mspace>|e ∩<msup><mrow>S</mrow><mrow>c</mrow></msup>|</mrow>
-<mrow>|e|</mrow></mfrac>    ,
-</mrow></math></td><td class="eq-no">(7.3)</td></tr></table>
+<mstyle class="label" id="x9-124002r3"></mstyle><!-- endlabel --><mstyle mathvariant="normal"><mtext mathvariant="normal">Ncut</mtext></mstyle><mo>(</mo><mi>S</mi><mo>)</mo><mo>=</mo><mi>vol</mi><!-- nolimits --><mo>∂</mo><mi>S</mi><mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle> <mfrac><mrow><mn>1</mn></mrow>
+<mrow><mi>vol</mi><!-- nolimits --><mi>S</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mi>vol</mi><!-- nolimits --><msup><mrow><mi>S</mi></mrow><mrow><mi>c</mi></mrow></msup></mrow></mfrac><mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mo>,</mo><mspace class="qquad" width="2em"></mspace><mi>vol</mi><!-- nolimits --><mo>∂</mo><mi>S</mi><mo>=</mo><msub><mrow><mo>∑</mo></mrow><mrow><mi>e</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><mfrac><mrow><mo>|</mo><mi>e</mi><mo>∩</mo><mi>S</mi><mo>|</mo><mspace class="thinspace" width="0.17em"></mspace><mo>|</mo><mi>e</mi><mo>∩</mo><msup><mrow><mi>S</mi></mrow><mrow><mi>c</mi></mrow></msup><mo>|</mo></mrow>
+<mrow><mo>|</mo><mi>e</mi><mo>|</mo></mrow></mfrac><mo>,</mo></mrow></math></td><td class="eq-no">(7.3)</td></tr></table>
 <!-- l. 92 --><p class="noindent">where a hyperedge contributes in proportion to the number of
 member pairs it splits, normalized by its size. The relaxed problem
 is solved by the eigenvectors of the normalized Laplacian (<a href="02-representations-and-interchange.html#x4-25001r4">2.4<!-- tex4ht:ref: eq:repr:zhou  --></a>); for
-<!-- l. 93 --><math display="inline">k</math> communities the
-rows of the <!-- l. 93 --><math display="inline">k</math> leading
-eigenvectors of <!-- l. 93 --><math display="inline"><mrow><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>v</mrow><mrow>−1∕2</mrow></msubsup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>e</mrow><mrow>−1</mrow></msubsup><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>v</mrow><mrow>−1∕2</mrow></msubsup></mrow></math>
+<!-- l. 93 --><math display="inline"><mi>k</mi></math> communities the
+rows of the <!-- l. 93 --><math display="inline"><mi>k</mi></math> leading
+eigenvectors of <!-- l. 93 --><math display="inline"><mrow><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mi>v</mi></mrow><mrow><mo>−</mo><mn>1</mn><mo>∕</mo><mn>2</mn></mrow></msubsup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mi>v</mi></mrow><mrow><mo>−</mo><mn>1</mn><mo>∕</mo><mn>2</mn></mrow></msubsup></mrow></math>
 are normalized to unit length and clustered with
-<!-- l. 93 --><math display="inline">k</math>-means
+<!-- l. 93 --><math display="inline"><mi>k</mi></math>-means
 [<a id="x9-124003"></a><a href="#X0-ng_2002_spectral">102</a>]. Spectral clustering needs the number of communities and fails on disconnected
 hypergraphs (each component produces a zero eigenvalue), but it is deterministic up to
-the <!-- l. 93 --><math display="inline">k</math>-means
+the <!-- l. 93 --><math display="inline"><mi>k</mi></math>-means
 start and uses global information.
                                                                      
 
@@ -220,7 +210,7 @@ start and uses global information.
 <!-- l. 95 --><p class="noindent"><span class="paragraphHead" id="coclustering-of-vertices-and-hyperedges"> <a id="x9-125000"></a><span class="ec-lmbx-10x-x-109">Co-clustering of vertices and hyperedges.</span></span>
 <a id="x9-125000doc"></a>
    Spectral co-clustering [<a id="x9-125001"></a><a id="page.208"></a><a href="#X0-dhillon_2001">51</a>] (section <a href="03-matrix-views.html#biclusters">3.2.5</a>) assigns vertices and hyperedges jointly
-to <!-- l. 95 --><math display="inline">k</math>
+to <!-- l. 95 --><math display="inline"><mi>k</mi></math>
 groups by bipartite spectral partitioning of the incidence matrix (<a href="03-matrix-views.html#x5-46002r5">3.5<!-- tex4ht:ref: eq:matrix:coclust  --></a>). It answers
 a different question from the vertex methods: not only which vertices belong
 together, but also which hyperedges define each group. For a document collection
@@ -238,28 +228,24 @@ make them available for <span class="ec-lmtt-10x-x-109">hatvis </span>hypergraph
    
 </p>
 <h4 class="subsectionHead" id="balanced-partitioning"><span class="titlemark">7.2.4   </span> <a id="x9-1270007.2.4"></a>Balanced partitioning</h4>
-<!-- l. 101 --><p class="noindent">Partitioning asks for <!-- l. 101 --><math display="inline">k</math>
+<!-- l. 101 --><p class="noindent">Partitioning asks for <!-- l. 101 --><math display="inline"><mi>k</mi></math>
 blocks of nearly equal size that cut as little as possible. It is the classical
 hypergraph problem of VLSI design, where vertices are cells, hyperedges are nets,
 and blocks are chips or regions, and it is used in parallel computing to distribute
 data with little communication [<a id="x9-127001"></a><a href="#X0-karypis_1999">105</a>, <a id="x9-127002"></a><a href="#X0-schlag_2023">106</a>]. For a partition into blocks
-<!-- l. 101 --><math display="inline"><mrow><msub><mrow>V </mrow><mrow>1</mrow></msub>,…,<msub><mrow>V </mrow><mrow>k</mrow></msub></mrow></math>, let
-<!-- l. 101 --><math display="inline"><msub><mrow>λ</mrow><mrow>e</mrow></msub></math> be the number of
-blocks that hyperedge <!-- l. 101 --><math display="inline">e</math>
+<!-- l. 101 --><math display="inline"><mrow><msub><mrow><mi>V</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mrow><mi>V</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow></math>, let
+<!-- l. 101 --><math display="inline"><msub><mrow><mi>λ</mi></mrow><mrow><mi>e</mi></mrow></msub></math> be the number of
+blocks that hyperedge <!-- l. 101 --><math display="inline"><mi>e</mi></math>
 touches. Three cost functions are standard: </p><table class="equation"><tr><td>
 <!-- l. 102 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x9-127003r4"></mstyle><!-- endlabel --><mstyle class="text"><mtext>cut-net</mtext></mstyle> =<msub><mrow> ∑
-   </mrow><mrow>e:<msub><mrow>λ</mrow><mrow>e</mrow></msub>&gt;1</mrow></msub><msub><mrow>w</mrow><mrow>e</mrow></msub>,<mspace class="qquad" width="2em"></mspace><mstyle class="text"><mtext>connectivity</mtext></mstyle>−1 =<msub><mrow> ∑
-   </mrow><mrow>e</mrow></msub><msub><mrow>w</mrow><mrow>e</mrow></msub>(<msub><mrow>λ</mrow><mrow>e</mrow></msub>−1),<mspace class="qquad" width="2em"></mspace><mstyle class="text"><mtext>SOED</mtext></mstyle> =<msub><mrow> ∑
-   </mrow><mrow>e:<msub><mrow>λ</mrow><mrow>e</mrow></msub>&gt;1</mrow></msub><msub><mrow>w</mrow><mrow>e</mrow></msub><msub><mrow>λ</mrow><mrow>e</mrow></msub>.
-</mrow></math></td><td class="eq-no">(7.4)</td></tr></table>
+<mstyle class="label" id="x9-127003r4"></mstyle><!-- endlabel --><mstyle class="text"><mtext>cut-net</mtext></mstyle><mo>=</mo><msub><mrow><mo>∑</mo></mrow><mrow><mi>e</mi><mo>:</mo><msub><mrow><mi>λ</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>&gt;</mo><mn>1</mn></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>,</mo><mspace class="qquad" width="2em"></mspace><mstyle class="text"><mtext>connectivity</mtext></mstyle><mo>−</mo><mn>1</mn><mo>=</mo><msub><mrow><mo>∑</mo></mrow><mrow><mi>e</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>(</mo><msub><mrow><mi>λ</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>−</mo><mn>1</mn><mo>)</mo><mo>,</mo><mspace class="qquad" width="2em"></mspace><mstyle class="text"><mtext>SOED</mtext></mstyle><mo>=</mo><msub><mrow><mo>∑</mo></mrow><mrow><mi>e</mi><mo>:</mo><msub><mrow><mi>λ</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>&gt;</mo><mn>1</mn></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><msub><mrow><mi>λ</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>.</mo></mrow></math></td><td class="eq-no">(7.4)</td></tr></table>
 <!-- l. 107 --><p class="noindent">The cut-net counts every split hyperedge once; the connectivity metric counts
 how many additional blocks each hyperedge reaches, which is the communication
 volume when every block holding a member must receive the data of
 the net; the sum of external degrees (SOED) is the sum of the two. For
-<!-- l. 108 --><math display="inline">k = 2</math>
+<!-- l. 108 --><math display="inline"><mi>k</mi><mo>=</mo><mn>2</mn></math>
 all three coincide up to a factor. The balance constraint requires
-<!-- l. 108 --><math display="inline"><mrow>|<msub><mrow>V </mrow><mrow>j</mrow></msub>|≤(1 + 𝜀)⌈n∕k⌉</mrow></math>.
+<!-- l. 108 --><math display="inline"><mrow><mo>|</mo><msub><mrow><mi>V</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>|</mo><mo>≤</mo><mo>(</mo><mn>1</mn><mo>+</mo><mi>𝜀</mi><mo>)</mo><mo>⌈</mo><mi>n</mi><mo>∕</mo><mi>k</mi><mo>⌉</mo></mrow></math>.
 Finding an optimal balanced partition is NP-hard [<a id="x9-127004"></a><a id="page.209"></a><a href="#X0-karp_1972">107</a>].
 </p><!-- l. 110 --><p class="indent">   The <span class="ec-lmri-10x-x-109">Fiduccia–Mattheyses </span>(FM) heuristic [<a id="x9-127005"></a><a href="#X0-fiduccia_1982">108</a>] improves a bisection by
 moving single vertices between the two blocks. In each pass every vertex is moved
@@ -274,14 +260,14 @@ Multilevel partitioners such as hMETIS [<a id="x9-127006"></a><a href="#X0-karyp
 the hypergraph, partition the coarsest level, and refine with FM on the
 way back; <span class="ec-lmtt-10x-x-109">hatvis </span>implements the flat multi-start FM (algorithm <a href="#x9-127008r2">7.2</a>),
 sufficient for hypergraphs up to tens of thousands of incidences, and obtains
-<!-- l. 110 --><math display="inline">k</math>-way
+<!-- l. 110 --><math display="inline"><mi>k</mi></math>-way
 partitions by recursive bisection.
 </p>
 <p><img alt="Algorithm\special {t4ht^+}" class="algobox" src="main_web13x.svg"/><a id="x9-127008r2"></a><a id="x9-127009r6"></a><a id="x9-127010r1"></a><a id="x9-127011r2"></a><a id="x9-127012r3"></a><a id="x9-127013r4"></a><a id="x9-127014r5"></a><a id="x9-127015r6"></a><a id="x9-127016r7"></a><a id="x9-127017r8"></a><a id="x9-127018r9"></a>
 <!-- l. 130 --></p><p class="indent">   The normalized cut (<a href="#x9-124002r3">7.3<!-- tex4ht:ref: eq:clustering:ncut  --></a>) offers a different balance: it does not fix the block sizes
 but divides the cut by the volumes, so that cutting off a small piece is expensive.
 The sign of the Fiedler vector of the normalized Laplacian is its spectral relaxation
-for <!-- l. 130 --><math display="inline">k = 2</math>
+for <!-- l. 130 --><math display="inline"><mi>k</mi><mo>=</mo><mn>2</mn></math>
 [<a id="x9-127019"></a><a id="page.210"></a><a href="#X0-zhou_2006_nips">35</a>].
    
 </p>
@@ -297,8 +283,8 @@ the number of communities.
 <!-- l. 136 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Clustering and partitioning</span>
 </p>
 <ul class="itemize1">
-<li class="itemize">A split hyperedge of size <!-- l. 138 --><math display="inline">k</math>
-     costs one unit in a hypergraph objective and up to <!-- l. 138 --><math display="inline"><mrow><msup><mrow>k</mrow><mrow>2</mrow></msup>∕4</mrow></math>
+<li class="itemize">A split hyperedge of size <!-- l. 138 --><math display="inline"><mi>k</mi></math>
+     costs one unit in a hypergraph objective and up to <!-- l. 138 --><math display="inline"><mrow><msup><mrow><mi>k</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>∕</mo><mn>4</mn></mrow></math>
      pairs in the clique expansion; choose by the cost model.
      </li>
 <li class="itemize">Strict   hypergraph   modularity   (<a href="#x9-119004r2">7.2<!-- tex4ht:ref: eq:clustering:strictq  --></a>)   (Kamiński   et   al.)   and
@@ -311,7 +297,7 @@ the number of communities.
      with the normalized hypergraph cut (<a href="#x9-124002r3">7.3<!-- tex4ht:ref: eq:clustering:ncut  --></a>), spectral co-clustering of
      vertices and hyperedges.
      </li>
-<li class="itemize">Partitioning: cut-net, connectivity<!-- l. 141 --><math display="inline"> −1</math>,
+<li class="itemize">Partitioning: cut-net, connectivity<!-- l. 141 --><math display="inline"><mo>−</mo><mn>1</mn></math>,
      SOED (<a href="#x9-127003r4">7.4<!-- tex4ht:ref: eq:clustering:cuts  --></a>) under a balance constraint; multi-start Fiduccia–Mattheyses,
      recursive bisection; remove isolated vertices before spectral bisection.
      </li>
@@ -323,7 +309,7 @@ the number of communities.
 max_rounds=20)</span>
 </p><dl class="description"><dt class="description"><a id="x9-129001x7.3"></a>
 <span class="ec-lmbx-10x-x-109">Returns</span> </dt><dd class="description">
-<!-- l. 150 --><p class="noindent"> a partition (<span class="ec-lmtt-10x-x-109">Series</span>of community labels <!-- l. 150 --><math display="inline">0,…,k −1</math>).
+<!-- l. 150 --><p class="noindent"> a partition (<span class="ec-lmtt-10x-x-109">Series</span>of community labels <!-- l. 150 --><math display="inline"><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>k</mi><mo>−</mo><mn>1</mn></math>).
      </p></dd><dt class="description"><a id="x9-129002x7.3"></a>
 <span class="ec-lmbx-10x-x-109">Related</span> </dt><dd class="description">
 <!-- l. 151 --><p class="noindent"> <span class="ec-lmtt-10x-x-109">modularity(H, partition, resolution)</span>
@@ -342,7 +328,7 @@ random_state=None)</span>
      </p></dd><dt class="description"><a id="x9-129004x7.3"></a>
 <span class="ec-lmbx-10x-x-109">Related</span> </dt><dd class="description">
 <!-- l. 158 --><p class="noindent"> <span class="ec-lmtt-10x-x-109">partition.recursive_bisection(H, n_blocks)</span>, <span class="ec-lmtt-10x-x-109">partition.cut_metrics(H,
-     partition)</span>(cut-net, connectivity<!-- l. 158 --><math display="inline"> −1</math>,
+     partition)</span>(cut-net, connectivity<!-- l. 158 --><math display="inline"><mo>−</mo><mn>1</mn></math>,
      SOED, number of blocks, imbalance), <span class="ec-lmtt-10x-x-109">partition.normalized_cut(H,
      subset)</span>, <span class="ec-lmtt-10x-x-109">spectral.fiedler_vector(H)</span>.</p></dd></dl>
 </div>
@@ -353,7 +339,7 @@ equal communities and 300 hyperedges of sizes 2 to 5 is generated for decreasing
                                                                      
 
                                                                      
-shares <!-- l. 164 --><math display="inline"><msub><mrow>p</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">in</mtext></mstyle></mrow></msub></math>
+shares <!-- l. 164 --><math display="inline"><msub><mrow><mi>p</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">in</mtext></mstyle></mrow></msub></math>
 of intra-community hyperedges; the remaining hyperedges draw their members
 from the whole vertex set. Four methods are compared by the ARI against the
 planted partition.
@@ -371,10 +357,10 @@ planted partition.
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 7.1.   </span></span><span class="content"><span class="ec-lmr-10">Adjusted   Rand   index   of   four   community   detection   methods
 on   a   planted-partition   hypergraph   (120   vertices,   four   communities,   300
 hyperedges   of   sizes   2–5)   as   the   share   of   intra-community   hyperedges</span>
-<!-- l. 169 --><math display="inline"><msub><mrow>p</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">in</mtext></mstyle></mrow></msub></math>
+<!-- l. 169 --><math display="inline"><msub><mrow><mi>p</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">in</mtext></mstyle></mrow></msub></math>
 <span class="ec-lmr-10">decreases.</span> </span></figcaption><!-- tex4ht:label?: x9-131008r1  -->
 <div class="tabular">
-<table class="tabular" id="TBL-12"><colgroup id="TBL-12-1g"><col id="TBL-12-1"/><col id="TBL-12-2"/><col id="TBL-12-3"/><col id="TBL-12-4"/><col id="TBL-12-5"/></colgroup><tr id="TBL-12-1-" style="vertical-align:baseline;"><td class="td01" id="TBL-12-1-1" style="text-align:left; white-space:nowrap;"><!-- l. 173 --><math display="inline"><msub><mrow>p</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">in</mtext></mstyle></mrow></msub></math> </td><td class="td11" id="TBL-12-1-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">hypergraph Louvain  </span></td><td class="td11" id="TBL-12-1-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">clique Louvain  </span></td><td class="td11" id="TBL-12-1-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">spectral (Zhou)  </span></td><td class="td10" id="TBL-12-1-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">label propagation</span></td>
+<table class="tabular" id="TBL-12"><colgroup id="TBL-12-1g"><col id="TBL-12-1"/><col id="TBL-12-2"/><col id="TBL-12-3"/><col id="TBL-12-4"/><col id="TBL-12-5"/></colgroup><tr id="TBL-12-1-" style="vertical-align:baseline;"><td class="td01" id="TBL-12-1-1" style="text-align:left; white-space:nowrap;"><!-- l. 173 --><math display="inline"><msub><mrow><mi>p</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">in</mtext></mstyle></mrow></msub></math> </td><td class="td11" id="TBL-12-1-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">hypergraph Louvain  </span></td><td class="td11" id="TBL-12-1-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">clique Louvain  </span></td><td class="td11" id="TBL-12-1-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">spectral (Zhou)  </span></td><td class="td10" id="TBL-12-1-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">label propagation</span></td>
 </tr><tr id="TBL-12-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-12-2-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">0.90                                                                                                         </span></td><td class="td11" id="TBL-12-2-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.000  </span></td><td class="td11" id="TBL-12-2-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.000  </span></td><td class="td11" id="TBL-12-2-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.000  </span></td><td class="td10" id="TBL-12-2-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.000</span></td></tr><tr id="TBL-12-3-" style="vertical-align:baseline;"><td class="td01" id="TBL-12-3-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">0.75 </span></td><td class="td11" id="TBL-12-3-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.000 </span></td><td class="td11" id="TBL-12-3-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.000 </span></td><td class="td11" id="TBL-12-3-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.000 </span></td><td class="td10" id="TBL-12-3-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.978</span></td>
 </tr><tr id="TBL-12-4-" style="vertical-align:baseline;"><td class="td01" id="TBL-12-4-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">0.60                                                                                                         </span></td><td class="td11" id="TBL-12-4-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.000  </span></td><td class="td11" id="TBL-12-4-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.000  </span></td><td class="td11" id="TBL-12-4-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.978  </span></td><td class="td10" id="TBL-12-4-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.548</span></td>
 </tr><tr id="TBL-12-5-" style="vertical-align:baseline;"><td class="td01" id="TBL-12-5-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">0.45                                                                                                         </span></td><td class="td11" id="TBL-12-5-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.956  </span></td><td class="td11" id="TBL-12-5-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.872  </span></td><td class="td11" id="TBL-12-5-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.869  </span></td><td class="td10" id="TBL-12-5-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.380</span></td>
@@ -384,15 +370,15 @@ hyperedges   of   sizes   2–5)   as   the   share   of   intra-community   hyp
 </div>
 <!-- l. 183 --><p class="indent">   All methods recover the communities when most hyperedges
 are internal (table <a href="#recovery-of-planted-communities">7.1</a>, fig. <a href="#recovery-of-planted-communities-as-noise-increases">7.2</a>). Label propagation degrades first: at
-<!-- l. 183 --><math display="inline"><mrow><msub><mrow>p</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">in</mtext></mstyle></mrow></msub> = 0.6</mrow></math> it has
+<!-- l. 183 --><math display="inline"><mrow><msub><mrow><mi>p</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">in</mtext></mstyle></mrow></msub><mo>=</mo><mn>0.6</mn></mrow></math> it has
 merged communities, and at 0.3 it returns a single one. The interesting regime is
-<!-- l. 183 --><math display="inline"><mrow><msub><mrow>p</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">in</mtext></mstyle></mrow></msub> = 0.45</mrow></math>, where
+<!-- l. 183 --><math display="inline"><mrow><msub><mrow><mi>p</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">in</mtext></mstyle></mrow></msub><mo>=</mo><mn>0.45</mn></mrow></math>, where
 more than half of the hyperedges are random: hypergraph Louvain still reaches
 an ARI of 0.956, while clique Louvain and spectral clustering fall to about 0.87.
 In this model the planted structure is defined by whole hyperedges being internal,
 which is exactly what the strict modularity counts, whereas the clique expansion
 dilutes it with the many crossing pairs of the large random hyperedges. At
-<!-- l. 183 --><math display="inline"><mrow><msub><mrow>p</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">in</mtext></mstyle></mrow></msub> = 0.3</mrow></math> no
+<!-- l. 183 --><math display="inline"><mrow><msub><mrow><mi>p</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">in</mtext></mstyle></mrow></msub><mo>=</mo><mn>0.3</mn></mrow></math> no
 method finds the structure; the three modularity- and spectrum-based
 methods are equally weak there, and the strict objective, which needs
 internal hyperedges to reward a community, is slightly worse than the clique
@@ -422,27 +408,27 @@ AGV loading steps. Each community contains activities of both lines in equal
 numbers, so the modules are functional, not line-based: the two lines are copies of
 each other, and what distinguishes activities is the kind of work, not where
 it happens. The resources form three communities: the transport pair
-<!-- l. 191 --><math display="inline"><mrow>{<msub><mrow>O</mrow><mrow>1</mrow></msub>,<msub><mrow>C</mrow><mrow>8</mrow></msub>}</mrow></math>
+<!-- l. 191 --><math display="inline"><mrow><mo>{</mo><msub><mrow><mi>O</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><msub><mrow><mi>C</mi></mrow><mrow><mn>8</mn></mrow></msub><mo>}</mo></mrow></math>
 (the operator and the competence of AGV loading); a community of
 fifteen resources with all four crimping machines, the crimping competence
-<!-- l. 191 --><math display="inline"><msub><mrow>C</mrow><mrow>7</mrow></msub></math>, the
-robots <!-- l. 191 --><math display="inline"><msub><mrow>R</mrow><mrow>2</mrow></msub></math>
-and <!-- l. 191 --><math display="inline"><msub><mrow>R</mrow><mrow>5</mrow></msub></math>, the
-operators <!-- l. 191 --><math display="inline"><msub><mrow>O</mrow><mrow>2</mrow></msub></math>
-and <!-- l. 191 --><math display="inline"><msub><mrow>O</mrow><mrow>5</mrow></msub></math>,
+<!-- l. 191 --><math display="inline"><msub><mrow><mi>C</mi></mrow><mrow><mn>7</mn></mrow></msub></math>, the
+robots <!-- l. 191 --><math display="inline"><msub><mrow><mi>R</mi></mrow><mrow><mn>2</mn></mrow></msub></math>
+and <!-- l. 191 --><math display="inline"><msub><mrow><mi>R</mi></mrow><mrow><mn>5</mn></mrow></msub></math>, the
+operators <!-- l. 191 --><math display="inline"><msub><mrow><mi>O</mi></mrow><mrow><mn>2</mn></mrow></msub></math>
+and <!-- l. 191 --><math display="inline"><msub><mrow><mi>O</mi></mrow><mrow><mn>5</mn></mrow></msub></math>,
 the three screwdrivers with the screw-fastening competence
-<!-- l. 191 --><math display="inline"><msub><mrow>C</mrow><mrow>6</mrow></msub></math>, and the
-sensors <!-- l. 191 --><math display="inline"><msub><mrow>S</mrow><mrow>1</mrow></msub></math>
-and <!-- l. 191 --><math display="inline"><msub><mrow>S</mrow><mrow>3</mrow></msub></math>;
+<!-- l. 191 --><math display="inline"><msub><mrow><mi>C</mi></mrow><mrow><mn>6</mn></mrow></msub></math>, and the
+sensors <!-- l. 191 --><math display="inline"><msub><mrow><mi>S</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
+and <!-- l. 191 --><math display="inline"><msub><mrow><mi>S</mi></mrow><mrow><mn>3</mn></mrow></msub></math>;
 and a community of fourteen resources with the other operators and robots, the AGV,
-the tools <!-- l. 191 --><math display="inline"><msub><mrow>E</mrow><mrow>1</mrow></msub></math>
-and <!-- l. 191 --><math display="inline"><msub><mrow>E</mrow><mrow>6</mrow></msub></math>, the
-competences <!-- l. 191 --><math display="inline"><msub><mrow>C</mrow><mrow>1</mrow></msub></math>
-and <!-- l. 191 --><math display="inline"><msub><mrow>C</mrow><mrow>3</mrow></msub></math>, and
+the tools <!-- l. 191 --><math display="inline"><msub><mrow><mi>E</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
+and <!-- l. 191 --><math display="inline"><msub><mrow><mi>E</mi></mrow><mrow><mn>6</mn></mrow></msub></math>, the
+competences <!-- l. 191 --><math display="inline"><msub><mrow><mi>C</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
+and <!-- l. 191 --><math display="inline"><msub><mrow><mi>C</mi></mrow><mrow><mn>3</mn></mrow></msub></math>, and
                                                                      
 
                                                                      
-the sensor <!-- l. 191 --><math display="inline"><msub><mrow>S</mrow><mrow>2</mrow></msub></math>.
+the sensor <!-- l. 191 --><math display="inline"><msub><mrow><mi>S</mi></mrow><mrow><mn>2</mn></mrow></msub></math>.
 The strict modularity of the hypergraph Louvain partition is 0.419, higher than
 the 0.394 of the clique Louvain partition evaluated with the same objective.
 Figure <a href="#manufacturing-cells-of-the-wireharness-space">7.3</a> shows the incidence matrix ordered by the two partitions, in
@@ -464,7 +450,7 @@ the hypergraph Louvain communities.</span> </span></figcaption><!-- tex4ht:label
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/06_clustering/plot_22_cell_formation.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_clustering/plot_22_cell_formation.html" target="_blank" rel="noopener">Example <code>plot_22_cell_formation.py</code> in the gallery</a></p></figure>
 <!-- l. 195 --><p class="noindent"><span class="paragraphHead" id="balanced-partitioning1"> <a id="x9-133000"></a><span class="ec-lmbx-10x-x-109">Balanced partitioning.</span></span>
    A planted two-block hypergraph with 80 vertices and 200 hyperedges of sizes 2
-to 4 (<!-- l. 195 --><math display="inline"><mrow><msub><mrow>p</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">in</mtext></mstyle></mrow></msub> = 0.85</mrow></math>)
+to 4 (<!-- l. 195 --><math display="inline"><mrow><msub><mrow><mi>p</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">in</mtext></mstyle></mrow></msub><mo>=</mo><mn>0.85</mn></mrow></math>)
 is bisected by multi-start FM, by the sign of the Fiedler vector, and at
 random.
 </p>
@@ -477,7 +463,7 @@ random.
 </span><span class="label"><a id="x9-133007r28"></a></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">normalized</span></span><span style="color:#008662"> <span class="ec-lmtt-9">cut"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [partition.normalized_cut(H, p.index[p == 0])</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">p</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(fm, fiedler, rnd, truth)]</span></span>
    </pre><p>
    FM and the Fiedler bisection both find the planted partition exactly: cut-net and
-connectivity<!-- l. 199 --><math display="inline"> −1</math>
+connectivity<!-- l. 199 --><math display="inline"><mo>−</mo><mn>1</mn></math>
 of 25, normalized cut 0.121, perfect balance; the random bisection cuts
 146 hyperedges. The hypergraph has one isolated vertex, and the script
 removes it before computing the Fiedler vector. Without that step the
@@ -487,13 +473,13 @@ block and the other 79 in the other: a cut of zero with an imbalance of
 0.975, a degenerate solution that the normalized cut avoids only when the
 hypergraph is connected. FM, which enforces the balance explicitly, is immune
 to this. Recursive bisection into four blocks cuts 108 hyperedges with
-connectivity<!-- l. 199 --><math display="inline"> −1</math>
+connectivity<!-- l. 199 --><math display="inline"><mo>−</mo><mn>1</mn></math>
 of 115 at 5% imbalance; since only two blocks are planted, the second level has to
 cut through communities, and the cost rises accordingly.
    </p><figure class="figure">
 <!-- l. 201 --><p class="noindent" id="cut-values-of-four-bisections"><img alt="Figure 7.4" class="exfig" src="figures/06_clustering/plot_23_partitioning_1.png"/> <a id="x9-133010r4"></a>
 </p>
-<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.4. </span></span><span class="content"><span class="ec-lmr-10">Cut-net and connectivity</span><!-- l. 201 --><math display="inline"> −1</math>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.4. </span></span><span class="content"><span class="ec-lmr-10">Cut-net and connectivity</span><!-- l. 201 --><math display="inline"><mo>−</mo><mn>1</mn></math>
 <span class="ec-lmr-10">of    four    bisections    of    a    planted    two-block    hypergraph:    multi-start
 Fiduccia–Mattheyses, the sign of the Fiedler vector, a random balanced bisection,
 and the planted partition.</span> </span></figcaption><!-- tex4ht:label?: x9-133010r4  -->

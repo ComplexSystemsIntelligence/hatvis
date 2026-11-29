@@ -69,49 +69,45 @@ groups.
 <a id="x13-192003r1"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 11.1. </span></span><span class="content"><span class="ec-lmr-10">Pairwise and group-threshold transmission to a susceptible vertex</span>
-<!-- l. 31 --><math display="inline">i</math>
+<!-- l. 31 --><math display="inline"><mi>i</mi></math>
 <span class="ec-lmr-10">in  a  group  of  four.  In  the  pairwise  model  every  infected  contact  transmits
 independently; in the threshold model the group transmits only when a sufficient
 fraction</span>
-<!-- l. 31 --><math display="inline">𝜃</math>
+<!-- l. 31 --><math display="inline"><mi>𝜃</mi></math>
 <span class="ec-lmr-10">of          the          other          members          is          infected.           With</span>
-<!-- l. 31 --><math display="inline">𝜃 = 1</math>
+<!-- l. 31 --><math display="inline"><mi>𝜃</mi><mo>=</mo><mn>1</mn></math>
 <span class="ec-lmr-10">(simplicial  contagion)  the  group  above  would  not  transmit,  because  one  other
 member is susceptible.</span>
 </span></figcaption><!-- tex4ht:label?: x13-192003r1  -->
 </figure>
 <h3 class="sectionHead" id="theory9"><span class="titlemark">11.2   </span> <a id="x13-19300011.2"></a>Theory</h3>
 <h4 class="subsectionHead" id="linear-diffusion-and-consensus"><span class="titlemark">11.2.1   </span> <a id="x13-19400011.2.1"></a>Linear diffusion and consensus</h4>
-<!-- l. 39 --><p class="noindent">Let <!-- l. 39 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>i</mrow></msub>(t)</mrow></math> be the
-state of vertex <!-- l. 39 --><math display="inline">i</math>
+<!-- l. 39 --><p class="noindent">Let <!-- l. 39 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>(</mo><mi>t</mi><mo>)</mo></mrow></math> be the
+state of vertex <!-- l. 39 --><math display="inline"><mi>i</mi></math>
 (an opinion, a concentration, a temperature). In linear <span class="ec-lmri-10x-x-109">averaging dynamics </span>every
 vertex moves toward the mean of each of its hyperedges, weighted as in the
 random walk of (<a href="06-walks-connectivity-and-centrality.html#x8-103002r4">6.4<!-- tex4ht:ref: eq:structure:zhouwalk  --></a>): </p><table class="equation"><tr><td>
 <!-- l. 40 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x13-194001r1"></mstyle><!-- endlabel --><mover accent="true"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mo accent="true">˙</mo></mover> = −<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐋</mtext></mstyle></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">rw</mtext></mstyle></mrow></msub><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle> = −<mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐈</mtext></mstyle> −<msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>v</mrow><mrow>−1</mrow></msubsup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>
-e</mrow><mrow>−1</mrow></msubsup><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle>.
-</mrow></math></td><td class="eq-no">(11.1)</td></tr></table>
-<!-- l. 43 --><p class="noindent">The solution is <!-- l. 44 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle>(t) = <msup><mrow>e</mrow><mrow>−t<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐋</mtext></mstyle></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">rw</mtext></mstyle></mrow></msub></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle>(0)</mrow></math>,
+<mstyle class="label" id="x13-194001r1"></mstyle><!-- endlabel --><mover accent="true"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mo accent="true">˙</mo></mover><mo>=</mo><mo>−</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐋</mtext></mstyle></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">rw</mtext></mstyle></mrow></msub><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>=</mo><mo>−</mo><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐈</mtext></mstyle><mo>−</mo><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mi>v</mi></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>.</mo></mrow></math></td><td class="eq-no">(11.1)</td></tr></table>
+<!-- l. 43 --><p class="noindent">The solution is <!-- l. 44 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mi>t</mi><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐋</mtext></mstyle></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">rw</mtext></mstyle></mrow></msub></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>(</mo><mn>0</mn><mo>)</mo></mrow></math>,
 which <span class="ec-lmtt-10x-x-109">hatvis </span>evaluates with the action of the matrix exponential
 on a vector [<a id="x13-194002"></a><a id="page.319"></a><a href="#X0-almohy_2011">142</a>] without forming the exponential. On a connected
 hypergraph all states converge to a common value, the average
-<!-- l. 44 --><math display="inline"><mrow><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛑</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle>(0)</mrow></math>
+<!-- l. 44 --><math display="inline"><mrow><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛑</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>(</mo><mn>0</mn><mo>)</mo></mrow></math>
 weighted by the stationary distribution of the walk
-(<!-- l. 44 --><math display="inline"><mrow><msub><mrow>π</mrow><mrow>i</mrow></msub> ∝<msub><mrow>d</mrow><mrow>i</mrow></msub></mrow></math>),
+(<!-- l. 44 --><math display="inline"><mrow><msub><mrow><mi>π</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>∝</mo><msub><mrow><mi>d</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math>),
 and the rate of convergence is the smallest non-zero eigenvalue of
 <!-- l. 44 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐋</mtext></mstyle></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">rw</mtext></mstyle></mrow></msub></math>, the algebraic
 connectivity of section <a href="02-representations-and-interchange.html#laplacians">2.2.5</a>. With Bolla’s Laplacian (<a href="02-representations-and-interchange.html#x4-25003r6">2.6<!-- tex4ht:ref: eq:repr:bolla  --></a>) the dynamics conserve
-the total <!-- l. 44 --><math display="inline"><mrow><msub><mrow>∑
-  <!-- nolimits --></mrow><mrow>i</mrow></msub><msub><mrow>x</mrow><mrow>i</mrow></msub></mrow></math>
+the total <!-- l. 44 --><math display="inline"><mrow><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math>
 instead and describe the diffusion of a quantity. Because
                                                                      
 
                                                                      
-<!-- l. 44 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>e</mrow><mrow>−1</mrow></msubsup><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup></mrow></math> is the
+<!-- l. 44 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup></mrow></math> is the
 adjacency of a weighted clique expansion (with self-loops), both are graph
 processes in disguise: the hypergraph enters only through the weights
-<!-- l. 44 --><math display="inline"><mrow><msub><mrow>∑
-  <!-- nolimits --></mrow><mrow>e∋i,j</mrow></msub><msub><mrow>w</mrow><mrow>e</mrow></msub>∕|e|</mrow></math> of
+<!-- l. 44 --><math display="inline"><mrow><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>e</mi><mo>∋</mo><mi>i</mi><mo>,</mo><mi>j</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>∕</mo><mo>|</mo><mi>e</mi><mo>|</mo></mrow></math> of
 the pairs.
    
 </p>
@@ -123,20 +119,18 @@ pull exerted by a pair of neighbors is modulated by a function of their opinion
 difference. <span class="ec-lmtt-10x-x-109">hatvis </span>implements a generalization to hyperedges of any size,
 </p><table class="equation"><tr><td>
 <!-- l. 49 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x13-195002r2"></mstyle><!-- endlabel --><msub><mrow>ẋ</mrow><mrow>i</mrow></msub> =<msub><mrow> ∑
-   </mrow><mrow>e∋i</mrow></msub><msub><mrow>w</mrow><mrow>e</mrow></msub><mspace class="thinspace" width="0.17em"></mspace> <mi class="loglike">exp</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mspace class="negthinspace" width="-0.17em"></mspace><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle>λ<mspace class="thinspace" width="0.17em"></mspace><msub><mrow>σ</mrow><mrow>e∖i</mrow></msub><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mspace class="thinspace" width="0.17em"></mspace><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msub><mrow><mover accent="true"><mrow>x</mrow><mo accent="true">¯</mo></mover></mrow><mrow>e∖i</mrow></msub> −<msub><mrow>x</mrow><mrow>i</mrow></msub><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle>,
-</mrow></math></td><td class="eq-no">(11.2)</td></tr></table>
-<!-- l. 52 --><p class="noindent">where <!-- l. 53 --><math display="inline"><msub><mrow><mover accent="true"><mrow>x</mrow><mo accent="true">¯</mo></mover></mrow><mrow>e∖i</mrow></msub></math>
-and <!-- l. 53 --><math display="inline"><msub><mrow>σ</mrow><mrow>e∖i</mrow></msub></math>
+<mstyle class="label" id="x13-195002r2"></mstyle><!-- endlabel --><msub><mrow><mo>ẋ</mo></mrow><mrow><mi>i</mi></mrow></msub><mo>=</mo><msub><mrow><mo>∑</mo></mrow><mrow><mi>e</mi><mo>∋</mo><mi>i</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace> <mi class="loglike">exp</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mspace class="negthinspace" width="-0.17em"></mspace><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mi>λ</mi><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>σ</mi></mrow><mrow><mi>e</mi><mo>∖</mo><mi>i</mi></mrow></msub><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mspace class="thinspace" width="0.17em"></mspace><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msub><mrow><mover accent="true"><mrow><mi>x</mi></mrow><mo accent="true">¯</mo></mover></mrow><mrow><mi>e</mi><mo>∖</mo><mi>i</mi></mrow></msub><mo>−</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mo>,</mo></mrow></math></td><td class="eq-no">(11.2)</td></tr></table>
+<!-- l. 52 --><p class="noindent">where <!-- l. 53 --><math display="inline"><msub><mrow><mover accent="true"><mrow><mi>x</mi></mrow><mo accent="true">¯</mo></mover></mrow><mrow><mi>e</mi><mo>∖</mo><mi>i</mi></mrow></msub></math>
+and <!-- l. 53 --><math display="inline"><msub><mrow><mi>σ</mi></mrow><mrow><mi>e</mi><mo>∖</mo><mi>i</mi></mrow></msub></math>
 are the mean and the standard deviation of the opinions of the <span class="ec-lmri-10x-x-109">other </span>members of
-<!-- l. 53 --><math display="inline">e</math>. For
-<!-- l. 53 --><math display="inline">λ = 0</math>
+<!-- l. 53 --><math display="inline"><mi>e</mi></math>. For
+<!-- l. 53 --><math display="inline"><mi>λ</mi><mo>=</mo><mn>0</mn></math>
 the model is linear consensus on the clique expansion with pair weights
-<!-- l. 53 --><math display="inline"><mrow><msub><mrow>w</mrow><mrow>e</mrow></msub>∕(|e|−1)</mrow></math>. For
-<!-- l. 53 --><math display="inline">λ &lt; 0</math> a coherent
-group (small <!-- l. 53 --><math display="inline">σ</math>)
+<!-- l. 53 --><math display="inline"><mrow><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>∕</mo><mo>(</mo><mo>|</mo><mi>e</mi><mo>|</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow></math>. For
+<!-- l. 53 --><math display="inline"><mi>λ</mi><mo>&lt;</mo><mn>0</mn></math> a coherent
+group (small <!-- l. 53 --><math display="inline"><mi>σ</mi></math>)
 exerts more influence than a divided one, a form of peer pressure; for
-<!-- l. 53 --><math display="inline">λ &gt; 0</math>
+<!-- l. 53 --><math display="inline"><mi>λ</mi><mo>&gt;</mo><mn>0</mn></math>
 divided groups pull harder. The model is integrated with the explicit Euler
                                                                      
 
@@ -149,30 +143,30 @@ distribution of opinions and on the structure of the groups.
 </p>
 <h4 class="subsectionHead" id="threshold-contagion"><span class="titlemark">11.2.3   </span> <a id="x13-19600011.2.3"></a>Threshold contagion</h4>
 <!-- l. 57 --><p class="noindent">In a discrete-time susceptible–infected–susceptible (SIS) process, every infected vertex recovers
-with probability <!-- l. 57 --><math display="inline">μ</math>
+with probability <!-- l. 57 --><math display="inline"><mi>μ</mi></math>
 in each step, and susceptible vertices become infected through their contacts. de Arruda,
 Petri, and Moreno [<a id="x13-196001"></a><a id="page.321"></a><a href="#X0-dearruda_2020">144</a>] proposed a threshold rule for hypergraphs: a hyperedge
-<!-- l. 57 --><math display="inline">e</math> can transmit to a
-susceptible member <!-- l. 57 --><math display="inline">i</math> only
-if at least a fraction <!-- l. 57 --><math display="inline">𝜃</math> of
-the other members of <!-- l. 57 --><math display="inline">e</math>
+<!-- l. 57 --><math display="inline"><mi>e</mi></math> can transmit to a
+susceptible member <!-- l. 57 --><math display="inline"><mi>i</mi></math> only
+if at least a fraction <!-- l. 57 --><math display="inline"><mi>𝜃</mi></math> of
+the other members of <!-- l. 57 --><math display="inline"><mi>e</mi></math>
 are infected, and then it transmits with probability
-<!-- l. 57 --><math display="inline">β</math>.
-With <!-- l. 57 --><math display="inline">𝜃 = 1</math>
+<!-- l. 57 --><math display="inline"><mi>β</mi></math>.
+With <!-- l. 57 --><math display="inline"><mi>𝜃</mi><mo>=</mo><mn>1</mn></math>
 a group transmits only when all other members are infected, the
 rule of the simplicial contagion model of Iacopini et al. [<a id="x13-196002"></a><a href="#X0-iacopini_2019">145</a>]; small
-<!-- l. 57 --><math display="inline">𝜃</math>
+<!-- l. 57 --><math display="inline"><mi>𝜃</mi></math>
 approaches pairwise spreading. The stationary prevalence
-<!-- l. 57 --><math display="inline"><msup><mrow>ρ</mrow><mrow>∗</mrow></msup></math> as a
-function of <!-- l. 57 --><math display="inline">β</math>
+<!-- l. 57 --><math display="inline"><msup><mrow><mi>ρ</mi></mrow><mrow><mo>∗</mo></mrow></msup></math> as a
+function of <!-- l. 57 --><math display="inline"><mi>β</mi></math>
 distinguishes the two regimes: </p>
 <ul class="itemize1">
-<li class="itemize">with pairwise-like transmission, <!-- l. 59 --><math display="inline"><msup><mrow>ρ</mrow><mrow>∗</mrow></msup></math>
+<li class="itemize">with pairwise-like transmission, <!-- l. 59 --><math display="inline"><msup><mrow><mi>ρ</mi></mrow><mrow><mo>∗</mo></mrow></msup></math>
      rises continuously from zero above an epidemic threshold, and the
      final state does not depend on the initial fraction of infected vertices;
      </li>
 <li class="itemize">with strong group reinforcement, the transition becomes discontinuous
-     and <span class="ec-lmri-10x-x-109">bistable</span>: for an intermediate range of <!-- l. 60 --><math display="inline">β</math>
+     and <span class="ec-lmri-10x-x-109">bistable</span>: for an intermediate range of <!-- l. 60 --><math display="inline"><mi>β</mi></math>
      the infection dies out from a small seed but persists from a large one,
      so the process shows hysteresis.</li></ul>
 <!-- l. 62 --><p class="noindent">Iacopini et al. derived this behavior in a mean-field approximation for simplicial
@@ -188,18 +182,16 @@ localize in the hyper-cores of section <a href="06-walks-connectivity-and-centr
 assuming that vertices in the same hyperedges tend to have the same
 class. Zhou, Huang, and Schölkopf [<a id="x13-197001"></a><a id="page.322"></a><a href="#X0-zhou_2006_nips">35</a>] extended the label spreading of
 Zhou et al. [<a id="x13-197002"></a><a href="#X0-zhou_2004_consistency">146</a>] to hypergraphs. With the propagation operator
-<!-- l. 66 --><math display="inline"><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Θ</mi></mstyle> =<msubsup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>v</mrow><mrow>−1∕2</mrow></msubsup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>e</mrow><mrow>−1</mrow></msubsup><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>v</mrow><mrow>−1∕2</mrow></msubsup></mrow></math> and the
-indicator matrix <!-- l. 66 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐘</mtext></mstyle> ∈<msup><mrow>{0,1}</mrow><mrow>n×c</mrow></msup></mrow></math>
+<!-- l. 66 --><math display="inline"><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Θ</mi></mstyle><mo>=</mo><msubsup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mi>v</mi></mrow><mrow><mo>−</mo><mn>1</mn><mo>∕</mo><mn>2</mn></mrow></msubsup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mi>v</mi></mrow><mrow><mo>−</mo><mn>1</mn><mo>∕</mo><mn>2</mn></mrow></msubsup></mrow></math> and the
+indicator matrix <!-- l. 66 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐘</mtext></mstyle><mo>∈</mo><msup><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>}</mo></mrow><mrow><mi>n</mi><mo>×</mo><mi>c</mi></mrow></msup></mrow></math>
 of the known labels, the class scores </p><table class="equation"><tr><td>
 <!-- l. 67 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x13-197003r3"></mstyle><!-- endlabel --><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐅</mtext></mstyle> = (1 −α)<mspace class="thinspace" width="0.17em"></mspace><msup><mrow>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐈</mtext></mstyle> −α<mstyle mathvariant="bold"><mi mathvariant="bold">Θ</mi></mstyle>)</mrow><mrow>−1</mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐘</mtext></mstyle>
+<mstyle class="label" id="x13-197003r3"></mstyle><!-- endlabel --><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐅</mtext></mstyle><mo>=</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo>)</mo><mspace class="thinspace" width="0.17em"></mspace><msup><mrow><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐈</mtext></mstyle><mo>−</mo><mi>α</mi><mstyle mathvariant="bold"><mi mathvariant="bold">Θ</mi></mstyle><mo>)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐘</mtext></mstyle>
 </mrow></math></td><td class="eq-no">(11.3)</td></tr></table>
-<!-- l. 70 --><p class="noindent">minimize a smoothness term <!-- l. 71 --><math display="inline"><mrow><msub><mrow>∑
-  <!-- nolimits --></mrow><mrow>e</mrow></msub><mfrac><mrow><msub><mrow>w</mrow><mrow>e</mrow></msub></mrow>
-<mrow>|e|</mrow></mfrac><msub><mrow>∑
-<!-- nolimits --></mrow><mrow>i,j∈e</mrow></msub><msup><mrow> <mrow><mo fence="true" form="prefix">‖</mo><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐟</mtext></mstyle></mrow><mrow>i</mrow></msub>∕<msqrt><mrow><msub><mrow>d</mrow><mrow>i</mrow></msub></mrow></msqrt> −<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐟</mtext></mstyle></mrow><mrow>j</mrow></msub>∕<msqrt><mrow><msub><mrow>d</mrow><mrow>j</mrow></msub></mrow></msqrt></mrow><mo fence="true" form="postfix">‖</mo></mrow> </mrow><mrow>2</mrow></msup></mrow></math>
-plus a fit term <!-- l. 71 --><math display="inline"><mrow><mfrac><mrow>1−α</mrow>
-<mrow>α</mrow></mfrac><msup><mrow> <mrow><mo fence="true" form="prefix">‖</mo><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐅</mtext></mstyle> −<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐘</mtext></mstyle></mrow><mo fence="true" form="postfix">‖</mo></mrow></mrow><mrow>2</mrow></msup></mrow></math>,
+<!-- l. 70 --><p class="noindent">minimize a smoothness term <!-- l. 71 --><math display="inline"><mrow><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>e</mi></mrow></msub><mfrac><mrow><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub></mrow>
+<mrow><mo>|</mo><mi>e</mi><mo>|</mo></mrow></mfrac><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>i</mi><mo>,</mo><mi>j</mi><mo>∈</mo><mi>e</mi></mrow></msub><msup><mrow> <mrow><mo fence="true" form="prefix">‖</mo><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐟</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub><mo>∕</mo><msqrt><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></msqrt><mo>−</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐟</mtext></mstyle></mrow><mrow><mi>j</mi></mrow></msub><mo>∕</mo><msqrt><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></msqrt></mrow><mo fence="true" form="postfix">‖</mo></mrow> </mrow><mrow><mn>2</mn></mrow></msup></mrow></math>
+plus a fit term <!-- l. 71 --><math display="inline"><mrow><mfrac><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow>
+<mrow><mi>α</mi></mrow></mfrac><msup><mrow> <mrow><mo fence="true" form="prefix">‖</mo><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐅</mtext></mstyle><mo>−</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐘</mtext></mstyle></mrow><mo fence="true" form="postfix">‖</mo></mrow></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>,
 and every vertex is assigned to the class of its largest score. The scores of a class
 grow with the number of its labeled vertices, so an unbalanced labeled set biases
 the prediction toward the larger class. Zhu, Ghahramani, and Lafferty [<a id="x13-197004"></a><a href="#X0-zhu_2003">147</a>]
@@ -211,14 +203,14 @@ the normalization with uniform class priors as an option.
 
                                                                      
 </p><!-- l. 73 --><p class="indent">   Hypergraph neural networks [<a id="x13-197005"></a><a href="#X0-gao_2023_hgnnplus">25</a>, <a id="x13-197006"></a><a href="#X0-feng_2019_hgnn">148</a>] stack layers
-<!-- l. 73 --><math display="inline"><mrow><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow>(l+1)</mrow></msup> = φ<mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mstyle mathvariant="bold"><mi mathvariant="bold">Θ</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow>(l)</mrow></msup><msup><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Ψ</mi></mstyle></mrow><mrow>(l)</mrow></msup><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle></mrow></math> of propagation with
+<!-- l. 73 --><math display="inline"><mrow><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow><mo>(</mo><mi>l</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></msup><mo>=</mo><mi>φ</mi><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mstyle mathvariant="bold"><mi mathvariant="bold">Θ</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow><mo>(</mo><mi>l</mi><mo>)</mo></mrow></msup><msup><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Ψ</mi></mstyle></mrow><mrow><mo>(</mo><mi>l</mi><mo>)</mo></mrow></msup><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle></mrow></math> of propagation with
 <!-- l. 73 --><math display="inline"><mstyle mathvariant="bold"><mi mathvariant="bold">Θ</mi></mstyle></math> (with self-loops), a
-learned linear map <!-- l. 73 --><math display="inline"><msup><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Ψ</mi></mstyle></mrow><mrow>(l)</mrow></msup></math>,
-and a nonlinearity <!-- l. 73 --><math display="inline">φ</math>.
+learned linear map <!-- l. 73 --><math display="inline"><msup><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Ψ</mi></mstyle></mrow><mrow><mo>(</mo><mi>l</mi><mo>)</mo></mrow></msup></math>,
+and a nonlinearity <!-- l. 73 --><math display="inline"><mi>φ</mi></math>.
 Wu et al. [<a id="x13-197007"></a><a href="#X0-wu_2019_sgc">149</a>] showed for graphs that much of the accuracy of such networks is
 retained when the nonlinearities between layers are dropped: the features are
-propagated <!-- l. 73 --><math display="inline">K</math>
-times, <!-- l. 73 --><math display="inline"><mrow><msup><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Θ</mi></mstyle></mrow><mrow>K</mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow></math>,
+propagated <!-- l. 73 --><math display="inline"><mi>K</mi></math>
+times, <!-- l. 73 --><math display="inline"><mrow><msup><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Θ</mi></mstyle></mrow><mrow><mi>K</mi></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow></math>,
 and a single linear classifier is trained. <span class="ec-lmtt-10x-x-109">hatvis </span>implements this simplified HGNN
 with multinomial logistic regression on standardized propagated features; it needs
 no deep-learning framework and serves as a strong baseline. Surveys of
@@ -229,7 +221,7 @@ al. [<a id="x13-197008"></a><a href="#X0-kim_2024_hnnsurvey">150</a>] and Antel
 <h4 class="subsectionHead" id="hyperedge-prediction"><span class="titlemark">11.2.5   </span> <a id="x13-19800011.2.5"></a>Hyperedge prediction</h4>
 <!-- l. 77 --><p class="noindent">Hyperedge prediction asks whether a candidate set of vertices is likely to form a
 group [<a id="x13-198001"></a><a id="page.323"></a><a href="#X0-benson_2018_closure">152</a>, <a id="x13-198002"></a><a href="#X0-yadati_2020_nhp">153</a>]. <span class="ec-lmtt-10x-x-109">hatvis </span>evaluates simple, interpretable scores of a candidate
-<!-- l. 77 --><math display="inline">S</math>: the
+<!-- l. 77 --><math display="inline"><mi>S</mi></math>: the
 mean Jaccard similarity of the members’ hyperedge sets, the smallest number of
 hyperedges shared by a pair of members, and the mean Adamic–Adar index [<a id="x13-198003"></a><a href="#X0-adamic_2003">154</a>]
 of the member pairs on the clique expansion. To measure predictability, a
@@ -246,22 +238,22 @@ networks.
 </p>
 <ul class="itemize1">
 <li class="itemize">Linear diffusion and consensus (<a href="#x13-194001r1">11.1<!-- tex4ht:ref: eq:dynamics:diffusion  --></a>) are graph processes on a weighted
-     clique expansion; consensus value <!-- l. 81 --><math display="inline"><mrow><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛑</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle>(0)</mrow></math>,
+     clique expansion; consensus value <!-- l. 81 --><math display="inline"><mrow><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛑</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>(</mo><mn>0</mn><mo>)</mo></mrow></math>,
      rate given by the algebraic connectivity.
      </li>
 <li class="itemize">Nonlinear group consensus (<a href="#x13-195002r2">11.2<!-- tex4ht:ref: eq:dynamics:consensus  --></a>): the pull of a group depends on the
-     agreement of its other members; <!-- l. 82 --><math display="inline">λ &lt; 0</math>
-     peer pressure, <!-- l. 82 --><math display="inline">λ &gt; 0</math>
+     agreement of its other members; <!-- l. 82 --><math display="inline"><mi>λ</mi><mo>&lt;</mo><mn>0</mn></math>
+     peer pressure, <!-- l. 82 --><math display="inline"><mi>λ</mi><mo>&gt;</mo><mn>0</mn></math>
      the reverse.
      </li>
 <li class="itemize">Threshold  SIS  contagion:  a  group  transmits  only  if  a  fraction
-     <!-- l. 83 --><math display="inline">𝜃</math>
-     of the other members is infected; <!-- l. 83 --><math display="inline">𝜃 = 1</math>
+     <!-- l. 83 --><math display="inline"><mi>𝜃</mi></math>
+     of the other members is infected; <!-- l. 83 --><math display="inline"><mi>𝜃</mi><mo>=</mo><mn>1</mn></math>
      is  simplicial  contagion;  discontinuous,  bistable  transitions  with
      hysteresis.
      </li>
 <li class="itemize">Label  spreading  (<a href="#x13-197003r3">11.3<!-- tex4ht:ref: eq:dynamics:labelspreading  --></a>)  with  optional  class  mass  normalization;
-     simplified HGNN (<!-- l. 84 --><math display="inline"><mrow><msup><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Θ</mi></mstyle></mrow><mrow>K</mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow></math>
+     simplified HGNN (<!-- l. 84 --><math display="inline"><mrow><msup><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Θ</mi></mstyle></mrow><mrow><mi>K</mi></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow></math>
      + logistic regression).
      </li>
 <li class="itemize">Hyperedge  prediction:  Jaccard,  co-occurrence,  and  Adamic–Adar
@@ -297,8 +289,8 @@ n_steps=100, n_runs=1, random_state=None)</span>
 <!-- l. 102 --><p class="noindent"><span class="paragraphHead" id="diffusion-and-group-consensus"> <a id="x13-201000"></a><span class="ec-lmbx-10x-x-109">Diffusion and group consensus.</span></span>
    A planted-partition hypergraph with 60 vertices in three
 communities and 120 hyperedges of three or four members
-(<!-- l. 102 --><math display="inline"><mrow><msub><mrow>p</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">in</mtext></mstyle></mrow></msub> = 0.85</mrow></math>) carries random
-initial opinions in <!-- l. 102 --><math display="inline">[0,1]</math>.
+(<!-- l. 102 --><math display="inline"><mrow><msub><mrow><mi>p</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">in</mtext></mstyle></mrow></msub><mo>=</mo><mn>0.85</mn></mrow></math>) carries random
+initial opinions in <!-- l. 102 --><math display="inline"><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo></math>.
 </p>
 <!-- l. 104 --><pre class="lstinputlisting" id="listing-38"><span class="label"><a id="x13-201001r21"></a></span><span style="color:#000000"><span class="ec-lmtt-9">lin</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.dynamics.diffusion(H, x0, np.linspace(0, 15, 61))</span> 
 </span><span class="label"><a id="x13-201002r22"></a></span><span style="color:#000000"><span class="ec-lmtt-9">runs</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {lam: hv.dynamics.group_consensus(H, x0, t_max=3, dt=0.005, lam=lam)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">lam</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(-10.0, 0.0, 10.0)}</span></span>
@@ -309,15 +301,15 @@ initial opinions in <!-- l. 102 --><math display="inline">[0,1]</math>.
    Under linear diffusion all opinions converge to a common value, the degree-weighted
 average of the initial opinions (fig. <a href="#linear-diffusion-and-nonlinear-group-consensus">11.2</a>, left). The right panel compares the
 decay of the spread of opinions in the nonlinear model (<a href="#x13-195002r2">11.2<!-- tex4ht:ref: eq:dynamics:consensus  --></a>) for three values of
-<!-- l. 106 --><math display="inline">λ</math>. With
-<!-- l. 106 --><math display="inline">λ = +10</math> the spread first
+<!-- l. 106 --><math display="inline"><mi>λ</mi></math>. With
+<!-- l. 106 --><math display="inline"><mi>λ</mi><mo>=</mo><mo>+</mo><mn>10</mn></math> the spread first
 falls fastest, because the initially divided groups pull strongly, but the decay then slows
-down; with <!-- l. 106 --><math display="inline">λ = −10</math>
+down; with <!-- l. 106 --><math display="inline"><mi>λ</mi><mo>=</mo><mo>−</mo><mn>10</mn></math>
 the decay starts slowly, because divided groups have little influence while
 opinions are diverse, and accelerates as the groups become coherent. At
-<!-- l. 106 --><math display="inline">t = 3</math> the spread is 0.0043 for
-<!-- l. 106 --><math display="inline">λ = −10</math>, 0.0051 for the linear
-model, and 0.0072 for <!-- l. 106 --><math display="inline">λ = +10</math>.
+<!-- l. 106 --><math display="inline"><mi>t</mi><mo>=</mo><mn>3</mn></math> the spread is 0.0043 for
+<!-- l. 106 --><math display="inline"><mi>λ</mi><mo>=</mo><mo>−</mo><mn>10</mn></math>, 0.0051 for the linear
+model, and 0.0072 for <!-- l. 106 --><math display="inline"><mi>λ</mi><mo>=</mo><mo>+</mo><mn>10</mn></math>.
 The same hypergraph and the same initial condition thus give a different
 time course of agreement depending only on how groups aggregate the
 opinions of their members, an effect that no reweighting of pairs can
@@ -328,32 +320,32 @@ reproduce.
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 11.2.   </span></span><span class="content"><span class="ec-lmr-10">Left:   linear   diffusion   of   opinions   on   a   planted-partition
 hypergraph    (colors:    communities).    Right:    standard    deviation    of    the
 opinions    over    time    in    the    nonlinear    group    consensus    model    for</span>
-<!-- l. 108 --><math display="inline">λ = −10</math><span class="ec-lmr-10">,</span>
-<!-- l. 108 --><math display="inline">0</math><span class="ec-lmr-10">,
-and </span><!-- l. 108 --><math display="inline"> + 10</math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x13-201005r2  -->
+<!-- l. 108 --><math display="inline"><mi>λ</mi><mo>=</mo><mo>−</mo><mn>10</mn></math><span class="ec-lmr-10">,</span>
+<!-- l. 108 --><math display="inline"><mn>0</mn></math><span class="ec-lmr-10">,
+and </span><!-- l. 108 --><math display="inline"><mo>+</mo><mn>10</mn></math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x13-201005r2  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/10_dynamics_learning/plot_35_diffusion_consensus.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/10_dynamics_learning/plot_35_diffusion_consensus.html" target="_blank" rel="noopener">Example <code>plot_35_diffusion_consensus.py</code> in the gallery</a></p></figure>
 <!-- l. 110 --><p class="noindent"><span class="paragraphHead" id="threshold-contagion1"> <a id="x13-202000"></a><span class="ec-lmbx-10x-x-109">Threshold contagion.</span></span>
    A random hypergraph with 150 vertices, 500 hyperedges of size three,
 and 150 of size two carries an SIS process with recovery probability
-<!-- l. 110 --><math display="inline">μ = 0.2</math>, for a range of
-transmission probabilities <!-- l. 110 --><math display="inline">β</math>,
+<!-- l. 110 --><math display="inline"><mi>μ</mi><mo>=</mo><mn>0.2</mn></math>, for a range of
+transmission probabilities <!-- l. 110 --><math display="inline"><mi>β</mi></math>,
 two thresholds, and two initial seeds (5% and 40% of the vertices).
 </p>
 <!-- l. 112 --><pre class="lstinputlisting" id="listing-39"><span class="label"><a id="x13-202001r26"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">run = hv.dynamics.threshold_contagion(H, beta=b, mu=0.2, theta=theta, initial=init, n_steps=120,</span> 
 </span><span class="label"><a id="x13-202002r27"></a></span><span style="color:#000000">                                                  <span class="ec-lmtt-9">n_runs=3, random_state=0)</span> 
 </span><span class="label"><a id="x13-202003r28"></a></span><span style="color:#000000">            </span>
    </pre><p>
-   With <!-- l. 114 --><math display="inline">𝜃 = 0.5</math>
+   With <!-- l. 114 --><math display="inline"><mi>𝜃</mi><mo>=</mo><mn>0.5</mn></math>
 a group of three transmits as soon as one of the two other
 members is infected, the process behaves like pairwise spreading,
 and the stationary prevalence is the same for both seeds at every
-<!-- l. 114 --><math display="inline">β</math> (0.43 already at
-<!-- l. 114 --><math display="inline">β = 0.02</math>, rising smoothly
-to 0.83). With <!-- l. 114 --><math display="inline">𝜃 = 1</math>
+<!-- l. 114 --><math display="inline"><mi>β</mi></math> (0.43 already at
+<!-- l. 114 --><math display="inline"><mi>β</mi><mo>=</mo><mn>0.02</mn></math>, rising smoothly
+to 0.83). With <!-- l. 114 --><math display="inline"><mi>𝜃</mi><mo>=</mo><mn>1</mn></math>
 a group of three transmits only when both other members are infected. At
-<!-- l. 114 --><math display="inline">β ≈0.06</math> the
+<!-- l. 114 --><math display="inline"><mi>β</mi><mo>≈</mo><mn>0.06</mn></math> the
 infection dies out from the 5% seed but reaches a prevalence of 0.42 from the 40%
-seed; at <!-- l. 114 --><math display="inline">β ≈0.10</math>
+seed; at <!-- l. 114 --><math display="inline"><mi>β</mi><mo>≈</mo><mn>0.10</mn></math>
 the two seeds give 0.48 and 0.71 (fig. <a href="#threshold-contagion-with-two-thresholds-and-two-seeds">11.3</a>). The region of bistability is the
 hysteresis predicted for simplicial and threshold contagion [<a id="x13-202004"></a><a id="page.329"></a><a href="#X0-dearruda_2020">144</a>, <a id="x13-202005"></a><a href="#X0-iacopini_2019">145</a>]: whether a
 behavior spreads depends on how many adopt it initially, not only on how
@@ -363,15 +355,15 @@ contagious it is.
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 11.3.        </span></span><span class="content"><span class="ec-lmr-10">Stationary        prevalence        of        threshold        SIS
 contagion as a function of the transmission probability per group, for thresholds</span>
-<!-- l. 116 --><math display="inline">𝜃 = 0.5</math>
+<!-- l. 116 --><math display="inline"><mi>𝜃</mi><mo>=</mo><mn>0.5</mn></math>
 <span class="ec-lmr-10">(blue)                                                                                               and</span>
-<!-- l. 116 --><math display="inline">𝜃 = 1</math>
+<!-- l. 116 --><math display="inline"><mi>𝜃</mi><mo>=</mo><mn>1</mn></math>
 <span class="ec-lmr-10">(orange) and initial seeds of 5% (solid) and 40% (dashed).</span> </span></figcaption><!-- tex4ht:label?: x13-202006r3  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/10_dynamics_learning/plot_36_contagion.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/10_dynamics_learning/plot_36_contagion.html" target="_blank" rel="noopener">Example <code>plot_36_contagion.py</code> in the gallery</a></p></figure>
 <!-- l. 118 --><p class="noindent"><span class="paragraphHead" id="learning-from-few-labels"> <a id="x13-203000"></a><span class="ec-lmbx-10x-x-109">Learning from few labels.</span></span>
    A planted-partition hypergraph with 150 vertices in
 three classes and 400 hyperedges of two to four members
-(<!-- l. 118 --><math display="inline"><mrow><msub><mrow>p</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">in</mtext></mstyle></mrow></msub> = 0.75</mrow></math>) is
+(<!-- l. 118 --><math display="inline"><mrow><msub><mrow><mi>p</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">in</mtext></mstyle></mrow></msub><mo>=</mo><mn>0.75</mn></mrow></math>) is
 classified from a random fraction of labeled vertices, five repetitions per fraction,
 with label spreading, label spreading with class mass normalization, and the
 simplified HGNN with identity input features.

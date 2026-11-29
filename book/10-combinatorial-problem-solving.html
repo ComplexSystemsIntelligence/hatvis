@@ -55,14 +55,14 @@ structure.
 </p><!-- l. 10 --><p class="indent">   The idea of this chapter is to formulate the problems directly on the
 hypergraph, where they have short integer programs and well-understood theory.
 Two dualities run through the chapter (fig. <a href="#hitting-set-and-set-cover">10.1</a>). The hitting set of
-<!-- l. 10 --><math display="inline">H</math> is the set cover
+<!-- l. 10 --><math display="inline"><mi>H</mi></math> is the set cover
                                                                      
 
                                                                      
-of its dual <!-- l. 10 --><math display="inline"><msup><mrow>H</mrow><mrow>∗</mrow></msup></math>,
+of its dual <!-- l. 10 --><math display="inline"><msup><mrow><mi>H</mi></mrow><mrow><mo>∗</mo></mrow></msup></math>,
 so every covering algorithm solves both; and for a simple hypergraph
 the family of minimal transversals determines the hypergraph again,
-<!-- l. 10 --><math display="inline">Tr(Tr(H)) = H</math> [<a id="x12-173001"></a><a id="page.285"></a><a href="#X0-berge_1989">16</a>],
+<!-- l. 10 --><math display="inline"><mi>Tr</mi><mo>(</mo><mi>Tr</mi><mo>(</mo><mi>H</mi><mo>)</mo><mo>)</mo><mo>=</mo><mi>H</mi></math> [<a id="x12-173001"></a><a id="page.285"></a><a href="#X0-berge_1989">16</a>],
 so the “what must I monitor” and “what can fail” questions are two views of one
 object.
 </p>
@@ -71,31 +71,27 @@ object.
 <a id="x12-173002r1"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 10.1. </span></span><span class="content"><span class="ec-lmr-10">Hitting set and set cover are dual problems. Left: a single vertex</span>
-<!-- l. 35 --><math display="inline">c</math>
+<!-- l. 35 --><math display="inline"><mi>c</mi></math>
 <span class="ec-lmr-10">meets  every  hyperedge,  so  the  minimum  hitting  set  has  size  one.  Right:
 covering   all   vertices   by   hyperedges   needs   all   three.   A   hitting   set   of</span>
-<!-- l. 35 --><math display="inline">H</math>
-<span class="ec-lmr-10">is a set cover of the dual hypergraph </span><!-- l. 35 --><math display="inline"><msup><mrow>H</mrow><mrow>∗</mrow></msup></math><span class="ec-lmr-10">,
+<!-- l. 35 --><math display="inline"><mi>H</mi></math>
+<span class="ec-lmr-10">is a set cover of the dual hypergraph </span><!-- l. 35 --><math display="inline"><msup><mrow><mi>H</mi></mrow><mrow><mo>∗</mo></mrow></msup></math><span class="ec-lmr-10">,
 whose hyperedges are the vertex memberships.</span>
 </span></figcaption><!-- tex4ht:label?: x12-173002r1  -->
 </figure>
 <h3 class="sectionHead" id="theory8"><span class="titlemark">10.2   </span> <a id="x12-17400010.2"></a>Theory</h3>
 <h4 class="subsectionHead" id="covering-and-hitting"><span class="titlemark">10.2.1   </span> <a id="x12-17500010.2.1"></a>Covering and hitting</h4>
-<!-- l. 43 --><p class="noindent">A <span class="ec-lmri-10x-x-109">set cover </span>of <!-- l. 43 --><math display="inline">H</math>
+<!-- l. 43 --><p class="noindent">A <span class="ec-lmri-10x-x-109">set cover </span>of <!-- l. 43 --><math display="inline"><mi>H</mi></math>
 is a family of hyperedges whose union contains every vertex (of a given universe
-<!-- l. 43 --><math display="inline">U</math>,
+<!-- l. 43 --><math display="inline"><mi>U</mi></math>,
 by default all non-isolated vertices); a <span class="ec-lmri-10x-x-109">hitting set </span>or <span class="ec-lmri-10x-x-109">transversal</span>
 is a set of vertices that meets every hyperedge. With costs
-<!-- l. 43 --><math display="inline"><msub><mrow>c</mrow><mrow>e</mrow></msub></math> and
-<!-- l. 43 --><math display="inline"><msub><mrow>c</mrow><mrow>i</mrow></msub></math>, the
+<!-- l. 43 --><math display="inline"><msub><mrow><mi>c</mi></mrow><mrow><mi>e</mi></mrow></msub></math> and
+<!-- l. 43 --><math display="inline"><msub><mrow><mi>c</mi></mrow><mrow><mi>i</mi></mrow></msub></math>, the
 minimum-cost versions are the integer programs
 </p><!-- tex4ht:inline --><!-- l. 47 --><math display="block"><mtable class="align" columnalign="left" displaystyle="true" rowlines="" style="">
-<mtr><mtd class="align-odd" columnalign="right"><mstyle class="text"><mtext>set cover:</mtext></mstyle><mspace class="quad" width="1em"></mspace></mtd> <mtd class="align-even">min<msub><mrow>∑
-   </mrow><mrow>e</mrow></msub><msub><mrow>c</mrow><mrow>e</mrow></msub><msub><mrow>x</mrow><mrow>e</mrow></msub><mspace class="quad" width="1em"></mspace><mstyle class="text"><mtext>s.t.</mtext></mstyle><mspace class="quad" width="1em"></mspace><msub><mrow>∑
-   </mrow><mrow>e∋i</mrow></msub><msub><mrow>x</mrow><mrow>e</mrow></msub> ≥1<mspace class="nbsp" width="0.33em"></mspace><mspace class="nbsp" width="0.33em"></mspace>∀i ∈U,<mspace class="quad" width="1em"></mspace><msub><mrow>x</mrow><mrow>e</mrow></msub> ∈{0,1},<mspace width="2em"></mspace></mtd> <mtd class="align-label" columnalign="right"><mstyle class="label" id="x12-175001r1"></mstyle><!-- endlabel --><mstyle class="maketag"><mtext>(10.1)</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace>
-</mtd></mtr><mtr><mtd class="align-odd" columnalign="right"><mstyle class="text"><mtext>hitting set:</mtext></mstyle><mspace class="quad" width="1em"></mspace></mtd> <mtd class="align-even">min<msub><mrow>∑
-   </mrow><mrow>i</mrow></msub><msub><mrow>c</mrow><mrow>i</mrow></msub><msub><mrow>y</mrow><mrow>i</mrow></msub><mspace class="quad" width="1em"></mspace><mstyle class="text"><mtext>s.t.</mtext></mstyle><mspace class="quad" width="1em"></mspace><msub><mrow>∑
-   </mrow><mrow>i∈e</mrow></msub><msub><mrow>y</mrow><mrow>i</mrow></msub> ≥1<mspace class="nbsp" width="0.33em"></mspace><mspace class="nbsp" width="0.33em"></mspace>∀e ∈E,<mspace class="quad" width="1em"></mspace><msub><mrow>y</mrow><mrow>i</mrow></msub> ∈{0,1}.<mspace width="2em"></mspace></mtd> <mtd class="align-label" columnalign="right"><mstyle class="label" id="x12-175002r2"></mstyle><!-- endlabel --><mstyle class="maketag"><mtext>(10.2)</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace>
+<mtr><mtd class="align-odd" columnalign="right"><mstyle class="text"><mtext>set cover:</mtext></mstyle><mspace class="quad" width="1em"></mspace></mtd> <mtd class="align-even"><mi>min</mi><msub><mrow><mo>∑</mo></mrow><mrow><mi>e</mi></mrow></msub><msub><mrow><mi>c</mi></mrow><mrow><mi>e</mi></mrow></msub><msub><mrow><mi>x</mi></mrow><mrow><mi>e</mi></mrow></msub><mspace class="quad" width="1em"></mspace><mstyle class="text"><mtext>s.t.</mtext></mstyle><mspace class="quad" width="1em"></mspace><msub><mrow><mo>∑</mo></mrow><mrow><mi>e</mi><mo>∋</mo><mi>i</mi></mrow></msub><msub><mrow><mi>x</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>≥</mo><mn>1</mn><mspace class="nbsp" width="0.33em"></mspace><mspace class="nbsp" width="0.33em"></mspace><mo>∀</mo><mi>i</mi><mo>∈</mo><mi>U</mi><mo>,</mo><mspace class="quad" width="1em"></mspace><msub><mrow><mi>x</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>∈</mo><mo>{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>}</mo><mo>,</mo><mspace width="2em"></mspace></mtd> <mtd class="align-label" columnalign="right"><mstyle class="label" id="x12-175001r1"></mstyle><!-- endlabel --><mstyle class="maketag"><mtext>(10.1)</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace>
+</mtd></mtr><mtr><mtd class="align-odd" columnalign="right"><mstyle class="text"><mtext>hitting set:</mtext></mstyle><mspace class="quad" width="1em"></mspace></mtd> <mtd class="align-even"><mi>min</mi><msub><mrow><mo>∑</mo></mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>c</mi></mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>y</mi></mrow><mrow><mi>i</mi></mrow></msub><mspace class="quad" width="1em"></mspace><mstyle class="text"><mtext>s.t.</mtext></mstyle><mspace class="quad" width="1em"></mspace><msub><mrow><mo>∑</mo></mrow><mrow><mi>i</mi><mo>∈</mo><mi>e</mi></mrow></msub><msub><mrow><mi>y</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>≥</mo><mn>1</mn><mspace class="nbsp" width="0.33em"></mspace><mspace class="nbsp" width="0.33em"></mspace><mo>∀</mo><mi>e</mi><mo>∈</mo><mi>E</mi><mo>,</mo><mspace class="quad" width="1em"></mspace><msub><mrow><mi>y</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>∈</mo><mo>{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>}</mo><mo>.</mo><mspace width="2em"></mspace></mtd> <mtd class="align-label" columnalign="right"><mstyle class="label" id="x12-175002r2"></mstyle><!-- endlabel --><mstyle class="maketag"><mtext>(10.2)</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace>
 </mtd></mtr>
 </mtable></math>
 <!-- l. 48 --><p class="noindent">The constraint matrix of one is the transpose of the other, which is the duality of
@@ -106,27 +102,25 @@ repeatedly takes the hyperedge with the smallest cost per newly covered vertex,
                                                                      
 
                                                                      
-<!-- l. 48 --><math display="inline"><mrow><msub><mrow>c</mrow><mrow>e</mrow></msub>∕|e ∩U|</mrow></math>,
+<!-- l. 48 --><math display="inline"><mrow><msub><mrow><mi>c</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>∕</mo><mo>|</mo><mi>e</mi><mo>∩</mo><mi>U</mi><mo>|</mo></mrow></math>,
 until everything is covered; Chvátal [<a id="x12-175005"></a><a href="#X0-chvatal_1979">130</a>] proved that its cost is at most
-<!-- l. 48 --><math display="inline"><mrow>H(<msub><mrow>max </mrow><mrow>e</mrow></msub>|e|) ≤1 + <mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><msub><mrow>max </mrow><mrow>e</mrow></msub>|e|</mrow></math> times the
-optimum, where <!-- l. 48 --><math display="inline"><mrow>H(k) =<msub><mrow> ∑
-  <!-- nolimits --></mrow><mrow>j≤k</mrow></msub>1∕j</mrow></math>.
+<!-- l. 48 --><math display="inline"><mrow><mi>H</mi><mo>(</mo><msub><mrow><mi>max</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>|</mo><mi>e</mi><mo>|</mo><mo>)</mo><mo>≤</mo><mn>1</mn><mo>+</mo><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><msub><mrow><mi>max</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>|</mo><mi>e</mi><mo>|</mo></mrow></math> times the
+optimum, where <!-- l. 48 --><math display="inline"><mrow><mi>H</mi><mo>(</mo><mi>k</mi><mo>)</mo><mo>=</mo><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>j</mi><mo>≤</mo><mi>k</mi></mrow></msub><mn>1</mn><mo>∕</mo><mi>j</mi></mrow></math>.
 The greedy hitting set is the greedy set cover of the dual.
    
 </p>
 <!-- l. 50 --><p class="noindent"><span class="paragraphHead" id="minimal-transversals"> <a id="x12-176000"></a><span class="ec-lmbx-10x-x-109">Minimal transversals.</span></span>
    A transversal is <span class="ec-lmri-10x-x-109">minimal </span>if no proper subset is a transversal. The family
 of all minimal transversals is the <span class="ec-lmri-10x-x-109">transversal </span>(or blocker) hypergraph
-<!-- l. 50 --><math display="inline">Tr(H)</math>, and for a simple
-hypergraph <!-- l. 50 --><math display="inline">Tr(Tr(H)) = H</math>
+<!-- l. 50 --><math display="inline"><mi>Tr</mi><mo>(</mo><mi>H</mi><mo>)</mo></math>, and for a simple
+hypergraph <!-- l. 50 --><math display="inline"><mi>Tr</mi><mo>(</mo><mi>Tr</mi><mo>(</mo><mi>H</mi><mo>)</mo><mo>)</mo><mo>=</mo><mi>H</mi></math>
 [<a id="x12-176001"></a><a id="page.290"></a><a href="#X0-berge_1989">16</a>]. Minimal transversals answer “what are all the irredundant ways to monitor
 the system” and, read the other way, “what are all the minimal sets of failures
 that disable every activity”. Berge’s sequential algorithm processes the
 hyperedges one at a time, </p><table class="equation"><tr><td>
 <!-- l. 51 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x12-176002r3"></mstyle><!-- endlabel -->Tr(<msub><mrow>e</mrow><mrow>1</mrow></msub>,…,<msub><mrow>e</mrow><mrow>k</mrow></msub>) = min <mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">{</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle>T ∪{v}: <mspace class="nbsp" width="0.33em"></mspace>T ∈Tr(<msub><mrow>e</mrow><mrow>1</mrow></msub>,…,<msub><mrow>e</mrow><mrow>k−1</mrow></msub>),<mspace class="nbsp" width="0.33em"></mspace>v ∈<msub><mrow>e</mrow><mrow>k</mrow></msub><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">}</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle>,
-</mrow></math></td><td class="eq-no">(10.3)</td></tr></table>
-<!-- l. 54 --><p class="noindent">where <!-- l. 55 --><math display="inline">min</math>
+<mstyle class="label" id="x12-176002r3"></mstyle><!-- endlabel --><mi>Tr</mi><mo>(</mo><msub><mrow><mi>e</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mrow><mi>e</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>)</mo><mo>=</mo><mi>min</mi><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">{</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mi>T</mi><mo>∪</mo><mo>{</mo><mi>v</mi><mo>}</mo><mo>:</mo><mspace class="nbsp" width="0.33em"></mspace><mi>T</mi><mo>∈</mo><mi>Tr</mi><mo>(</mo><msub><mrow><mi>e</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mrow><mi>e</mi></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>)</mo><mo>,</mo><mspace class="nbsp" width="0.33em"></mspace><mi>v</mi><mo>∈</mo><msub><mrow><mi>e</mi></mrow><mrow><mi>k</mi></mrow></msub><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">}</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mo>,</mo></mrow></math></td><td class="eq-no">(10.3)</td></tr></table>
+<!-- l. 54 --><p class="noindent">where <!-- l. 55 --><math display="inline"><mi>min</mi></math>
 keeps the inclusion-minimal sets. The output can be exponential in the input, so
 the right measure of efficiency is the time per output set; Eiter and Gottlob
 [<a id="x12-176003"></a><a href="#X0-eiter_1995">131</a>] showed that enumerating minimal transversals is equivalent to a
@@ -142,10 +136,8 @@ size.
 </p>
 <h4 class="subsectionHead" id="matching-and-coloring"><span class="titlemark">10.2.2   </span> <a id="x12-17700010.2.2"></a>Matching and coloring</h4>
 <!-- l. 59 --><p class="noindent">A <span class="ec-lmri-10x-x-109">matching </span>is a set of pairwise disjoint hyperedges; a maximum-weight matching,
-<!-- l. 59 --><math display="inline"><mrow>max<msub><mrow>∑
-  <!-- nolimits --></mrow><mrow>e</mrow></msub><msub><mrow>w</mrow><mrow>e</mrow></msub><msub><mrow>x</mrow><mrow>e</mrow></msub></mrow></math> subject
-to <!-- l. 59 --><math display="inline"><mrow><msub><mrow>∑
-  <!-- nolimits --></mrow><mrow>e∋i</mrow></msub><msub><mrow>x</mrow><mrow>e</mrow></msub> ≤1</mrow></math>,
+<!-- l. 59 --><math display="inline"><mrow><mi>max</mi><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>e</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><msub><mrow><mi>x</mi></mrow><mrow><mi>e</mi></mrow></msub></mrow></math> subject
+to <!-- l. 59 --><math display="inline"><mrow><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>e</mi><mo>∋</mo><mi>i</mi></mrow></msub><msub><mrow><mi>x</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>≤</mo><mn>1</mn></mrow></math>,
 selects the largest set of groups that can act simultaneously when every vertex
 can take part in only one group, such as a schedule of activities that do not share
 resources. A <span class="ec-lmri-10x-x-109">weak </span>(proper) coloring assigns colors to vertices so that no
@@ -161,7 +153,7 @@ hypergraphs.
    
 </p>
 <h4 class="subsectionHead" id="acyclicity-and-join-trees"><span class="titlemark">10.2.3   </span> <a id="x12-17800010.2.3"></a>Acyclicity and join trees</h4>
-<!-- l. 63 --><p class="noindent">A hypergraph is <!-- l. 63 --><math display="inline">α</math><span class="ec-lmri-10x-x-109">-acyclic</span>
+<!-- l. 63 --><p class="noindent">A hypergraph is <!-- l. 63 --><math display="inline"><mi>α</mi></math><span class="ec-lmri-10x-x-109">-acyclic</span>
 if it can be reduced to nothing (or to a single hyperedge) by the <span class="ec-lmri-10x-x-109">GYO reduction</span>
 [<a id="x12-178001"></a><a href="#X0-yu_1979_gyo">134</a>]: repeatedly delete a vertex that belongs to exactly one hyperedge (an <span class="ec-lmri-10x-x-109">ear
 vertex</span>), and delete a hyperedge that is empty or contained in another hyperedge.
@@ -170,10 +162,10 @@ Yannakakis [<a id="x12-178002"></a><a href="#X0-tarjan_1984">135</a>] gave a lin
 characterization by <span class="ec-lmri-10x-x-109">join trees</span>: a tree on the hyperedges is a join tree if, for every
 vertex, the hyperedges that contain it form a connected subtree (the running
 intersection property). A hypergraph has a join tree if and only if it is
-<!-- l. 63 --><math display="inline">α</math>-acyclic,
+<!-- l. 63 --><math display="inline"><mi>α</mi></math>-acyclic,
 and the join trees are exactly the maximum-weight spanning
 trees of the intersection graph of the hyperedges with weights
-<!-- l. 63 --><math display="inline">|e ∩f|</math>
+<!-- l. 63 --><math display="inline"><mo>|</mo><mi>e</mi><mo>∩</mo><mi>f</mi><mo>|</mo></math>
 [<a id="x12-178003"></a><a href="#X0-bernstein_1981">136</a>, <a id="x12-178004"></a><a href="#X0-maier_1983">137</a>]. <span class="ec-lmtt-10x-x-109">hatvis </span>computes a join tree in this way and rejects cyclic
 inputs.
                                                                      
@@ -185,8 +177,8 @@ attributes the vertices, and for an acyclic schema a join of all tables can be
 computed by semijoins along the join tree in time polynomial in the
 size of input and output [<a id="x12-178006"></a><a href="#X0-yannakakis_1981">139</a>], while for cyclic schemas the intermediate
 results can blow up. Fagin [<a id="x12-178007"></a><a href="#X0-fagin_1983">140</a>] defined a hierarchy of stronger notions
-(<!-- l. 65 --><math display="inline">β</math>-,
-<!-- l. 65 --><math display="inline">γ</math>-, and
+(<!-- l. 65 --><math display="inline"><mi>β</mi></math>-,
+<!-- l. 65 --><math display="inline"><mi>γ</mi></math>-, and
 Berge-acyclicity). The same structure appears in probabilistic inference, where
 junction trees of graphical models are join trees of the hypergraph of cliques, and
 in constraint satisfaction.
@@ -195,7 +187,7 @@ and the <span class="ec-lmri-10x-x-109">Helly property</span>, which holds when 
 family of hyperedges has a common vertex. A hypergraph is conformal
 exactly when its dual has the Helly property, and the Helly property
 can be tested with the triangle criterion of Berge and Duchet in
-<!-- l. 67 --><math display="inline"><mrow>O(<msup><mrow>n</mrow><mrow>3</mrow></msup>m)</mrow></math> time
+<!-- l. 67 --><math display="inline"><mrow><mi>O</mi><mo>(</mo><msup><mrow><mi>n</mi></mrow><mrow><mn>3</mn></mrow></msup><mi>m</mi><mo>)</mo></mrow></math> time
 [<a id="x12-178008"></a><a id="page.292"></a><a href="#X0-berge_1989">16</a>].
    
 </p>
@@ -203,29 +195,27 @@ can be tested with the triangle criterion of Berge and Duchet in
 <!-- l. 71 --><p class="noindent">A directed hypergraph whose hyperarcs have a single head vertex is a set of
 <span class="ec-lmri-10x-x-109">B-arcs</span>, and it models AND-dependencies: the head can be produced only when
 every tail vertex is available [<a id="x12-179001"></a><a href="#X0-gallo_1993">33</a>, <a id="x12-179002"></a><a href="#X0-ausiello_2017">34</a>]. A vertex is <span class="ec-lmri-10x-x-109">B-reachable </span>from a set
-<!-- l. 71 --><math display="inline">S</math> of sources
-if it is in <!-- l. 71 --><math display="inline">S</math>
+<!-- l. 71 --><math display="inline"><mi>S</mi></math> of sources
+if it is in <!-- l. 71 --><math display="inline"><mi>S</mi></math>
 or is the head of a hyperarc all of whose tail vertices are B-reachable. The <span class="ec-lmri-10x-x-109">B-visit</span>
 computes the reachable set in linear time by keeping, for every hyperarc, the
 number of tail vertices not yet reached and firing the hyperarc when the counter
 drops to zero. A <span class="ec-lmri-10x-x-109">B-hyperpath </span>to a vertex is the set of hyperarcs used to reach
 it.
-</p><!-- l. 73 --><p class="indent">   With a weight <!-- l. 73 --><math display="inline"><msub><mrow>w</mrow><mrow>e</mrow></msub></math>
+</p><!-- l. 73 --><p class="indent">   With a weight <!-- l. 73 --><math display="inline"><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub></math>
 on every hyperarc, Gallo et al. [<a href="#X0-gallo_1993">33</a>] define the cost of reaching a head vertex
-<!-- l. 73 --><math display="inline">v</math> through
-hyperarc <!-- l. 73 --><math display="inline">e</math>
+<!-- l. 73 --><math display="inline"><mi>v</mi></math> through
+hyperarc <!-- l. 73 --><math display="inline"><mi>e</mi></math>
 as </p><table class="equation"><tr><td>
 <!-- l. 74 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x12-179003r4"></mstyle><!-- endlabel -->d(v) =<msub><mrow> min </mrow><mrow>e:<mspace class="thinspace" width="0.17em"></mspace>v∈H(e)</mrow></msub><mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msub><mrow>w</mrow><mrow>e</mrow></msub> + F<mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle>{d(t) : t ∈T(e)}<mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle>,<mspace class="qquad" width="2em"></mspace>d(s) = 0<mspace class="nbsp" width="0.33em"></mspace><mspace class="nbsp" width="0.33em"></mspace>(s ∈S),
-</mrow></math></td><td class="eq-no">(10.4)</td></tr></table>
-<!-- l. 77 --><p class="noindent">with <!-- l. 78 --><math display="inline"><mrow>F = ∑
-  <!-- nolimits --></mrow></math>
+<mstyle class="label" id="x12-179003r4"></mstyle><!-- endlabel --><mi>d</mi><mo>(</mo><mi>v</mi><mo>)</mo><mo>=</mo><msub><mrow><mi>min</mi></mrow><mrow><mi>e</mi><mo>:</mo><mspace class="thinspace" width="0.17em"></mspace><mi>v</mi><mo>∈</mo><mi>H</mi><mo>(</mo><mi>e</mi><mo>)</mo></mrow></msub><mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>+</mo><mi>F</mi><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mo>{</mo><mi>d</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>:</mo><mi>t</mi><mo>∈</mo><mi>T</mi><mo>(</mo><mi>e</mi><mo>)</mo><mo>}</mo><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mo>,</mo><mspace class="qquad" width="2em"></mspace><mi>d</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mn>0</mn><mspace class="nbsp" width="0.33em"></mspace><mspace class="nbsp" width="0.33em"></mspace><mo>(</mo><mi>s</mi><mo>∈</mo><mi>S</mi><mo>)</mo><mo>,</mo></mrow></math></td><td class="eq-no">(10.4)</td></tr></table>
+<!-- l. 77 --><p class="noindent">with <!-- l. 78 --><math display="inline"><mrow><mi>F</mi><mo>=</mo><mo>∑</mo><!-- nolimits --></mrow></math>
 (the total effort of all steps needed, counting every sub-assembly) or
-<!-- l. 78 --><math display="inline">F = max</math>
+<!-- l. 78 --><math display="inline"><mi>F</mi><mo>=</mo><mi>max</mi></math>
 (the completion time when independent preparations run in parallel, the
 makespan). Both are computed by a Dijkstra-like procedure (the SBT
 procedure of Gallo et al.) that settles the vertices in order of increasing
-<!-- l. 78 --><math display="inline">d</math> and
+<!-- l. 78 --><math display="inline"><mi>d</mi></math> and
 evaluates a hyperarc once all its tail vertices are settled. The additive cost
 counts a sub-assembly once for every use, so it is exact for tree-shaped
 assemblies and an upper bound when a part feeds several branches. Directed
@@ -236,44 +226,37 @@ section <a href="08-frequent-patterns-and-association-rules.html#association-ru
 </p>
 <h4 class="subsectionHead" id="quality-function-deployment"><span class="titlemark">10.2.5   </span> <a id="x12-18000010.2.5"></a>Quality function deployment</h4>
 <!-- l. 82 --><p class="noindent">The house of quality of section <a href="05-similarity-based-visualization.html#quality-function-deployment-as-a-hypergraph">5.2.6</a> relates customer requirements
-<!-- l. 82 --><math display="inline">i</math> with
-importances <!-- l. 82 --><math display="inline"><msub><mrow>λ</mrow><mrow>i</mrow></msub></math>
+<!-- l. 82 --><math display="inline"><mi>i</mi></math> with
+importances <!-- l. 82 --><math display="inline"><msub><mrow><mi>λ</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
 to design parameters (engineering specifications)
-<!-- l. 82 --><math display="inline">k</math> by relationship
-scores <!-- l. 82 --><math display="inline"><mrow><msub><mrow>a</mrow><mrow>ik</mrow></msub> ∈{0,1,3,9}</mrow></math>, and its roof
-records correlations <!-- l. 82 --><math display="inline"><msub><mrow>c</mrow><mrow>kl</mrow></msub></math>
+<!-- l. 82 --><math display="inline"><mi>k</mi></math> by relationship
+scores <!-- l. 82 --><math display="inline"><mrow><msub><mrow><mi>a</mi></mrow><mrow><mi>ik</mi></mrow></msub><mo>∈</mo><mo>{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>9</mn><mo>}</mo></mrow></math>, and its roof
+records correlations <!-- l. 82 --><math display="inline"><msub><mrow><mi>c</mi></mrow><mrow><mi>kl</mi></mrow></msub></math>
 between parameters [<a id="x12-180001"></a><a href="#X0-akao_1990">80</a>, <a id="x12-180002"></a><a href="#X0-hauser_1988">82</a>]. The classical evaluation computes the <span class="ec-lmri-10x-x-109">technical
 importance</span> </p><table class="equation"><tr><td>
 <!-- l. 83 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x12-180003r5"></mstyle><!-- endlabel --><msub><mrow>t</mrow><mrow>k</mrow></msub> =<msub><mrow> ∑
-   </mrow><mrow>i</mrow></msub><msub><mrow>λ</mrow><mrow>i</mrow></msub><mspace class="thinspace" width="0.17em"></mspace><msub><mrow>a</mrow><mrow>ik</mrow></msub>
+<mstyle class="label" id="x12-180003r5"></mstyle><!-- endlabel --><msub><mrow><mi>t</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>=</mo><msub><mrow><mo>∑</mo></mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>λ</mi></mrow><mrow><mi>i</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>a</mi></mrow><mrow><mi>ik</mi></mrow></msub>
 </mrow></math></td><td class="eq-no">(10.5)</td></tr></table>
 <!-- l. 86 --><p class="noindent">and develops the parameters in decreasing order of
-<!-- l. 87 --><math display="inline"><msub><mrow>t</mrow><mrow>k</mrow></msub></math>.
+<!-- l. 87 --><math display="inline"><msub><mrow><mi>t</mi></mrow><mrow><mi>k</mi></mrow></msub></math>.
 Abonyi and Czvetkó [<a id="x12-180004"></a><a id="page.294"></a><a href="#X0-abonyi_2022_qfd">3</a>] pointed out that this ranking ignores costs and the fact
 that parameters act in combination, and proposed three complementary
 formulations.
    
 </p>
 <!-- l. 89 --><p class="noindent"><span class="paragraphHead" id="mixedinteger-selection"> <a id="x12-181000"></a><span class="ec-lmbx-10x-x-109">Mixed-integer selection.</span></span>
-   With a binary decision <!-- l. 89 --><math display="inline"><msub><mrow>u</mrow><mrow>k</mrow></msub></math>
+   With a binary decision <!-- l. 89 --><math display="inline"><msub><mrow><mi>u</mi></mrow><mrow><mi>k</mi></mrow></msub></math>
 for every parameter, the roof spreads the effect of a developed parameter to its correlated
-ones, <!-- l. 89 --><math display="inline"><mrow><msub><mrow>ũ</mrow><mrow>l</mrow></msub> =<msub><mrow> ∑
-  <!-- nolimits --></mrow><mrow>k</mrow></msub><msub><mrow>c</mrow><mrow>lk</mrow></msub><msub><mrow>u</mrow><mrow>k</mrow></msub></mrow></math> (with
-<!-- l. 89 --><math display="inline"><mrow><msub><mrow>c</mrow><mrow>kk</mrow></msub> = 1</mrow></math>), and the satisfaction
-of requirement <!-- l. 89 --><math display="inline">i</math>
-is <!-- l. 89 --><math display="inline"><mrow><msub><mrow>y</mrow><mrow>i</mrow></msub> =<msub><mrow> ∑
-  <!-- nolimits --></mrow><mrow>l</mrow></msub><msub><mrow>a</mrow><mrow>il</mrow></msub><msub><mrow>ũ</mrow><mrow>l</mrow></msub></mrow></math>.
+ones, <!-- l. 89 --><math display="inline"><mrow><msub><mrow><mo>ũ</mo></mrow><mrow><mi>l</mi></mrow></msub><mo>=</mo><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>k</mi></mrow></msub><msub><mrow><mi>c</mi></mrow><mrow><mi>lk</mi></mrow></msub><msub><mrow><mi>u</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow></math> (with
+<!-- l. 89 --><math display="inline"><mrow><msub><mrow><mi>c</mi></mrow><mrow><mi>kk</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow></math>), and the satisfaction
+of requirement <!-- l. 89 --><math display="inline"><mi>i</mi></math>
+is <!-- l. 89 --><math display="inline"><mrow><msub><mrow><mi>y</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>=</mo><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>l</mi></mrow></msub><msub><mrow><mi>a</mi></mrow><mrow><mi>il</mi></mrow></msub><msub><mrow><mo>ũ</mo></mrow><mrow><mi>l</mi></mrow></msub></mrow></math>.
 The selection maximizes the total satisfaction under a budget
-<!-- l. 89 --><math display="inline">C</math> and a
-limit <!-- l. 89 --><math display="inline">K</math>
+<!-- l. 89 --><math display="inline"><mi>C</mi></math> and a
+limit <!-- l. 89 --><math display="inline"><mi>K</mi></math>
 on the number of parameters, </p><table class="equation"><tr><td>
 <!-- l. 90 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x12-181001r6"></mstyle><!-- endlabel --><msub><mrow>max </mrow><mrow>u∈<msup><mrow>{0,1}</mrow><mrow>m</mrow></msup></mrow></msub><mspace class="nbsp" width="0.33em"></mspace><msub><mrow> ∑
-   </mrow><mrow>i</mrow></msub><msub><mrow>y</mrow><mrow>i</mrow></msub><mspace class="quad" width="1em"></mspace><mstyle class="text"><mtext>s.t.</mtext></mstyle><mspace class="quad" width="1em"></mspace><msub><mrow>∑
-   </mrow><mrow>k</mrow></msub><msub><mrow>c</mrow><mrow>k</mrow></msub><msub><mrow>u</mrow><mrow>k</mrow></msub> ≤C,<mspace class="quad" width="1em"></mspace><msub><mrow>∑
-   </mrow><mrow>k</mrow></msub><msub><mrow>u</mrow><mrow>k</mrow></msub> ≤K,<mspace class="quad" width="1em"></mspace><msub><mrow>y</mrow><mrow>i</mrow></msub> ≥<msub><mrow>λ</mrow><mrow>i</mrow></msub><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext>(optional)</mtext></mstyle>,
-</mrow></math></td><td class="eq-no">(10.6)</td></tr></table>
+<mstyle class="label" id="x12-181001r6"></mstyle><!-- endlabel --><msub><mrow><mi>max</mi></mrow><mrow><mi>u</mi><mo>∈</mo><msup><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>}</mo></mrow><mrow><mi>m</mi></mrow></msup></mrow></msub><mspace class="nbsp" width="0.33em"></mspace><msub><mrow><mo>∑</mo></mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>y</mi></mrow><mrow><mi>i</mi></mrow></msub><mspace class="quad" width="1em"></mspace><mstyle class="text"><mtext>s.t.</mtext></mstyle><mspace class="quad" width="1em"></mspace><msub><mrow><mo>∑</mo></mrow><mrow><mi>k</mi></mrow></msub><msub><mrow><mi>c</mi></mrow><mrow><mi>k</mi></mrow></msub><msub><mrow><mi>u</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>≤</mo><mi>C</mi><mo>,</mo><mspace class="quad" width="1em"></mspace><msub><mrow><mo>∑</mo></mrow><mrow><mi>k</mi></mrow></msub><msub><mrow><mi>u</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>≤</mo><mi>K</mi><mo>,</mo><mspace class="quad" width="1em"></mspace><msub><mrow><mi>y</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>≥</mo><msub><mrow><mi>λ</mi></mrow><mrow><mi>i</mi></mrow></msub><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext>(optional)</mtext></mstyle><mo>,</mo></mrow></math></td><td class="eq-no">(10.6)</td></tr></table>
 <!-- l. 93 --><p class="noindent">or minimizes the cost subject to minimum satisfaction levels.
    
                                                                      
@@ -281,16 +264,16 @@ on the number of parameters, </p><table class="equation"><tr><td>
                                                                      
 </p>
 <!-- l. 96 --><p class="noindent"><span class="paragraphHead" id="minimumcost-assignment"> <a id="x12-182000"></a><span class="ec-lmbx-10x-x-109">Minimum-cost assignment.</span></span>
-   A flow network source <!-- l. 96 --><math display="inline"> →</math>
-parameters <!-- l. 96 --><math display="inline"> →</math>requirements
-<!-- l. 96 --><math display="inline"> →</math> sink, with capacity
-1 and cost <!-- l. 96 --><math display="inline"><msub><mrow>c</mrow><mrow>k</mrow></msub></math> on the
-arc into parameter <!-- l. 96 --><math display="inline">k</math>,
-an arc from <!-- l. 96 --><math display="inline">k</math>
-to <!-- l. 96 --><math display="inline">i</math> whenever
-<!-- l. 96 --><math display="inline"><mrow><msub><mrow>a</mrow><mrow>ik</mrow></msub> &gt; 0</mrow></math>, and demand
-<!-- l. 96 --><math display="inline"><msub><mrow>d</mrow><mrow>i</mrow></msub></math> (default 1) at
-requirement <!-- l. 96 --><math display="inline">i</math>,
+   A flow network source <!-- l. 96 --><math display="inline"><mo>→</mo></math>
+parameters <!-- l. 96 --><math display="inline"><mo>→</mo></math>requirements
+<!-- l. 96 --><math display="inline"><mo>→</mo></math> sink, with capacity
+1 and cost <!-- l. 96 --><math display="inline"><msub><mrow><mi>c</mi></mrow><mrow><mi>k</mi></mrow></msub></math> on the
+arc into parameter <!-- l. 96 --><math display="inline"><mi>k</mi></math>,
+an arc from <!-- l. 96 --><math display="inline"><mi>k</mi></math>
+to <!-- l. 96 --><math display="inline"><mi>i</mi></math> whenever
+<!-- l. 96 --><math display="inline"><mrow><msub><mrow><mi>a</mi></mrow><mrow><mi>ik</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></mrow></math>, and demand
+<!-- l. 96 --><math display="inline"><msub><mrow><mi>d</mi></mrow><mrow><mi>i</mi></mrow></msub></math> (default 1) at
+requirement <!-- l. 96 --><math display="inline"><mi>i</mi></math>,
 selects the cheapest set of parameters that serves every requirement, each
 parameter serving one requirement. The model guarantees coverage but treats
 requirement and parameter in pairs: it cannot reward a parameter that serves
@@ -305,29 +288,29 @@ parameter for serving important requirements that are also served by other
 important parameters, i.e. for its role in the group structure of the house of
 quality. Abonyi and Czvetkó also defined a <span class="ec-lmri-10x-x-109">generalized hypergraph </span>whose
 hyperedges may contain other hyperedges: the hyperedge of parameter
-<!-- l. 98 --><math display="inline">k</math>
+<!-- l. 98 --><math display="inline"><mi>k</mi></math>
 contains the requirements it influences and the parameters it is correlated with,
 so that direct and indirect effects can be analyzed in one incidence matrix of size
-<!-- l. 98 --><math display="inline">(|V |+ |E|) ×|E|</math>.
+<!-- l. 98 --><math display="inline"><mo>(</mo><mo>|</mo><mi>V</mi><mo>|</mo><mo>+</mo><mo>|</mo><mi>E</mi><mo>|</mo><mo>)</mo><mo>×</mo><mo>|</mo><mi>E</mi><mo>|</mo></math>.
 </p>
 <div class="box summarybox">
 <!-- l. 100 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Combinatorial problems on hypergraphs</span>
 </p>
 <ul class="itemize1">
 <li class="itemize">Set  cover  (<a href="#x12-175001r1">10.1<!-- tex4ht:ref: eq:problems:setcover  --></a>)  and  hitting  set  (<a href="#x12-175002r2">10.2<!-- tex4ht:ref: eq:problems:hitting  --></a>)  are  dual  (hitting  set  of
-     <!-- l. 102 --><math display="inline">H</math>
-     = set cover of <!-- l. 102 --><math display="inline"><msup><mrow>H</mrow><mrow>∗</mrow></msup></math>);
-     exact by integer programming (HiGHS), greedy within <!-- l. 102 --><math display="inline"><mrow>1 + <mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->max |e|</mrow></math>
+     <!-- l. 102 --><math display="inline"><mi>H</mi></math>
+     = set cover of <!-- l. 102 --><math display="inline"><msup><mrow><mi>H</mi></mrow><mrow><mo>∗</mo></mrow></msup></math>);
+     exact by integer programming (HiGHS), greedy within <!-- l. 102 --><math display="inline"><mrow><mn>1</mn><mo>+</mo><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mi>max</mi><mo>|</mo><mi>e</mi><mo>|</mo></mrow></math>
      of the optimum.
      </li>
-<li class="itemize">Minimal transversals by Berge’s algorithm (<a href="#x12-176002r3">10.3<!-- tex4ht:ref: eq:problems:berge  --></a>); <!-- l. 103 --><math display="inline">Tr(Tr(H)) = H</math>
-     for simple <!-- l. 103 --><math display="inline">H</math>;
+<li class="itemize">Minimal transversals by Berge’s algorithm (<a href="#x12-176002r3">10.3<!-- tex4ht:ref: eq:problems:berge  --></a>); <!-- l. 103 --><math display="inline"><mi>Tr</mi><mo>(</mo><mi>Tr</mi><mo>(</mo><mi>H</mi><mo>)</mo><mo>)</mo><mo>=</mo><mi>H</mi></math>
+     for simple <!-- l. 103 --><math display="inline"><mi>H</mi></math>;
      output-sensitive complexity.
      </li>
 <li class="itemize">Matching  (disjoint  groups),  weak  and  strong  coloring,  Property B
      (NP-complete).
      </li>
-<li class="itemize"><!-- l. 105 --><math display="inline">α</math>-acyclicity
+<li class="itemize"><!-- l. 105 --><math display="inline"><mi>α</mi></math>-acyclicity
      by  GYO  reduction;  join  tree  =  maximum  spanning  tree  of  the
      intersection graph iff acyclic; efficient joins; conformality and Helly
      property.
@@ -385,24 +368,24 @@ cover).
 </span><span class="label"><a id="x12-186004r29"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sc_greedy</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= problems.greedy_set_cover(people)</span></span>
    </pre><p>
    The minimum hitting set has nine resources: six operators
-(<!-- l. 133 --><math display="inline"><msub><mrow>O</mrow><mrow>2</mrow></msub></math>–<!-- l. 133 --><math display="inline"><msub><mrow>O</mrow><mrow>7</mrow></msub></math>),
-the robots <!-- l. 133 --><math display="inline"><msub><mrow>R</mrow><mrow>2</mrow></msub></math>
-and <!-- l. 133 --><math display="inline"><msub><mrow>R</mrow><mrow>5</mrow></msub></math>,
+(<!-- l. 133 --><math display="inline"><msub><mrow><mi>O</mi></mrow><mrow><mn>2</mn></mrow></msub></math>–<!-- l. 133 --><math display="inline"><msub><mrow><mi>O</mi></mrow><mrow><mn>7</mn></mrow></msub></math>),
+the robots <!-- l. 133 --><math display="inline"><msub><mrow><mi>R</mi></mrow><mrow><mn>2</mn></mrow></msub></math>
+and <!-- l. 133 --><math display="inline"><msub><mrow><mi>R</mi></mrow><mrow><mn>5</mn></mrow></msub></math>,
 and the AGV (fig. <a href="#a-minimum-hitting-set-of-the-manufacturing-activities">10.2</a>); the greedy rule also finds nine. Every member of this set is
 forced: each of them is the only physical resource of at least one activity (the AGV
 of the six transport steps, each operator of a manual handling or assembly step,
-and <!-- l. 133 --><math display="inline"><msub><mrow>R</mrow><mrow>2</mrow></msub></math>
-and <!-- l. 133 --><math display="inline"><msub><mrow>R</mrow><mrow>5</mrow></msub></math>
+and <!-- l. 133 --><math display="inline"><msub><mrow><mi>R</mi></mrow><mrow><mn>2</mn></mrow></msub></math>
+and <!-- l. 133 --><math display="inline"><msub><mrow><mi>R</mi></mrow><mrow><mn>5</mn></mrow></msub></math>
 of the handling steps into the stations they operate), so any hitting set must
 contain them, and together they already meet every activity. The operator
-<!-- l. 133 --><math display="inline"><msub><mrow>O</mrow><mrow>1</mrow></msub></math> is not needed, because
-every activity of <!-- l. 133 --><math display="inline"><msub><mrow>O</mrow><mrow>1</mrow></msub></math>
+<!-- l. 133 --><math display="inline"><msub><mrow><mi>O</mi></mrow><mrow><mn>1</mn></mrow></msub></math> is not needed, because
+every activity of <!-- l. 133 --><math display="inline"><msub><mrow><mi>O</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
 also involves the AGV. The minimum set cover needs nine activities, the greedy
 one ten, within Chvátal’s bound. Restricted to the first crimping and assembly
 stations of line 1, the subsystem has exactly two minimal transversals,
-<!-- l. 133 --><math display="inline"><mrow>{<msub><mrow>M</mrow><mrow>1</mrow></msub>,<msub><mrow>O</mrow><mrow>3</mrow></msub>}</mrow></math> and
-<!-- l. 133 --><math display="inline"><mrow>{<msub><mrow>O</mrow><mrow>2</mrow></msub>,<msub><mrow>O</mrow><mrow>3</mrow></msub>}</mrow></math>: the assembly
-operator <!-- l. 133 --><math display="inline"><msub><mrow>O</mrow><mrow>3</mrow></msub></math>
+<!-- l. 133 --><math display="inline"><mrow><mo>{</mo><msub><mrow><mi>M</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><msub><mrow><mi>O</mi></mrow><mrow><mn>3</mn></mrow></msub><mo>}</mo></mrow></math> and
+<!-- l. 133 --><math display="inline"><mrow><mo>{</mo><msub><mrow><mi>O</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>,</mo><msub><mrow><mi>O</mi></mrow><mrow><mn>3</mn></mrow></msub><mo>}</mo></mrow></math>: the assembly
+operator <!-- l. 133 --><math display="inline"><msub><mrow><mi>O</mi></mrow><mrow><mn>3</mn></mrow></msub></math>
 must be monitored in any case, and the crimping station can be monitored either
 at its machine or at its operator. Read as failure sets, these are also the two
 minimal combinations of failures that would stop every activity of the
@@ -428,14 +411,14 @@ hyperedges are the tables and whose vertices are the attributes.
    The GYO reduction starts by deleting the ear attributes <span class="ec-lmtt-10x-x-109">date</span>, <span class="ec-lmtt-10x-x-109">qty</span>, <span class="ec-lmtt-10x-x-109">supplier</span>,
 and <span class="ec-lmtt-10x-x-109">price</span>, each of which occurs in a single table, then removes the tables that
 have become subsets of others, and continues until nothing is left: the schema is
-<!-- l. 141 --><math display="inline">α</math>-acyclic.
+<!-- l. 141 --><math display="inline"><mi>α</mi></math>-acyclic.
 The join tree links <span class="ec-lmtt-10x-x-109">Customers</span>–<span class="ec-lmtt-10x-x-109">Orders </span>through <span class="ec-lmtt-10x-x-109">customer</span>, <span class="ec-lmtt-10x-x-109">Orders</span>–<span class="ec-lmtt-10x-x-109">Lines</span>
 through <span class="ec-lmtt-10x-x-109">order</span>, and <span class="ec-lmtt-10x-x-109">Lines</span>–<span class="ec-lmtt-10x-x-109">Items </span>through <span class="ec-lmtt-10x-x-109">item </span>(fig. <a href="#a-database-schema-and-its-join-tree">10.3</a>); every
 attribute occurs in a connected part of the tree, so the four tables
 can be joined by three semijoin passes along it. The three tables
-<!-- l. 141 --><math display="inline">R(a,b)</math>,
-<!-- l. 141 --><math display="inline">S(b,c)</math>,
-<!-- l. 141 --><math display="inline">T(a,c)</math>, in
+<!-- l. 141 --><math display="inline"><mi>R</mi><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></math>,
+<!-- l. 141 --><math display="inline"><mi>S</mi><mo>(</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>)</mo></math>,
+<!-- l. 141 --><math display="inline"><mi>T</mi><mo>(</mo><mi>a</mi><mo>,</mo><mi>c</mi><mo>)</mo></math>, in
 contrast, have no ear vertex and no contained table; the reduction stops
 immediately, and the 3-cycle is the smallest cyclic schema.
    </p><figure class="figure">

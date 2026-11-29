@@ -41,7 +41,7 @@ articles.
 <h3 class="sectionHead" id="problem-and-idea2"><span class="titlemark">3.1   </span> <a id="x5-400003.1"></a>Problem and idea</h3>
 <!-- l. 8 --><p class="noindent">A node-link drawing of a hypergraph with seventy hyperedges is a tangle of
 overlapping outlines; the incidence matrix of the same hypergraph is a grid of
-<!-- l. 8 --><math display="inline">31 ×70</math> cells
+<!-- l. 8 --><math display="inline"><mn>31</mn><mo>×</mo><mn>70</mn></math> cells
 that can be read row by row, column by column, at any size. Its weakness is that
 the rows and columns have no natural order. Resources are listed by type,
 activities by the time they occur, and the blocks that matter (a cell of
@@ -73,32 +73,23 @@ a chain of partially overlapping groups forms a band along the diagonal.</span>
 </figure>
 <h3 class="sectionHead" id="theory1"><span class="titlemark">3.2   </span> <a id="x5-410003.2"></a>Theory</h3>
 <h4 class="subsectionHead" id="seriation-as-an-optimization-problem"><span class="titlemark">3.2.1   </span> <a id="x5-420003.2.1"></a>Seriation as an optimization problem</h4>
-<!-- l. 42 --><p class="noindent">Let <!-- l. 42 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle> ∈<msup><mrow>ℝ</mrow><mrow>n×m</mrow></msup></mrow></math>
+<!-- l. 42 --><p class="noindent">Let <!-- l. 42 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle><mo>∈</mo><msup><mrow><mo>ℝ</mo></mrow><mrow><mi>n</mi><mo>×</mo><mi>m</mi></mrow></msup></mrow></math>
 be the incidence matrix (or its 0/1 pattern) and let
-<!-- l. 42 --><math display="inline">π</math> and
-<!-- l. 42 --><math display="inline">ρ</math>
+<!-- l. 42 --><math display="inline"><mi>π</mi></math> and
+<!-- l. 42 --><math display="inline"><mi>ρ</mi></math>
 be permutations of the rows and columns. Seriation chooses
-<!-- l. 42 --><math display="inline">(π,ρ)</math>
+<!-- l. 42 --><math display="inline"><mo>(</mo><mi>π</mi><mo>,</mo><mi>ρ</mi><mo>)</mo></math>
 to minimize a loss or maximize a merit of the reordered matrix
-<!-- l. 42 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow>πρ</mrow></msub></math>. Two
+<!-- l. 42 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow><mi>π</mi><mi>ρ</mi></mrow></msub></math>. Two
 measures are standard for binary matrices. The <span class="ec-lmri-10x-x-109">Moore stress </span>[<a id="x5-42001"></a><a id="page.75"></a><a href="#X0-niermann_2005">46</a>] sums the
 squared differences between neighboring cells, </p><table class="equation"><tr><td>
 <!-- l. 43 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x5-42002r1"></mstyle><!-- endlabel --><mstyle class="text"><mtext>MS</mtext></mstyle>(π,ρ) =<munderover accent="false" accentunder="false"><mrow> ∑
-  </mrow><mrow>i=1</mrow><mrow>n−1</mrow></munderover><munderover accent="false" accentunder="false"><mrow> ∑</mrow><mrow>
-k=1</mrow><mrow>m</mrow></munderover><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msub><mrow>x</mrow><mrow>
-π(i)ρ(k)</mrow></msub>−<msub><mrow>x</mrow><mrow>π(i+1)ρ(k)</mrow></msub><msup><mrow><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle></mrow><mrow>2</mrow></msup>+<munderover accent="false" accentunder="false"><mrow>∑</mrow><mrow>
-i=1</mrow><mrow>n</mrow></munderover><munderover accent="false" accentunder="false"><mrow> ∑</mrow><mrow>
-k=1</mrow><mrow>m−1</mrow></munderover><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msub><mrow>x</mrow><mrow>
-π(i)ρ(k)</mrow></msub>−<msub><mrow>x</mrow><mrow>π(i)ρ(k+1)</mrow></msub><msup><mrow><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle></mrow><mrow>2</mrow></msup>,
-</mrow></math></td><td class="eq-no">(3.1)</td></tr></table>
+<mstyle class="label" id="x5-42002r1"></mstyle><!-- endlabel --><mstyle class="text"><mtext>MS</mtext></mstyle><mo>(</mo><mi>π</mi><mo>,</mo><mi>ρ</mi><mo>)</mo><mo>=</mo><munderover accent="false" accentunder="false"><mrow><mo>∑</mo></mrow><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></munderover><munderover accent="false" accentunder="false"><mrow><mo>∑</mo></mrow><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>m</mi></mrow></munderover><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msub><mrow><mi>x</mi></mrow><mrow><mi>π</mi><mo>(</mo><mi>i</mi><mo>)</mo><mi>ρ</mi><mo>(</mo><mi>k</mi><mo>)</mo></mrow></msub><mo>−</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>π</mi><mo>(</mo><mi>i</mi><mo>+</mo><mn>1</mn><mo>)</mo><mi>ρ</mi><mo>(</mo><mi>k</mi><mo>)</mo></mrow></msub><msup><mrow><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><munderover accent="false" accentunder="false"><mrow><mo>∑</mo></mrow><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><munderover accent="false" accentunder="false"><mrow><mo>∑</mo></mrow><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></munderover><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msub><mrow><mi>x</mi></mrow><mrow><mi>π</mi><mo>(</mo><mi>i</mi><mo>)</mo><mi>ρ</mi><mo>(</mo><mi>k</mi><mo>)</mo></mrow></msub><mo>−</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>π</mi><mo>(</mo><mi>i</mi><mo>)</mo><mi>ρ</mi><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></msub><msup><mrow><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle></mrow><mrow><mn>2</mn></mrow></msup><mo>,</mo></mrow></math></td><td class="eq-no">(3.1)</td></tr></table>
 <!-- l. 46 --><p class="noindent">and counts the boundaries between filled and empty cells; it is small when the
 ones form compact blocks. The <span class="ec-lmri-10x-x-109">bond energy </span>of McCormick, Schweitzer, and
 White [<a id="x5-42003"></a><a href="#X0-mccormick_1972">47</a>], </p><table class="equation"><tr><td>
 <!-- l. 48 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x5-42004r2"></mstyle><!-- endlabel --><mstyle class="text"><mtext>BE</mtext></mstyle>(π,ρ) =<msub><mrow> ∑
-   </mrow><mrow>i,k</mrow></msub><msub><mrow>x</mrow><mrow>π(i)ρ(k)</mrow></msub><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msub><mrow>x</mrow><mrow>π(i+1)ρ(k)</mrow></msub> + <msub><mrow>x</mrow><mrow>π(i)ρ(k+1)</mrow></msub><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle>,
-</mrow></math></td><td class="eq-no">(3.2)</td></tr></table>
+<mstyle class="label" id="x5-42004r2"></mstyle><!-- endlabel --><mstyle class="text"><mtext>BE</mtext></mstyle><mo>(</mo><mi>π</mi><mo>,</mo><mi>ρ</mi><mo>)</mo><mo>=</mo><msub><mrow><mo>∑</mo></mrow><mrow><mi>i</mi><mo>,</mo><mi>k</mi></mrow></msub><msub><mrow><mi>x</mi></mrow><mrow><mi>π</mi><mo>(</mo><mi>i</mi><mo>)</mo><mi>ρ</mi><mo>(</mo><mi>k</mi><mo>)</mo></mrow></msub><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msub><mrow><mi>x</mi></mrow><mrow><mi>π</mi><mo>(</mo><mi>i</mi><mo>+</mo><mn>1</mn><mo>)</mo><mi>ρ</mi><mo>(</mo><mi>k</mi><mo>)</mo></mrow></msub><mo>+</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>π</mi><mo>(</mo><mi>i</mi><mo>)</mo><mi>ρ</mi><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></msub><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mo>,</mo></mrow></math></td><td class="eq-no">(3.2)</td></tr></table>
 <!-- l. 51 --><p class="noindent">counts the pairs of filled cells that touch and is large for the same arrangements.
 For a 0/1 matrix the two are related: every incidence has four sides, each either
 shared with another incidence or a boundary, so maximizing the bonds
@@ -112,18 +103,15 @@ are heuristics or relaxations [<a id="x5-42005"></a><a id="page.76"></a><a href=
 </p>
 <h4 class="subsectionHead" id="barycentric-seriation"><span class="titlemark">3.2.2   </span> <a id="x5-430003.2.2"></a>Barycentric seriation</h4>
 <!-- l. 56 --><p class="noindent">The HAT-VIS scripts [<a id="x5-43001"></a><a href="#X0-czvetko_2024_hatvis">1</a>] order the vertices by an iteration on the co-occurrence matrix
-<!-- l. 56 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle> = <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup></mrow></math> of (<a href="02-representations-and-interchange.html#x4-19001r1">2.1<!-- tex4ht:ref: eq:repr:products  --></a>). Starting from
+<!-- l. 56 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle><mo>=</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup></mrow></math> of (<a href="02-representations-and-interchange.html#x4-19001r1">2.1<!-- tex4ht:ref: eq:repr:products  --></a>). Starting from
 the current rank vector <!-- l. 56 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></math>
-(initially <!-- l. 56 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>i</mrow></msub> = i</mrow></math>),
+(initially <!-- l. 56 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>=</mo><mi>i</mi></mrow></math>),
 every row receives the weighted average of the ranks of the rows it co-occurs
 with, </p><table class="equation"><tr><td>
 <!-- l. 57 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x5-43002r3"></mstyle><!-- endlabel --><msub><mrow>b</mrow><mrow>i</mrow></msub> = <mfrac><mrow><msub><mrow>∑
-  </mrow><mrow>j</mrow></msub><msub><mrow>c</mrow><mrow>ij</mrow></msub><mspace class="thinspace" width="0.17em"></mspace><msub><mrow>x</mrow><mrow>j</mrow></msub></mrow>
-<mrow><msub><mrow> ∑
-  </mrow><mrow>j</mrow></msub><msub><mrow>c</mrow><mrow>ij</mrow></msub></mrow></mfrac>  ,
-</mrow></math></td><td class="eq-no">(3.3)</td></tr></table>
-<!-- l. 60 --><p class="noindent">and the rows are re-ranked by <!-- l. 61 --><math display="inline">b</math>;
+<mstyle class="label" id="x5-43002r3"></mstyle><!-- endlabel --><msub><mrow><mi>b</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mrow><mo>∑</mo></mrow><mrow><mi>j</mi></mrow></msub><msub><mrow><mi>c</mi></mrow><mrow><mi>ij</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow>
+<mrow><msub><mrow><mo>∑</mo></mrow><mrow><mi>j</mi></mrow></msub><msub><mrow><mi>c</mi></mrow><mrow><mi>ij</mi></mrow></msub></mrow></mfrac><mo>,</mo></mrow></math></td><td class="eq-no">(3.3)</td></tr></table>
+<!-- l. 60 --><p class="noindent">and the rows are re-ranked by <!-- l. 61 --><math display="inline"><mi>b</mi></math>;
 the columns are ordered in the same way with
 <!-- l. 61 --><math display="inline"><mrow><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow></math>. The
 iteration is a discrete form of <span class="ec-lmri-10x-x-109">reciprocal averaging</span>: rows that share many
@@ -138,23 +126,21 @@ sensitive to the initial order.
 </p><h4 class="subsectionHead" id="correspondence-analysis"><span class="titlemark">3.2.3   </span> <a id="x5-440003.2.3"></a>Correspondence analysis</h4>
 <!-- l. 79 --><p class="noindent">Reciprocal averaging, iterated to convergence with continuous scores instead of
 ranks, converges to the first non-trivial axis of <span class="ec-lmri-10x-x-109">correspondence analysis </span>[<a id="x5-44001"></a><a id="page.77"></a><a href="#X0-hill_1974">49</a>]. Let
-<!-- l. 79 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle> = <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle>∕<msub><mrow>∑
-  <!-- nolimits --></mrow><mrow>ik</mrow></msub><msub><mrow>x</mrow><mrow>ik</mrow></msub></mrow></math>, with row
+<!-- l. 79 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle><mo>=</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle><mo>∕</mo><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>ik</mi></mrow></msub><msub><mrow><mi>x</mi></mrow><mrow><mi>ik</mi></mrow></msub></mrow></math>, with row
 sums <!-- l. 79 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐫</mtext></mstyle></math> and
 column sums <!-- l. 79 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐜</mtext></mstyle></math>,
                                                                      
 
                                                                      
-and <!-- l. 79 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>r</mrow></msub> = diag<!-- nolimits -->(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐫</mtext></mstyle>)</mrow></math>,
-<!-- l. 79 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>c</mrow></msub> = diag<!-- nolimits -->(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐜</mtext></mstyle>)</mrow></math>.
+and <!-- l. 79 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mi>r</mi></mrow></msub><mo>=</mo><mi>diag</mi><!-- nolimits --><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐫</mtext></mstyle><mo>)</mo></mrow></math>,
+<!-- l. 79 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mi>c</mi></mrow></msub><mo>=</mo><mi>diag</mi><!-- nolimits --><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐜</mtext></mstyle><mo>)</mo></mrow></math>.
 The singular value decomposition of the standardized residual matrix
 </p><table class="equation"><tr><td>
 <!-- l. 80 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x5-44002r4"></mstyle><!-- endlabel --><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>r</mrow><mrow>−1∕2</mrow></msubsup><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle> −<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐫</mtext></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐜</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>
-c</mrow><mrow>−1∕2</mrow></msubsup> = <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐔</mtext></mstyle><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐕</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup>
+<mstyle class="label" id="x5-44002r4"></mstyle><!-- endlabel --><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mi>r</mi></mrow><mrow><mo>−</mo><mn>1</mn><mo>∕</mo><mn>2</mn></mrow></msubsup><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle><mo>−</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐫</mtext></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐜</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mi>c</mi></mrow><mrow><mo>−</mo><mn>1</mn><mo>∕</mo><mn>2</mn></mrow></msubsup><mo>=</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐔</mtext></mstyle><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐕</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup>
 </mrow></math></td><td class="eq-no">(3.4)</td></tr></table>
-<!-- l. 83 --><p class="noindent">gives row scores <!-- l. 84 --><math display="inline"><mrow><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>r</mrow><mrow>−1∕2</mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐮</mtext></mstyle></mrow><mrow>1</mrow></msub></mrow></math>
-and column scores <!-- l. 84 --><math display="inline"><mrow><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>c</mrow><mrow>−1∕2</mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐯</mtext></mstyle></mrow><mrow>1</mrow></msub></mrow></math>
+<!-- l. 83 --><p class="noindent">gives row scores <!-- l. 84 --><math display="inline"><mrow><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mi>r</mi></mrow><mrow><mo>−</mo><mn>1</mn><mo>∕</mo><mn>2</mn></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐮</mtext></mstyle></mrow><mrow><mn>1</mn></mrow></msub></mrow></math>
+and column scores <!-- l. 84 --><math display="inline"><mrow><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mi>c</mi></mrow><mrow><mo>−</mo><mn>1</mn><mo>∕</mo><mn>2</mn></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐯</mtext></mstyle></mrow><mrow><mn>1</mn></mrow></msub></mrow></math>
 from the leading singular vectors; sorting by them yields simultaneous row and
 column orders. The scores solve a relaxation of the seriation problem in
 which the ranks are allowed to be real numbers, and they place a row
@@ -171,8 +157,8 @@ members.
 <!-- l. 88 --><p class="noindent">The third method clusters the rows (and separately the columns) hierarchically,
 here with the Jaccard distance between the 0/1 rows and average linkage, and
 reads the order off the leaves of the dendrogram. A dendrogram with
-<!-- l. 88 --><math display="inline">n</math> leaves
-admits <!-- l. 88 --><math display="inline"><msup><mrow>2</mrow><mrow>n−1</mrow></msup></math>
+<!-- l. 88 --><math display="inline"><mi>n</mi></math> leaves
+admits <!-- l. 88 --><math display="inline"><msup><mrow><mn>2</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></math>
 leaf orders, since the two children of every internal node can be swapped;
 Bar-Joseph, Gifford, and Jaakkola [<a id="x5-45001"></a><a id="page.78"></a><a href="#X0-barjoseph_2001">50</a>] gave a polynomial algorithm that finds
                                                                      
@@ -190,22 +176,19 @@ the clusters.
 <!-- l. 92 --><p class="noindent">A seriated matrix suggests blocks; <span class="ec-lmri-10x-x-109">spectral co-clustering </span>names them. Dhillon
 [<a id="x5-46001"></a><a id="page.79"></a><a href="#X0-dhillon_2001">51</a>] treats the incidence matrix as the biadjacency matrix of the star
 expansion and looks for a partition of its vertices <span class="ec-lmri-10x-x-109">and </span>hyperedges into
-<!-- l. 92 --><math display="inline">k</math>
+<!-- l. 92 --><math display="inline"><mi>k</mi></math>
 groups that minimizes the normalized cut of the bipartite graph. The
 relaxed problem is solved by the singular vectors of the normalized matrix
 </p><table class="equation"><tr><td>
 <!-- l. 93 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x5-46002r5"></mstyle><!-- endlabel --><mover accent="true"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mo accent="true">~</mo></mover> =<msubsup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>1</mrow><mrow>−1∕2</mrow></msubsup><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle><mspace class="thinspace" width="0.17em"></mspace><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>
-2</mrow><mrow>−1∕2</mrow></msubsup>,<mspace class="qquad" width="2em"></mspace><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>
-1</mrow></msub> = diag<!-- nolimits -->(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">1</mtext></mstyle>),<mspace class="nbsp" width="0.33em"></mspace><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>2</mrow></msub> = diag<!-- nolimits -->(<msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">1</mtext></mstyle>);
-</mrow></math></td><td class="eq-no">(3.5)</td></tr></table>
-<!-- l. 96 --><p class="noindent">the singular vectors <!-- l. 97 --><math display="inline">2,…,ℓ + 1</math>
-with <!-- l. 97 --><math display="inline"><mrow>ℓ = ⌈<msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub>k⌉</mrow></math>, rescaled
-by <!-- l. 97 --><math display="inline"><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>1</mrow><mrow>−1∕2</mrow></msubsup></math> and
-<!-- l. 97 --><math display="inline"><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>2</mrow><mrow>−1∕2</mrow></msubsup></math>, are stacked for rows and
-columns, and <!-- l. 97 --><math display="inline">k</math>-means
+<mstyle class="label" id="x5-46002r5"></mstyle><!-- endlabel --><mover accent="true"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mo accent="true">~</mo></mover><mo>=</mo><msubsup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mn>1</mn></mrow><mrow><mo>−</mo><mn>1</mn><mo>∕</mo><mn>2</mn></mrow></msubsup><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle><mspace class="thinspace" width="0.17em"></mspace><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mn>2</mn></mrow><mrow><mo>−</mo><mn>1</mn><mo>∕</mo><mn>2</mn></mrow></msubsup><mo>,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mn>1</mn></mrow></msub><mo>=</mo><mi>diag</mi><!-- nolimits --><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">1</mtext></mstyle><mo>)</mo><mo>,</mo><mspace class="nbsp" width="0.33em"></mspace><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mn>2</mn></mrow></msub><mo>=</mo><mi>diag</mi><!-- nolimits --><mo>(</mo><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">1</mtext></mstyle><mo>)</mo><mo>;</mo></mrow></math></td><td class="eq-no">(3.5)</td></tr></table>
+<!-- l. 96 --><p class="noindent">the singular vectors <!-- l. 97 --><math display="inline"><mn>2</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>ℓ</mi><mo>+</mo><mn>1</mn></math>
+with <!-- l. 97 --><math display="inline"><mrow><mi>ℓ</mi><mo>=</mo><mo>⌈</mo><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow><mn>2</mn></mrow></msub><mi>k</mi><mo>⌉</mo></mrow></math>, rescaled
+by <!-- l. 97 --><math display="inline"><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mn>1</mn></mrow><mrow><mo>−</mo><mn>1</mn><mo>∕</mo><mn>2</mn></mrow></msubsup></math> and
+<!-- l. 97 --><math display="inline"><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mn>2</mn></mrow><mrow><mo>−</mo><mn>1</mn><mo>∕</mo><mn>2</mn></mrow></msubsup></math>, are stacked for rows and
+columns, and <!-- l. 97 --><math display="inline"><mi>k</mi></math>-means
 on the stacked embedding assigns every vertex and every hyperedge to one of
-<!-- l. 97 --><math display="inline">k</math>
+<!-- l. 97 --><math display="inline"><mi>k</mi></math>
 co-clusters. Every co-cluster is a candidate bicluster; <span class="ec-lmtt-10x-x-109">hatvis </span>reports it with its
 <span class="ec-lmri-10x-x-109">density</span>, the fraction of ones in its submatrix, and drops blocks below a chosen
 density. Because rows and columns are clustered together, a block of resources
@@ -267,7 +250,7 @@ period.
      best for several blocks.
      </li>
 <li class="itemize">Spectral co-clustering (<a href="#x5-46002r5">3.5<!-- tex4ht:ref: eq:matrix:coclust  --></a>) assigns vertices and hyperedges jointly to
-     <!-- l. 113 --><math display="inline">k</math>
+     <!-- l. 113 --><math display="inline"><mi>k</mi></math>
      biclusters; report densities.
      </li>
 <li class="itemize">UpSet: columns are combinations, bars their weights. PAOH: rows are
@@ -325,15 +308,15 @@ Their benchmark is a wire-harness assembly with two parallel production lines;
 each line takes wires from a Kanban storage through buffers to two crimping and
 two assembly stations, and an automated guided vehicle (AGV) transports the
 material between them. The thirty-one resources are seven operators
-<!-- l. 140 --><math display="inline"><msub><mrow>O</mrow><mrow>1</mrow></msub></math>–<!-- l. 140 --><math display="inline"><msub><mrow>O</mrow><mrow>7</mrow></msub></math>,
-six robots <!-- l. 140 --><math display="inline"><msub><mrow>R</mrow><mrow>1</mrow></msub></math>–<!-- l. 140 --><math display="inline"><msub><mrow>R</mrow><mrow>6</mrow></msub></math>,
+<!-- l. 140 --><math display="inline"><msub><mrow><mi>O</mi></mrow><mrow><mn>1</mn></mrow></msub></math>–<!-- l. 140 --><math display="inline"><msub><mrow><mi>O</mi></mrow><mrow><mn>7</mn></mrow></msub></math>,
+six robots <!-- l. 140 --><math display="inline"><msub><mrow><mi>R</mi></mrow><mrow><mn>1</mn></mrow></msub></math>–<!-- l. 140 --><math display="inline"><msub><mrow><mi>R</mi></mrow><mrow><mn>6</mn></mrow></msub></math>,
 the  AGV,  four  crimping  machines
-<!-- l. 140 --><math display="inline"><msub><mrow>M</mrow><mrow>1</mrow></msub></math>–<!-- l. 140 --><math display="inline"><msub><mrow>M</mrow><mrow>4</mrow></msub></math>,
-two shared tools <!-- l. 140 --><math display="inline"><mrow><msub><mrow>E</mrow><mrow>1</mrow></msub>,<msub><mrow>E</mrow><mrow>6</mrow></msub></mrow></math>, three screwdrivers
-<!-- l. 140 --><math display="inline"><msub><mrow>D</mrow><mrow>1</mrow></msub></math>–<!-- l. 140 --><math display="inline"><msub><mrow>D</mrow><mrow>3</mrow></msub></math>,
-five competences <!-- l. 140 --><math display="inline"><mrow><msub><mrow>C</mrow><mrow>1</mrow></msub>,<msub><mrow>C</mrow><mrow>3</mrow></msub>,<msub><mrow>C</mrow><mrow>6</mrow></msub>,<msub><mrow>C</mrow><mrow>7</mrow></msub>,<msub><mrow>C</mrow><mrow>8</mrow></msub></mrow></math>, and three sensors
-<!-- l. 140 --><math display="inline"><msub><mrow>S</mrow><mrow>1</mrow></msub></math>–<!-- l. 140 --><math display="inline"><msub><mrow>S</mrow><mrow>3</mrow></msub></math>;
-the seventy activities <!-- l. 140 --><math display="inline"><msub><mrow>a</mrow><mrow>1</mrow></msub></math>–<!-- l. 140 --><math display="inline"><msub><mrow>a</mrow><mrow>70</mrow></msub></math>
+<!-- l. 140 --><math display="inline"><msub><mrow><mi>M</mi></mrow><mrow><mn>1</mn></mrow></msub></math>–<!-- l. 140 --><math display="inline"><msub><mrow><mi>M</mi></mrow><mrow><mn>4</mn></mrow></msub></math>,
+two shared tools <!-- l. 140 --><math display="inline"><mrow><msub><mrow><mi>E</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><msub><mrow><mi>E</mi></mrow><mrow><mn>6</mn></mrow></msub></mrow></math>, three screwdrivers
+<!-- l. 140 --><math display="inline"><msub><mrow><mi>D</mi></mrow><mrow><mn>1</mn></mrow></msub></math>–<!-- l. 140 --><math display="inline"><msub><mrow><mi>D</mi></mrow><mrow><mn>3</mn></mrow></msub></math>,
+five competences <!-- l. 140 --><math display="inline"><mrow><msub><mrow><mi>C</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><msub><mrow><mi>C</mi></mrow><mrow><mn>3</mn></mrow></msub><mo>,</mo><msub><mrow><mi>C</mi></mrow><mrow><mn>6</mn></mrow></msub><mo>,</mo><msub><mrow><mi>C</mi></mrow><mrow><mn>7</mn></mrow></msub><mo>,</mo><msub><mrow><mi>C</mi></mrow><mrow><mn>8</mn></mrow></msub></mrow></math>, and three sensors
+<!-- l. 140 --><math display="inline"><msub><mrow><mi>S</mi></mrow><mrow><mn>1</mn></mrow></msub></math>–<!-- l. 140 --><math display="inline"><msub><mrow><mi>S</mi></mrow><mrow><mn>3</mn></mrow></msub></math>;
+the seventy activities <!-- l. 140 --><math display="inline"><msub><mrow><mi>a</mi></mrow><mrow><mn>1</mn></mrow></msub></math>–<!-- l. 140 --><math display="inline"><msub><mrow><mi>a</mi></mrow><mrow><mn>70</mn></mrow></msub></math>
 cover loading and unloading the AGV, manual handling, positioning crimps in
 vises and fixtures, crimping, assembly with robots and screwdrivers, and
 hand-overs between stations. The original incidence matrix is confidential.
@@ -403,23 +386,23 @@ least 0.3, finds five biclusters.
 <span class="label"><a id="x5-54005r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">order</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.seriate(H,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">correspondence</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
    </pre><p>
    The densest block (0.86) joins the robot
-<!-- l. 168 --><math display="inline"><msub><mrow>R</mrow><mrow>2</mrow></msub></math> and the crimping
-machine <!-- l. 168 --><math display="inline"><msub><mrow>M</mrow><mrow>2</mrow></msub></math>
+<!-- l. 168 --><math display="inline"><msub><mrow><mi>R</mi></mrow><mrow><mn>2</mn></mrow></msub></math> and the crimping
+machine <!-- l. 168 --><math display="inline"><msub><mrow><mi>M</mi></mrow><mrow><mn>2</mn></mrow></msub></math>
 with the seven activities of the second crimping station of line 1, from
 taking the wire out of the buffer to handing the crimped wire over to
 assembly; the second (density 0.83) is the transport cell, the operator
-<!-- l. 168 --><math display="inline"><msub><mrow>O</mrow><mrow>1</mrow></msub></math>, the AGV, the
-loading competence <!-- l. 168 --><math display="inline"><msub><mrow>C</mrow><mrow>8</mrow></msub></math>,
-and the sensor <!-- l. 168 --><math display="inline"><msub><mrow>S</mrow><mrow>1</mrow></msub></math>,
+<!-- l. 168 --><math display="inline"><msub><mrow><mi>O</mi></mrow><mrow><mn>1</mn></mrow></msub></math>, the AGV, the
+loading competence <!-- l. 168 --><math display="inline"><msub><mrow><mi>C</mi></mrow><mrow><mn>8</mn></mrow></msub></math>,
+and the sensor <!-- l. 168 --><math display="inline"><msub><mrow><mi>S</mi></mrow><mrow><mn>1</mn></mrow></msub></math>,
 with the twelve loading and unloading activities of the six AGV transports. A third, smaller
-block joins <!-- l. 168 --><math display="inline"><msub><mrow>O</mrow><mrow>4</mrow></msub></math>,
-<!-- l. 168 --><math display="inline"><msub><mrow>R</mrow><mrow>3</mrow></msub></math>, and the
-screwdriver <!-- l. 168 --><math display="inline"><msub><mrow>D</mrow><mrow>2</mrow></msub></math>
+block joins <!-- l. 168 --><math display="inline"><msub><mrow><mi>O</mi></mrow><mrow><mn>4</mn></mrow></msub></math>,
+<!-- l. 168 --><math display="inline"><msub><mrow><mi>R</mi></mrow><mrow><mn>3</mn></mrow></msub></math>, and the
+screwdriver <!-- l. 168 --><math display="inline"><msub><mrow><mi>D</mi></mrow><mrow><mn>2</mn></mrow></msub></math>
 with the five activities of the second assembly station of line 1. The two remaining
 blocks are larger and sparser: a crimping group of eight resources (operators, robots,
 and machines of the other crimping stations with the crimping competence
-<!-- l. 168 --><math display="inline"><msub><mrow>C</mrow><mrow>7</mrow></msub></math> and the
-machine-log sensor <!-- l. 168 --><math display="inline"><msub><mrow>S</mrow><mrow>3</mrow></msub></math>)
+<!-- l. 168 --><math display="inline"><msub><mrow><mi>C</mi></mrow><mrow><mn>7</mn></mrow></msub></math> and the
+machine-log sensor <!-- l. 168 --><math display="inline"><msub><mrow><mi>S</mi></mrow><mrow><mn>3</mn></mrow></msub></math>)
 and an assembly group of fourteen resources. Figure <a href="#biclusters-of-the-wireharness-space">3.3</a> outlines the blocks on
 the correspondence-ordered matrix. The structure matches the reading of the
 paper: the AGV transport, the crimping stations, and the assembly stations are
@@ -470,10 +453,10 @@ plot (fig. <a href="#upset-view-of-frequent-theme-combinations">3.5</a>).
 </span><span class="label"><a id="x5-56003r18"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fig</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">axes = plot_upset(IH, title=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">the</span></span><span style="color:#008662"> <span class="ec-lmtt-9">18 most frequent theme combinations"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
    </pre><p>
    The most frequent combinations are pairs from the climate-science narrative
-(<!-- l. 184 --><math display="inline"><mrow>{<mstyle class="text"><mtext class="textsc" mathvariant="normal">emissions</mtext></mstyle>,<mstyle class="text"><mtext class="textsc" mathvariant="normal">temperature</mtext></mstyle>}</mrow></math>with support 0.18,
-<!-- l. 184 --><math display="inline"><mrow>{<mstyle class="text"><mtext class="textsc" mathvariant="normal">emissions</mtext></mstyle>,<mstyle class="text"><mtext class="textsc" mathvariant="normal">climate</mtext></mstyle>}</mrow></math> with 0.17), followed
-by pairs from energy (<!-- l. 184 --><math display="inline"><mrow>{<mstyle class="text"><mtext class="textsc" mathvariant="normal">oil_gas</mtext></mstyle>,<mstyle class="text"><mtext class="textsc" mathvariant="normal">coal</mtext></mstyle>}</mrow></math>,
-0.16) and impacts (<!-- l. 184 --><math display="inline"><mrow>{<mstyle class="text"><mtext class="textsc" mathvariant="normal">drought</mtext></mstyle>,<mstyle class="text"><mtext class="textsc" mathvariant="normal">flood</mtext></mstyle>}</mrow></math>,
+(<!-- l. 184 --><math display="inline"><mrow><mo>{</mo><mstyle class="text"><mtext class="textsc" mathvariant="normal">emissions</mtext></mstyle><mo>,</mo><mstyle class="text"><mtext class="textsc" mathvariant="normal">temperature</mtext></mstyle><mo>}</mo></mrow></math>with support 0.18,
+<!-- l. 184 --><math display="inline"><mrow><mo>{</mo><mstyle class="text"><mtext class="textsc" mathvariant="normal">emissions</mtext></mstyle><mo>,</mo><mstyle class="text"><mtext class="textsc" mathvariant="normal">climate</mtext></mstyle><mo>}</mo></mrow></math> with 0.17), followed
+by pairs from energy (<!-- l. 184 --><math display="inline"><mrow><mo>{</mo><mstyle class="text"><mtext class="textsc" mathvariant="normal">oil_gas</mtext></mstyle><mo>,</mo><mstyle class="text"><mtext class="textsc" mathvariant="normal">coal</mtext></mstyle><mo>}</mo></mrow></math>,
+0.16) and impacts (<!-- l. 184 --><math display="inline"><mrow><mo>{</mo><mstyle class="text"><mtext class="textsc" mathvariant="normal">drought</mtext></mstyle><mo>,</mo><mstyle class="text"><mtext class="textsc" mathvariant="normal">flood</mtext></mstyle><mo>}</mo></mrow></math>,
 0.16). The dot matrix shows at once that almost all frequent combinations stay
 inside one narrative, the signature of the planted structure, whereas the vertex
 bars on the left show which themes take part in many combinations. Exactly this

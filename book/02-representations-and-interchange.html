@@ -71,94 +71,93 @@ mind.
 the  incidence  matrix  (b),  and  the  star  expansion  (c)  are  lossless:  each  can
 be  converted  into  the  others.  The  clique  expansion  (d)  records  only  which
 pairs  of  vertices  meet,  with  the  number  of  shared  hyperedges  as  weight
-(</span><!-- l. 81 --><math display="inline"><mrow><msub><mrow>v</mrow><mrow>1</mrow></msub><msub><mrow>v</mrow><mrow>2</mrow></msub></mrow></math>
+(</span><!-- l. 81 --><math display="inline"><mrow><msub><mrow><mi>v</mi></mrow><mrow><mn>1</mn></mrow></msub><msub><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></math>
 <span class="ec-lmr-10">meet    twice);    the    line    graph    (e)    records    only    which    hyperedges
 overlap    and    by    how    much.    Raising    the    overlap    threshold    to</span>
-<!-- l. 81 --><math display="inline">s = 2</math>
-<span class="ec-lmr-10">(f) keeps only the pair </span><!-- l. 81 --><math display="inline"><mrow><msub><mrow>e</mrow><mrow>1</mrow></msub><msub><mrow>e</mrow><mrow>2</mrow></msub></mrow></math><span class="ec-lmr-10">,
-which share </span><!-- l. 81 --><math display="inline"><msub><mrow>v</mrow><mrow>1</mrow></msub></math>
-<span class="ec-lmr-10">and </span><!-- l. 81 --><math display="inline"><msub><mrow>v</mrow><mrow>2</mrow></msub></math><span class="ec-lmr-10">.</span>
+<!-- l. 81 --><math display="inline"><mi>s</mi><mo>=</mo><mn>2</mn></math>
+<span class="ec-lmr-10">(f) keeps only the pair </span><!-- l. 81 --><math display="inline"><mrow><msub><mrow><mi>e</mi></mrow><mrow><mn>1</mn></mrow></msub><msub><mrow><mi>e</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></math><span class="ec-lmr-10">,
+which share </span><!-- l. 81 --><math display="inline"><msub><mrow><mi>v</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
+<span class="ec-lmr-10">and </span><!-- l. 81 --><math display="inline"><msub><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow></msub></math><span class="ec-lmr-10">.</span>
 </span></figcaption><!-- tex4ht:label?: x4-16001r1  -->
 </figure>
 <h3 class="sectionHead" id="theory"><span class="titlemark">2.2   </span> <a id="x4-170002.2"></a>Theory</h3>
 <h4 class="subsectionHead" id="hypergraphs-and-their-variants"><span class="titlemark">2.2.1   </span> <a id="x4-180002.2.1"></a>Hypergraphs and their variants</h4>
-<!-- l. 89 --><p class="noindent">A <span class="ec-lmri-10x-x-109">hypergraph </span><!-- l. 89 --><math display="inline">H = (V,E)</math> consists
-of a finite vertex set <!-- l. 89 --><math display="inline"><mrow>V = {<msub><mrow>v</mrow><mrow>1</mrow></msub>,…,<msub><mrow>v</mrow><mrow>n</mrow></msub>}</mrow></math>
-and a family <!-- l. 89 --><math display="inline"><mrow>E = (<msub><mrow>e</mrow><mrow>1</mrow></msub>,…,<msub><mrow>e</mrow><mrow>m</mrow></msub>)</mrow></math>
-of subsets of <!-- l. 89 --><math display="inline">V </math>,
+<!-- l. 89 --><p class="noindent">A <span class="ec-lmri-10x-x-109">hypergraph </span><!-- l. 89 --><math display="inline"><mi>H</mi><mo>=</mo><mo>(</mo><mi>V</mi><mo>,</mo><mi>E</mi><mo>)</mo></math> consists
+of a finite vertex set <!-- l. 89 --><math display="inline"><mrow><mi>V</mi><mo>=</mo><mo>{</mo><msub><mrow><mi>v</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mrow><mi>v</mi></mrow><mrow><mi>n</mi></mrow></msub><mo>}</mo></mrow></math>
+and a family <!-- l. 89 --><math display="inline"><mrow><mi>E</mi><mo>=</mo><mo>(</mo><msub><mrow><mi>e</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mrow><mi>e</mi></mrow><mrow><mi>m</mi></mrow></msub><mo>)</mo></mrow></math>
+of subsets of <!-- l. 89 --><math display="inline"><mi>V</mi></math>,
 the <span class="ec-lmri-10x-x-109">hyperedges </span>[<a id="x4-18001"></a><a id="page.39"></a><a href="#X0-berge_1989">16</a>]. The word family matters: the same subset may occur more than
 once (a multi-hypergraph), and hyperedges may be empty. The <span class="ec-lmri-10x-x-109">size </span>of a hyperedge
-is <!-- l. 89 --><math display="inline">|e|</math>, the
+is <!-- l. 89 --><math display="inline"><mo>|</mo><mi>e</mi><mo>|</mo></math>, the
 <span class="ec-lmri-10x-x-109">degree </span>of a vertex is the number of hyperedges that contain it, the <span class="ec-lmri-10x-x-109">rank </span>and <span class="ec-lmri-10x-x-109">co-rank</span>
-of <!-- l. 89 --><math display="inline">H</math>
+of <!-- l. 89 --><math display="inline"><mi>H</mi></math>
 are the largest and smallest hyperedge sizes, and
-<!-- l. 89 --><math display="inline">H</math> is
-<!-- l. 89 --><math display="inline">k</math><span class="ec-lmri-10x-x-109">-uniform </span>when all
-hyperedges have size <!-- l. 89 --><math display="inline">k</math>;
+<!-- l. 89 --><math display="inline"><mi>H</mi></math> is
+<!-- l. 89 --><math display="inline"><mi>k</mi></math><span class="ec-lmri-10x-x-109">-uniform </span>when all
+hyperedges have size <!-- l. 89 --><math display="inline"><mi>k</mi></math>;
 a graph is a 2-uniform hypergraph. A hypergraph is <span class="ec-lmri-10x-x-109">simple </span>(a clutter, or Sperner
 family) when no hyperedge is contained in another; the maximal hyperedges of
 any hypergraph, its <span class="ec-lmri-10x-x-109">toplexes</span>, form a simple hypergraph.
-</p><!-- l. 91 --><p class="indent">   The <span class="ec-lmri-10x-x-109">incidence matrix </span><!-- l. 91 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle> ∈<msup><mrow>ℝ</mrow><mrow>n×m</mrow></msup></mrow></math>
-has <!-- l. 91 --><math display="inline"><mrow><msub><mrow>b</mrow><mrow>ie</mrow></msub> = 1</mrow></math> if
-<!-- l. 91 --><math display="inline"><mrow><msub><mrow>v</mrow><mrow>i</mrow></msub> ∈e</mrow></math> and
-<!-- l. 91 --><math display="inline">0</math>
+</p><!-- l. 91 --><p class="indent">   The <span class="ec-lmri-10x-x-109">incidence matrix </span><!-- l. 91 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mo>∈</mo><msup><mrow><mo>ℝ</mo></mrow><mrow><mi>n</mi><mo>×</mo><mi>m</mi></mrow></msup></mrow></math>
+has <!-- l. 91 --><math display="inline"><mrow><msub><mrow><mi>b</mi></mrow><mrow><mi>ie</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow></math> if
+<!-- l. 91 --><math display="inline"><mrow><msub><mrow><mi>v</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>∈</mo><mi>e</mi></mrow></math> and
+<!-- l. 91 --><math display="inline"><mn>0</mn></math>
 otherwise. Everything else can be added to this matrix without changing its
 shape: </p>
 <ul class="itemize1">
-<li class="itemize"><span class="ec-lmri-10x-x-109">hyperedge weights </span><!-- l. 93 --><math display="inline"><mrow><msub><mrow>w</mrow><mrow>e</mrow></msub> &gt; 0</mrow></math>,
-     collected in <!-- l. 93 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle> = diag<!-- nolimits -->(<msub><mrow>w</mrow><mrow>e</mrow></msub>)</mrow></math>,
+<li class="itemize"><span class="ec-lmri-10x-x-109">hyperedge weights </span><!-- l. 93 --><math display="inline"><mrow><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></mrow></math>,
+     collected in <!-- l. 93 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle><mo>=</mo><mi>diag</mi><!-- nolimits --><mo>(</mo><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>)</mo></mrow></math>,
      express the duration, cost, frequency, or importance of a group; the
-     weighted degree is <!-- l. 93 --><math display="inline"><mrow><msub><mrow>d</mrow><mrow>i</mrow></msub> =<msub><mrow> ∑
-  <!-- nolimits --></mrow><mrow>e</mrow></msub><msub><mrow>w</mrow><mrow>e</mrow></msub><msub><mrow>b</mrow><mrow>ie</mrow></msub></mrow></math>;
+     weighted degree is <!-- l. 93 --><math display="inline"><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>=</mo><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>e</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><msub><mrow><mi>b</mi></mrow><mrow><mi>ie</mi></mrow></msub></mrow></math>;
                                                                      
 
                                                                      
      </li>
-<li class="itemize"><span class="ec-lmri-10x-x-109">real-valued incidences </span><!-- l. 94 --><math display="inline"><mrow><msub><mrow>b</mrow><mrow>ie</mrow></msub> ∈(0,1]</mrow></math>
+<li class="itemize"><span class="ec-lmri-10x-x-109">real-valued incidences </span><!-- l. 94 --><math display="inline"><mrow><msub><mrow><mi>b</mi></mrow><mrow><mi>ie</mi></mrow></msub><mo>∈</mo><mo>(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo></mrow></math>
      express  graded  membership.  Lee-Kwang  and  Lee  [<a id="x4-18002"></a><a id="page.40"></a><a href="#X0-leekwang_1995">32</a>]  call  such  an
-     object a <span class="ec-lmri-10x-x-109">fuzzy hypergraph </span>and define its crisp <!-- l. 94 --><math display="inline">α</math>-cut
-     <!-- l. 94 --><math display="inline"><msub><mrow>H</mrow><mrow>α</mrow></msub></math>
-     by keeping the incidences with <!-- l. 94 --><math display="inline"><mrow><msub><mrow>b</mrow><mrow>ie</mrow></msub> ≥α</mrow></math>;
-     the family <!-- l. 94 --><math display="inline"><mrow>{<msub><mrow>H</mrow><mrow>α</mrow></msub>}</mrow></math>
+     object a <span class="ec-lmri-10x-x-109">fuzzy hypergraph </span>and define its crisp <!-- l. 94 --><math display="inline"><mi>α</mi></math>-cut
+     <!-- l. 94 --><math display="inline"><msub><mrow><mi>H</mi></mrow><mrow><mi>α</mi></mrow></msub></math>
+     by keeping the incidences with <!-- l. 94 --><math display="inline"><mrow><msub><mrow><mi>b</mi></mrow><mrow><mi>ie</mi></mrow></msub><mo>≥</mo><mi>α</mi></mrow></math>;
+     the family <!-- l. 94 --><math display="inline"><mrow><mo>{</mo><msub><mrow><mi>H</mi></mrow><mrow><mi>α</mi></mrow></msub><mo>}</mo></mrow></math>
      is nested and shows which groups persist as the membership requirement
      is tightened. The same real-valued matrix also encodes a vertex-weighted
      incidence,  as  in  the  quality-function-deployment  hypergraphs  of
-     section <a href="10-combinatorial-problem-solving.html#quality-function-deployment">10.2.5</a>, where <!-- l. 94 --><math display="inline"><msub><mrow>b</mrow><mrow>ie</mrow></msub></math>
+     section <a href="10-combinatorial-problem-solving.html#quality-function-deployment">10.2.5</a>, where <!-- l. 94 --><math display="inline"><msub><mrow><mi>b</mi></mrow><mrow><mi>ie</mi></mrow></msub></math>
      is  the  strength  of  the  relationship  between  a  requirement  and  a
      solution;
      </li>
 <li class="itemize"><span class="ec-lmri-10x-x-109">attributes </span>of vertices and hyperedges (a type, a group, a time stamp,
      a name) are kept in two tables indexed by the labels.</li></ul>
 <!-- l. 98 --><p class="indent">   Three further variants are needed in the applications. A <span class="ec-lmri-10x-x-109">directed hypergraph </span>[<a id="x4-18003"></a><a href="#X0-gallo_1993">33</a>, <a id="x4-18004"></a><a href="#X0-ausiello_2017">34</a>]
-has hyperarcs <!-- l. 98 --><math display="inline">e = (T(e),H(e))</math>
+has hyperarcs <!-- l. 98 --><math display="inline"><mi>e</mi><mo>=</mo><mo>(</mo><mi>T</mi><mo>(</mo><mi>e</mi><mo>)</mo><mo>,</mo><mi>H</mi><mo>(</mo><mi>e</mi><mo>)</mo><mo>)</mo></math>
 with a tail set and a head set; it represents AND-type dependencies, such as an assembly
 step that needs all its inputs, a chemical reaction, a Horn clause, or an association rule
-<!-- l. 98 --><math display="inline">X ⇒Y </math>. It is stored as two
-incidence matrices <!-- l. 98 --><math display="inline"><mrow><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">tail</mtext></mstyle></mrow></msup>,<msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">head</mtext></mstyle></mrow></msup></mrow></math>
+<!-- l. 98 --><math display="inline"><mi>X</mi><mo>⇒</mo><mi>Y</mi></math>. It is stored as two
+incidence matrices <!-- l. 98 --><math display="inline"><mrow><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">tail</mtext></mstyle></mrow></msup><mo>,</mo><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">head</mtext></mstyle></mrow></msup></mrow></math>
 of the same shape. A <span class="ec-lmri-10x-x-109">temporal hypergraph </span>attaches a time stamp
-<!-- l. 98 --><math display="inline"><msub><mrow>t</mrow><mrow>e</mrow></msub></math> to every hyperedge;
-its snapshots <!-- l. 98 --><math display="inline"><mrow><msub><mrow>H</mrow><mrow>t</mrow></msub> = (V,{e : <msub><mrow>t</mrow><mrow>e</mrow></msub> = t})</mrow></math>
-and windows <!-- l. 98 --><math display="inline"><msub><mrow>H</mrow><mrow>[<msub><mrow>t</mrow><mrow>0</mrow></msub>,<msub><mrow>t</mrow><mrow>1</mrow></msub>)</mrow></msub></math>
+<!-- l. 98 --><math display="inline"><msub><mrow><mi>t</mi></mrow><mrow><mi>e</mi></mrow></msub></math> to every hyperedge;
+its snapshots <!-- l. 98 --><math display="inline"><mrow><msub><mrow><mi>H</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>=</mo><mo>(</mo><mi>V</mi><mo>,</mo><mo>{</mo><mi>e</mi><mo>:</mo><msub><mrow><mi>t</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>=</mo><mi>t</mi><mo>}</mo><mo>)</mo></mrow></math>
+and windows <!-- l. 98 --><math display="inline"><msub><mrow><mi>H</mi></mrow><mrow><mo>[</mo><msub><mrow><mi>t</mi></mrow><mrow><mn>0</mn></mrow></msub><mo>,</mo><msub><mrow><mi>t</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>)</mo></mrow></msub></math>
 are ordinary hypergraphs (chapter <a href="12-temporal-and-comparative-analysis.html#temporal-and-comparative-analysis">12</a>). Finally the <span class="ec-lmri-10x-x-109">dual hypergraph</span>
-<!-- l. 98 --><math display="inline"><msup><mrow>H</mrow><mrow>∗</mrow></msup></math>
+<!-- l. 98 --><math display="inline"><msup><mrow><mi>H</mi></mrow><mrow><mo>∗</mo></mrow></msup></math>
 exchanges the roles of vertices and hyperedges: its incidence matrix is
 <!-- l. 98 --><math display="inline"><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup></math>, so the hyperedge
-of <!-- l. 98 --><math display="inline"><msup><mrow>H</mrow><mrow>∗</mrow></msup></math> belonging
-to <!-- l. 98 --><math display="inline"><msub><mrow>v</mrow><mrow>i</mrow></msub></math> is the set of
-hyperedges of <!-- l. 98 --><math display="inline">H</math>
-that contain <!-- l. 98 --><math display="inline"><msub><mrow>v</mrow><mrow>i</mrow></msub></math>,
-and <!-- l. 98 --><math display="inline"><mrow><msup><mrow>(<msup><mrow>H</mrow><mrow>∗</mrow></msup>)</mrow><mrow>∗</mrow></msup> = H</mrow></math>. The
+of <!-- l. 98 --><math display="inline"><msup><mrow><mi>H</mi></mrow><mrow><mo>∗</mo></mrow></msup></math> belonging
+to <!-- l. 98 --><math display="inline"><msub><mrow><mi>v</mi></mrow><mrow><mi>i</mi></mrow></msub></math> is the set of
+hyperedges of <!-- l. 98 --><math display="inline"><mi>H</mi></math>
+that contain <!-- l. 98 --><math display="inline"><msub><mrow><mi>v</mi></mrow><mrow><mi>i</mi></mrow></msub></math>,
+and <!-- l. 98 --><math display="inline"><mrow><msup><mrow><mo>(</mo><msup><mrow><mi>H</mi></mrow><mrow><mo>∗</mo></mrow></msup><mo>)</mo></mrow><mrow><mo>∗</mo></mrow></msup><mo>=</mo><mi>H</mi></mrow></math>. The
 dual is lossless; every vertex-level method becomes a hyperedge-level method when
-applied to <!-- l. 98 --><math display="inline"><msup><mrow>H</mrow><mrow>∗</mrow></msup></math>,
+applied to <!-- l. 98 --><math display="inline"><msup><mrow><mi>H</mi></mrow><mrow><mo>∗</mo></mrow></msup></math>,
                                                                      
 
                                                                      
 which is how <span class="ec-lmtt-10x-x-109">hatvis </span>computes most hyperedge centralities and similarities.
 </p><!-- l. 100 --><p class="indent">   Two subhypergraphs are used constantly. The <span class="ec-lmri-10x-x-109">partial hypergraph </span>on a subset
-<!-- l. 100 --><math display="inline">F ⊆E</math>
+<!-- l. 100 --><math display="inline"><mi>F</mi><mo>⊆</mo><mi>E</mi></math>
 keeps those hyperedges and all vertices; the <span class="ec-lmri-10x-x-109">induced subhypergraph </span>on
-<!-- l. 100 --><math display="inline">U ⊆V </math> cuts every
-hyperedge to <!-- l. 100 --><math display="inline">e ∩U</math>.
+<!-- l. 100 --><math display="inline"><mi>U</mi><mo>⊆</mo><mi>V</mi></math> cuts every
+hyperedge to <!-- l. 100 --><math display="inline"><mi>e</mi><mo>∩</mo><mi>U</mi></math>.
 Restricting to a production line, to a time window, or to the hyperedges of one
 automation group are examples of the first; restricting to the resources of one cell
 is an example of the second.
@@ -168,10 +167,7 @@ is an example of the second.
 <!-- l. 104 --><p class="noindent">Two products of the incidence matrix with its transpose count overlaps:
 </p><table class="equation"><tr><td>
 <!-- l. 105 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x4-19001r1"></mstyle><!-- endlabel --><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle> = <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup>,<mspace class="quad" width="1em"></mspace><msub><mrow>c</mrow><mrow>
-ij</mrow></msub> = |{e : <msub><mrow>v</mrow><mrow>i</mrow></msub>,<msub><mrow>v</mrow><mrow>j</mrow></msub> ∈e}|,<mspace class="qquad" width="2em"></mspace><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐊</mtext></mstyle> =<msup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle>,<mspace class="quad" width="1em"></mspace><msub><mrow>k</mrow><mrow>
-ef</mrow></msub> = |e ∩f|,
-</mrow></math></td><td class="eq-no">(2.1)</td></tr></table>
+<mstyle class="label" id="x4-19001r1"></mstyle><!-- endlabel --><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle><mo>=</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mo>,</mo><mspace class="quad" width="1em"></mspace><msub><mrow><mi>c</mi></mrow><mrow><mi>ij</mi></mrow></msub><mo>=</mo><mo>|</mo><mo>{</mo><mi>e</mi><mo>:</mo><msub><mrow><mi>v</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>,</mo><msub><mrow><mi>v</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>∈</mo><mi>e</mi><mo>}</mo><mo>|</mo><mo>,</mo><mspace class="qquad" width="2em"></mspace><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐊</mtext></mstyle><mo>=</mo><msup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mo>,</mo><mspace class="quad" width="1em"></mspace><msub><mrow><mi>k</mi></mrow><mrow><mi>ef</mi></mrow></msub><mo>=</mo><mo>|</mo><mi>e</mi><mo>∩</mo><mi>f</mi><mo>|</mo><mo>,</mo></mrow></math></td><td class="eq-no">(2.1)</td></tr></table>
 <!-- l. 110 --><p class="noindent">for a 0/1 matrix <!-- l. 111 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></math>. The
 <span class="ec-lmri-10x-x-109">co-occurrence matrix </span><!-- l. 111 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle></math>
 has the degrees on its diagonal and the number of shared hyperedges off it; the <span class="ec-lmri-10x-x-109">intersection
@@ -183,38 +179,34 @@ statistics of chapter <a href="08-frequent-patterns-and-association-rules.html#
 <!-- l. 113 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle></math>:
 </p><table class="equation"><tr><td>
 <!-- l. 114 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x4-19002r2"></mstyle><!-- endlabel --><msub><mrow>a</mrow><mrow>ij</mrow></msub> =<munder class="msub"><mrow> ∑
-   </mrow><mrow>e∋<msub><mrow>v</mrow><mrow>i</mrow></msub>,<msub><mrow>v</mrow><mrow>j</mrow></msub></mrow></munder><msub><mrow>w</mrow><mrow>e</mrow></msub><mspace class="thinspace" width="0.17em"></mspace>c(e)<mspace class="quad" width="1em"></mspace>(i≠j),<mspace class="qquad" width="2em"></mspace>c(e) ∈<mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">{</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle>1,<mspace class="nbsp" width="0.33em"></mspace><mstyle displaystyle="false"><mfrac><mrow> 1
-</mrow><mrow>|e|</mrow></mfrac></mstyle>,<mspace class="nbsp" width="0.33em"></mspace><mstyle displaystyle="false"><mfrac><mrow>  1
-</mrow><mrow>|e|−1</mrow></mfrac></mstyle><mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">}</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle>,
-</mrow></math></td><td class="eq-no">(2.2)</td></tr></table>
-<!-- l. 118 --><p class="noindent">and <!-- l. 119 --><math display="inline"><mrow><msub><mrow>a</mrow><mrow>ii</mrow></msub> = 0</mrow></math>.
-With <!-- l. 119 --><math display="inline">c(e) = 1</math>
+<mstyle class="label" id="x4-19002r2"></mstyle><!-- endlabel --><msub><mrow><mi>a</mi></mrow><mrow><mi>ij</mi></mrow></msub><mo>=</mo><munder class="msub"><mrow><mo>∑</mo></mrow><mrow><mi>e</mi><mo>∋</mo><msub><mrow><mi>v</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>,</mo><msub><mrow><mi>v</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></munder><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><mi>c</mi><mo>(</mo><mi>e</mi><mo>)</mo><mspace class="quad" width="1em"></mspace><mo>(</mo><mi>i</mi><mo>≠</mo><mi>j</mi><mo>)</mo><mo>,</mo><mspace class="qquad" width="2em"></mspace><mi>c</mi><mo>(</mo><mi>e</mi><mo>)</mo><mo>∈</mo><mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">{</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mn>1</mn><mo>,</mo><mspace class="nbsp" width="0.33em"></mspace><mstyle displaystyle="false"><mfrac><mrow><mn>1</mn></mrow><mrow><mo>|</mo><mi>e</mi><mo>|</mo></mrow></mfrac></mstyle><mo>,</mo><mspace class="nbsp" width="0.33em"></mspace><mstyle displaystyle="false"><mfrac><mrow><mn>1</mn></mrow><mrow><mo>|</mo><mi>e</mi><mo>|</mo><mo>−</mo><mn>1</mn></mrow></mfrac></mstyle><mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">}</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mo>,</mo></mrow></math></td><td class="eq-no">(2.2)</td></tr></table>
+<!-- l. 118 --><p class="noindent">and <!-- l. 119 --><math display="inline"><mrow><msub><mrow><mi>a</mi></mrow><mrow><mi>ii</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow></math>.
+With <!-- l. 119 --><math display="inline"><mi>c</mi><mo>(</mo><mi>e</mi><mo>)</mo><mo>=</mo><mn>1</mn></math>
 the weight counts the shared hyperedges (or sums their weights), so
-<!-- l. 119 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle> = <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup> −<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>v</mrow></msub></mrow></math> for a 0/1 incidence;
-with <!-- l. 119 --><math display="inline">c(e) = 1∕|e|</math>large groups
+<!-- l. 119 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mo>=</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mo>−</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mi>v</mi></mrow></msub></mrow></math> for a 0/1 incidence;
+with <!-- l. 119 --><math display="inline"><mi>c</mi><mo>(</mo><mi>e</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>∕</mo><mo>|</mo><mi>e</mi><mo>|</mo></math>large groups
 contribute less per pair, the normalization underlying the Laplacian of Zhou et al. [<a id="x4-19003"></a><a id="page.42"></a><a href="#X0-zhou_2006_nips">35</a>]; with
-<!-- l. 119 --><math display="inline">c(e) = 1∕(|e|−1)</math> every vertex
-receives exactly <!-- l. 119 --><math display="inline"><msub><mrow>w</mrow><mrow>e</mrow></msub></math>
+<!-- l. 119 --><math display="inline"><mi>c</mi><mo>(</mo><mi>e</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>∕</mo><mo>(</mo><mo>|</mo><mi>e</mi><mo>|</mo><mo>−</mo><mn>1</mn><mo>)</mo></math> every vertex
+receives exactly <!-- l. 119 --><math display="inline"><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub></math>
 in total from each of its hyperedges, so the weighted degree of the expansion
 equals the weighted hypergraph degree. Agarwal et al. [<a id="x4-19004"></a><a href="#X0-agarwal_2006">36</a>] showed that many
 Laplacians proposed for hypergraph learning reduce to Laplacians of the clique or
 the star expansion with one of these weightings, which is why the choice of
-<!-- l. 119 --><math display="inline">c(e)</math>
+<!-- l. 119 --><math display="inline"><mi>c</mi><mo>(</mo><mi>e</mi><mo>)</mo></math>
 matters more than the name of the method.
    
 </p>
 <h4 class="subsectionHead" id="expansions-and-line-graphs"><span class="titlemark">2.2.3   </span> <a id="x4-200002.2.3"></a>Expansions and line graphs</h4>
 <!-- l. 123 --><p class="noindent">The <span class="ec-lmri-10x-x-109">clique expansion </span>(or 2-section, primal graph)
-<!-- l. 123 --><math display="inline"><msub><mrow>[H]</mrow><mrow>2</mrow></msub></math> has the
-vertex set <!-- l. 123 --><math display="inline">V </math>
+<!-- l. 123 --><math display="inline"><msub><mrow><mo>[</mo><mi>H</mi><mo>]</mo></mrow><mrow><mn>2</mn></mrow></msub></math> has the
+vertex set <!-- l. 123 --><math display="inline"><mi>V</mi></math>
 and an edge between two vertices whenever they share a hyperedge,
 weighted by (<a href="#x4-19002r2">2.2<!-- tex4ht:ref: eq:repr:clique  --></a>). The <span class="ec-lmri-10x-x-109">star expansion </span>(incidence graph, Levi graph,
 or König representation) is the bipartite graph with vertex set
-<!-- l. 123 --><math display="inline">V ∪E</math> and an edge
-<!-- l. 123 --><math display="inline"><mrow>{<msub><mrow>v</mrow><mrow>i</mrow></msub>,e}</mrow></math> for every
-incidence <!-- l. 123 --><math display="inline"><mrow><msub><mrow>b</mrow><mrow>ie</mrow></msub>≠0</mrow></math>,
-weighted by <!-- l. 123 --><math display="inline"><msub><mrow>b</mrow><mrow>ie</mrow></msub></math>
+<!-- l. 123 --><math display="inline"><mi>V</mi><mo>∪</mo><mi>E</mi></math> and an edge
+<!-- l. 123 --><math display="inline"><mrow><mo>{</mo><msub><mrow><mi>v</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>,</mo><mi>e</mi><mo>}</mo></mrow></math> for every
+incidence <!-- l. 123 --><math display="inline"><mrow><msub><mrow><mi>b</mi></mrow><mrow><mi>ie</mi></mrow></msub><mo>≠</mo><mn>0</mn></mrow></math>,
+weighted by <!-- l. 123 --><math display="inline"><msub><mrow><mi>b</mi></mrow><mrow><mi>ie</mi></mrow></msub></math>
 [<a id="x4-20001"></a><a href="#X0-bretto_2013">17</a>]. It is lossless, and every graph algorithm that respects the bipartition
                                                                      
 
@@ -224,37 +216,36 @@ minimum cuts that may separate a vertex from a hyperedge) applies to it
 directly.
 </p><!-- l. 125 --><p class="indent">   Aksoy et al. [<a id="x4-20002"></a><a id="page.43"></a><a href="#X0-aksoy_2020_epj">21</a>] introduced a family of graphs that
 interpolate between “any contact” and “strong contact”. The
-<!-- l. 125 --><math display="inline">s</math><span class="ec-lmri-10x-x-109">-line graph</span>
-<!-- l. 125 --><math display="inline"><mrow><msub><mrow>L</mrow><mrow>s</mrow></msub>(H)</mrow></math> has the hyperedges of size
-at least <!-- l. 125 --><math display="inline">s</math> as its vertices
-and an edge between <!-- l. 125 --><math display="inline">e</math>
-and <!-- l. 125 --><math display="inline">f</math>
+<!-- l. 125 --><math display="inline"><mi>s</mi></math><span class="ec-lmri-10x-x-109">-line graph</span>
+<!-- l. 125 --><math display="inline"><mrow><msub><mrow><mi>L</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>(</mo><mi>H</mi><mo>)</mo></mrow></math> has the hyperedges of size
+at least <!-- l. 125 --><math display="inline"><mi>s</mi></math> as its vertices
+and an edge between <!-- l. 125 --><math display="inline"><mi>e</mi></math>
+and <!-- l. 125 --><math display="inline"><mi>f</mi></math>
 whenever </p><table class="equation"><tr><td>
 <!-- l. 126 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x4-20003r3"></mstyle><!-- endlabel -->|e ∩f|<mspace class="nbsp" width="0.33em"></mspace>≥<mspace class="nbsp" width="0.33em"></mspace>s,
-</mrow></math></td><td class="eq-no">(2.3)</td></tr></table>
-<!-- l. 129 --><p class="noindent">with weight <!-- l. 130 --><math display="inline"><mrow>|e ∩f|= <msub><mrow>k</mrow><mrow>ef</mrow></msub></mrow></math>.
-For <!-- l. 130 --><math display="inline">s = 1</math> it
+<mstyle class="label" id="x4-20003r3"></mstyle><!-- endlabel --><mo>|</mo><mi>e</mi><mo>∩</mo><mi>f</mi><mo>|</mo><mspace class="nbsp" width="0.33em"></mspace><mo>≥</mo><mspace class="nbsp" width="0.33em"></mspace><mi>s</mi><mo>,</mo></mrow></math></td><td class="eq-no">(2.3)</td></tr></table>
+<!-- l. 129 --><p class="noindent">with weight <!-- l. 130 --><math display="inline"><mrow><mo>|</mo><mi>e</mi><mo>∩</mo><mi>f</mi><mo>|</mo><mo>=</mo><msub><mrow><mi>k</mi></mrow><mrow><mi>ef</mi></mrow></msub></mrow></math>.
+For <!-- l. 130 --><math display="inline"><mi>s</mi><mo>=</mo><mn>1</mn></math> it
 is the ordinary line graph (the intersection graph of the hyperedges); as
-<!-- l. 130 --><math display="inline">s</math> grows,
+<!-- l. 130 --><math display="inline"><mi>s</mi></math> grows,
 only hyperedges with substantial overlap remain connected, and the components of
-<!-- l. 130 --><math display="inline"><mrow><msub><mrow>L</mrow><mrow>s</mrow></msub>(H)</mrow></math> split. The vertex
-version is the <!-- l. 130 --><math display="inline">s</math>-line
+<!-- l. 130 --><math display="inline"><mrow><msub><mrow><mi>L</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>(</mo><mi>H</mi><mo>)</mo></mrow></math> split. The vertex
+version is the <!-- l. 130 --><math display="inline"><mi>s</mi></math>-line
 graph of the dual: two vertices are adjacent when they share at least
-<!-- l. 130 --><math display="inline">s</math> hyperedges,
-i.e. when <!-- l. 130 --><math display="inline"><mrow><msub><mrow>c</mrow><mrow>ij</mrow></msub> ≥s</mrow></math>.
-A walk in <!-- l. 130 --><math display="inline"><mrow><msub><mrow>L</mrow><mrow>s</mrow></msub>(H)</mrow></math>
-is an <!-- l. 130 --><math display="inline">s</math><span class="ec-lmri-10x-x-109">-walk</span>
+<!-- l. 130 --><math display="inline"><mi>s</mi></math> hyperedges,
+i.e. when <!-- l. 130 --><math display="inline"><mrow><msub><mrow><mi>c</mi></mrow><mrow><mi>ij</mi></mrow></msub><mo>≥</mo><mi>s</mi></mrow></math>.
+A walk in <!-- l. 130 --><math display="inline"><mrow><msub><mrow><mi>L</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>(</mo><mi>H</mi><mo>)</mo></mrow></math>
+is an <!-- l. 130 --><math display="inline"><mi>s</mi></math><span class="ec-lmri-10x-x-109">-walk</span>
 of the hypergraph, a sequence of hyperedges in which consecutive ones share at
-least <!-- l. 130 --><math display="inline">s</math>
+least <!-- l. 130 --><math display="inline"><mi>s</mi></math>
 vertices; distances, components, and centralities defined on
-<!-- l. 130 --><math display="inline">s</math>-walks
+<!-- l. 130 --><math display="inline"><mi>s</mi></math>-walks
 are the subject of chapter <a href="06-walks-connectivity-and-centrality.html#walks-connectivity-and-centrality">6</a>. Figure <a href="#representations-of-the-same-hypergraph">2.1</a>(e) and (f) show
                                                                      
 
                                                                      
-<!-- l. 130 --><math display="inline"><msub><mrow>L</mrow><mrow>1</mrow></msub></math> and
-<!-- l. 130 --><math display="inline"><msub><mrow>L</mrow><mrow>2</mrow></msub></math> of
+<!-- l. 130 --><math display="inline"><msub><mrow><mi>L</mi></mrow><mrow><mn>1</mn></mrow></msub></math> and
+<!-- l. 130 --><math display="inline"><msub><mrow><mi>L</mi></mrow><mrow><mn>2</mn></mrow></msub></math> of
 the small example.
    
 </p>
@@ -269,20 +260,20 @@ that cover the same pairs (fig. <a href="01-introduction.html#two-hypergraphs-w
 essential are characterized by <span class="ec-lmri-10x-x-109">conformality</span>. A hypergraph is conformal
 when every maximal clique of its clique expansion is contained in some
 hyperedge [<a id="x4-22001"></a><a id="page.44"></a><a href="#X0-berge_1989">16</a>]. For a simple conformal hypergraph the maximal cliques of
-<!-- l. 136 --><math display="inline"><msub><mrow>[H]</mrow><mrow>2</mrow></msub></math> are exactly the
-hyperedges, so <!-- l. 136 --><math display="inline">H</math> is
-recovered from <!-- l. 136 --><math display="inline"><msub><mrow>[H]</mrow><mrow>2</mrow></msub></math>
+<!-- l. 136 --><math display="inline"><msub><mrow><mo>[</mo><mi>H</mi><mo>]</mo></mrow><mrow><mn>2</mn></mrow></msub></math> are exactly the
+hyperedges, so <!-- l. 136 --><math display="inline"><mi>H</mi></math> is
+recovered from <!-- l. 136 --><math display="inline"><msub><mrow><mo>[</mo><mi>H</mi><mo>]</mo></mrow><mrow><mn>2</mn></mrow></msub></math>
 by listing its maximal cliques; for a conformal hypergraph that is not
 simple, the toplexes are recovered and the hyperedges contained in
 others are lost; for a non-conformal hypergraph some maximal clique of
-<!-- l. 136 --><math display="inline"><msub><mrow>[H]</mrow><mrow>2</mrow></msub></math> (in fig. <a href="01-introduction.html#two-hypergraphs-with-the-same-clique-expansion">1.1</a>,
-the triangle <!-- l. 136 --><math display="inline">{a,b,c}</math>
+<!-- l. 136 --><math display="inline"><msub><mrow><mo>[</mo><mi>H</mi><mo>]</mo></mrow><mrow><mn>2</mn></mrow></msub></math> (in fig. <a href="01-introduction.html#two-hypergraphs-with-the-same-clique-expansion">1.1</a>,
+the triangle <!-- l. 136 --><math display="inline"><mo>{</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>}</mo></math>
 of the three pairs) is not a group at all, and the expansion suggests an
 interaction that never happened. Gilmore’s criterion gives a direct test:
-<!-- l. 136 --><math display="inline">H</math>
+<!-- l. 136 --><math display="inline"><mi>H</mi></math>
 is conformal if and only if for any three hyperedges
-<!-- l. 136 --><math display="inline">e,f,g</math> the
-set <!-- l. 136 --><math display="inline">(e ∩f) ∪(f ∩g) ∪(e ∩g)</math> is
+<!-- l. 136 --><math display="inline"><mi>e</mi><mo>,</mo><mi>f</mi><mo>,</mo><mi>g</mi></math> the
+set <!-- l. 136 --><math display="inline"><mo>(</mo><mi>e</mi><mo>∩</mo><mi>f</mi><mo>)</mo><mo>∪</mo><mo>(</mo><mi>f</mi><mo>∩</mo><mi>g</mi><mo>)</mo><mo>∪</mo><mo>(</mo><mi>e</mi><mo>∩</mo><mi>g</mi><mo>)</mo></math> is
 contained in some hyperedge [<a href="#X0-berge_1989">16</a>]. <span class="ec-lmtt-10x-x-109">hatvis </span>tests conformality by enumerating the
 maximal cliques of the expansion (algorithm <a href="#x4-24001r1">2.1</a>), which is fast for the sparse
 expansions met in practice.
@@ -292,15 +283,15 @@ expansions met in practice.
                                                                      
 </p>
 <!-- l. 138 --><p class="noindent"><span class="paragraphHead" id="line-graphs"> <a id="x4-23000"></a><span class="ec-lmbx-10x-x-109">Line graphs.</span></span>
-   The <!-- l. 138 --><math display="inline">s</math>-line
+   The <!-- l. 138 --><math display="inline"><mi>s</mi></math>-line
 graph keeps the overlaps but forgets the vertices that produced
 them: in fig. <a href="#representations-of-the-same-hypergraph">2.1</a>(e) one cannot tell which two vertices
-<!-- l. 138 --><math display="inline"><msub><mrow>e</mrow><mrow>1</mrow></msub></math> and
-<!-- l. 138 --><math display="inline"><msub><mrow>e</mrow><mrow>2</mrow></msub></math> share, or
-whether <!-- l. 138 --><math display="inline"><msub><mrow>e</mrow><mrow>3</mrow></msub></math>
+<!-- l. 138 --><math display="inline"><msub><mrow><mi>e</mi></mrow><mrow><mn>1</mn></mrow></msub></math> and
+<!-- l. 138 --><math display="inline"><msub><mrow><mi>e</mi></mrow><mrow><mn>2</mn></mrow></msub></math> share, or
+whether <!-- l. 138 --><math display="inline"><msub><mrow><mi>e</mi></mrow><mrow><mn>3</mn></mrow></msub></math>
 meets them in the same vertex. A single line graph also forgets the hyperedges smaller
-than <!-- l. 138 --><math display="inline">s</math>. The
-family <!-- l. 138 --><math display="inline"><msub><mrow>{<msub><mrow>L</mrow><mrow>s</mrow></msub>(H)}</mrow><mrow>s≥1</mrow></msub></math>
+than <!-- l. 138 --><math display="inline"><mi>s</mi></math>. The
+family <!-- l. 138 --><math display="inline"><msub><mrow><mo>{</mo><msub><mrow><mi>L</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>(</mo><mi>H</mi><mo>)</mo><mo>}</mo></mrow><mrow><mi>s</mi><mo>≥</mo><mn>1</mn></mrow></msub></math>
 together with the sizes carries much more information, and it is this family, not a
 single member, that the analysis of chapter <a href="06-walks-connectivity-and-centrality.html#walks-connectivity-and-centrality">6</a> uses.
    
@@ -320,25 +311,22 @@ and simplify the drawings considerably.
 </p><h4 class="subsectionHead" id="laplacians"><span class="titlemark">2.2.5   </span> <a id="x4-250002.2.5"></a>Laplacians</h4>
 <!-- l. 156 --><p class="noindent">Spectral methods (clustering, embedding, diffusion, consensus, label spreading)
 need a Laplacian, and the hypergraph literature offers several. With
-<!-- l. 156 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>v</mrow></msub> = diag<!-- nolimits -->(<msub><mrow>d</mrow><mrow>i</mrow></msub>)</mrow></math> and
-<!-- l. 156 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>e</mrow></msub> = diag<!-- nolimits -->(|e|)</mrow></math>,
+<!-- l. 156 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mi>v</mi></mrow></msub><mo>=</mo><mi>diag</mi><!-- nolimits --><mo>(</mo><msub><mrow><mi>d</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo></mrow></math> and
+<!-- l. 156 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mi>e</mi></mrow></msub><mo>=</mo><mi>diag</mi><!-- nolimits --><mo>(</mo><mo>|</mo><mi>e</mi><mo>|</mo><mo>)</mo></mrow></math>,
 <span class="ec-lmtt-10x-x-109">hatvis </span>provides
 </p><!-- tex4ht:inline --><!-- l. 162 --><math display="block"><mtable class="align" columnalign="left" displaystyle="true" rowlines="none none" style="">
-<mtr><mtd class="align-odd" columnalign="right"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐋</mtext></mstyle></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">Zhou</mtext></mstyle></mrow></msub></mtd> <mtd class="align-even"> = <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐈</mtext></mstyle> −<msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>v</mrow><mrow>−1∕2</mrow></msubsup><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>
-e</mrow><mrow>−1</mrow></msubsup><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mspace class="thinspace" width="0.17em"></mspace><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>
-v</mrow><mrow>−1∕2</mrow></msubsup>,<mspace width="2em"></mspace></mtd> <mtd class="align-label" columnalign="right"><mstyle class="label" id="x4-25001r4"></mstyle><!-- endlabel --><mstyle class="maketag"><mtext>(2.4)</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace>
-</mtd></mtr><mtr><mtd class="align-odd" columnalign="right"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐋</mtext></mstyle></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">rw</mtext></mstyle></mrow></msub></mtd> <mtd class="align-even"> = <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐈</mtext></mstyle> −<msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>v</mrow><mrow>−1</mrow></msubsup><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>
-e</mrow><mrow>−1</mrow></msubsup><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup>,<mspace width="2em"></mspace></mtd> <mtd class="align-label" columnalign="right"><mstyle class="label" id="x4-25002r5"></mstyle><!-- endlabel --><mstyle class="maketag"><mtext>(2.5)</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace>
-</mtd></mtr><mtr><mtd class="align-odd" columnalign="right"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐋</mtext></mstyle></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">Bolla</mtext></mstyle></mrow></msub></mtd> <mtd class="align-even"> =<msub><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>v</mrow></msub> −<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>e</mrow><mrow>−1</mrow></msubsup><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup>,<mspace width="2em"></mspace></mtd> <mtd class="align-label" columnalign="right"><mstyle class="label" id="x4-25003r6"></mstyle><!-- endlabel --><mstyle class="maketag"><mtext>(2.6)</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace>
-</mtd></mtr><mtr><mtd class="align-odd" columnalign="right"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐋</mtext></mstyle></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">clique</mtext></mstyle></mrow></msub></mtd> <mtd class="align-even"> = diag<!-- nolimits -->(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">1</mtext></mstyle>) −<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle>,<mspace class="qquad" width="2em"></mspace><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mstyle class="text"><mtext> from (</mtext><mtext class="label" xlink:href="#x4-19002r2" xlink:type="simple" xmlns:xlink="http://www.w3.org/1999/xlink">2.2<!-- tex4ht:ref: eq:repr:clique  --></mtext><mtext class="endlabel">) with </mtext></mstyle>c(e) = 1.<mspace width="2em"></mspace></mtd> <mtd class="align-label" columnalign="right"><mstyle class="label" id="x4-25004r7"></mstyle><!-- endlabel --><mstyle class="maketag"><mtext>(2.7)</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace>
+<mtr><mtd class="align-odd" columnalign="right"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐋</mtext></mstyle></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">Zhou</mtext></mstyle></mrow></msub></mtd> <mtd class="align-even"><mo>=</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐈</mtext></mstyle><mo>−</mo><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mi>v</mi></mrow><mrow><mo>−</mo><mn>1</mn><mo>∕</mo><mn>2</mn></mrow></msubsup><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mspace class="thinspace" width="0.17em"></mspace><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mi>v</mi></mrow><mrow><mo>−</mo><mn>1</mn><mo>∕</mo><mn>2</mn></mrow></msubsup><mo>,</mo><mspace width="2em"></mspace></mtd> <mtd class="align-label" columnalign="right"><mstyle class="label" id="x4-25001r4"></mstyle><!-- endlabel --><mstyle class="maketag"><mtext>(2.4)</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace>
+</mtd></mtr><mtr><mtd class="align-odd" columnalign="right"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐋</mtext></mstyle></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">rw</mtext></mstyle></mrow></msub></mtd> <mtd class="align-even"><mo>=</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐈</mtext></mstyle><mo>−</mo><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mi>v</mi></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mo>,</mo><mspace width="2em"></mspace></mtd> <mtd class="align-label" columnalign="right"><mstyle class="label" id="x4-25002r5"></mstyle><!-- endlabel --><mstyle class="maketag"><mtext>(2.5)</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace>
+</mtd></mtr><mtr><mtd class="align-odd" columnalign="right"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐋</mtext></mstyle></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">Bolla</mtext></mstyle></mrow></msub></mtd> <mtd class="align-even"><mo>=</mo><msub><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mi>v</mi></mrow></msub><mo>−</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mo>,</mo><mspace width="2em"></mspace></mtd> <mtd class="align-label" columnalign="right"><mstyle class="label" id="x4-25003r6"></mstyle><!-- endlabel --><mstyle class="maketag"><mtext>(2.6)</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace>
+</mtd></mtr><mtr><mtd class="align-odd" columnalign="right"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐋</mtext></mstyle></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">clique</mtext></mstyle></mrow></msub></mtd> <mtd class="align-even"><mo>=</mo><mi>diag</mi><!-- nolimits --><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">1</mtext></mstyle><mo>)</mo><mo>−</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mo>,</mo><mspace class="qquad" width="2em"></mspace><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mstyle class="text"><mtext> from (</mtext><mtext class="label" xlink:href="#x4-19002r2" xlink:type="simple" xmlns:xlink="http://www.w3.org/1999/xlink">2.2<!-- tex4ht:ref: eq:repr:clique  --></mtext><mtext class="endlabel">) with </mtext></mstyle><mi>c</mi><mo>(</mo><mi>e</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>.</mo><mspace width="2em"></mspace></mtd> <mtd class="align-label" columnalign="right"><mstyle class="label" id="x4-25004r7"></mstyle><!-- endlabel --><mstyle class="maketag"><mtext>(2.7)</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace>
 </mtd></mtr>
 </mtable></math>
 <!-- l. 163 --><p class="noindent">The normalized Laplacian (<a href="#x4-25001r4">2.4<!-- tex4ht:ref: eq:repr:zhou  --></a>) was introduced by Zhou,
 Huang, and Schölkopf [<a id="x4-25005"></a><a id="page.46"></a><a href="#X0-zhou_2006_nips">35</a>]; (<a href="#x4-25002r5">2.5<!-- tex4ht:ref: eq:repr:rw  --></a>) is its random-walk form,
-<!-- l. 163 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐈</mtext></mstyle> −<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle></mrow></math> with the
+<!-- l. 163 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐈</mtext></mstyle><mo>−</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle></mrow></math> with the
 transition matrix <!-- l. 163 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle></math>
 of the walk that leaves a vertex through one of its hyperedges chosen with probability
-proportional to <!-- l. 163 --><math display="inline"><msub><mrow>w</mrow><mrow>e</mrow></msub></math>
+proportional to <!-- l. 163 --><math display="inline"><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub></math>
 and then moves to a uniformly chosen member of that hyperedge (section <a href="06-walks-connectivity-and-centrality.html#random-walks-and-pagerank">6.2.4</a>);
 (<a href="#x4-25003r6">2.6<!-- tex4ht:ref: eq:repr:bolla  --></a>) is the combinatorial Laplacian of Bolla [<a id="x4-25006"></a><a href="#X0-bolla_1993">37</a>]; and (<a href="#x4-25004r7">2.7<!-- tex4ht:ref: eq:repr:cliquelap  --></a>) is the Laplacian of
 the clique expansion weighted by the number of shared hyperedges, studied by
@@ -352,12 +340,12 @@ connected component of the hypergraph, so the number of zero eigenvalues
 counts the components and the second smallest eigenvalue, the <span class="ec-lmri-10x-x-109">algebraic
 connectivity</span>, is positive exactly when the hypergraph is connected. Their
 spectra nevertheless differ in a way that is worth knowing. Writing
-<!-- l. 165 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐋</mtext></mstyle></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">Zhou</mtext></mstyle></mrow></msub> = <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐈</mtext></mstyle> −<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup></mrow></math> with
-<!-- l. 165 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle> =<msubsup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>v</mrow><mrow>−1∕2</mrow></msubsup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle></mrow><mrow>1∕2</mrow></msup><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>e</mrow><mrow>−1∕2</mrow></msubsup> ∈<msup><mrow>ℝ</mrow><mrow>n×m</mrow></msup></mrow></math> shows that its
-eigenvalues lie in <!-- l. 165 --><math display="inline">[0,1]</math>
+<!-- l. 165 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐋</mtext></mstyle></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">Zhou</mtext></mstyle></mrow></msub><mo>=</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐈</mtext></mstyle><mo>−</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup></mrow></math> with
+<!-- l. 165 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle><mo>=</mo><msubsup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mi>v</mi></mrow><mrow><mo>−</mo><mn>1</mn><mo>∕</mo><mn>2</mn></mrow></msubsup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle></mrow><mrow><mn>1</mn><mo>∕</mo><mn>2</mn></mrow></msup><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mn>1</mn><mo>∕</mo><mn>2</mn></mrow></msubsup><mo>∈</mo><msup><mrow><mo>ℝ</mo></mrow><mrow><mi>n</mi><mo>×</mo><mi>m</mi></mrow></msup></mrow></math> shows that its
+eigenvalues lie in <!-- l. 165 --><math display="inline"><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo></math>
 and that the matrix <!-- l. 165 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup></mrow></math>
-has rank at most <!-- l. 165 --><math display="inline">m</math>,
-so <span class="ec-lmri-10x-x-109">at least </span><!-- l. 165 --><math display="inline">n −m</math>
+has rank at most <!-- l. 165 --><math display="inline"><mi>m</mi></math>,
+so <span class="ec-lmri-10x-x-109">at least </span><!-- l. 165 --><math display="inline"><mi>n</mi><mo>−</mo><mi>m</mi></math>
 <span class="ec-lmri-10x-x-109">eigenvalues are exactly 1</span>: when there are more vertices than hyperedges, a large
 part of the spectrum carries no structural information at all. The combinatorial
 Laplacians (<a href="#x4-25003r6">2.6<!-- tex4ht:ref: eq:repr:bolla  --></a>) and (<a href="#x4-25004r7">2.7<!-- tex4ht:ref: eq:repr:cliquelap  --></a>) have no such plateau, and their largest eigenvalues
@@ -369,36 +357,32 @@ Laplacian.
    
 </p>
 <h4 class="subsectionHead" id="tensors-and-layers"><span class="titlemark">2.2.6   </span> <a id="x4-260002.2.6"></a>Tensors and layers</h4>
-<!-- l. 169 --><p class="noindent">A <!-- l. 169 --><math display="inline">k</math>-uniform
+<!-- l. 169 --><p class="noindent">A <!-- l. 169 --><math display="inline"><mi>k</mi></math>-uniform
 hypergraph is naturally a symmetric tensor of order
-<!-- l. 169 --><math display="inline">k</math>. The
+<!-- l. 169 --><math display="inline"><mi>k</mi></math>. The
 <span class="ec-lmri-10x-x-109">adjacency tensor </span>of Cooper and Dutle [<a id="x4-26001"></a><a id="page.47"></a><a href="#X0-cooper_2012">42</a>] is </p><table class="equation"><tr><td>
 <!-- l. 170 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x4-26002r8"></mstyle><!-- endlabel --><msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒜</mtext></mstyle></mrow><mrow><msub><mrow>i</mrow><mrow>1</mrow></msub><msub><mrow>i</mrow><mrow>2</mrow></msub>…<msub><mrow>i</mrow><mrow>k</mrow></msub></mrow></msub> =    <mfrac><mrow><msub><mrow>w</mrow><mrow>e</mrow></msub></mrow>
-<mrow>(k −1)!</mrow></mfrac><mspace class="quad" width="1em"></mspace><mstyle class="text"><mtext>if </mtext></mstyle>{<msub><mrow>v</mrow><mrow><msub><mrow>i</mrow><mrow>1</mrow></msub></mrow></msub>,…,<msub><mrow>v</mrow><mrow><msub><mrow>i</mrow><mrow>k</mrow></msub></mrow></msub>}= e ∈E,<mspace class="qquad" width="2em"></mspace>0<mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext>otherwise</mtext></mstyle>,
-</mrow></math></td><td class="eq-no">(2.8)</td></tr></table>
+<mstyle class="label" id="x4-26002r8"></mstyle><!-- endlabel --><msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒜</mtext></mstyle></mrow><mrow><msub><mrow><mi>i</mi></mrow><mrow><mn>1</mn></mrow></msub><msub><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>…</mo><msub><mrow><mi>i</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow></msub><mo>=</mo><mfrac><mrow><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub></mrow>
+<mrow><mo>(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>!</mo></mrow></mfrac><mspace class="quad" width="1em"></mspace><mstyle class="text"><mtext>if </mtext></mstyle><mo>{</mo><msub><mrow><mi>v</mi></mrow><mrow><msub><mrow><mi>i</mi></mrow><mrow><mn>1</mn></mrow></msub></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mrow><mi>v</mi></mrow><mrow><msub><mrow><mi>i</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow></msub><mo>}</mo><mo>=</mo><mi>e</mi><mo>∈</mo><mi>E</mi><mo>,</mo><mspace class="qquad" width="2em"></mspace><mn>0</mn><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext>otherwise</mtext></mstyle><mo>,</mo></mrow></math></td><td class="eq-no">(2.8)</td></tr></table>
 <!-- l. 173 --><p class="noindent">and the tensor–vector product </p><table class="equation"><tr><td>
 <!-- l. 175 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x4-26003r9"></mstyle><!-- endlabel --><msub><mrow>(<mstyle mathvariant="script"><mtext mathvariant="script">𝒜</mtext></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>k−1</mrow></msup>)</mrow><mrow>
-i</mrow></msub> =<msub><mrow> ∑
-   </mrow><mrow>e∋<msub><mrow>v</mrow><mrow>i</mrow></msub></mrow></msub><msub><mrow>w</mrow><mrow>e</mrow></msub><msub><mrow> ∏
-  </mrow><mrow><msub><mrow>v</mrow><mrow>j</mrow></msub>∈e∖{<msub><mrow>v</mrow><mrow>i</mrow></msub>}</mrow></msub><msub><mrow>x</mrow><mrow>j</mrow></msub>
+<mstyle class="label" id="x4-26003r9"></mstyle><!-- endlabel --><msub><mrow><mo>(</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒜</mtext></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>)</mo></mrow><mrow><mi>i</mi></mrow></msub><mo>=</mo><msub><mrow><mo>∑</mo></mrow><mrow><mi>e</mi><mo>∋</mo><msub><mrow><mi>v</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><msub><mrow><mo>∏</mo></mrow><mrow><msub><mrow><mi>v</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>∈</mo><mi>e</mi><mo>∖</mo><mo>{</mo><msub><mrow><mi>v</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>}</mo></mrow></msub><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub>
 </mrow></math></td><td class="eq-no">(2.9)</td></tr></table>
 <!-- l. 178 --><p class="noindent">is the building block of the tensor eigenvector centralities of section <a href="06-walks-connectivity-and-centrality.html#eigenvector-centralities">6.2.5</a>. The
 right-hand side of (<a href="#x4-26003r9">2.9<!-- tex4ht:ref: eq:repr:tensorapply  --></a>) is defined for any hypergraph, uniform or not, and
 <span class="ec-lmtt-10x-x-109">hatvis </span>evaluates it from the incidence lists without ever forming the
-<!-- l. 179 --><math display="inline"><msup><mrow>n</mrow><mrow>k</mrow></msup></math>
+<!-- l. 179 --><math display="inline"><msup><mrow><mi>n</mi></mrow><mrow><mi>k</mi></mrow></msup></math>
 entries of the tensor; the product over the other members is what
 makes these methods group-aware, since a vertex receives credit from a
 hyperedge only if <span class="ec-lmri-10x-x-109">all </span>its co-members are important. HAT [<a id="x4-26004"></a><a id="page.48"></a><a href="#X0-pickard_2023_hat">18</a>] builds
 its analysis on this representation, including the Laplacian tensor
-<!-- l. 179 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">L</mtext></mstyle> = <mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle> −<mstyle mathvariant="script"><mtext mathvariant="script">𝒜</mtext></mstyle></mrow></math>,
+<!-- l. 179 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">L</mtext></mstyle><mo>=</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle><mo>−</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒜</mtext></mstyle></mrow></math>,
 which <span class="ec-lmtt-10x-x-109">hatvis </span>also provides for small uniform hypergraphs.
 </p><!-- l. 181 --><p class="indent">   A non-uniform hypergraph can be split into its <span class="ec-lmri-10x-x-109">uniform layers</span>
-<!-- l. 181 --><math display="inline"><mrow><msup><mrow>H</mrow><mrow>(k)</mrow></msup> = (V,{e : |e|= k})</mrow></math>, a multilayer
+<!-- l. 181 --><math display="inline"><mrow><msup><mrow><mi>H</mi></mrow><mrow><mo>(</mo><mi>k</mi><mo>)</mo></mrow></msup><mo>=</mo><mo>(</mo><mi>V</mi><mo>,</mo><mo>{</mo><mi>e</mi><mo>:</mo><mo>|</mo><mi>e</mi><mo>|</mo><mo>=</mo><mi>k</mi><mo>}</mo><mo>)</mo></mrow></math>, a multilayer
 view in which pairwise and higher-order interactions are kept apart. Its opposite
 is the <span class="ec-lmri-10x-x-109">simplicial closure</span>, which adds every non-empty subset of every hyperedge and
-turns <!-- l. 181 --><math display="inline">H</math>
+turns <!-- l. 181 --><math display="inline"><mi>H</mi></math>
 into an abstract simplicial complex; it is exponential in the hyperedge size and is
 used here only to construct examples and to measure how far a hypergraph is
 from a simplicial complex (section <a href="09-higher-order-structure-and-null.html#simpliciality-and-nestedness">9.2.4</a>).
@@ -409,12 +393,12 @@ from a simplicial complex (section <a href="09-higher-order-structure-and-null.
 <ul class="itemize1">
 <li class="itemize">Lossless: incidence matrix <!-- l. 185 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></math>
      (with weights <!-- l. 185 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle></math>,
-     incidence values, and attribute tables), star expansion, dual <!-- l. 185 --><math display="inline"><msup><mrow>H</mrow><mrow>∗</mrow></msup></math>.
+     incidence values, and attribute tables), star expansion, dual <!-- l. 185 --><math display="inline"><msup><mrow><mi>H</mi></mrow><mrow><mo>∗</mo></mrow></msup></math>.
      <span class="ec-lmtt-10x-x-109">hatvis</span>stores <!-- l. 185 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></math>
      as a sparse matrix and computes every other form from it.
      </li>
-<li class="itemize">Lossy: clique expansion (recovers the toplexes only if <!-- l. 186 --><math display="inline">H</math>
-     is conformal), <!-- l. 186 --><math display="inline">s</math>-line
+<li class="itemize">Lossy: clique expansion (recovers the toplexes only if <!-- l. 186 --><math display="inline"><mi>H</mi></math>
+     is conformal), <!-- l. 186 --><math display="inline"><mi>s</mi></math>-line
      graphs  (forget  the  vertices  of  the  overlaps),  any  statistic  of  the
      incidences (cannot separate vertices with equal memberships).
      </li>
@@ -424,15 +408,15 @@ from a simplicial complex (section <a href="09-higher-order-structure-and-null.
      statistics.
      </li>
 <li class="itemize">Laplacians:  Zhou  normalized  and  random  walk  (eigenvalues  in
-     <!-- l. 188 --><math display="inline">[0,1]</math>,
-     at least <!-- l. 188 --><math display="inline">n −m</math>
+     <!-- l. 188 --><math display="inline"><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo></math>,
+     at least <!-- l. 188 --><math display="inline"><mi>n</mi><mo>−</mo><mi>m</mi></math>
      equal  to  1),  Bolla,  clique  (Rodríguez);  zero  eigenvalues  count
      components.
      </li>
 <li class="itemize">Tensors:   adjacency   tensor   of   uniform   hypergraphs   and   the
      tensor–vector product (<a href="#x4-26003r9">2.9<!-- tex4ht:ref: eq:repr:tensorapply  --></a>), valid for any hypergraph.
      </li>
-<li class="itemize">Variants: multi-, weighted, fuzzy (<!-- l. 190 --><math display="inline">α</math>-cuts),
+<li class="itemize">Variants: multi-, weighted, fuzzy (<!-- l. 190 --><math display="inline"><mi>α</mi></math>-cuts),
      directed (tail/head), temporal (snapshots, windows).</li></ul>
 </div>
 <h3 class="sectionHead" id="interchange"><span class="titlemark">2.3   </span> <a id="x4-270002.3"></a>Interchange</h3>
@@ -523,7 +507,7 @@ node_data=None, edge_data=None, name=None)</span>
      isolated vertices.
      </p></dd><dt class="description"><a id="x4-33003x2.4"></a>
 <span class="ec-lmtk-10x-x-109">weights</span> </dt><dd class="description">
-<!-- l. 230 --><p class="noindent">hyperedge weights <!-- l. 230 --><math display="inline"><msub><mrow>w</mrow><mrow>e</mrow></msub></math>
+<!-- l. 230 --><p class="noindent">hyperedge weights <!-- l. 230 --><math display="inline"><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub></math>
      (default 1).
      </p></dd><dt class="description"><a id="x4-33004x2.4"></a>
 <span class="ec-lmtk-10x-x-109">node_data</span><span class="ec-lmbx-10x-x-109">, </span><span class="ec-lmtk-10x-x-109">edge_data</span> </dt><dd class="description">
@@ -572,7 +556,7 @@ their representations.
    The clique expansions are equal, the star expansions are not
 isomorphic, and the conformality test separates the two: the single group
 is conformal, the three pairs are not, because the maximal clique
-<!-- l. 246 --><math display="inline">{a,b,c}</math> of
+<!-- l. 246 --><math display="inline"><mo>{</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>}</mo></math> of
 their common expansion is not contained in any of them.
                                                                      
 
@@ -591,31 +575,31 @@ in the first case and three of degree two in the second.</span> </span></figcapt
 machines) and seven tasks, from the 3D design of a component to the final
 inspection. Figure <a href="#expansions-and-line-graphs-of-the-production-example">2.3</a> shows its clique expansion, star expansion, and
 two line graphs. The clique expansion is dense around the components
-<!-- l. 250 --><math display="inline"><msub><mrow>C</mrow><mrow>2</mrow></msub></math> and
-<!-- l. 250 --><math display="inline"><msub><mrow>C</mrow><mrow>3</mrow></msub></math>, which take
+<!-- l. 250 --><math display="inline"><msub><mrow><mi>C</mi></mrow><mrow><mn>2</mn></mrow></msub></math> and
+<!-- l. 250 --><math display="inline"><msub><mrow><mi>C</mi></mrow><mrow><mn>3</mn></mrow></msub></math>, which take
 part in most tasks, and it hides which entities act together: the five members of the
-assembly task <!-- l. 250 --><math display="inline"><msub><mrow>E</mrow><mrow>5</mrow></msub></math>
+assembly task <!-- l. 250 --><math display="inline"><msub><mrow><mi>E</mi></mrow><mrow><mn>5</mn></mrow></msub></math>
 form a 5-clique that is indistinguishable from five overlapping triangles. The star
 expansion shows the tasks explicitly, as square nodes, and reveals the chain from
-design (<!-- l. 250 --><math display="inline"><msub><mrow>E</mrow><mrow>1</mrow></msub></math>,
-<!-- l. 250 --><math display="inline"><msub><mrow>E</mrow><mrow>2</mrow></msub></math>) through machining
-and welding (<!-- l. 250 --><math display="inline"><msub><mrow>E</mrow><mrow>3</mrow></msub></math>,
-<!-- l. 250 --><math display="inline"><msub><mrow>E</mrow><mrow>4</mrow></msub></math>)
+design (<!-- l. 250 --><math display="inline"><msub><mrow><mi>E</mi></mrow><mrow><mn>1</mn></mrow></msub></math>,
+<!-- l. 250 --><math display="inline"><msub><mrow><mi>E</mi></mrow><mrow><mn>2</mn></mrow></msub></math>) through machining
+and welding (<!-- l. 250 --><math display="inline"><msub><mrow><mi>E</mi></mrow><mrow><mn>3</mn></mrow></msub></math>,
+<!-- l. 250 --><math display="inline"><msub><mrow><mi>E</mi></mrow><mrow><mn>4</mn></mrow></msub></math>)
 to assembly, quality control, and inspection
-(<!-- l. 250 --><math display="inline"><msub><mrow>E</mrow><mrow>5</mrow></msub></math>–<!-- l. 250 --><math display="inline"><msub><mrow>E</mrow><mrow>7</mrow></msub></math>).
+(<!-- l. 250 --><math display="inline"><msub><mrow><mi>E</mi></mrow><mrow><mn>5</mn></mrow></msub></math>–<!-- l. 250 --><math display="inline"><msub><mrow><mi>E</mi></mrow><mrow><mn>7</mn></mrow></msub></math>).
 The 1-line graph connects the tasks that share any entity. In the 2-line
 graph only the tasks that share at least two entities remain linked,
 and the process falls apart into three parts: the two design tasks
-<!-- l. 250 --><math display="inline"><msub><mrow>E</mrow><mrow>1</mrow></msub></math> and
-<!-- l. 250 --><math display="inline"><msub><mrow>E</mrow><mrow>2</mrow></msub></math>, which share
-the component <!-- l. 250 --><math display="inline"><msub><mrow>C</mrow><mrow>1</mrow></msub></math>
+<!-- l. 250 --><math display="inline"><msub><mrow><mi>E</mi></mrow><mrow><mn>1</mn></mrow></msub></math> and
+<!-- l. 250 --><math display="inline"><msub><mrow><mi>E</mi></mrow><mrow><mn>2</mn></mrow></msub></math>, which share
+the component <!-- l. 250 --><math display="inline"><msub><mrow><mi>C</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
 and the simulation software; the CNC milling task
-<!-- l. 250 --><math display="inline"><msub><mrow>E</mrow><mrow>3</mrow></msub></math>,
+<!-- l. 250 --><math display="inline"><msub><mrow><mi>E</mi></mrow><mrow><mn>3</mn></mrow></msub></math>,
 now isolated; and the four downstream tasks
-<!-- l. 250 --><math display="inline"><msub><mrow>E</mrow><mrow>4</mrow></msub></math>–<!-- l. 250 --><math display="inline"><msub><mrow>E</mrow><mrow>7</mrow></msub></math>.
+<!-- l. 250 --><math display="inline"><msub><mrow><mi>E</mi></mrow><mrow><mn>4</mn></mrow></msub></math>–<!-- l. 250 --><math display="inline"><msub><mrow><mi>E</mi></mrow><mrow><mn>7</mn></mrow></msub></math>.
 The three parts are connected to each other through single
 components only, which is exactly the kind of weak link that the
-<!-- l. 250 --><math display="inline">s</math>-walk
+<!-- l. 250 --><math display="inline"><mi>s</mi></math>-walk
 analysis of chapter <a href="06-walks-connectivity-and-centrality.html#walks-connectivity-and-centrality">6</a> is designed to expose.
 </p>
 <figure class="figure">
@@ -625,7 +609,7 @@ analysis of chapter <a href="06-walks-connectivity-and-centrality.html#walks-co
 of HyperGodot: clique expansion (top left), star expansion with the seven tasks
 as  squares  (top  right),  1-line  graph  (bottom  left)  and  2-line  graph  (bottom
 right)  of  the  tasks.  The  edge  widths  of  the  line  graphs  are  the  overlap  sizes</span>
-<!-- l. 252 --><math display="inline">|e ∩f|</math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x4-36002r3  -->
+<!-- l. 252 --><math display="inline"><mo>|</mo><mi>e</mi><mo>∩</mo><mi>f</mi><mo>|</mo></math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x4-36002r3  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/01_representations/plot_03_expansions_and_spectra.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/01_representations/plot_03_expansions_and_spectra.html" target="_blank" rel="noopener">Example <code>plot_03_expansions_and_spectra.py</code> in the gallery</a></p></figure>
 <!-- l. 254 --><pre class="lstinputlisting" id="listing-5"><span class="label"><a id="x4-36003r20"></a></span><span style="color:#000000"><span class="ec-lmtt-9">spectra</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {kind: np.sort(np.linalg.eigvalsh(hv.laplacian(H, kind)))</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">kind</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">normalized</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">bolla</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">clique</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
 <span class="label"><a id="x4-36004r21"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">kind, ev</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">spectra.items():</span> 
@@ -636,7 +620,7 @@ right)  of  the  tasks.  The  edge  widths  of  the  line  graphs  are  the  ove
 eigenvalue, so the system is connected. The normalized Laplacian
 has its largest eigenvalue at 1 and a plateau of eight eigenvalues
 equal to 1, as predicted by the rank argument of section <a href="#laplacians">2.2.5</a>
-(<!-- l. 256 --><math display="inline">n −m = 15 −7 = 8</math>); its
+(<!-- l. 256 --><math display="inline"><mi>n</mi><mo>−</mo><mi>m</mi><mo>=</mo><mn>15</mn><mo>−</mo><mn>7</mn><mo>=</mo><mn>8</mn></math>); its
 algebraic connectivity is 0.1009. The combinatorial Laplacians have no
 plateau and much larger spectral radii (73.5 for Bolla’s and 314.0 for the
 clique Laplacian, which counts every shared task of every pair), but after
@@ -651,7 +635,7 @@ with a physical time scale the combinatorial ones are the natural choice
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.4. </span></span><span class="content"><span class="ec-lmr-10">Spectra of three Laplacians of the production example, each divided
 by  its  largest  eigenvalue.  The  normalized  Laplacian  of  Zhou  et  al. has  eight
 eigenvalues equal to its maximum 1, because its non-trivial part has rank at most</span>
-<!-- l. 258 --><math display="inline">m = 7</math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x4-36009r4  -->
+<!-- l. 258 --><math display="inline"><mi>m</mi><mo>=</mo><mn>7</mn></math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x4-36009r4  -->
 </figure>
 <!-- l. 260 --><p class="noindent"><span class="paragraphHead" id="interchange1"> <a id="x4-37000"></a><span class="ec-lmbx-10x-x-109">Interchange.</span></span>
    The last script writes the production example to HIF and to the HyperGodot
@@ -672,7 +656,7 @@ the hyperedges, weights, and groups, with the first line <span class="ec-lmtt-10
 Hypergraphx and back return the same vertex sets. Figure <a href="#degree-and-size-distributions-of-the-production-example">2.5</a> shows
 the degree and size distributions computed after the round trip: nine
 of the fifteen entities take part in a single task, and the component
-<!-- l. 264 --><math display="inline"><msub><mrow>C</mrow><mrow>3</mrow></msub></math> in
+<!-- l. 264 --><math display="inline"><msub><mrow><mi>C</mi></mrow><mrow><mn>3</mn></mrow></msub></math> in
 four; three tasks have three members, three have four, and the assembly has
 five.
    </p><figure class="figure">
@@ -684,12 +668,12 @@ production example after a round trip through HIF.</span> </span></figcaption><!
 <h3 class="sectionHead" id="further-reading1"><span class="titlemark">2.6   </span> <a id="x4-380002.6"></a>Further reading</h3>
 <!-- l. 270 --><p class="noindent">Berge [<a id="x4-38001"></a><a id="page.68"></a><a href="#X0-berge_1989">16</a>] treats conformality, the Helly property, and duality,
 and Bretto [<a id="x4-38002"></a><a href="#X0-bretto_2013">17</a>] the incidence graph and the 2-section. The
-<!-- l. 270 --><math display="inline">s</math>-walk
+<!-- l. 270 --><math display="inline"><mi>s</mi></math>-walk
 framework and its line graphs are developed by Aksoy et al. [<a id="x4-38003"></a><a href="#X0-aksoy_2020_epj">21</a>]. Agarwal et al. [<a id="x4-38004"></a><a href="#X0-agarwal_2006">36</a>]
 compare hypergraph Laplacians with those of the expansions, and Torres et
 al. [<a id="x4-38005"></a><a href="#X0-torres_2021_siam">14</a>] discuss the choice between graphs, hypergraphs, and simplicial complexes
 for a given system. Lee-Kwang and Lee [<a id="x4-38006"></a><a href="#X0-leekwang_1995">32</a>] define fuzzy hypergraphs and their
-<!-- l. 270 --><math display="inline">α</math>-cuts;
+<!-- l. 270 --><math display="inline"><mi>α</mi></math>-cuts;
 Gallo et al. [<a id="x4-38007"></a><a href="#X0-gallo_1993">33</a>] and Ausiello and Laura [<a id="x4-38008"></a><a href="#X0-ausiello_2017">34</a>] cover directed hypergraphs. The
 HIF paper [<a id="x4-38009"></a><a href="#X0-coll_2025_hif">26</a>] describes the schema and its integration in the major
 packages.

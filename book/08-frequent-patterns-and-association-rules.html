@@ -48,10 +48,10 @@ others? The classical answer is frequent-itemset mining [<a id="x10-137001"></a>
 transactions that contain each candidate set and keep the sets whose relative
 frequency exceeds a threshold. The result is a list, often thousands of sets long,
 sorted by support. It is hard to read because the sets overlap and nest: if
-<!-- l. 8 --><math display="inline">{a,b,c}</math> is frequent,
-so are <!-- l. 8 --><math display="inline">{a,b}</math>,
-<!-- l. 8 --><math display="inline">{a,c}</math>,
-<!-- l. 8 --><math display="inline">{b,c}</math>, and
+<!-- l. 8 --><math display="inline"><mo>{</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>}</mo></math> is frequent,
+so are <!-- l. 8 --><math display="inline"><mo>{</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>}</mo></math>,
+<!-- l. 8 --><math display="inline"><mo>{</mo><mi>a</mi><mo>,</mo><mi>c</mi><mo>}</mo></math>,
+<!-- l. 8 --><math display="inline"><mo>{</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>}</mo></math>, and
 the three singletons.
 </p><!-- l. 10 --><p class="indent">   The idea of this chapter is to treat the patterns as a hypergraph
 and to apply the tools of the previous chapters to it (fig. <a href="#patterns-as-hypergraphs">8.1</a>). Every
@@ -61,7 +61,7 @@ frequent itemset is a hyperedge weighted by its support; the drawings of
                                                                      
 chapter <a href="04-node-link-and-set-views.html#nodelink-and-set-views">4</a>, the UpSet view of section <a href="03-matrix-views.html#setoriented-matrix-views">3.2.6</a>, and the clustering methods
 of chapter <a href="07-clustering-and-partitioning.html#clustering-and-partitioning">7</a> then show and group the patterns. Association rules
-<!-- l. 10 --><math display="inline">A ⇒C</math> are
+<!-- l. 10 --><math display="inline"><mi>A</mi><mo>⇒</mo><mi>C</mi></math> are
 naturally directed hyperarcs from the antecedent set to the consequent set. In the
 other direction, any hypergraph can be mined: its hyperedges are the
 transactions, and its frequent itemsets are the vertex groups that recur across
@@ -78,37 +78,34 @@ interpreted.
 hyperedges)  yield  frequent  itemsets  with  their  supports;  the  itemsets  are
 the   hyperedges   of   a   weighted   pattern   hypergraph,   and   association   rules
 are  hyperarcs  from  an  antecedent  set  to  a  consequent  set.  In  the  example</span>
-<!-- l. 22 --><math display="inline">{a,b,c}</math>
-<span class="ec-lmr-10">occurs in two of five transactions and </span><!-- l. 22 --><math display="inline">{a,c}</math>
-<span class="ec-lmr-10">in two, so the rule </span><!-- l. 22 --><math display="inline">{a,c}⇒{b}</math>
-<span class="ec-lmr-10">has confidence </span><!-- l. 22 --><math display="inline">1</math><span class="ec-lmr-10">,
-and since </span><!-- l. 22 --><math display="inline"><mrow>supp<!-- nolimits -->{b}= 0.8</mrow></math>
-<span class="ec-lmr-10">its lift is </span><!-- l. 22 --><math display="inline">1.25</math><span class="ec-lmr-10">.</span>
+<!-- l. 22 --><math display="inline"><mo>{</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>}</mo></math>
+<span class="ec-lmr-10">occurs in two of five transactions and </span><!-- l. 22 --><math display="inline"><mo>{</mo><mi>a</mi><mo>,</mo><mi>c</mi><mo>}</mo></math>
+<span class="ec-lmr-10">in two, so the rule </span><!-- l. 22 --><math display="inline"><mo>{</mo><mi>a</mi><mo>,</mo><mi>c</mi><mo>}</mo><mo>⇒</mo><mo>{</mo><mi>b</mi><mo>}</mo></math>
+<span class="ec-lmr-10">has confidence </span><!-- l. 22 --><math display="inline"><mn>1</mn></math><span class="ec-lmr-10">,
+and since </span><!-- l. 22 --><math display="inline"><mrow><mi>supp</mi><!-- nolimits --><mo>{</mo><mi>b</mi><mo>}</mo><mo>=</mo><mn>0.8</mn></mrow></math>
+<span class="ec-lmr-10">its lift is </span><!-- l. 22 --><math display="inline"><mn>1.25</mn></math><span class="ec-lmr-10">.</span>
 </span></figcaption><!-- tex4ht:label?: x10-137002r1  -->
 </figure>
 <h3 class="sectionHead" id="theory6"><span class="titlemark">8.2   </span> <a id="x10-1380008.2"></a>Theory</h3>
 <h4 class="subsectionHead" id="support-and-the-itemset-lattice"><span class="titlemark">8.2.1   </span> <a id="x10-1390008.2.1"></a>Support and the itemset lattice</h4>
-<!-- l. 30 --><p class="noindent">Let <!-- l. 30 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒯</mtext></mstyle> = (<msub><mrow>T</mrow><mrow>1</mrow></msub>,…,<msub><mrow>T</mrow><mrow>N</mrow></msub>)</mrow></math>
+<!-- l. 30 --><p class="noindent">Let <!-- l. 30 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒯</mtext></mstyle><mo>=</mo><mo>(</mo><msub><mrow><mi>T</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mrow><mi>T</mi></mrow><mrow><mi>N</mi></mrow></msub><mo>)</mo></mrow></math>
 be a database of transactions over an item set
-<!-- l. 30 --><math display="inline">V </math>, with optional
-weights <!-- l. 30 --><math display="inline"><msub><mrow>w</mrow><mrow>T </mrow></msub></math>;
+<!-- l. 30 --><math display="inline"><mi>V</mi></math>, with optional
+weights <!-- l. 30 --><math display="inline"><msub><mrow><mi>w</mi></mrow><mrow><mi>T</mi></mrow></msub></math>;
 for a hypergraph, the transactions are the hyperedges and the weights the hyperedge
 weights, so that a collapsed multi-hyperedge counts with its multiplicity. The <span class="ec-lmri-10x-x-109">support </span>of
-an itemset <!-- l. 30 --><math display="inline">X ⊆V </math>
+an itemset <!-- l. 30 --><math display="inline"><mi>X</mi><mo>⊆</mo><mi>V</mi></math>
 is </p><table class="equation"><tr><td>
 <!-- l. 31 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x10-139001r1"></mstyle><!-- endlabel -->supp<!-- nolimits -->(X) = <mfrac><mrow><msub><mrow>∑
-  </mrow><mrow>T⊇X</mrow></msub><msub><mrow>w</mrow><mrow>T </mrow></msub></mrow>
-<mrow><msub><mrow> ∑
-  </mrow><mrow>T </mrow></msub><msub><mrow>w</mrow><mrow>T </mrow></msub></mrow></mfrac>  ,
-</mrow></math></td><td class="eq-no">(8.1)</td></tr></table>
-<!-- l. 34 --><p class="noindent">and <!-- l. 35 --><math display="inline">X</math> is <span class="ec-lmri-10x-x-109">frequent</span>
-if <!-- l. 35 --><math display="inline"><mrow>supp<!-- nolimits -->(X) ≥<msub><mrow>σ</mrow><mrow>min</mrow></msub></mrow></math>. Support is
-anti-monotone: <!-- l. 35 --><math display="inline">X ⊆Y </math>
-implies <!-- l. 35 --><math display="inline"><mrow>supp<!-- nolimits -->(X) ≥supp<!-- nolimits -->(Y )</mrow></math>,
+<mstyle class="label" id="x10-139001r1"></mstyle><!-- endlabel --><mi>supp</mi><!-- nolimits --><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msub><mrow><mo>∑</mo></mrow><mrow><mi>T</mi><mo>⊇</mo><mi>X</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi>T</mi></mrow></msub></mrow>
+<mrow><msub><mrow><mo>∑</mo></mrow><mrow><mi>T</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi>T</mi></mrow></msub></mrow></mfrac><mo>,</mo></mrow></math></td><td class="eq-no">(8.1)</td></tr></table>
+<!-- l. 34 --><p class="noindent">and <!-- l. 35 --><math display="inline"><mi>X</mi></math> is <span class="ec-lmri-10x-x-109">frequent</span>
+if <!-- l. 35 --><math display="inline"><mrow><mi>supp</mi><!-- nolimits --><mo>(</mo><mi>X</mi><mo>)</mo><mo>≥</mo><msub><mrow><mi>σ</mi></mrow><mrow><mi>min</mi></mrow></msub></mrow></math>. Support is
+anti-monotone: <!-- l. 35 --><math display="inline"><mi>X</mi><mo>⊆</mo><mi>Y</mi></math>
+implies <!-- l. 35 --><math display="inline"><mrow><mi>supp</mi><!-- nolimits --><mo>(</mo><mi>X</mi><mo>)</mo><mo>≥</mo><mi>supp</mi><!-- nolimits --><mo>(</mo><mi>Y</mi><mo>)</mo></mrow></math>,
 so every subset of a frequent itemset is frequent, and every superset of an infrequent
 itemset is infrequent. This <span class="ec-lmri-10x-x-109">downward closure </span>property makes the search over the
-<!-- l. 35 --><math display="inline"><msup><mrow>2</mrow><mrow>|V |</mrow></msup></math>
+<!-- l. 35 --><math display="inline"><msup><mrow><mn>2</mn></mrow><mrow><mo>|</mo><mi>V</mi><mo>|</mo></mrow></msup></math>
 subsets feasible.
    
                                                                      
@@ -117,19 +114,19 @@ subsets feasible.
 </p>
 <!-- l. 37 --><p class="noindent"><span class="paragraphHead" id="apriori"> <a id="x10-140000"></a><span class="ec-lmbx-10x-x-109">Apriori.</span></span>
    Agrawal and Srikant [<a id="x10-140001"></a><a id="page.236"></a><a href="#X0-agrawal_1994">110</a>] generate the frequent itemsets level by level: the candidates of size
-<!-- l. 37 --><math display="inline">k + 1</math> are the unions of two
-frequent <!-- l. 37 --><math display="inline">k</math>-itemsets that
-share <!-- l. 37 --><math display="inline">k −1</math> items, a candidate is
-pruned if any of its <!-- l. 37 --><math display="inline">k</math>-subsets
+<!-- l. 37 --><math display="inline"><mi>k</mi><mo>+</mo><mn>1</mn></math> are the unions of two
+frequent <!-- l. 37 --><math display="inline"><mi>k</mi></math>-itemsets that
+share <!-- l. 37 --><math display="inline"><mi>k</mi><mo>−</mo><mn>1</mn></math> items, a candidate is
+pruned if any of its <!-- l. 37 --><math display="inline"><mi>k</mi></math>-subsets
 is infrequent, and the survivors are counted in one pass over the database.
    
 </p>
 <!-- l. 39 --><p class="noindent"><span class="paragraphHead" id="eclat"> <a id="x10-141000"></a><span class="ec-lmbx-10x-x-109">Eclat.</span></span>
    Zaki [<a id="x10-141001"></a><a href="#X0-zaki_2000">111</a>] stores for every itemset its <span class="ec-lmri-10x-x-109">tid-list</span>, the set of transactions
 that contain it, and explores the lattice depth first: the tid-list of
-<!-- l. 39 --><math display="inline">X ∪{i}</math> is the intersection
-of the tid-lists of <!-- l. 39 --><math display="inline">X</math>
-and <!-- l. 39 --><math display="inline">{i}</math>,
+<!-- l. 39 --><math display="inline"><mi>X</mi><mo>∪</mo><mo>{</mo><mi>i</mi><mo>}</mo></math> is the intersection
+of the tid-lists of <!-- l. 39 --><math display="inline"><mi>X</mi></math>
+and <!-- l. 39 --><math display="inline"><mo>{</mo><mi>i</mi><mo>}</mo></math>,
 and its size is the support. Eclat needs no candidate counting passes and is
 usually faster than Apriori on dense data; both produce the same itemsets
 (algorithm <a href="#x10-141002r1">8.1</a>).
@@ -142,7 +139,7 @@ usually faster than Apriori on dense data; both produce the same itemsets
    The frequent itemsets are redundant. An itemset is <span class="ec-lmri-10x-x-109">closed </span>if no proper superset
 has the same support, and <span class="ec-lmri-10x-x-109">maximal </span>if no proper superset is frequent [<a id="x10-142001"></a><a href="#X0-pasquier_1999">112</a>]. The
 closed itemsets determine the supports of all frequent itemsets (the support of
-<!-- l. 60 --><math display="inline">X</math> is the
+<!-- l. 60 --><math display="inline"><mi>X</mi></math> is the
 largest support of a closed superset), so they are a lossless compression; the
 maximal itemsets determine only which sets are frequent. The closed itemsets
 have a second meaning: they are the <span class="ec-lmri-10x-x-109">intents </span>of the formal concepts of the
@@ -163,38 +160,38 @@ and which combinations are missing.
    
 </p>
 <h4 class="subsectionHead" id="association-rules-as-hyperarcs"><span class="titlemark">8.2.2   </span> <a id="x10-1440008.2.2"></a>Association rules as hyperarcs</h4>
-<!-- l. 66 --><p class="noindent">An association rule <!-- l. 66 --><math display="inline">A ⇒C</math>
-with disjoint itemsets <!-- l. 66 --><math display="inline">A</math>
-(antecedent) and <!-- l. 66 --><math display="inline">C</math>
+<!-- l. 66 --><p class="noindent">An association rule <!-- l. 66 --><math display="inline"><mi>A</mi><mo>⇒</mo><mi>C</mi></math>
+with disjoint itemsets <!-- l. 66 --><math display="inline"><mi>A</mi></math>
+(antecedent) and <!-- l. 66 --><math display="inline"><mi>C</mi></math>
 (consequent) states that transactions containing
-<!-- l. 66 --><math display="inline">A</math> tend to
-contain <!-- l. 66 --><math display="inline">C</math>. Its
-support is <!-- l. 66 --><math display="inline"><mrow>supp<!-- nolimits -->(A ∪C)</mrow></math>
+<!-- l. 66 --><math display="inline"><mi>A</mi></math> tend to
+contain <!-- l. 66 --><math display="inline"><mi>C</mi></math>. Its
+support is <!-- l. 66 --><math display="inline"><mrow><mi>supp</mi><!-- nolimits --><mo>(</mo><mi>A</mi><mo>∪</mo><mi>C</mi><mo>)</mo></mrow></math>
 and its strength is measured by several interestingness measures [<a id="x10-144001"></a><a id="page.237"></a><a href="#X0-tan_2004">114</a>]:
                                                                      
 
                                                                      
 </p><!-- tex4ht:inline --><!-- l. 73 --><math display="block"><mtable class="align" columnalign="left" displaystyle="true" rowlines="none" style="">
-<mtr><mtd class="align-odd" columnalign="right"><mstyle class="text"><mtext>conf</mtext></mstyle></mtd> <mtd class="align-even"> = <mfrac><mrow>supp<!-- nolimits -->(A ∪C)</mrow>
-<mrow>supp<!-- nolimits -->(A)</mrow></mfrac>   ,<mspace class="quad" width="1em"></mspace><mstyle class="text"><mtext>lift</mtext></mstyle> =    <mfrac><mrow><mstyle class="text"><mtext>conf</mtext></mstyle></mrow>
-<mrow>supp<!-- nolimits -->(C)</mrow></mfrac>,<mspace class="quad" width="1em"></mspace><mstyle class="text"><mtext>conviction</mtext></mstyle> = <mfrac><mrow>1 −supp<!-- nolimits -->(C)</mrow>
-<mrow>1 −<mstyle class="text"><mtext>conf</mtext></mstyle></mrow></mfrac>   ,<mspace width="2em"></mspace></mtd> <mtd class="align-label" columnalign="right"></mtd><mtd class="align-label">
-<mspace width="2em"></mspace></mtd></mtr><mtr><mtd class="align-odd" columnalign="right"><mstyle class="text"><mtext>leverage</mtext></mstyle></mtd><mtd class="align-even"> = supp<!-- nolimits -->(A ∪C) −supp<!-- nolimits -->(A)<mspace class="thinspace" width="0.17em"></mspace>supp<!-- nolimits -->(C),<mspace width="2em"></mspace></mtd> <mtd class="align-label" columnalign="right"><mstyle class="label" id="x10-144002r2"></mstyle><!-- endlabel --><mstyle class="maketag"><mtext>(8.2)</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace>
-</mtd></mtr><mtr><mtd class="align-odd" columnalign="right"><mstyle class="text"><mtext>Zhang</mtext></mstyle></mtd> <mtd class="align-even"> =                                    <mfrac><mrow><mstyle class="text"><mtext>leverage</mtext></mstyle></mrow>
-<mrow>max <mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">{</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle>supp<!-- nolimits -->(AC)(1 −supp<!-- nolimits -->(A)),<mspace class="thinspace" width="0.17em"></mspace>supp<!-- nolimits -->(A)<mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle>supp<!-- nolimits -->(C) −supp<!-- nolimits -->(AC)<mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">}</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle></mrow></mfrac>,<mspace width="2em"></mspace></mtd><mtd class="align-label" columnalign="right"></mtd><mtd class="align-label">
+<mtr><mtd class="align-odd" columnalign="right"><mstyle class="text"><mtext>conf</mtext></mstyle></mtd> <mtd class="align-even"><mo>=</mo><mfrac><mrow><mi>supp</mi><!-- nolimits --><mo>(</mo><mi>A</mi><mo>∪</mo><mi>C</mi><mo>)</mo></mrow>
+<mrow><mi>supp</mi><!-- nolimits --><mo>(</mo><mi>A</mi><mo>)</mo></mrow></mfrac><mo>,</mo><mspace class="quad" width="1em"></mspace><mstyle class="text"><mtext>lift</mtext></mstyle><mo>=</mo><mfrac><mrow><mstyle class="text"><mtext>conf</mtext></mstyle></mrow>
+<mrow><mi>supp</mi><!-- nolimits --><mo>(</mo><mi>C</mi><mo>)</mo></mrow></mfrac><mo>,</mo><mspace class="quad" width="1em"></mspace><mstyle class="text"><mtext>conviction</mtext></mstyle><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>supp</mi><!-- nolimits --><mo>(</mo><mi>C</mi><mo>)</mo></mrow>
+<mrow><mn>1</mn><mo>−</mo><mstyle class="text"><mtext>conf</mtext></mstyle></mrow></mfrac><mo>,</mo><mspace width="2em"></mspace></mtd> <mtd class="align-label" columnalign="right"></mtd><mtd class="align-label">
+<mspace width="2em"></mspace></mtd></mtr><mtr><mtd class="align-odd" columnalign="right"><mstyle class="text"><mtext>leverage</mtext></mstyle></mtd><mtd class="align-even"><mo>=</mo><mi>supp</mi><!-- nolimits --><mo>(</mo><mi>A</mi><mo>∪</mo><mi>C</mi><mo>)</mo><mo>−</mo><mi>supp</mi><!-- nolimits --><mo>(</mo><mi>A</mi><mo>)</mo><mspace class="thinspace" width="0.17em"></mspace><mi>supp</mi><!-- nolimits --><mo>(</mo><mi>C</mi><mo>)</mo><mo>,</mo><mspace width="2em"></mspace></mtd> <mtd class="align-label" columnalign="right"><mstyle class="label" id="x10-144002r2"></mstyle><!-- endlabel --><mstyle class="maketag"><mtext>(8.2)</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace>
+</mtd></mtr><mtr><mtd class="align-odd" columnalign="right"><mstyle class="text"><mtext>Zhang</mtext></mstyle></mtd> <mtd class="align-even"><mo>=</mo><mfrac><mrow><mstyle class="text"><mtext>leverage</mtext></mstyle></mrow>
+<mrow><mi>max</mi><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">{</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mi>supp</mi><!-- nolimits --><mo>(</mo><mi>AC</mi><mo>)</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>supp</mi><!-- nolimits --><mo>(</mo><mi>A</mi><mo>)</mo><mo>)</mo><mo>,</mo><mspace class="thinspace" width="0.17em"></mspace><mi>supp</mi><!-- nolimits --><mo>(</mo><mi>A</mi><mo>)</mo><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mi>supp</mi><!-- nolimits --><mo>(</mo><mi>C</mi><mo>)</mo><mo>−</mo><mi>supp</mi><!-- nolimits --><mo>(</mo><mi>AC</mi><mo>)</mo><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">}</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle></mrow></mfrac><mo>,</mo><mspace width="2em"></mspace></mtd><mtd class="align-label" columnalign="right"></mtd><mtd class="align-label">
 <mspace width="2em"></mspace></mtd></mtr>
 </mtable></math>
-<!-- l. 74 --><p class="noindent">with <!-- l. 74 --><math display="inline"><mrow>supp<!-- nolimits -->(AC) = supp<!-- nolimits -->(A ∪C)</mrow></math>. Confidence is the
-conditional probability of <!-- l. 74 --><math display="inline">C</math>
-given <!-- l. 74 --><math display="inline">A</math>;
+<!-- l. 74 --><p class="noindent">with <!-- l. 74 --><math display="inline"><mrow><mi>supp</mi><!-- nolimits --><mo>(</mo><mi>AC</mi><mo>)</mo><mo>=</mo><mi>supp</mi><!-- nolimits --><mo>(</mo><mi>A</mi><mo>∪</mo><mi>C</mi><mo>)</mo></mrow></math>. Confidence is the
+conditional probability of <!-- l. 74 --><math display="inline"><mi>C</mi></math>
+given <!-- l. 74 --><math display="inline"><mi>A</mi></math>;
 lift compares it with the unconditional probability, so lift above 1 means a positive
 association; leverage is the difference between the observed and the expected joint
 support; conviction is large when the rule rarely fails. Zhang’s measure [<a id="x10-144003"></a><a id="page.238"></a><a href="#X0-zhang_2000">115</a>] lies
-in <!-- l. 74 --><math display="inline">[−1,1]</math>, is
+in <!-- l. 74 --><math display="inline"><mo>[</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>]</mo></math>, is
 positive for association and negative for dissociation, and is less sensitive than
 lift to the support of the consequent. A rule is a <span class="ec-lmri-10x-x-109">hyperarc </span>from the tail
-<!-- l. 74 --><math display="inline">A</math> to the
-head <!-- l. 74 --><math display="inline">C</math>,
+<!-- l. 74 --><math display="inline"><mi>A</mi></math> to the
+head <!-- l. 74 --><math display="inline"><mi>C</mi></math>,
 so a set of rules is a directed hypergraph (section <a href="02-representations-and-interchange.html#hypergraphs-and-their-variants">2.2.1</a>); its weights can be any
 of the measures above, and its drawings and walks follow the general
 machinery of directed hypergraphs, including the reachability analysis of
@@ -204,15 +201,13 @@ section <a href="10-combinatorial-problem-solving.html#directed-hypergraphs-rea
 <h4 class="subsectionHead" id="associationrule-hypergraph-partitioning"><span class="titlemark">8.2.3   </span> <a id="x10-1450008.2.3"></a>Association-rule hypergraph partitioning</h4>
 <!-- l. 78 --><p class="noindent">Han, Karypis, Kumar, and Mobasher [<a id="x10-145001"></a><a href="#X0-han_1997_arhp">116</a>, <a id="x10-145002"></a><a href="#X0-han_1998_arhp">117</a>] proposed to cluster
 items through their association rules. Every frequent itemset
-<!-- l. 78 --><math display="inline">X</math>
+<!-- l. 78 --><math display="inline"><mi>X</mi></math>
 of size at least two becomes a hyperedge whose weight is the average
 confidence of the rules that predict one of its items from the others,
 </p><table class="equation"><tr><td>
 <!-- l. 79 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x10-145003r3"></mstyle><!-- endlabel -->w(X) =   <mfrac><mrow>1</mrow>
-<mrow>|X|</mrow></mfrac><msub><mrow>∑
-   </mrow><mrow>i∈X</mrow></msub><mstyle class="text"><mtext>conf</mtext></mstyle><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle>X ∖{i}⇒{i}<mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle>,
-</mrow></math></td><td class="eq-no">(8.3)</td></tr></table>
+<mstyle class="label" id="x10-145003r3"></mstyle><!-- endlabel --><mi>w</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mo>|</mo><mi>X</mi><mo>|</mo></mrow></mfrac><msub><mrow><mo>∑</mo></mrow><mrow><mi>i</mi><mo>∈</mo><mi>X</mi></mrow></msub><mstyle class="text"><mtext>conf</mtext></mstyle><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mi>X</mi><mo>∖</mo><mo>{</mo><mi>i</mi><mo>}</mo><mo>⇒</mo><mo>{</mo><mi>i</mi><mo>}</mo><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mo>,</mo></mrow></math></td><td class="eq-no">(8.3)</td></tr></table>
 <!-- l. 82 --><p class="noindent">and the weighted hypergraph is partitioned so that the cut weight is small. Items
 in the same part predict each other strongly; items in different parts are
 associated only weakly. The original work used the multilevel partitioner
@@ -225,21 +220,21 @@ section <a href="07-clustering-and-partitioning.html#maximizing-hypergraph-modu
 <!-- l. 87 --><p class="noindent">A frequent group may simply consist of very active vertices. Musciotto, Battiston,
 and Mantegna [<a id="x10-146001"></a><a id="page.239"></a><a href="#X0-musciotto_2021">118</a>] test every observed group against a null model that preserves
 the activity of each vertex and destroys everything else. The hyperedges of each size
-<!-- l. 87 --><math display="inline">k</math> are treated
-separately: among the <!-- l. 87 --><math display="inline"><msub><mrow>N</mrow><mrow>k</mrow></msub></math>
-hyperedges of size <!-- l. 87 --><math display="inline">k</math>,
-vertex <!-- l. 87 --><math display="inline">i</math>
-appears <!-- l. 87 --><math display="inline"><msubsup><mrow>d</mrow><mrow>i</mrow><mrow>(k)</mrow></msubsup></math>
+<!-- l. 87 --><math display="inline"><mi>k</mi></math> are treated
+separately: among the <!-- l. 87 --><math display="inline"><msub><mrow><mi>N</mi></mrow><mrow><mi>k</mi></mrow></msub></math>
+hyperedges of size <!-- l. 87 --><math display="inline"><mi>k</mi></math>,
+vertex <!-- l. 87 --><math display="inline"><mi>i</mi></math>
+appears <!-- l. 87 --><math display="inline"><msubsup><mrow><mi>d</mi></mrow><mrow><mi>i</mi></mrow><mrow><mo>(</mo><mi>k</mi><mo>)</mo></mrow></msubsup></math>
 times. Under the null hypothesis each vertex chooses its
-<!-- l. 87 --><math display="inline"><msubsup><mrow>d</mrow><mrow>i</mrow><mrow>(k)</mrow></msubsup></math> hyperedges uniformly
-at random among the <!-- l. 87 --><math display="inline"><msub><mrow>N</mrow><mrow>k</mrow></msub></math>,
+<!-- l. 87 --><math display="inline"><msubsup><mrow><mi>d</mi></mrow><mrow><mi>i</mi></mrow><mrow><mo>(</mo><mi>k</mi><mo>)</mo></mrow></msubsup></math> hyperedges uniformly
+at random among the <!-- l. 87 --><math display="inline"><msub><mrow><mi>N</mi></mrow><mrow><mi>k</mi></mrow></msub></math>,
 independently of the other vertices. For a group
-<!-- l. 87 --><math display="inline"><mrow>g = {<msub><mrow>i</mrow><mrow>1</mrow></msub>,…,<msub><mrow>i</mrow><mrow>k</mrow></msub>}</mrow></math> the
-number <!-- l. 87 --><math display="inline"><msub><mrow>X</mrow><mrow>g</mrow></msub></math>
+<!-- l. 87 --><math display="inline"><mrow><mi>g</mi><mo>=</mo><mo>{</mo><msub><mrow><mi>i</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mrow><mi>i</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>}</mo></mrow></math> the
+number <!-- l. 87 --><math display="inline"><msub><mrow><mi>X</mi></mrow><mrow><mi>g</mi></mrow></msub></math>
 of hyperedges that contain all its members is then the size of the intersection of
-<!-- l. 87 --><math display="inline">k</math> independent random
-subsets of sizes <!-- l. 87 --><math display="inline"><mrow><msubsup><mrow>d</mrow><mrow><msub><mrow>i</mrow><mrow>1</mrow></msub></mrow><mrow>(k)</mrow></msubsup>,…,<msubsup><mrow>d</mrow><mrow><msub><mrow>i</mrow><mrow>k</mrow></msub></mrow><mrow>(k)</mrow></msubsup></mrow></math>
-of an <!-- l. 87 --><math display="inline"><msub><mrow>N</mrow><mrow>k</mrow></msub></math>-element
+<!-- l. 87 --><math display="inline"><mi>k</mi></math> independent random
+subsets of sizes <!-- l. 87 --><math display="inline"><mrow><msubsup><mrow><mi>d</mi></mrow><mrow><msub><mrow><mi>i</mi></mrow><mrow><mn>1</mn></mrow></msub></mrow><mrow><mo>(</mo><mi>k</mi><mo>)</mo></mrow></msubsup><mo>,</mo><mo>…</mo><mo>,</mo><msubsup><mrow><mi>d</mi></mrow><mrow><msub><mrow><mi>i</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow><mrow><mo>(</mo><mi>k</mi><mo>)</mo></mrow></msubsup></mrow></math>
+of an <!-- l. 87 --><math display="inline"><msub><mrow><mi>N</mi></mrow><mrow><mi>k</mi></mrow></msub></math>-element
 set. Its distribution is computed iteratively: the intersection of the first two
                                                                      
 
@@ -247,24 +242,22 @@ set. Its distribution is computed iteratively: the intersection of the first two
 subsets is hypergeometric, and each further subset intersects the current
 intersection hypergeometrically, </p><table class="equation"><tr><td>
 <!-- l. 88 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x10-146002r4"></mstyle><!-- endlabel -->P<mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msup><mrow>X</mrow><mrow>(r+1)</mrow></msup> = x<mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle> =<msub><mrow> ∑</mrow><mrow>
-y</mrow></msub>P<mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msup><mrow>X</mrow><mrow>(r)</mrow></msup> = y<mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mspace class="thinspace" width="0.17em"></mspace><mfrac><mrow><mrow><mo fence="true" form="prefix">(</mo><mfrac linethickness="0.0pt"><mrow>y</mrow>
-<mrow>x</mrow></mfrac><mo fence="true" form="postfix">)</mo></mrow><mrow><mo fence="true" form="prefix">(</mo><mfrac linethickness="0.0pt"><mrow> <msub><mrow>N</mrow><mrow>k</mrow></msub>−y</mrow>
-<mrow><msub><mrow>d</mrow><mrow><msub><mrow>i</mrow><mrow>r+1</mrow></msub></mrow></msub>−x</mrow></mfrac><mo fence="true" form="postfix">)</mo></mrow></mrow>
-<mrow><mrow><mo fence="true" form="prefix">(</mo><mfrac linethickness="0.0pt"><mrow> <msub><mrow>N</mrow><mrow>k</mrow></msub></mrow>
-<mrow><msub><mrow>d</mrow><mrow><msub><mrow>i</mrow><mrow>r+1</mrow></msub></mrow></msub></mrow></mfrac><mo fence="true" form="postfix">)</mo></mrow></mrow></mfrac>    ,
-</mrow></math></td><td class="eq-no">(8.4)</td></tr></table>
-<!-- l. 91 --><p class="noindent">starting from <!-- l. 92 --><math display="inline"><mrow><msup><mrow>X</mrow><mrow>(1)</mrow></msup> = <msub><mrow>d</mrow><mrow><msub><mrow>i</mrow><mrow>1</mrow></msub></mrow></msub></mrow></math>. A
-group observed <!-- l. 92 --><math display="inline"><msub><mrow>n</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">obs</mtext></mstyle></mrow></msub></math> times
-receives the <!-- l. 92 --><math display="inline">p</math>-value
-<!-- l. 92 --><math display="inline"><mrow>P(<msub><mrow>X</mrow><mrow>g</mrow></msub> ≥<msub><mrow>n</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">obs</mtext></mstyle></mrow></msub>)</mrow></math> and is <span class="ec-lmri-10x-x-109">validated</span>
-if the <!-- l. 92 --><math display="inline">p</math>-value
+<mstyle class="label" id="x10-146002r4"></mstyle><!-- endlabel --><mi>P</mi><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msup><mrow><mi>X</mi></mrow><mrow><mo>(</mo><mi>r</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></msup><mo>=</mo><mi>x</mi><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mo>=</mo><msub><mrow><mo>∑</mo></mrow><mrow><mi>y</mi></mrow></msub><mi>P</mi><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msup><mrow><mi>X</mi></mrow><mrow><mo>(</mo><mi>r</mi><mo>)</mo></mrow></msup><mo>=</mo><mi>y</mi><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mspace class="thinspace" width="0.17em"></mspace><mfrac><mrow><mrow><mo fence="true" form="prefix">(</mo><mfrac linethickness="0.0pt"><mrow><mi>y</mi></mrow>
+<mrow><mi>x</mi></mrow></mfrac><mo fence="true" form="postfix">)</mo></mrow><mrow><mo fence="true" form="prefix">(</mo><mfrac linethickness="0.0pt"><mrow> <msub><mrow><mi>N</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>−</mo><mi>y</mi></mrow>
+<mrow><msub><mrow><mi>d</mi></mrow><mrow><msub><mrow><mi>i</mi></mrow><mrow><mi>r</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow></msub><mo>−</mo><mi>x</mi></mrow></mfrac><mo fence="true" form="postfix">)</mo></mrow></mrow>
+<mrow><mrow><mo fence="true" form="prefix">(</mo><mfrac linethickness="0.0pt"><mrow> <msub><mrow><mi>N</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow>
+<mrow><msub><mrow><mi>d</mi></mrow><mrow><msub><mrow><mi>i</mi></mrow><mrow><mi>r</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow></msub></mrow></mfrac><mo fence="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>,</mo></mrow></math></td><td class="eq-no">(8.4)</td></tr></table>
+<!-- l. 91 --><p class="noindent">starting from <!-- l. 92 --><math display="inline"><mrow><msup><mrow><mi>X</mi></mrow><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow></msup><mo>=</mo><msub><mrow><mi>d</mi></mrow><mrow><msub><mrow><mi>i</mi></mrow><mrow><mn>1</mn></mrow></msub></mrow></msub></mrow></math>. A
+group observed <!-- l. 92 --><math display="inline"><msub><mrow><mi>n</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">obs</mtext></mstyle></mrow></msub></math> times
+receives the <!-- l. 92 --><math display="inline"><mi>p</mi></math>-value
+<!-- l. 92 --><math display="inline"><mrow><mi>P</mi><mo>(</mo><msub><mrow><mi>X</mi></mrow><mrow><mi>g</mi></mrow></msub><mo>≥</mo><msub><mrow><mi>n</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">obs</mtext></mstyle></mrow></msub><mo>)</mo></mrow></math> and is <span class="ec-lmri-10x-x-109">validated</span>
+if the <!-- l. 92 --><math display="inline"><mi>p</mi></math>-value
 is below the significance level after correction for multiple testing. The conservative
 Bonferroni correction divides the level by the number of groups that could have been
-tested, <!-- l. 92 --><math display="inline"><mrow><mrow><mo fence="true" form="prefix">(</mo><mfrac linethickness="0.0pt"><mrow><msub><mrow>n</mrow><mrow>k</mrow></msub></mrow>
-<mrow>k</mrow></mfrac><mo fence="true" form="postfix">)</mo></mrow> </mrow></math> for
-the <!-- l. 92 --><math display="inline"><msub><mrow>n</mrow><mrow>k</mrow></msub></math> vertices
-active at size <!-- l. 92 --><math display="inline">k</math>;
+tested, <!-- l. 92 --><math display="inline"><mrow><mrow><mo fence="true" form="prefix">(</mo><mfrac linethickness="0.0pt"><mrow><msub><mrow><mi>n</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow>
+<mrow><mi>k</mi></mrow></mfrac><mo fence="true" form="postfix">)</mo></mrow> </mrow></math> for
+the <!-- l. 92 --><math display="inline"><msub><mrow><mi>n</mi></mrow><mrow><mi>k</mi></mrow></msub></math> vertices
+active at size <!-- l. 92 --><math display="inline"><mi>k</mi></math>;
 the Benjamini–Hochberg procedure [<a id="x10-146003"></a><a id="page.240"></a><a href="#X0-benjamini_1995">119</a>] controls the false discovery rate over the
 observed groups instead and is less strict. Validation separates two situations
 that frequency confounds: a group of very active vertices that meets a few times
@@ -286,7 +279,7 @@ their activity explains.
      intents  of  formal  concepts;  maximal  itemsets  bound  the  frequent
      family; the inclusion lattice orders it.
      </li>
-<li class="itemize">Rules <!-- l. 98 --><math display="inline">A ⇒C</math>
+<li class="itemize">Rules <!-- l. 98 --><math display="inline"><mi>A</mi><mo>⇒</mo><mi>C</mi></math>
      are hyperarcs; confidence, lift, leverage, conviction, Zhang (<a href="#x10-144002r2">8.2<!-- tex4ht:ref: eq:patterns:measures  --></a>).
      </li>
 <li class="itemize">ARHP: weight frequent itemsets by mean rule confidence (<a href="#x10-145003r3">8.3<!-- tex4ht:ref: eq:patterns:arhp  --></a>), cluster
@@ -385,7 +378,7 @@ ARHP weights are used to cluster the itemset hypergraph.
 </span><span class="label"><a id="x10-150004r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">W</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.itemset_hypergraph(fi, min_size=2).with_weights(w.reindex(fi[fi[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">size</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">&gt;= 2][</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">itemset</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_numpy</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
 <span class="label"><a id="x10-150005r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">clusters</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.hypergraph_louvain(W, random_state=0)</span></span>
    </pre><p>
-   The strongest rule is <!-- l. 133 --><math display="inline"><mrow>{<mstyle class="text"><mtext class="textsc" mathvariant="normal">finance</mtext></mstyle>,<mstyle class="text"><mtext class="textsc" mathvariant="normal">loss_damage</mtext></mstyle>,<mstyle class="text"><mtext class="textsc" mathvariant="normal">aid</mtext></mstyle>}⇒{<mstyle class="text"><mtext class="textsc" mathvariant="normal">developing</mtext></mstyle>}</mrow></math>
+   The strongest rule is <!-- l. 133 --><math display="inline"><mrow><mo>{</mo><mstyle class="text"><mtext class="textsc" mathvariant="normal">finance</mtext></mstyle><mo>,</mo><mstyle class="text"><mtext class="textsc" mathvariant="normal">loss_damage</mtext></mstyle><mo>,</mo><mstyle class="text"><mtext class="textsc" mathvariant="normal">aid</mtext></mstyle><mo>}</mo><mo>⇒</mo><mo>{</mo><mstyle class="text"><mtext class="textsc" mathvariant="normal">developing</mtext></mstyle><mo>}</mo></mrow></math>
 with confidence 0.925 and lift 5.34: articles that discuss finance, loss and damage,
 and aid almost always mention developing countries, and they do so 5.3 times
 more often than articles in general. The following rules predict the fourth
@@ -409,40 +402,40 @@ confidence at least 0.6, colored by lift.</span> </span></figcaption><!-- tex4ht
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/07_patterns/plot_26_association_rules.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/07_patterns/plot_26_association_rules.html" target="_blank" rel="noopener">Example <code>plot_26_association_rules.py</code> in the gallery</a></p></figure>
 <!-- l. 137 --><p class="noindent"><span class="paragraphHead" id="frequent-versus-significant"> <a id="x10-151000"></a><span class="ec-lmbx-10x-x-109">Frequent versus significant.</span></span>
    The last example plants four groups,
-<!-- l. 137 --><math display="inline"><mrow>{<msub><mrow>n</mrow><mrow>1</mrow></msub>,<msub><mrow>n</mrow><mrow>2</mrow></msub>,<msub><mrow>n</mrow><mrow>3</mrow></msub>}</mrow></math>,
-<!-- l. 137 --><math display="inline"><mrow>{<msub><mrow>n</mrow><mrow>4</mrow></msub>,<msub><mrow>n</mrow><mrow>5</mrow></msub>,<msub><mrow>n</mrow><mrow>6</mrow></msub>}</mrow></math>,
-<!-- l. 137 --><math display="inline"><mrow>{<msub><mrow>n</mrow><mrow>7</mrow></msub>,<msub><mrow>n</mrow><mrow>8</mrow></msub>}</mrow></math>, and
-<!-- l. 137 --><math display="inline"><mrow>{<msub><mrow>n</mrow><mrow>1</mrow></msub>,<msub><mrow>n</mrow><mrow>9</mrow></msub>,<msub><mrow>n</mrow><mrow>10</mrow></msub>,<msub><mrow>n</mrow><mrow>11</mrow></msub>}</mrow></math>, each
+<!-- l. 137 --><math display="inline"><mrow><mo>{</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>,</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>3</mn></mrow></msub><mo>}</mo></mrow></math>,
+<!-- l. 137 --><math display="inline"><mrow><mo>{</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>4</mn></mrow></msub><mo>,</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>5</mn></mrow></msub><mo>,</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>6</mn></mrow></msub><mo>}</mo></mrow></math>,
+<!-- l. 137 --><math display="inline"><mrow><mo>{</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>7</mn></mrow></msub><mo>,</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>8</mn></mrow></msub><mo>}</mo></mrow></math>, and
+<!-- l. 137 --><math display="inline"><mrow><mo>{</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>9</mn></mrow></msub><mo>,</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>10</mn></mrow></msub><mo>,</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>11</mn></mrow></msub><mo>}</mo></mrow></math>, each
 repeated six times, among 300 random hyperedges of two to four of forty vertices,
 and validates every observed vertex set.
 </p>
 <!-- l. 139 --><pre class="lstinputlisting" id="listing-30"><span class="label"><a id="x10-151001r25"></a></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.patterns.validated_hyperedges(H, alpha=0.01, correction=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">bonferroni</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
    </pre><p>
    Exactly the four planted groups are validated (fig. <a href="#statistically-validated-hyperedges1">8.5</a>). The four-vertex group
-<!-- l. 141 --><math display="inline"><mrow>{<msub><mrow>n</mrow><mrow>1</mrow></msub>,<msub><mrow>n</mrow><mrow>9</mrow></msub>,<msub><mrow>n</mrow><mrow>10</mrow></msub>,<msub><mrow>n</mrow><mrow>11</mrow></msub>}</mrow></math> has the
-smallest <!-- l. 141 --><math display="inline">p</math>-value
-(<!-- l. 141 --><math display="inline"><mrow>8.7 ×1<msup><mrow>0</mrow><mrow>−14</mrow></msup></mrow></math>;
+<!-- l. 141 --><math display="inline"><mrow><mo>{</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>9</mn></mrow></msub><mo>,</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>10</mn></mrow></msub><mo>,</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>11</mn></mrow></msub><mo>}</mo></mrow></math> has the
+smallest <!-- l. 141 --><math display="inline"><mi>p</mi></math>-value
+(<!-- l. 141 --><math display="inline"><mrow><mn>8.7</mn><mo>×</mo><mn>1</mn><msup><mrow><mn>0</mn></mrow><mrow><mo>−</mo><mn>14</mn></mrow></msup></mrow></math>;
 its expected multiplicity under the null is 0.042, and Bonferroni counts
-<!-- l. 141 --><math display="inline"><mrow><mrow><mo fence="true" form="prefix">(</mo><mfrac linethickness="0.0pt"><mrow>40</mrow>
-<mrow>4</mrow></mfrac><mo fence="true" form="postfix">)</mo></mrow> = 91<mspace class="thinspace" width="0.17em"></mspace>390</mrow></math>
+<!-- l. 141 --><math display="inline"><mrow><mrow><mo fence="true" form="prefix">(</mo><mfrac linethickness="0.0pt"><mrow><mn>40</mn></mrow>
+<mrow><mn>4</mn></mrow></mfrac><mo fence="true" form="postfix">)</mo></mrow><mo>=</mo><mn>91</mn><mspace class="thinspace" width="0.17em"></mspace><mn>390</mn></mrow></math>
 possible tests), followed by the two triples and the pair
-(<!-- l. 141 --><math display="inline"><mrow>9.0 ×1<msup><mrow>0</mrow><mrow>−6</mrow></msup></mrow></math> against an expected
-multiplicity of 0.88 and <!-- l. 141 --><math display="inline"><mrow><mrow><mo fence="true" form="prefix">(</mo><mfrac linethickness="0.0pt"><mrow>39</mrow>
-<mrow>2</mrow></mfrac><mo fence="true" form="postfix">)</mo></mrow>  = 741</mrow></math>
+(<!-- l. 141 --><math display="inline"><mrow><mn>9.0</mn><mo>×</mo><mn>1</mn><msup><mrow><mn>0</mn></mrow><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow></math> against an expected
+multiplicity of 0.88 and <!-- l. 141 --><math display="inline"><mrow><mrow><mo fence="true" form="prefix">(</mo><mfrac linethickness="0.0pt"><mrow><mn>39</mn></mrow>
+<mrow><mn>2</mn></mrow></mfrac><mo fence="true" form="postfix">)</mo></mrow><mo>=</mo><mn>741</mn></mrow></math>
 tests). Groups that occur twice by chance have
-<!-- l. 141 --><math display="inline">p</math>-values
-around <!-- l. 141 --><math display="inline"><mrow>1<msup><mrow>0</mrow><mrow>−3</mrow></msup></mrow></math>,
+<!-- l. 141 --><math display="inline"><mi>p</mi></math>-values
+around <!-- l. 141 --><math display="inline"><mrow><mn>1</mn><msup><mrow><mn>0</mn></mrow><mrow><mo>−</mo><mn>3</mn></mrow></msup></mrow></math>,
 far above the Bonferroni threshold. The order of significance is not the order of
 frequency, since all planted groups occur six times: a repeated pair is much less
 surprising than a repeated quadruple, and the test accounts for this. The vertex
-<!-- l. 141 --><math display="inline"><msub><mrow>n</mrow><mrow>1</mrow></msub></math>
+<!-- l. 141 --><math display="inline"><msub><mrow><mi>n</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
 belongs to two planted groups and is therefore very active; a frequency-based
 method would rank many of its chance co-occurrences highly, while the validation
 discounts them.
    </p><figure class="figure">
 <!-- l. 143 --><p class="noindent" id="statistically-validated-hyperedges1"><img alt="Figure 8.5" class="exfig" src="figures/07_patterns/plot_27_validated_hyperedges_1.png"/> <a id="x10-151004r5"></a>
 </p>
-<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.5. </span></span><span class="content"><span class="ec-lmr-10">Multiplicity and significance (</span><!-- l. 143 --><math display="inline"><mrow> −<msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>10</mrow></msub>p</mrow></math><span class="ec-lmr-10">)
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.5. </span></span><span class="content"><span class="ec-lmr-10">Multiplicity and significance (</span><!-- l. 143 --><math display="inline"><mrow><mo>−</mo><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow><mn>10</mn></mrow></msub><mi>p</mi></mrow></math><span class="ec-lmr-10">)
 of  every  distinct  vertex  set  of  a  hypergraph  with  four  planted  groups  among
 random hyperedges; the validated sets (orange) are exactly the planted ones.</span> </span></figcaption><!-- tex4ht:label?: x10-151004r5  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/07_patterns/plot_27_validated_hyperedges.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/07_patterns/plot_27_validated_hyperedges.html" target="_blank" rel="noopener">Example <code>plot_27_validated_hyperedges.py</code> in the gallery</a></p></figure>

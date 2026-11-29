@@ -71,7 +71,7 @@ a category.
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.1.  </span></span><span class="content"><span class="ec-lmr-10">Four  ways  to  draw  the  same  four-vertex  hyperedge  on  the
 same  layout.  The  padded  convex  hull  (HyperGodot)  encloses  the  non-member</span>
-<!-- l. 51 --><math display="inline">x</math><span class="ec-lmr-10">;
+<!-- l. 51 --><math display="inline"><mi>x</mi></math><span class="ec-lmr-10">;
 an implicit isocontour (Bubble Sets) bends around it; the star with a hub node
 never  encloses  anything  but  adds  a  node;  the  minimum  spanning  tree  of  the
 members (HAT-VIS) is the lightest mark but looks like a path structure inside the
@@ -85,36 +85,32 @@ is a good picture [<a id="x6-61001"></a><a id="page.105"></a><a href="#X0-frucht
 on pairs; one option is to run a graph layout on the star expansion, where every
 hyperedge node pulls its members together [<a id="x6-61002"></a><a href="#X0-arafat_2017">59</a>], another is to attract every vertex
 to the centroid of each of its hyperedges. HyperGodot [<a id="x6-61003"></a><a href="#X0-ficsor_2025_hypergodot">2</a>] uses the second. With
-<!-- l. 59 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow>i</mrow></msub></math> the position
-of vertex <!-- l. 59 --><math display="inline">i</math> and
-<!-- l. 59 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐜</mtext></mstyle></mrow><mrow>e</mrow></msub> =  <mfrac><mrow>1</mrow>
-<mrow>|e|</mrow></mfrac><msub><mrow>∑
-  <!-- nolimits --></mrow><mrow>j∈e</mrow></msub><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow>j</mrow></msub></mrow></math> the centroid of
-hyperedge <!-- l. 59 --><math display="inline">e</math>, the
-force on vertex <!-- l. 59 --><math display="inline">i</math>
+<!-- l. 59 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub></math> the position
+of vertex <!-- l. 59 --><math display="inline"><mi>i</mi></math> and
+<!-- l. 59 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐜</mtext></mstyle></mrow><mrow><mi>e</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mo>|</mo><mi>e</mi><mo>|</mo></mrow></mfrac><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>j</mi><mo>∈</mo><mi>e</mi></mrow></msub><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow><mi>j</mi></mrow></msub></mrow></math> the centroid of
+hyperedge <!-- l. 59 --><math display="inline"><mi>e</mi></math>, the
+force on vertex <!-- l. 59 --><math display="inline"><mi>i</mi></math>
 is </p><table class="equation"><tr><td>
 <!-- l. 60 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x6-61004r1"></mstyle><!-- endlabel --><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐅</mtext></mstyle></mrow><mrow>i</mrow></msub> =<msub><mrow> ∑
-   </mrow><mrow>e∋i</mrow></msub><msub><mrow>k</mrow><mrow>s</mrow></msub><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle> <mrow><mo fence="true" form="prefix">‖</mo><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐜</mtext></mstyle></mrow><mrow>e</mrow></msub> −<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow>i</mrow></msub></mrow><mo fence="true" form="postfix">‖</mo></mrow> −<msub><mrow>l</mrow><mrow>0</mrow></msub><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mspace class="thinspace" width="0.17em"></mspace> <mfrac><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐜</mtext></mstyle></mrow><mrow>e</mrow></msub> −<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow>i</mrow></msub></mrow>
-<mrow> <mrow><mo fence="true" form="prefix">‖</mo><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐜</mtext></mstyle></mrow><mrow>e</mrow></msub> −<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow>i</mrow></msub></mrow><mo fence="true" form="postfix">‖</mo></mrow> </mrow></mfrac><mspace class="thickpace" width="0.28em"></mspace> + <mspace class="thickpace" width="0.28em"></mspace><msub><mrow>∑
-   </mrow><mrow>j≠i</mrow></msub> <mfrac><mrow><msub><mrow>k</mrow><mrow>r</mrow></msub></mrow>
-<mrow><msup><mrow> <mrow><mo fence="true" form="prefix">‖</mo><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow>i</mrow></msub> −<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow>j</mrow></msub></mrow><mo fence="true" form="postfix">‖</mo></mrow> </mrow><mrow>2</mrow></msup></mrow></mfrac><mspace class="thinspace" width="0.17em"></mspace> <mfrac><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow>i</mrow></msub> −<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow>j</mrow></msub></mrow>
-<mrow> <mrow><mo fence="true" form="prefix">‖</mo><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow>i</mrow></msub> −<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow>j</mrow></msub></mrow><mo fence="true" form="postfix">‖</mo></mrow> </mrow></mfrac>,
-</mrow></math></td><td class="eq-no">(4.1)</td></tr></table>
-<!-- l. 64 --><p class="noindent">a Hooke spring of constant <!-- l. 65 --><math display="inline"><msub><mrow>k</mrow><mrow>s</mrow></msub></math>
-and rest length <!-- l. 65 --><math display="inline"><msub><mrow>l</mrow><mrow>0</mrow></msub></math>
+<mstyle class="label" id="x6-61004r1"></mstyle><!-- endlabel --><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐅</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub><mo>=</mo><msub><mrow><mo>∑</mo></mrow><mrow><mi>e</mi><mo>∋</mo><mi>i</mi></mrow></msub><msub><mrow><mi>k</mi></mrow><mrow><mi>s</mi></mrow></msub><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle> <mrow><mo fence="true" form="prefix">‖</mo><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐜</mtext></mstyle></mrow><mrow><mi>e</mi></mrow></msub><mo>−</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub></mrow><mo fence="true" form="postfix">‖</mo></mrow><mo>−</mo><msub><mrow><mi>l</mi></mrow><mrow><mn>0</mn></mrow></msub><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mspace class="thinspace" width="0.17em"></mspace> <mfrac><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐜</mtext></mstyle></mrow><mrow><mi>e</mi></mrow></msub><mo>−</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub></mrow>
+<mrow> <mrow><mo fence="true" form="prefix">‖</mo><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐜</mtext></mstyle></mrow><mrow><mi>e</mi></mrow></msub><mo>−</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub></mrow><mo fence="true" form="postfix">‖</mo></mrow> </mrow></mfrac><mspace class="thickpace" width="0.28em"></mspace><mo>+</mo><mspace class="thickpace" width="0.28em"></mspace><msub><mrow><mo>∑</mo></mrow><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></msub> <mfrac><mrow><msub><mrow><mi>k</mi></mrow><mrow><mi>r</mi></mrow></msub></mrow>
+<mrow><msup><mrow> <mrow><mo fence="true" form="prefix">‖</mo><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub><mo>−</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow><mi>j</mi></mrow></msub></mrow><mo fence="true" form="postfix">‖</mo></mrow> </mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mspace class="thinspace" width="0.17em"></mspace> <mfrac><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub><mo>−</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow><mi>j</mi></mrow></msub></mrow>
+<mrow> <mrow><mo fence="true" form="prefix">‖</mo><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub><mo>−</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow><mi>j</mi></mrow></msub></mrow><mo fence="true" form="postfix">‖</mo></mrow> </mrow></mfrac><mo>,</mo></mrow></math></td><td class="eq-no">(4.1)</td></tr></table>
+<!-- l. 64 --><p class="noindent">a Hooke spring of constant <!-- l. 65 --><math display="inline"><msub><mrow><mi>k</mi></mrow><mrow><mi>s</mi></mrow></msub></math>
+and rest length <!-- l. 65 --><math display="inline"><msub><mrow><mi>l</mi></mrow><mrow><mn>0</mn></mrow></msub></math>
 toward every centroid and an inverse-square repulsion of strength
-<!-- l. 65 --><math display="inline"><msub><mrow>k</mrow><mrow>r</mrow></msub></math> from
+<!-- l. 65 --><math display="inline"><msub><mrow><mi>k</mi></mrow><mrow><mi>r</mi></mrow></msub></math> from
 every other vertex. Each iteration moves every vertex by the damped force,
-<!-- l. 65 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow>i</mrow></msub> ←<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow>i</mrow></msub> + γ<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐅</mtext></mstyle></mrow><mrow>i</mrow></msub></mrow></math>, and <span class="ec-lmtt-10x-x-109">hatvis</span>
+<!-- l. 65 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub><mo>←</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub><mo>+</mo><mi>γ</mi><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐅</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub></mrow></math>, and <span class="ec-lmtt-10x-x-109">hatvis</span>
                                                                      
 
                                                                      
 caps a single displacement for numerical safety. The defaults are those of HyperGodot (500
-iterations, <!-- l. 65 --><math display="inline"><mrow><msub><mrow>k</mrow><mrow>r</mrow></msub> = 250</mrow></math>,
-<!-- l. 65 --><math display="inline"><mrow><msub><mrow>l</mrow><mrow>0</mrow></msub> = 30</mrow></math> in pixel
-units, <!-- l. 65 --><math display="inline"><mrow><msub><mrow>k</mrow><mrow>s</mrow></msub> = 0.1</mrow></math>,
-<!-- l. 65 --><math display="inline">γ = 0.9</math>). The
+iterations, <!-- l. 65 --><math display="inline"><mrow><msub><mrow><mi>k</mi></mrow><mrow><mi>r</mi></mrow></msub><mo>=</mo><mn>250</mn></mrow></math>,
+<!-- l. 65 --><math display="inline"><mrow><msub><mrow><mi>l</mi></mrow><mrow><mn>0</mn></mrow></msub><mo>=</mo><mn>30</mn></mrow></math> in pixel
+units, <!-- l. 65 --><math display="inline"><mrow><msub><mrow><mi>k</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>=</mo><mn>0.1</mn></mrow></math>,
+<!-- l. 65 --><math display="inline"><mi>γ</mi><mo>=</mo><mn>0.9</mn></math>). The
 paper states the repulsion with an inverse-distance magnitude, while
 its source code uses the inverse square; <span class="ec-lmtt-10x-x-109">hatvis </span>follows the code, which
 yields the published pictures. Because the spring acts on the centroid, a
@@ -149,24 +145,21 @@ for the drawings in this book and can be measured.
                                                                      
 </p><!-- l. 75 --><p class="indent">   The first is <span class="ec-lmri-10x-x-109">faithfulness</span>: vertices that are similar in the
 hypergraph should be close in the plane. With the dissimilarities
-<!-- l. 75 --><math display="inline"><msub><mrow>δ</mrow><mrow>ij</mrow></msub></math> of chapter <a href="05-similarity-based-visualization.html#similaritybased-visualization">5</a>
+<!-- l. 75 --><math display="inline"><msub><mrow><mi>δ</mi></mrow><mrow><mi>ij</mi></mrow></msub></math> of chapter <a href="05-similarity-based-visualization.html#similaritybased-visualization">5</a>
 (by default one minus the transitive weighted Jaccard similarity) and the Euclidean
-distances <!-- l. 75 --><math display="inline"><msub><mrow>d</mrow><mrow>ij</mrow></msub></math>
+distances <!-- l. 75 --><math display="inline"><msub><mrow><mi>d</mi></mrow><mrow><mi>ij</mi></mrow></msub></math>
 of the layout, the normalized <span class="ec-lmri-10x-x-109">stress </span>after optimal scaling is </p><table class="equation"><tr><td>
 <!-- l. 76 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x6-63001r2"></mstyle><!-- endlabel --><mstyle class="text"><mtext>stress</mtext></mstyle> =<msub><mrow> min </mrow><mrow>α&gt;0</mrow></msub><mfrac><mrow><msub><mrow> ∑
-  </mrow><mrow>i&lt;j</mrow></msub><msup><mrow>(<msub><mrow>d</mrow><mrow>ij</mrow></msub> −α<mspace class="thinspace" width="0.17em"></mspace><msub><mrow>δ</mrow><mrow>ij</mrow></msub>)</mrow><mrow>2</mrow></msup></mrow>
-<mrow><msub><mrow> ∑
-  </mrow><mrow>i&lt;j</mrow></msub><msubsup><mrow>d</mrow><mrow>ij</mrow><mrow>2</mrow></msubsup></mrow></mfrac>        ,
-</mrow></math></td><td class="eq-no">(4.2)</td></tr></table>
+<mstyle class="label" id="x6-63001r2"></mstyle><!-- endlabel --><mstyle class="text"><mtext>stress</mtext></mstyle><mo>=</mo><msub><mrow><mi>min</mi></mrow><mrow><mi>α</mi><mo>&gt;</mo><mn>0</mn></mrow></msub><mfrac><mrow><msub><mrow><mo>∑</mo></mrow><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></msub><msup><mrow><mo>(</mo><msub><mrow><mi>d</mi></mrow><mrow><mi>ij</mi></mrow></msub><mo>−</mo><mi>α</mi><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>δ</mi></mrow><mrow><mi>ij</mi></mrow></msub><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow>
+<mrow><msub><mrow><mo>∑</mo></mrow><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></msub><msubsup><mrow><mi>d</mi></mrow><mrow><mi>ij</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></mfrac><mo>,</mo></mrow></math></td><td class="eq-no">(4.2)</td></tr></table>
 <!-- l. 79 --><p class="noindent">a scale-free version of Kruskal’s stress [<a id="x6-63002"></a><a id="page.107"></a><a href="#X0-kruskal_1964">60</a>]; it is zero when the layout reproduces
 the dissimilarities up to scale.
 </p><!-- l. 82 --><p class="indent">   The second is <span class="ec-lmri-10x-x-109">legibility of the hyperedges</span>: a hull should
 contain its members and nothing else. An <span class="ec-lmri-10x-x-109">intrusion </span>is a pair
-<!-- l. 82 --><math display="inline">(j,e)</math> with
-<!-- l. 82 --><math display="inline">j∉e</math> such that vertex
-<!-- l. 82 --><math display="inline">j</math> lies inside the padded
-convex hull of <!-- l. 82 --><math display="inline">e</math>.
+<!-- l. 82 --><math display="inline"><mo>(</mo><mi>j</mi><mo>,</mo><mi>e</mi><mo>)</mo></math> with
+<!-- l. 82 --><math display="inline"><mi>j</mi><mo>∉</mo><mi>e</mi></math> such that vertex
+<!-- l. 82 --><math display="inline"><mi>j</mi></math> lies inside the padded
+convex hull of <!-- l. 82 --><math display="inline"><mi>e</mi></math>.
 The number of intrusions, the number of hyperedges with at least one intrusion,
 and the mean hull area summarize how readable the hull drawing of a layout will
 be. A layout with zero intrusions can be drawn with convex hulls without any
@@ -189,18 +182,17 @@ that vertex; HyperGodot therefore gives each successive hyperedge a
 slightly larger disc at a shared vertex, so that the outlines form concentric
 rings and every hyperedge remains traceable through the junction. In
 <span class="ec-lmtt-10x-x-109">hatvis </span>the hyperedges are drawn smallest first, and the disc of vertex
-<!-- l. 88 --><math display="inline">i</math> in
-hyperedge <!-- l. 88 --><math display="inline">e</math>
+<!-- l. 88 --><math display="inline"><mi>i</mi></math> in
+hyperedge <!-- l. 88 --><math display="inline"><mi>e</mi></math>
 has radius </p><table class="equation"><tr><td>
 <!-- l. 89 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x6-65002r3"></mstyle><!-- endlabel --><msub><mrow>r</mrow><mrow>ie</mrow></msub> = p<mspace class="thinspace" width="0.17em"></mspace><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle>1 + η<mspace class="thinspace" width="0.17em"></mspace><msub><mrow>ℓ</mrow><mrow>i</mrow></msub>(e)<mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle>,
-</mrow></math></td><td class="eq-no">(4.3)</td></tr></table>
-<!-- l. 92 --><p class="noindent">where <!-- l. 93 --><math display="inline">p</math>
+<mstyle class="label" id="x6-65002r3"></mstyle><!-- endlabel --><msub><mrow><mi>r</mi></mrow><mrow><mi>ie</mi></mrow></msub><mo>=</mo><mi>p</mi><mspace class="thinspace" width="0.17em"></mspace><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mn>1</mn><mo>+</mo><mi>η</mi><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>(</mo><mi>e</mi><mo>)</mo><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mo>,</mo></mrow></math></td><td class="eq-no">(4.3)</td></tr></table>
+<!-- l. 92 --><p class="noindent">where <!-- l. 93 --><math display="inline"><mi>p</mi></math>
 is the base padding (3% of the layout extent by default),
-<!-- l. 93 --><math display="inline">η</math> the padding step (0.45),
-and <!-- l. 93 --><math display="inline"><mrow><msub><mrow>ℓ</mrow><mrow>i</mrow></msub>(e)</mrow></math> the number of
-hyperedges containing <!-- l. 93 --><math display="inline">i</math>
-that were drawn before <!-- l. 93 --><math display="inline">e</math>.
+<!-- l. 93 --><math display="inline"><mi>η</mi></math> the padding step (0.45),
+and <!-- l. 93 --><math display="inline"><mrow><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>(</mo><mi>e</mi><mo>)</mo></mrow></math> the number of
+hyperedges containing <!-- l. 93 --><math display="inline"><mi>i</mi></math>
+that were drawn before <!-- l. 93 --><math display="inline"><mi>e</mi></math>.
 The <span class="ec-lmri-10x-x-109">smooth </span>variant rounds the hull corners by Chaikin’s corner cutting
 [<a id="x6-65003"></a><a href="#X0-chaikin_1974">62</a>].
    
@@ -213,10 +205,7 @@ The <span class="ec-lmri-10x-x-109">smooth </span>variant rounds the hull corner
 positive near the members and negative near the non-members, so that the
 outline bends around intruders. <span class="ec-lmtt-10x-x-109">hatvis </span>uses the field </p><table class="equation"><tr><td>
 <!-- l. 96 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x6-66002r4"></mstyle><!-- endlabel --><msub><mrow>f</mrow><mrow>e</mrow></msub>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle>) =<msub><mrow> ∑
-   </mrow><mrow>j∈e</mrow></msub><msub><mrow>k</mrow><mrow>σ</mrow></msub>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle> −<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow>j</mrow></msub>)<mspace class="thickpace" width="0.28em"></mspace> −<mspace class="thickpace" width="0.28em"></mspace>η<msub><mrow>∑
-   </mrow><mrow>j∉e</mrow></msub><msub><mrow>k</mrow><mrow>σ</mrow></msub>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle> −<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow>j</mrow></msub>),<mspace class="qquad" width="2em"></mspace><msub><mrow>k</mrow><mrow>σ</mrow></msub>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐮</mtext></mstyle>) = <mi class="loglike">exp</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mspace class="negthinspace" width="-0.17em"></mspace><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle> −<msup><mrow> <mrow><mo fence="true" form="prefix">‖</mo><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐮</mtext></mstyle></mrow><mo fence="true" form="postfix">‖</mo></mrow></mrow><mrow>2</mrow></msup>∕2<msup><mrow>σ</mrow><mrow>2</mrow></msup><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle>,
-</mrow></math></td><td class="eq-no">(4.4)</td></tr></table>
+<mstyle class="label" id="x6-66002r4"></mstyle><!-- endlabel --><msub><mrow><mi>f</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>)</mo><mo>=</mo><msub><mrow><mo>∑</mo></mrow><mrow><mi>j</mi><mo>∈</mo><mi>e</mi></mrow></msub><msub><mrow><mi>k</mi></mrow><mrow><mi>σ</mi></mrow></msub><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>−</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow><mi>j</mi></mrow></msub><mo>)</mo><mspace class="thickpace" width="0.28em"></mspace><mo>−</mo><mspace class="thickpace" width="0.28em"></mspace><mi>η</mi><msub><mrow><mo>∑</mo></mrow><mrow><mi>j</mi><mo>∉</mo><mi>e</mi></mrow></msub><msub><mrow><mi>k</mi></mrow><mrow><mi>σ</mi></mrow></msub><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>−</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow><mi>j</mi></mrow></msub><mo>)</mo><mo>,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mi>k</mi></mrow><mrow><mi>σ</mi></mrow></msub><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐮</mtext></mstyle><mo>)</mo><mo>=</mo><mi class="loglike">exp</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mspace class="negthinspace" width="-0.17em"></mspace><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mo>−</mo><msup><mrow> <mrow><mo fence="true" form="prefix">‖</mo><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐮</mtext></mstyle></mrow><mo fence="true" form="postfix">‖</mo></mrow></mrow><mrow><mn>2</mn></mrow></msup><mo>∕</mo><mn>2</mn><msup><mrow><mi>σ</mi></mrow><mrow><mn>2</mn></mrow></msup><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mo>,</mo></mrow></math></td><td class="eq-no">(4.4)</td></tr></table>
 <!-- l. 100 --><p class="noindent">thresholded at half the kernel peak, and keeps the contour pieces that contain a
 member. The outline may split into several pieces when the members are
 far apart, which is itself informative: the layout does not support the
@@ -258,8 +247,8 @@ gray.
    
 </p>
 <!-- l. 111 --><p class="noindent"><span class="paragraphHead" id="linked-primal-and-dual-views"> <a id="x6-71000"></a><span class="ec-lmbx-10x-x-109">Linked primal and dual views.</span></span>
-   A vertex of <!-- l. 111 --><math display="inline">H</math>
-is a hyperedge of <!-- l. 111 --><math display="inline"><msup><mrow>H</mrow><mrow>∗</mrow></msup></math>
+   A vertex of <!-- l. 111 --><math display="inline"><mi>H</mi></math>
+is a hyperedge of <!-- l. 111 --><math display="inline"><msup><mrow><mi>H</mi></mrow><mrow><mo>∗</mo></mrow></msup></math>
 and vice versa. Qu et al. [<a id="x6-71001"></a><a id="page.110"></a><a href="#X0-qu_2022_polygon">66</a>] showed that drawing the two side by side, with the
 color of a hyperedge in one view equal to the color of the corresponding
 vertex in the other, helps users switch between the entity-centered and the
@@ -368,8 +357,8 @@ an intrusion is a non-member inside a padded hull.</span> </span></figcaption><!
 </div>
 <!-- l. 163 --><p class="indent">   Table <a href="#quality-of-six-layouts-of-the-production-example">4.1</a> and fig. <a href="#six-layouts-of-the-production-example">4.2</a> show that no classical layout wins on both measures.
 The similarity layout of HAT-VIS is faithful (stress 0.080) but places the robot
-<!-- l. 163 --><math display="inline"><msub><mrow>R</mrow><mrow>2</mrow></msub></math> and the
-inspection system <!-- l. 163 --><math display="inline">I</math>
+<!-- l. 163 --><math display="inline"><msub><mrow><mi>R</mi></mrow><mrow><mn>2</mn></mrow></msub></math> and the
+inspection system <!-- l. 163 --><math display="inline"><mi>I</mi></math>
 on the same point and produces two intrusions. The force-directed layout
 of HyperGodot spreads the vertices evenly, with larger hulls and one
 intrusion. The spectral layout is compact but collapses vertices of the same
@@ -397,16 +386,16 @@ hyperedge style is a single argument.
    </pre><p>
    Figure <a href="#seven-hyperedge-styles-and-the-vertex-filter">4.3</a> compares the styles. The padded and smooth
 hulls show the concentric rings at the shared components
-<!-- l. 171 --><math display="inline"><msub><mrow>C</mrow><mrow>2</mrow></msub></math> and
-<!-- l. 171 --><math display="inline"><msub><mrow>C</mrow><mrow>3</mrow></msub></math>, so that the four
-tasks meeting at <!-- l. 171 --><math display="inline"><msub><mrow>C</mrow><mrow>3</mrow></msub></math>
+<!-- l. 171 --><math display="inline"><msub><mrow><mi>C</mi></mrow><mrow><mn>2</mn></mrow></msub></math> and
+<!-- l. 171 --><math display="inline"><msub><mrow><mi>C</mi></mrow><mrow><mn>3</mn></mrow></msub></math>, so that the four
+tasks meeting at <!-- l. 171 --><math display="inline"><msub><mrow><mi>C</mi></mrow><mrow><mn>3</mn></mrow></msub></math>
 can be told apart. The isocontours are tighter than the hulls and
 separate the long, thin hyperedges better; the ellipses are easy to
 follow but overlap more. Polygons and trees use the least ink and are
 suitable when the hyperedges are small and numerous; the star style
 makes the tasks visible as nodes, which helps when the tasks themselves
 carry attributes. The last panel applies the vertex filter to the component
-<!-- l. 171 --><math display="inline"><msub><mrow>C</mrow><mrow>3</mrow></msub></math>: its
+<!-- l. 171 --><math display="inline"><msub><mrow><mi>C</mi></mrow><mrow><mn>3</mn></mrow></msub></math>: its
 four tasks (assembly, robotic welding, quality control, inspection) are drawn in
 color, the rest in gray.
    </p><figure class="figure">
@@ -415,7 +404,7 @@ color, the rest in gray.
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.3. </span></span><span class="content"><span class="ec-lmr-10">The production example drawn with seven hyperedge styles on the
 same membership-aware layout, and with the vertex filter of HyperGodot applied
 to                                           the                                           component</span>
-<!-- l. 173 --><math display="inline"><msub><mrow>C</mrow><mrow>3</mrow></msub></math>
+<!-- l. 173 --><math display="inline"><msub><mrow><mi>C</mi></mrow><mrow><mn>3</mn></mrow></msub></math>
 <span class="ec-lmr-10">(bottom right).</span> </span></figcaption><!-- tex4ht:label?: x6-77003r3  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/03_node_link/plot_10_hyperedge_styles.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/03_node_link/plot_10_hyperedge_styles.html" target="_blank" rel="noopener">Example <code>plot_10_hyperedge_styles.py</code> in the gallery</a></p></figure>
 <!-- l. 175 --><p class="noindent"><span class="paragraphHead" id="human-and-machine-work"> <a id="x6-78000"></a><span class="ec-lmbx-10x-x-109">Human and machine work.</span></span>
@@ -434,7 +423,7 @@ of tasks.
 two tasks with 45 minutes, which are the totals reported in [<a id="x6-78007"></a><a id="page.122"></a><a href="#X0-ficsor_2025_hypergodot">2</a>]; only the assembly
 time (30 minutes) is given individually in the paper, and the other individual times
 in the data set are illustrative values that respect the totals. The component
-<!-- l. 179 --><math display="inline"><msub><mrow>C</mrow><mrow>3</mrow></msub></math> is
+<!-- l. 179 --><math display="inline"><msub><mrow><mi>C</mi></mrow><mrow><mn>3</mn></mrow></msub></math> is
 involved in the largest number of tasks (four). In fig. <a href="#human-and-machine-tasks-of-the-production-example">4.4</a> the dashed machine
 tasks (CNC milling and robotic welding) sit between the design tasks and the
 assembly-and-inspection cluster, so the drawing shows that the automated steps
@@ -457,8 +446,8 @@ linked colors.
    In the dual view the seven tasks are the vertices and every entity is a hyperedge
 around the tasks it takes part in. Entities that take part in a single task become
 singleton hyperedges (small rings around one task), and the components
-<!-- l. 187 --><math display="inline"><msub><mrow>C</mrow><mrow>2</mrow></msub></math> and
-<!-- l. 187 --><math display="inline"><msub><mrow>C</mrow><mrow>3</mrow></msub></math>,
+<!-- l. 187 --><math display="inline"><msub><mrow><mi>C</mi></mrow><mrow><mn>2</mn></mrow></msub></math> and
+<!-- l. 187 --><math display="inline"><msub><mrow><mi>C</mi></mrow><mrow><mn>3</mn></mrow></msub></math>,
 which connect several tasks, become the large hyperedges that hold the process
 together. The dual makes the question “which tasks would be affected if this
 entity failed” immediate.
