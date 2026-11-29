@@ -21,9 +21,9 @@
 <div class="layout">
 <aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-representations-and-interchange.html'><span class='num'>2</span>Representations and interchange</a></li><li><a href='03-matrix-views.html'><span class='num'>3</span>Matrix views</a></li><li><a href='04-node-link-and-set-views.html'><span class='num'>4</span>Node-link and set views</a></li><li class='current'><a href='05-similarity-based-visualization.html'><span class='num'>5</span>Similarity-based visualization</a></li><li><a href='06-walks-connectivity-and-centrality.html'><span class='num'>6</span>Walks, connectivity, and centrality</a></li><li><a href='07-clustering-and-partitioning.html'><span class='num'>7</span>Clustering and partitioning</a></li><li><a href='08-frequent-patterns-and-association-rules.html'><span class='num'>8</span>Frequent patterns and association rules</a></li><li><a href='09-higher-order-structure-and-null.html'><span class='num'>9</span>Higher-order structure and null models</a></li><li><a href='10-combinatorial-problem-solving.html'><span class='num'>10</span>Combinatorial problem solving</a></li><li><a href='11-dynamics-and-learning.html'><span class='num'>11</span>Dynamics and learning</a></li><li><a href='12-temporal-and-comparative-analysis.html'><span class='num'>12</span>Temporal and comparative analysis</a></li><li><a href='13-what-the-hypergraph-view-buys.html'><span class='num'>13</span>What the hypergraph view buys</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-migrating-from-hat-vis-hypergodot.html'><span class='num'>B</span>Migrating from HAT-VIS, HyperGodot, and other packages</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
 <main class="content">
-
+<span id="examplessimilarityplotmembershiplayoutpy"></span><span id="examplessimilarityplotelectriccarpy1"></span><span id="examplessimilarityplotelectriccarpy"></span>
 <!-- l. 1 -->
-<h2 class="chapterHead"><span class="titlemark">Chapter 5</span><br/><a id="x7-820005"></a>Similarity-based visualization</h2>
+<h2 class="chapterHead" id="similaritybased-visualization"><span class="titlemark">Chapter 5</span><br/> <a id="x7-820005"></a>Similarity-based visualization</h2>
 <div class="box roadmap">
 <!-- l. 3 --><p class="indent">   HAT-VIS draws a hypergraph by placing vertices according to how similar
 their memberships are, so that the distance in the picture carries meaning. This
@@ -37,28 +37,31 @@ house of quality of an autonomous electric car, the case study of the HAT-VIS
 paper.
 </p>
 </div>
-<h3 class="sectionHead"><span class="titlemark">5.1   </span> <a id="x7-830005.1"></a>Problem and idea</h3>
+<h3 class="sectionHead" id="problem-and-idea4"><span class="titlemark">5.1   </span> <a id="x7-830005.1"></a>Problem and idea</h3>
 <!-- l. 8 --><p class="noindent">A force-directed layout places vertices so that the drawing looks balanced; the
 distance between two vertices has no direct meaning. For many questions,
 however, the distance is exactly what one wants to read: two customer
 requirements that are served by the same engineering solutions should appear
 close, two resources that are always used together should overlap, and a
 resource that links two otherwise separate groups should sit between
-them. HAT-VIS [<a id="x7-83001"></a><a href="bibliography.html#cite.0@czvetko:2024:hatvis">1</a>] achieves this by deriving a similarity between vertices
+them. HAT-VIS [<a id="x7-83001"></a><a id="page.133"></a><a href="#X0-czvetko_2024_hatvis">1</a>] achieves this by deriving a similarity between vertices
 from their incidence profiles and placing the vertices so that their planar
-distances approximate the dissimilarities (fig. <a href="#x7-83002r1">5.1</a>). The layout is then a
+distances approximate the dissimilarities (fig. <a href="#the-similaritybased-visualization-pipeline">5.1</a>). The layout is then a
 map of the similarity structure, and the hyperedges are drawn on top of
 it.
 </p><!-- l. 10 --><p class="indent">   The approach has two consequences that this chapter addresses. Vertices with
-identical memberships become identical points (section <a href="02-representations-and-interchange.html#x4-210002.2.4">2.2.4</a>), which is correct
+identical memberships become identical points (section <a href="02-representations-and-interchange.html#what-is-lost">2.2.4</a>), which is correct
 but needs care in the drawing. And a layout that is faithful to similarities can
 still place a non-member inside the outline of a hyperedge, because the
 non-member may resemble the members without belonging to the group; the
-membership-aware layout of section <a href="#x7-890005.2.5">5.2.5</a> reduces such intrusions without giving
+membership-aware layout of section <a href="#the-membershipaware-layout">5.2.5</a> reduces such intrusions without giving
 up the meaning of the distances.
+                                                                     
+
+                                                                     
 </p>
 <figure class="figure">
-<!-- l. 13 --><p class="noindent"><img alt="Figure 5.1" src="main_web7x.svg"/>
+<!-- l. 13 --><p class="noindent" id="the-similaritybased-visualization-pipeline"><img alt="Figure 5.1" src="main_web7x.svg"/>
 <a id="x7-83002r1"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.1.  </span></span><span class="content"><span class="ec-lmr-10">The  similarity-based  visualization  pipeline  of  HAT-VIS  with  the
@@ -69,89 +72,85 @@ projection  step  moves  non-members  out  of  the  hyperedges  while  keeping  
 similarity geometry.</span>
 </span></figcaption><!-- tex4ht:label?: x7-83002r1  -->
 </figure>
-<h3 class="sectionHead"><span class="titlemark">5.2   </span> <a id="x7-840005.2"></a>Theory</h3>
-<!-- l. 33 --><p class="noindent">
-</p>
-<h4 class="subsectionHead"><span class="titlemark">5.2.1   </span> <a id="x7-850005.2.1"></a>Similarity of incidence profiles</h4>
-<!-- l. 35 --><p class="noindent">A vertex <!-- l. 35 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
+<h3 class="sectionHead" id="theory3"><span class="titlemark">5.2   </span> <a id="x7-840005.2"></a>Theory</h3>
+<h4 class="subsectionHead" id="similarity-of-incidence-profiles"><span class="titlemark">5.2.1   </span> <a id="x7-850005.2.1"></a>Similarity of incidence profiles</h4>
+<!-- l. 35 --><p class="noindent">A vertex <!-- l. 35 --><math display="inline"><msub><mrow>v</mrow><mrow>i</mrow></msub></math>
 is described by its row of the incidence matrix, scaled by the hyperedge weights: the
-<span class="ec-lmri-10x-x-109">profile </span><!-- l. 35 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mstyle mathvariant="bold"><mi>a</mi></mstyle></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><msub><mrow><mi>b</mi></mrow><mrow><mi mathvariant="italic">ie</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mi>e</mi><mo class="MathClass-rel" stretchy="false">∈</mo><mi>E</mi></mrow></msub></mrow></math>.
+<span class="ec-lmri-10x-x-109">profile </span><!-- l. 35 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐚</mtext></mstyle></mrow><mrow>i</mrow></msub> = <msub><mrow>(<msub><mrow>w</mrow><mrow>e</mrow></msub><msub><mrow>b</mrow><mrow>ie</mrow></msub>)</mrow><mrow>e∈E</mrow></msub></mrow></math>.
 For a plain hypergraph the profile is the indicator vector of the hyperedges that
-contain <!-- l. 35 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mi>i</mi></mrow></msub></math>;
+contain <!-- l. 35 --><math display="inline"><msub><mrow>v</mrow><mrow>i</mrow></msub></math>;
 for the house of quality below it is the vector of weighted relationship scores.
 HAT-VIS compares profiles with the <span class="ec-lmri-10x-x-109">weighted Jaccard </span>(Ruzicka) similarity
 </p><table class="equation"><tr><td>
-<!-- l. 36 --><p class="indent">
-</p><!-- l. 36 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
-<mstyle class="label" id="x7-85001r1"></mstyle><!-- endlabel --><msub><mrow><mi>s</mi></mrow><mrow><mi mathvariant="italic">ik</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><msub><mrow><mo>∑</mo>
-</mrow><mrow><mi>e</mi></mrow></msub><mtext class="qopname"> min</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>a</mi></mrow><mrow><mi mathvariant="italic">ie</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>a</mi></mrow><mrow><mi mathvariant="italic">ke</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow>
-<mrow><msub><mrow><mo>∑</mo>
-</mrow><mrow><mi>e</mi></mrow></msub><mtext class="qopname"> max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>a</mi></mrow><mrow><mi mathvariant="italic">ie</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>a</mi></mrow><mrow><mi mathvariant="italic">ke</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></mfrac><mo class="MathClass-punc" stretchy="false">,</mo>
+<!-- l. 36 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x7-85001r1"></mstyle><!-- endlabel --><msub><mrow>s</mrow><mrow>ik</mrow></msub> = <mfrac><mrow><msub><mrow>∑
+  </mrow><mrow>e</mrow></msub> min(<msub><mrow>a</mrow><mrow>ie</mrow></msub>,<msub><mrow>a</mrow><mrow>ke</mrow></msub>)</mrow>
+<mrow><msub><mrow>∑
+  </mrow><mrow>e</mrow></msub> max(<msub><mrow>a</mrow><mrow>ie</mrow></msub>,<msub><mrow>a</mrow><mrow>ke</mrow></msub>)</mrow></mfrac>,
 </mrow></math></td><td class="eq-no">(5.1)</td></tr></table>
-<!-- l. 40 --><p class="indent">   which for 0/1 profiles reduces to Jaccard’s coefficient [<a id="x7-85002"></a><a href="bibliography.html#cite.0@jaccard:1901">72</a>]
-<!-- l. 40 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-rel" stretchy="false">|</mo><msub><mrow><mi>E</mi></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">∩</mo><msub><mrow><mi>E</mi></mrow><mrow><mi>k</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">|</mo><mo class="MathClass-bin" stretchy="false">∕</mo><mo class="MathClass-rel" stretchy="false">|</mo><msub><mrow><mi>E</mi></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">∪</mo><msub><mrow><mi>E</mi></mrow><mrow><mi>k</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">|</mo></mrow></math>, the
+<!-- l. 39 --><p class="noindent">which for 0/1 profiles reduces to Jaccard’s coefficient [<a id="x7-85002"></a><a id="page.137"></a><a href="#X0-jaccard_1901">72</a>]
+<!-- l. 40 --><math display="inline"><mrow>|<msub><mrow>E</mrow><mrow>i</mrow></msub> ∩<msub><mrow>E</mrow><mrow>k</mrow></msub>|∕|<msub><mrow>E</mrow><mrow>i</mrow></msub> ∪<msub><mrow>E</mrow><mrow>k</mrow></msub>|</mrow></math>, the
 number of shared hyperedges divided by the number of hyperedges of either vertex. The
 similarity is 1 for identical profiles and 0 for vertices without a common hyperedge.
 <span class="ec-lmtt-10x-x-109">hatvis </span>offers the alternatives that the literature uses most often: the Dice coefficient
-<!-- l. 40 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
-<!-- nolimits --><mtext class="qopname">min</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo> <mo class="MathClass-bin" stretchy="false">∕</mo><mo class="MathClass-open" stretchy="false">(</mo><mtext class="qopname">∑</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo>
-<!-- nolimits --><msub><mrow><mi>a</mi></mrow><mrow><mi mathvariant="italic">ie</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo><mtext class="qopname"> ∑</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo>
-<!-- nolimits --><msub><mrow><mi>a</mi></mrow><mrow><mi mathvariant="italic">ke</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>,
+<!-- l. 40 --><math display="inline"><mrow>2∑
+  <!-- nolimits -->min ∕(∑
+  <!-- nolimits --><msub><mrow>a</mrow><mrow>ie</mrow></msub> + ∑
+  <!-- nolimits --><msub><mrow>a</mrow><mrow>ke</mrow></msub>)</mrow></math>,
 the overlap coefficient (normalized by the smaller profile, so that a
 vertex whose hyperedges are a subset of another’s has similarity
+1 with it), the cosine of the profiles, the asymmetric inclusion
                                                                      
 
                                                                      
-1 with it), the cosine of the profiles, the asymmetric inclusion
-<!-- l. 40 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
-<!-- nolimits --><mtext class="qopname">min</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo> <mo class="MathClass-bin" stretchy="false">∕</mo><mtext class="qopname">∑</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo>
-<!-- nolimits --><msub><mrow><mi>a</mi></mrow><mrow><mi mathvariant="italic">ie</mi></mrow></msub></mrow></math>, the
+<!-- l. 40 --><math display="inline"><mrow>∑
+  <!-- nolimits -->min ∕∑
+<!-- nolimits --><msub><mrow>a</mrow><mrow>ie</mrow></msub></mrow></math>, the
 Hamming similarity of the 0/1 patterns, and the plain count of shared
 hyperedges. Applied to the dual hypergraph, the same measures compare
 hyperedges by their members.
-</p><!-- l. 42 --><p class="noindent">
+   
 </p>
-<h4 class="subsectionHead"><span class="titlemark">5.2.2   </span> <a id="x7-860005.2.2"></a>Transitive closure</h4>
+<h4 class="subsectionHead" id="transitive-closure"><span class="titlemark">5.2.2   </span> <a id="x7-860005.2.2"></a>Transitive closure</h4>
 <!-- l. 44 --><p class="noindent">Jaccard similarity is local: two vertices that never share a hyperedge have similarity zero,
-however strongly they are linked through others. In the small example of section <a href="01-introduction.html#x3-130001.6">1.6</a>,
-<!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>1</mn></mrow></msub></math> and
-<!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>5</mn></mrow></msub></math> share no
-hyperedge, so <!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>s</mi></mrow><mrow><mn>15</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0</mn></mrow></math>,
-although <!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>1</mn></mrow></msub></math> is
-similar to <!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>3</mn></mrow></msub></math>
-(<!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>s</mi></mrow><mrow><mn>13</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mn>3</mn></mrow></math>) and
-<!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>3</mn></mrow></msub></math> to
-<!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>5</mn></mrow></msub></math>
-(<!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>s</mi></mrow><mrow><mn>35</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn></mrow></math>). HAT-VIS
-replaces <!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>S</mi></mstyle></math>
+however strongly they are linked through others. In the small example of section <a href="01-introduction.html#a-first-session">1.6</a>,
+<!-- l. 44 --><math display="inline"><msub><mrow>v</mrow><mrow>1</mrow></msub></math> and
+<!-- l. 44 --><math display="inline"><msub><mrow>v</mrow><mrow>5</mrow></msub></math> share no
+hyperedge, so <!-- l. 44 --><math display="inline"><mrow><msub><mrow>s</mrow><mrow>15</mrow></msub> = 0</mrow></math>,
+although <!-- l. 44 --><math display="inline"><msub><mrow>v</mrow><mrow>1</mrow></msub></math> is
+similar to <!-- l. 44 --><math display="inline"><msub><mrow>v</mrow><mrow>3</mrow></msub></math>
+(<!-- l. 44 --><math display="inline"><mrow><msub><mrow>s</mrow><mrow>13</mrow></msub> = 1∕3</mrow></math>) and
+<!-- l. 44 --><math display="inline"><msub><mrow>v</mrow><mrow>3</mrow></msub></math> to
+<!-- l. 44 --><math display="inline"><msub><mrow>v</mrow><mrow>5</mrow></msub></math>
+(<!-- l. 44 --><math display="inline"><mrow><msub><mrow>s</mrow><mrow>35</mrow></msub> = 1∕2</mrow></math>). HAT-VIS
+replaces <!-- l. 44 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></math>
 by its <span class="ec-lmri-10x-x-109">max-product transitive closure</span> </p><table class="equation"><tr><td>
-<!-- l. 45 --><p class="indent">
-</p><!-- l. 45 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
-<mstyle class="label" id="x7-86001r2"></mstyle><!-- endlabel --><msubsup><mrow><mi>s</mi></mrow><mrow><mi mathvariant="italic">ik</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">⋆</mo></mrow></msubsup> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow><mtext class="qopname"> max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo> </mrow><mrow>
-<mi>P</mi><mo class="MathClass-punc" stretchy="false">:</mo><mspace class="thinspace" width="0.17em"></mspace><mi>i</mi><mo class="MathClass-rel" stretchy="false">→</mo><mi>k</mi></mrow></msub><mspace class="nbsp" width="0.33em"></mspace><msub><mrow><mo> ∏</mo>
-</mrow><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>u</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>v</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-rel" stretchy="false">∈</mo><mi>P</mi> </mrow></msub><msub><mrow><mi>s</mi></mrow><mrow><mi mathvariant="italic">uv</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo>
+<!-- l. 45 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x7-86001r2"></mstyle><!-- endlabel --><msubsup><mrow>s</mrow><mrow>ik</mrow><mrow>⋆</mrow></msubsup> =<msub><mrow> max </mrow><mrow>
+P:<mspace class="thinspace" width="0.17em"></mspace>i→k</mrow></msub><mspace class="nbsp" width="0.33em"></mspace><msub><mrow> ∏
+  </mrow><mrow>(u,v)∈P </mrow></msub><msub><mrow>s</mrow><mrow>uv</mrow></msub>,
 </mrow></math></td><td class="eq-no">(5.2)</td></tr></table>
-<!-- l. 49 --><p class="indent">   the similarity of the strongest chain of pairwise similarities from
-<!-- l. 49 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mi>i</mi></mrow></msub></math> to
-<!-- l. 49 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mi>k</mi></mrow></msub></math>. In the
+<!-- l. 48 --><p class="noindent">the similarity of the strongest chain of pairwise similarities from
+<!-- l. 49 --><math display="inline"><msub><mrow>v</mrow><mrow>i</mrow></msub></math> to
+<!-- l. 49 --><math display="inline"><msub><mrow>v</mrow><mrow>k</mrow></msub></math>. In the
+example <!-- l. 49 --><math display="inline"><mrow><msubsup><mrow>s</mrow><mrow>15</mrow><mrow>⋆</mrow></msubsup> = <msub><mrow>s</mrow><mrow>13</mrow></msub><msub><mrow>s</mrow><mrow>35</mrow></msub> = 1∕6 ≈0.167</mrow></math>.
+Taking logarithms turns (<a href="#x7-86001r2">5.2<!-- tex4ht:ref: eq:similarity:maxprod  --></a>) into a shortest-path problem with edge lengths
+<!-- l. 49 --><math display="inline"><mrow> −<mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><msub><mrow>s</mrow><mrow>uv</mrow></msub> ≥0</mrow></math>, so
                                                                      
 
                                                                      
-example <!-- l. 49 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mrow><mi>s</mi></mrow><mrow><mn>15</mn></mrow><mrow><mo class="MathClass-bin" stretchy="false">⋆</mo></mrow></msubsup> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>s</mi></mrow><mrow><mn>13</mn></mrow></msub><msub><mrow><mi>s</mi></mrow><mrow><mn>35</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mn>6</mn> <mo class="MathClass-rel" stretchy="false">≈</mo><mn>0.167</mn></mrow></math>.
-Taking logarithms turns (<a href="#x7-86001r2">5.2<!-- tex4ht:ref: eq:similarity:maxprod  --></a>) into a shortest-path problem with edge lengths
-<!-- l. 49 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mtext class="qopname">log</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><msub><mrow><mi>s</mi></mrow><mrow><mi mathvariant="italic">uv</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">≥</mo><mn>0</mn></mrow></math>, so
-<!-- l. 49 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mstyle mathvariant="bold"><mi>S</mi></mstyle></mrow><mrow><mo class="MathClass-bin" stretchy="false">⋆</mo></mrow></msup></math>
-is computed by the Floyd–Warshall recursion [<a id="x7-86002"></a><a href="bibliography.html#cite.0@floyd:1962">73</a>] in
-<!-- l. 49 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo class="MathClass-open" stretchy="false">(</mo><msup><mrow><mi>n</mi></mrow><mrow><mn>3</mn></mrow></msup><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+<!-- l. 49 --><math display="inline"><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></mrow><mrow>⋆</mrow></msup></math>
+is computed by the Floyd–Warshall recursion [<a id="x7-86002"></a><a id="page.138"></a><a href="#X0-floyd_1962">73</a>] in
+<!-- l. 49 --><math display="inline"><mrow>O(<msup><mrow>n</mrow><mrow>3</mrow></msup>)</mrow></math>
 time. The result is symmetric, never smaller than
-<!-- l. 49 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>S</mi></mstyle></math>,
+<!-- l. 49 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></math>,
 keeps the unit diagonal, and is max-product transitive:
-<!-- l. 49 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mrow><mi>s</mi></mrow><mrow><mi mathvariant="italic">ik</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">⋆</mo></mrow></msubsup> <mo class="MathClass-rel" stretchy="false">≥</mo><msubsup><mrow><mi>s</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">⋆</mo></mrow></msubsup><msubsup><mrow><mi>s</mi></mrow><mrow><mi mathvariant="italic">jk</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">⋆</mo></mrow></msubsup></mrow></math> for
-all <!-- l. 49 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>i</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>j</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>k</mi></mrow></math>.
+<!-- l. 49 --><math display="inline"><mrow><msubsup><mrow>s</mrow><mrow>ik</mrow><mrow>⋆</mrow></msubsup> ≥<msubsup><mrow>s</mrow><mrow>ij</mrow><mrow>⋆</mrow></msubsup><msubsup><mrow>s</mrow><mrow>jk</mrow><mrow>⋆</mrow></msubsup></mrow></math> for
+all <!-- l. 49 --><math display="inline">i,j,k</math>.
 The classical alternative of fuzzy set theory is the max-min closure
-<!-- l. 49 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mtext class="qopname">max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo> </mrow><mrow><mi>P</mi> </mrow></msub><msub><mrow><mtext class="qopname"> min</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo> </mrow><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>u</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>v</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-rel" stretchy="false">∈</mo><mi>P</mi> </mrow></msub><msub><mrow><mi>s</mi></mrow><mrow><mi mathvariant="italic">uv</mi></mrow></msub></mrow></math>
-of Zadeh’s similarity relations [<a id="x7-86003"></a><a href="bibliography.html#cite.0@zadeh:1971">74</a>], which makes
-<!-- l. 49 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><msup><mrow><mstyle mathvariant="bold"><mi>S</mi></mstyle></mrow><mrow><mo class="MathClass-bin" stretchy="false">⋆</mo></mrow></msup></mrow></math> an
+<!-- l. 49 --><math display="inline"><mrow><msub><mrow>max </mrow><mrow>P </mrow></msub><msub><mrow> min </mrow><mrow>(u,v)∈P </mrow></msub><msub><mrow>s</mrow><mrow>uv</mrow></msub></mrow></math>
+of Zadeh’s similarity relations [<a id="x7-86003"></a><a href="#X0-zadeh_1971">74</a>], which makes
+<!-- l. 49 --><math display="inline"><mrow>1 −<msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></mrow><mrow>⋆</mrow></msup></mrow></math> an
 ultrametric and is therefore suited to hierarchical clustering rather than to
 embedding; it is available as <span class="ec-lmtt-10x-x-109">transitive_closure(S, "max-min")</span>.
 </p><!-- l. 51 --><p class="indent">   The closure changes the picture in a specific way. Without it, all pairs
@@ -161,55 +160,50 @@ dimensions for more than three such vertices and produces a crowded
 center. With it, distances grow with the number and weakness of the links
 in between, and the layout spreads the vertices along the chains of the
 hypergraph.
-</p><!-- l. 53 --><p class="noindent">
+   
 </p>
-<h4 class="subsectionHead"><span class="titlemark">5.2.3   </span> <a id="x7-870005.2.3"></a>Embedding the dissimilarities</h4>
-<!-- l. 55 --><p class="noindent">The dissimilarity matrix <!-- l. 55 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Δ</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mn>1</mn></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><msup><mrow><mstyle mathvariant="bold"><mi>S</mi></mstyle></mrow><mrow><mo class="MathClass-bin" stretchy="false">⋆</mo></mrow></msup></mrow></math>
+<h4 class="subsectionHead" id="embedding-the-dissimilarities"><span class="titlemark">5.2.3   </span> <a id="x7-870005.2.3"></a>Embedding the dissimilarities</h4>
+<!-- l. 55 --><p class="noindent">The dissimilarity matrix <!-- l. 55 --><math display="inline"><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Δ</mi></mstyle> = <mstyle mathvariant="bold"><mtext mathvariant="bold">1</mtext></mstyle> −<msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></mrow><mrow>⋆</mrow></msup></mrow></math>
 (with zero diagonal) is embedded in the plane by <span class="ec-lmri-10x-x-109">classical
-multidimensional scaling </span>[<a id="x7-87001"></a><a href="bibliography.html#cite.0@torgerson:1952">75</a>]. With the matrix of squared dissimilarities
-<!-- l. 55 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Δ</mi></mstyle></mrow><mrow><mo class="MathClass-open" stretchy="false">(</mo><mn>2</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></msup> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">[</mo><msubsup><mrow><mi>δ</mi></mrow><mrow><mi mathvariant="italic">ik</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mo class="MathClass-close" stretchy="false">]</mo></mrow></math> and the
-centering matrix <!-- l. 55 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>J</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>I</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo> <mfrac><mrow><mn>1</mn></mrow>
-<mrow><mi>n</mi></mrow></mfrac><mstyle mathvariant="bold"><mn>1</mn></mstyle><msup><mrow><mstyle mathvariant="bold"><mn>1</mn></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup></mrow></math>,
+multidimensional scaling </span>[<a id="x7-87001"></a><a id="page.139"></a><a href="#X0-torgerson_1952">75</a>]. With the matrix of squared dissimilarities
+<!-- l. 55 --><math display="inline"><mrow><msup><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Δ</mi></mstyle></mrow><mrow>(2)</mrow></msup> = [<msubsup><mrow>δ</mrow><mrow>ik</mrow><mrow>2</mrow></msubsup>]</mrow></math> and the
+centering matrix <!-- l. 55 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐉</mtext></mstyle> = <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐈</mtext></mstyle> − <mfrac><mrow>1</mrow>
+<mrow>n</mrow></mfrac><mstyle mathvariant="bold"><mtext mathvariant="bold">1</mtext></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">1</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup></mrow></math>,
 the doubly centered matrix </p><table class="equation"><tr><td>
-<!-- l. 56 --><p class="indent">
-</p><!-- l. 56 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
-<mstyle class="label" id="x7-87002r3"></mstyle><!-- endlabel --><mstyle mathvariant="bold"><mi>G</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle displaystyle="false"><mfrac><mrow><mn>1</mn>
-</mrow><mrow><mn>2</mn></mrow></mfrac></mstyle><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="bold"><mi>J</mi></mstyle><mspace class="thinspace" width="0.17em"></mspace><msup><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Δ</mi></mstyle></mrow><mrow><mo class="MathClass-open" stretchy="false">(</mo><mn>2</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></msup><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="bold"><mi>J</mi></mstyle>
+<!-- l. 56 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x7-87002r3"></mstyle><!-- endlabel --><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐆</mtext></mstyle> = −<mstyle displaystyle="false"><mfrac><mrow>1
+</mrow><mrow>2</mrow></mfrac></mstyle><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐉</mtext></mstyle><mspace class="thinspace" width="0.17em"></mspace><msup><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Δ</mi></mstyle></mrow><mrow>(2)</mrow></msup><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐉</mtext></mstyle>
 </mrow></math></td><td class="eq-no">(5.3)</td></tr></table>
-<!-- l. 60 --><p class="indent">   is the Gram matrix of a configuration that reproduces
-<!-- l. 60 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi mathvariant="bold">Δ</mi></mstyle></math> exactly whenever
-<!-- l. 60 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi mathvariant="bold">Δ</mi></mstyle></math> is Euclidean. Its two
-largest eigenpairs <!-- l. 60 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>λ</mi></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mstyle mathvariant="bold"><mi>u</mi></mstyle></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>λ</mi></mrow><mrow><mn>2</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mstyle mathvariant="bold"><mi>u</mi></mstyle></mrow><mrow><mn>2</mn></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
-give the coordinates <!-- l. 60 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>Y</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">[</mo><msqrt><mrow><msub><mrow><mi>λ</mi></mrow><mrow><mn>1</mn></mrow></msub></mrow></msqrt><msub><mrow><mstyle mathvariant="bold"><mi>u</mi></mstyle></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msqrt><mrow><msub><mrow><mi>λ</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></msqrt><msub><mrow><mstyle mathvariant="bold"><mi>u</mi></mstyle></mrow><mrow><mn>2</mn></mrow></msub><mo class="MathClass-close" stretchy="false">]</mo></mrow></math>;
+<!-- l. 59 --><p class="noindent">is the Gram matrix of a configuration that reproduces
+<!-- l. 60 --><math display="inline"><mstyle mathvariant="bold"><mi mathvariant="bold">Δ</mi></mstyle></math> exactly whenever
+<!-- l. 60 --><math display="inline"><mstyle mathvariant="bold"><mi mathvariant="bold">Δ</mi></mstyle></math> is Euclidean. Its two
+largest eigenpairs <!-- l. 60 --><math display="inline"><mrow>(<msub><mrow>λ</mrow><mrow>1</mrow></msub>,<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐮</mtext></mstyle></mrow><mrow>1</mrow></msub>),(<msub><mrow>λ</mrow><mrow>2</mrow></msub>,<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐮</mtext></mstyle></mrow><mrow>2</mrow></msub>)</mrow></math>
+give the coordinates <!-- l. 60 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐘</mtext></mstyle> = [<msqrt><mrow><msub><mrow>λ</mrow><mrow>1</mrow></msub></mrow></msqrt><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐮</mtext></mstyle></mrow><mrow>1</mrow></msub>,<msqrt><mrow><msub><mrow>λ</mrow><mrow>2</mrow></msub></mrow></msqrt><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐮</mtext></mstyle></mrow><mrow>2</mrow></msub>]</mrow></math>;
 negative eigenvalues, which occur for non-Euclidean dissimilarities, are discarded.
 Classical MDS is deterministic and fast, but it fits the large dissimilarities best
 and tends to compress the small ones, so groups of similar vertices may
 collapse.
-</p><!-- l. 62 --><p class="indent"> <span class="ec-lmri-10x-x-109">Sammon mapping </span>[<a id="x7-87003"></a><a href="bibliography.html#cite.0@sammon:1969">76</a>] weights each pair by the inverse of its dissimilarity and
+</p><!-- l. 62 --><p class="indent"> <span class="ec-lmri-10x-x-109">Sammon mapping </span>[<a id="x7-87003"></a><a id="page.140"></a><a href="#X0-sammon_1969">76</a>] weights each pair by the inverse of its dissimilarity and
 minimizes </p><table class="equation"><tr><td>
-<!-- l. 63 --><p class="indent">
-</p><!-- l. 63 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
-<mstyle class="label" id="x7-87004r4"></mstyle><!-- endlabel --><msub><mrow><mi>E</mi></mrow><mrow><mstyle class="text"><mtext>Sammon</mtext></mstyle></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><mn>1</mn></mrow>
-<mrow><msub><mrow><mo>∑</mo>
-</mrow><mrow><mi>i</mi><mo class="MathClass-rel" stretchy="false">&lt;</mo><mi>k</mi></mrow></msub><msub><mrow><mi>δ</mi></mrow><mrow><mi mathvariant="italic">ik</mi></mrow></msub></mrow></mfrac><msub><mrow><mo> ∑</mo>
-</mrow><mrow><mi>i</mi><mo class="MathClass-rel" stretchy="false">&lt;</mo><mi>k</mi></mrow></msub><mfrac><mrow><msup><mrow><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>δ</mi></mrow><mrow><mi mathvariant="italic">ik</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>d</mi></mrow><mrow><mi mathvariant="italic">ik</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow>
-<mrow><msub><mrow><mi>δ</mi></mrow><mrow><mi mathvariant="italic">ik</mi></mrow></msub></mrow></mfrac> <mo class="MathClass-punc" stretchy="false">,</mo>
+<!-- l. 63 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x7-87004r4"></mstyle><!-- endlabel --><msub><mrow>E</mrow><mrow><mstyle class="text"><mtext>Sammon</mtext></mstyle></mrow></msub> =      <mfrac><mrow>1</mrow>
+<mrow><msub><mrow>∑
+  </mrow><mrow>i&lt;k</mrow></msub><msub><mrow>δ</mrow><mrow>ik</mrow></msub></mrow></mfrac><msub><mrow> ∑
+   </mrow><mrow>i&lt;k</mrow></msub><mfrac><mrow><msup><mrow>(<msub><mrow>δ</mrow><mrow>ik</mrow></msub> −<msub><mrow>d</mrow><mrow>ik</mrow></msub>)</mrow><mrow>2</mrow></msup></mrow>
+<mrow><msub><mrow>δ</mrow><mrow>ik</mrow></msub></mrow></mfrac>      ,
 </mrow></math></td><td class="eq-no">(5.4)</td></tr></table>
-<!-- l. 67 --><p class="indent">   where <!-- l. 67 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi mathvariant="italic">ik</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mrow><mo fence="true" form="prefix"> ‖</mo><mrow><msub><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mrow><mi>k</mi></mrow></msub></mrow><mo fence="true" form="postfix">‖</mo></mrow></mrow></math>;
+<!-- l. 66 --><p class="noindent">where <!-- l. 67 --><math display="inline"><msub><mrow>d</mrow><mrow>ik</mrow></msub> = <mrow><mo fence="true" form="prefix">‖</mo><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow>i</mrow></msub> −<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow>k</mrow></msub></mrow><mo fence="true" form="postfix">‖</mo></mrow></math>;
 small dissimilarities are therefore preserved more faithfully, and local neighborhoods
 are easier to read. <span class="ec-lmtt-10x-x-109">hatvis </span>minimizes (<a href="#x7-87004r4">5.4<!-- tex4ht:ref: eq:similarity:sammon  --></a>) with Sammon’s diagonal Newton step
 and step halving, starting from the classical MDS configuration; pairs with
-<!-- l. 67 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>δ</mi></mrow><mrow><mi mathvariant="italic">ik</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0</mn></mrow></math>
+<!-- l. 67 --><math display="inline"><mrow><msub><mrow>δ</mrow><mrow>ik</mrow></msub> = 0</mrow></math>
 (equivalent vertices) are excluded from the sum and stay together.
-                                                                     
-
-                                                                     
-</p><!-- l. 69 --><p class="noindent">
+   
 </p>
-<h4 class="subsectionHead"><span class="titlemark">5.2.4   </span> <a id="x7-880005.2.4"></a>Drawing on the similarity map</h4>
+<h4 class="subsectionHead" id="drawing-on-the-similarity-map"><span class="titlemark">5.2.4   </span> <a id="x7-880005.2.4"></a>Drawing on the similarity map</h4>
 <!-- l. 71 --><p class="noindent">HAT-VIS draws every hyperedge as the <span class="ec-lmri-10x-x-109">minimum spanning
 tree </span>of its members with respect to the dissimilarities
-<!-- l. 71 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>s</mi></mrow><mrow><mi mathvariant="italic">ik</mi></mrow></msub></mrow></math> of
+<!-- l. 71 --><math display="inline"><mrow>1 −<msub><mrow>s</mrow><mrow>ik</mrow></msub></mrow></math> of
 (<a href="#x7-85001r1">5.1<!-- tex4ht:ref: eq:similarity:jaccard  --></a>), i.e. along the strongest similarity links inside the group, colored per
 hyperedge and with a line width proportional to the hyperedge weight
 or to a hyperedge centrality; vertex sizes can show a vertex centrality.
@@ -217,107 +211,103 @@ The trees use little ink and stay readable when many hyperedges
 overlap, which is typical of similarity maps, where the members of a
 hyperedge are by construction close together. An <span class="ec-lmri-10x-x-109">ego view </span>draws only
 the hyperedges of one chosen vertex, and the <span class="ec-lmri-10x-x-109">seriated similarity matrix</span>,
-<!-- l. 71 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mstyle mathvariant="bold"><mi>S</mi></mstyle></mrow><mrow><mo class="MathClass-bin" stretchy="false">⋆</mo></mrow></msup></math> with
-rows and columns in the barycentric order of section <a href="03-matrix-views.html#x5-430003.2.2">3.2.2</a>, complements the map
-with a view in which every pairwise value can be read. Any style of section <a href="04-node-link-and-set-views.html#x6-640004.2.4">4.2.4</a>
+<!-- l. 71 --><math display="inline"><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></mrow><mrow>⋆</mrow></msup></math> with
+rows and columns in the barycentric order of section <a href="03-matrix-views.html#barycentric-seriation">3.2.2</a>, complements the map
+with a view in which every pairwise value can be read. Any style of section <a href="04-node-link-and-set-views.html#drawing-a-hyperedge">4.2.4</a>
 can be used instead of the trees.
 </p><!-- l. 73 --><p class="indent">   Equivalent vertices are placed on the same point. HAT-VIS
 writes their labels together, which <span class="ec-lmtt-10x-x-109">hatvis </span>reproduces
-(“<!-- l. 73 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>1</mn></mrow></msub></math>,
-<!-- l. 73 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow></msub></math>” in
-fig. <a href="#x7-93008r2">5.2</a>); alternatively a small jitter separates them, or <span class="ec-lmtt-10x-x-109">H.collapse_nodes()</span>
+(“<!-- l. 73 --><math display="inline"><msub><mrow>v</mrow><mrow>1</mrow></msub></math>,
+<!-- l. 73 --><math display="inline"><msub><mrow>v</mrow><mrow>2</mrow></msub></math>” in
+fig. <a href="#the-hatvis-pipeline-on-the-fivevertex-example">5.2</a>); alternatively a small jitter separates them, or <span class="ec-lmtt-10x-x-109">H.collapse_nodes()</span>
 replaces each class by one vertex whose size shows the class size.
-</p><!-- l. 75 --><p class="noindent">
+   
 </p>
-<h4 class="subsectionHead"><span class="titlemark">5.2.5   </span> <a id="x7-890005.2.5"></a>The membership-aware layout</h4>
+<h4 class="subsectionHead" id="the-membershipaware-layout"><span class="titlemark">5.2.5   </span> <a id="x7-890005.2.5"></a>The membership-aware layout</h4>
 <!-- l. 77 --><p class="noindent">A similarity layout is faithful, not legible: a vertex that resembles the members of
 a hyperedge without belonging to it may land inside the hull of that hyperedge.
-On the wire-harness space of section <a href="03-matrix-views.html#x5-510003.4">3.4</a>, classical MDS produces 290
-intrusions in 60 of the 70 hyperedges (table <a href="#x7-95007r1">5.1</a>). The <span class="ec-lmri-10x-x-109">membership-aware
+On the wire-harness space of section <a href="03-matrix-views.html#examples1">3.4</a>, classical MDS produces 290
+intrusions in 60 of the 70 hyperedges (table <a href="#membershipaware-layout-versus-mds-and-sammon-mapping">5.1</a>). The <span class="ec-lmri-10x-x-109">membership-aware
 layout </span>of <span class="ec-lmtt-10x-x-109">hatvis </span>combines the stress of the similarity embedding with a
 geometric constraint derived from the hyperedges. It alternates two steps
 (algorithm <a href="#x7-89005r1">5.1</a>).
 </p><!-- l. 79 --><p class="indent">   The first is one iteration of <span class="ec-lmri-10x-x-109">stress majorization </span>(SMACOF)
-[<a id="x7-89001"></a><a href="bibliography.html#cite.0@deleeuw:2009:smacof">77</a>, <a id="x7-89002"></a><a href="bibliography.html#cite.0@gansner:2005:stress">78</a>] toward the dissimilarities: with the current configuration
-<!-- l. 79 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>Y</mi></mstyle></math> and
-                                                                     
-
-                                                                     
-<!-- l. 79 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi mathvariant="italic">ik</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mrow><mo fence="true" form="prefix"> ‖</mo><mrow><msub><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mrow><mi>k</mi></mrow></msub></mrow><mo fence="true" form="postfix">‖</mo></mrow></mrow></math>, the
+[<a id="x7-89001"></a><a id="page.141"></a><a href="#X0-deleeuw_2009_smacof">77</a>, <a id="x7-89002"></a><a href="#X0-gansner_2005_stress">78</a>] toward the dissimilarities: with the current configuration
+<!-- l. 79 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐘</mtext></mstyle></math> and
+<!-- l. 79 --><math display="inline"><msub><mrow>d</mrow><mrow>ik</mrow></msub> = <mrow><mo fence="true" form="prefix">‖</mo><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow>i</mrow></msub> −<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow>k</mrow></msub></mrow><mo fence="true" form="postfix">‖</mo></mrow></math>, the
 Guttman transform </p><table class="equation"><tr><td>
-<!-- l. 80 --><p class="indent">
-</p><!-- l. 80 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
-<mstyle class="label" id="x7-89003r5"></mstyle><!-- endlabel --><msub><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">←</mo> <mfrac><mrow><mn>1</mn></mrow>
-<mrow><mi>n</mi></mrow></mfrac><msub><mrow><mo>∑</mo>
-</mrow><mrow><mi>k</mi><mo class="MathClass-rel" stretchy="false">≠</mo><mi>i</mi></mrow></msub><mfrac><mrow><msub><mrow><mi>δ</mi></mrow><mrow><mi mathvariant="italic">ik</mi></mrow></msub></mrow>
-<mrow><msub><mrow><mi>d</mi></mrow><mrow><mi mathvariant="italic">ik</mi></mrow></msub></mrow></mfrac><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> (</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msub><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mrow><mi>k</mi></mrow></msub><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix"> )</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle> <mo class="MathClass-bin" stretchy="false">+</mo> <mfrac><mrow><mn>1</mn></mrow>
-<mrow><mi>n</mi></mrow></mfrac><msub><mrow><mo>∑</mo>
-</mrow><mrow><mi>k</mi></mrow></msub><msub><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mrow><mi>k</mi></mrow></msub>
+<!-- l. 80 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x7-89003r5"></mstyle><!-- endlabel --><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow>i</mrow></msub> ← <mfrac><mrow>1</mrow>
+<mrow>n</mrow></mfrac><msub><mrow>∑
+   </mrow><mrow>k≠i</mrow></msub><mfrac><mrow><msub><mrow>δ</mrow><mrow>ik</mrow></msub></mrow>
+<mrow><msub><mrow>d</mrow><mrow>ik</mrow></msub></mrow></mfrac><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow>i</mrow></msub> −<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow>k</mrow></msub><mstyle mathsize="1.19em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle> + <mfrac><mrow>1</mrow>
+<mrow>n</mrow></mfrac><msub><mrow>∑
+   </mrow><mrow>k</mrow></msub><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow>k</mrow></msub>
 </mrow></math></td><td class="eq-no">(5.5)</td></tr></table>
-<!-- l. 84 --><p class="indent">   decreases the raw stress <!-- l. 84 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
-<!-- nolimits --></mrow><mrow><mi>i</mi><mo class="MathClass-rel" stretchy="false">&lt;</mo><mi>k</mi></mrow></msub><msup><mrow><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>d</mi></mrow><mrow><mi mathvariant="italic">ik</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>δ</mi></mrow><mrow><mi mathvariant="italic">ik</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>
+<!-- l. 83 --><p class="noindent">decreases the raw stress <!-- l. 84 --><math display="inline"><mrow><msub><mrow>∑
+  <!-- nolimits --></mrow><mrow>i&lt;k</mrow></msub><msup><mrow>(<msub><mrow>d</mrow><mrow>ik</mrow></msub> −<msub><mrow>δ</mrow><mrow>ik</mrow></msub>)</mrow><mrow>2</mrow></msup></mrow></math>
 monotonically. The second is a <span class="ec-lmri-10x-x-109">projection</span>: every hyperedge
-<!-- l. 84 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>e</mi></math> defines a disc with
-center <!-- l. 84 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mstyle mathvariant="bold"><mi>c</mi></mstyle></mrow><mrow><mi>e</mi></mrow></msub></math>, the centroid of
-its members, and radius <!-- l. 84 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>ρ</mi></mrow><mrow><mi>e</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow><mtext class="qopname"> max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo> </mrow><mrow><mi>j</mi><mo class="MathClass-rel" stretchy="false">∈</mo><mi>e</mi></mrow></msub> <mrow><mo fence="true" form="prefix"> ‖</mo><mrow><msub><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mrow><mi>j</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mstyle mathvariant="bold"><mi>c</mi></mstyle></mrow><mrow><mi>e</mi></mrow></msub></mrow><mo fence="true" form="postfix">‖</mo></mrow> <mo class="MathClass-bin" stretchy="false">+</mo> <mi>μ</mi></mrow></math>
-with a small margin <!-- l. 84 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>μ</mi></math>;
+<!-- l. 84 --><math display="inline">e</math> defines a disc with
+center <!-- l. 84 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐜</mtext></mstyle></mrow><mrow>e</mrow></msub></math>, the centroid of
+its members, and radius <!-- l. 84 --><math display="inline"><msub><mrow>ρ</mrow><mrow>e</mrow></msub> =<msub><mrow> max </mrow><mrow>j∈e</mrow></msub> <mrow><mo fence="true" form="prefix">‖</mo><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow>j</mrow></msub> −<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐜</mtext></mstyle></mrow><mrow>e</mrow></msub></mrow><mo fence="true" form="postfix">‖</mo></mrow> + μ</math>
+with a small margin <!-- l. 84 --><math display="inline">μ</math>;
 every non-member inside the disc is moved a fraction
-<!-- l. 84 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>κ</mi></math> of
+<!-- l. 84 --><math display="inline">κ</math> of
 the way toward its boundary along the ray from the center. The projection is the
-separation-constraint idea of constrained stress layouts [<a id="x7-89004"></a><a href="bibliography.html#cite.0@dwyer:2006:ipsep">79</a>] applied to the discs of
+separation-constraint idea of constrained stress layouts [<a id="x7-89004"></a><a id="page.142"></a><a href="#X0-dwyer_2006_ipsep">79</a>] applied to the discs of
 the hyperedges. Neither step alone solves the problem: the majorization step
 pulls similar non-members back in, and the projection alone destroys the
 geometry. Alternating them, and keeping the iterate with the fewest intrusions
 counted on the actual padded hulls, yields a layout with nearly the stress of
 the similarity embedding and far fewer false enclosures. The fraction
-<!-- l. 84 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>κ</mi></math>
+<!-- l. 84 --><math display="inline">κ</math>
 (<span class="ec-lmtt-10x-x-109">strength</span>, 0.25 by default) controls the trade-off.
 </p>
-<p><img alt="Algorithm" class="algobox" src="main_web8x.svg"/><a id="x7-89005r1"></a><a id="x7-89006r3"></a><a id="x7-89007r1"></a><a id="x7-89008r2"></a><a id="x7-89009r3"></a><a id="x7-89010r4"></a><a id="x7-89011r5"></a><a id="x7-89012r6"></a><a id="x7-89013r7"></a><a id="x7-89014r8"></a><a id="x7-89015r9"></a><a id="x7-89016r10"></a>
-</p><!-- l. 107 --><p class="noindent">
-</p>
-<h4 class="subsectionHead"><span class="titlemark">5.2.6   </span> <a id="x7-900005.2.6"></a>Quality function deployment as a hypergraph</h4>
+<p><img alt="Algorithm\special {t4ht^+}" class="algobox" src="main_web8x.svg"/><a id="x7-89005r1"></a><a id="x7-89006r3"></a><a id="x7-89007r1"></a><a id="x7-89008r2"></a><a id="x7-89009r3"></a><a id="x7-89010r4"></a><a id="x7-89011r5"></a><a id="x7-89012r6"></a><a id="x7-89013r7"></a><a id="x7-89014r8"></a><a id="x7-89015r9"></a><a id="x7-89016r10"></a>
+</p><h4 class="subsectionHead" id="quality-function-deployment-as-a-hypergraph"><span class="titlemark">5.2.6   </span> <a id="x7-900005.2.6"></a>Quality function deployment as a hypergraph</h4>
 <!-- l. 109 --><p class="noindent">Quality function deployment (QFD) translates the <span class="ec-lmri-10x-x-109">voice of the customer </span>into
-engineering specifications [<a id="x7-90001"></a><a href="bibliography.html#cite.0@akao:1990">80</a>, <a id="x7-90002"></a><a href="bibliography.html#cite.0@chan:2002">81</a>]. Its central tool, the <span class="ec-lmri-10x-x-109">house of quality </span>[<a id="x7-90003"></a><a href="bibliography.html#cite.0@hauser:1988">82</a>], is a
+engineering specifications [<a id="x7-90001"></a><a id="page.143"></a><a href="#X0-akao_1990">80</a>, <a id="x7-90002"></a><a href="#X0-chan_2002">81</a>]. Its central tool, the <span class="ec-lmri-10x-x-109">house of quality </span>[<a id="x7-90003"></a><a href="#X0-hauser_1988">82</a>], is a
 matrix whose rows are customer requirements with importance ratings, whose
 columns are engineering specifications, and whose cells are relationship
 strengths on a 9/3/1 scale; a triangular roof records the correlations between
-specifications. Abonyi and Czvetkó [<a id="x7-90004"></a><a href="bibliography.html#cite.0@abonyi:2022:qfd">3</a>] observed that this matrix is the
+specifications. Abonyi and Czvetkó [<a id="x7-90004"></a><a href="#X0-abonyi_2022_qfd">3</a>] observed that this matrix is the
 incidence matrix of a hypergraph: every specification is a hyperedge that
 joins the requirements it affects, the incidence value is the relationship
 strength, and the importance of a requirement can be multiplied into its
-row. The HAT-VIS case study [<a id="x7-90005"></a><a href="bibliography.html#cite.0@czvetko:2024:hatvis">1</a>] uses exactly this construction, with
+row. The HAT-VIS case study [<a id="x7-90005"></a><a href="#X0-czvetko_2024_hatvis">1</a>] uses exactly this construction, with
 </p><table class="equation"><tr><td>
-<!-- l. 110 --><p class="indent">
-</p><!-- l. 110 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
-<mstyle class="label" id="x7-90006r6"></mstyle><!-- endlabel --><msub><mrow><mi>b</mi></mrow><mrow><mi mathvariant="italic">ie</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>r</mi></mrow><mrow><mi mathvariant="italic">ie</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">⋅</mo><msub><mrow><mi>u</mi></mrow><mrow><mi>i</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo>
+<!-- l. 110 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x7-90006r6"></mstyle><!-- endlabel --><msub><mrow>b</mrow><mrow>ie</mrow></msub> = <msub><mrow>r</mrow><mrow>ie</mrow></msub> ⋅<msub><mrow>u</mrow><mrow>i</mrow></msub>,
 </mrow></math></td><td class="eq-no">(5.6)</td></tr></table>
-<!-- l. 114 --><p class="indent">   where <!-- l. 114 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>r</mi></mrow><mrow><mi mathvariant="italic">ie</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">∈</mo><mo class="MathClass-open" stretchy="false">{</mo><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>3</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>9</mn><mo class="MathClass-close" stretchy="false">}</mo></mrow></math> is the relationship
-between requirement <!-- l. 114 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math>
-and specification <!-- l. 114 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>e</mi></math>
-and <!-- l. 114 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>u</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
+<!-- l. 113 --><p class="noindent">where <!-- l. 114 --><math display="inline"><mrow><msub><mrow>r</mrow><mrow>ie</mrow></msub> ∈{0,1,3,9}</mrow></math>is the relationship
+between requirement <!-- l. 114 --><math display="inline">i</math>
+and specification <!-- l. 114 --><math display="inline">e</math>
+and <!-- l. 114 --><math display="inline"><msub><mrow>u</mrow><mrow>i</mrow></msub></math>
 the importance of the requirement. The similarity map then shows which
 requirements are served by the same specifications, the dual map shows which
 specifications serve the same requirements (and are therefore candidates for
 integration or substitution), and centralities rank both. The optimization
 problems built on the same hypergraph, selecting a set of specifications under a
 budget and assigning specifications to requirements by network flow, are the
-subject of section <a href="10-combinatorial-problem-solving.html#x12-18000010.2.5">10.2.5</a>.
+subject of section <a href="10-combinatorial-problem-solving.html#quality-function-deployment">10.2.5</a>.
 </p>
 <div class="box summarybox">
 <!-- l. 116 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Similarity-based visualization (HAT-VIS)</span>
 </p>
 <ul class="itemize1">
-<li class="itemize">Profiles: weighted incidence rows <!-- l. 118 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>a</mi></mrow><mrow><mi mathvariant="italic">ie</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><msub><mrow><mi>b</mi></mrow><mrow><mi mathvariant="italic">ie</mi></mrow></msub></mrow></math>;
+<li class="itemize">Profiles: weighted incidence rows <!-- l. 118 --><math display="inline"><mrow><msub><mrow>a</mrow><mrow>ie</mrow></msub> = <msub><mrow>w</mrow><mrow>e</mrow></msub><msub><mrow>b</mrow><mrow>ie</mrow></msub></mrow></math>;
      similarity:  weighted  Jaccard  (<a href="#x7-85001r1">5.1<!-- tex4ht:ref: eq:similarity:jaccard  --></a>)  (Dice,  overlap,  cosine,  inclusion,
      Hamming available).
      </li>
 <li class="itemize">Max-product transitive closure (<a href="#x7-86001r2">5.2<!-- tex4ht:ref: eq:similarity:maxprod  --></a>): strongest chain, Floyd–Warshall,
-     <!-- l. 119 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo class="MathClass-open" stretchy="false">(</mo><msup><mrow><mi>n</mi></mrow><mrow><mn>3</mn></mrow></msup><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>.
+     <!-- l. 119 --><math display="inline"><mrow>O(<msup><mrow>n</mrow><mrow>3</mrow></msup>)</mrow></math>.
      </li>
-<li class="itemize">Embedding of <!-- l. 120 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Δ</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mn>1</mn></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><msup><mrow><mstyle mathvariant="bold"><mi>S</mi></mstyle></mrow><mrow><mo class="MathClass-bin" stretchy="false">⋆</mo></mrow></msup></mrow></math>:
+<li class="itemize">Embedding of <!-- l. 120 --><math display="inline"><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Δ</mi></mstyle> = <mstyle mathvariant="bold"><mtext mathvariant="bold">1</mtext></mstyle> −<msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></mrow><mrow>⋆</mrow></msup></mrow></math>:
      classical MDS (<a href="#x7-87002r3">5.3<!-- tex4ht:ref: eq:similarity:cmds  --></a>) (global, deterministic) or Sammon mapping (<a href="#x7-87004r4">5.4<!-- tex4ht:ref: eq:similarity:sammon  --></a>)
      (local neighborhoods).
+                                                                     
+
+                                                                     
      </li>
 <li class="itemize">Drawing: minimum spanning trees of the members along the strongest
      similarity  links,  widths  by  weight  or  centrality,  ego  view,  seriated
@@ -327,25 +317,23 @@ subject of section <a href="10-combinatorial-problem-solving.html#x12-18000010.
      non-members, keep the iterate with the fewest intrusions; parameter
      <span class="ec-lmtt-10x-x-109">strength</span>.
      </li>
-<li class="itemize">QFD: requirements as vertices, specifications as hyperedges, <!-- l. 123 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>b</mi></mrow><mrow><mi mathvariant="italic">ie</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>r</mi></mrow><mrow><mi mathvariant="italic">ie</mi></mrow></msub><msub><mrow><mi>u</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math>.</li></ul>
+<li class="itemize">QFD: requirements as vertices, specifications as hyperedges, <!-- l. 123 --><math display="inline"><mrow><msub><mrow>b</mrow><mrow>ie</mrow></msub> = <msub><mrow>r</mrow><mrow>ie</mrow></msub><msub><mrow>u</mrow><mrow>i</mrow></msub></mrow></math>.</li></ul>
 </div>
-<!-- l. 127 --><p class="noindent">
-</p>
-<h3 class="sectionHead"><span class="titlemark">5.3   </span> <a id="x7-910005.3"></a>Using it in <span class="ec-lmtt-10x-x-109">hatvis</span></h3>
+<h3 class="sectionHead" id="using-it-in-hatvis3"><span class="titlemark">5.3   </span> <a id="x7-910005.3"></a>Using it in <span class="ec-lmtt-10x-x-109">hatvis</span></h3>
 <div class="box apibox">
 <!-- l. 129 --><p class="noindent"><span class="ec-lmtk-10x-x-109">vertex_similarity(H, measure="jaccard", weighted=True,
 transitive=False, closure="max-product", as_frame=False)</span>
-</p><dl class="description"><dt class="description">
+</p><dl class="description"><dt class="description"><a id="x7-91001x5.3"></a>
 <span class="ec-lmtk-10x-x-109">measure</span> </dt><dd class="description">
 <!-- l. 131 --><p class="noindent"><span class="ec-lmtt-10x-x-109">"jaccard"</span>, <span class="ec-lmtt-10x-x-109">"dice"</span>, <span class="ec-lmtt-10x-x-109">"overlap"</span>, <span class="ec-lmtt-10x-x-109">"cosine"</span>, <span class="ec-lmtt-10x-x-109">"inclusion"</span>, <span class="ec-lmtt-10x-x-109">"hamming"</span>,
      <span class="ec-lmtt-10x-x-109">"count"</span>.
-     </p></dd><dt class="description">
+     </p></dd><dt class="description"><a id="x7-91002x5.3"></a>
 <span class="ec-lmtk-10x-x-109">weighted</span> </dt><dd class="description">
 <!-- l. 132 --><p class="noindent"> scale the incidence rows by the hyperedge weights (HAT-VIS).
-     </p></dd><dt class="description">
+     </p></dd><dt class="description"><a id="x7-91003x5.3"></a>
 <span class="ec-lmtk-10x-x-109">transitive</span><span class="ec-lmbx-10x-x-109">, </span><span class="ec-lmtk-10x-x-109">closure</span> </dt><dd class="description">
 <!-- l. 133 --><p class="noindent"> apply the max-product or max-min closure.
-     </p></dd><dt class="description">
+     </p></dd><dt class="description"><a id="x7-91004x5.3"></a>
 <span class="ec-lmbx-10x-x-109">Related</span> </dt><dd class="description">
 <!-- l. 134 --><p class="noindent"> <span class="ec-lmtt-10x-x-109">edge_similarity(H)           </span>(the                 same
      on the dual), <span class="ec-lmtt-10x-x-109">transitive_closure(S, method)</span>, <span class="ec-lmtt-10x-x-109">dissimilarity(H)</span>,
@@ -354,13 +342,13 @@ transitive=False, closure="max-product", as_frame=False)</span>
 <div class="box apibox">
 <!-- l. 138 --><p class="noindent"><span class="ec-lmtk-10x-x-109">layout_similarity(H, measure="jaccard", transitive=True,
 method="cmds", weighted=True, jitter=0.0)</span>
-</p><dl class="description"><dt class="description">
+</p><dl class="description"><dt class="description"><a id="x7-91005x5.3"></a>
 <span class="ec-lmtk-10x-x-109">method</span> </dt><dd class="description">
 <!-- l. 140 --><p class="noindent"> <span class="ec-lmtt-10x-x-109">"cmds" </span>(classical MDS) or <span class="ec-lmtt-10x-x-109">"sammon"</span>.
-     </p></dd><dt class="description">
+     </p></dd><dt class="description"><a id="x7-91006x5.3"></a>
 <span class="ec-lmtk-10x-x-109">jitter</span> </dt><dd class="description">
 <!-- l. 141 --><p class="noindent"> small random displacement that separates equivalent vertices.
-     </p></dd><dt class="description">
+     </p></dd><dt class="description"><a id="x7-91007x5.3"></a>
 <span class="ec-lmbx-10x-x-109">Related</span> </dt><dd class="description">
 <!-- l. 142 --><p class="noindent"> <span class="ec-lmtt-10x-x-109">layout_membership(H, init="similarity", n_iter=300,
      strength=0.25, margin=0.04, check_every=10)</span>;
@@ -368,60 +356,60 @@ method="cmds", weighted=True, jitter=0.0)</span>
      ego=None, width_by, size_by)</span>;       <span class="ec-lmtt-10x-x-109">plot_similarity_matrix(S,
      order)</span>; <span class="ec-lmtt-10x-x-109">datasets.load_electric_car_qfd()</span>.</p></dd></dl>
 </div>
-<!-- l. 146 --><p class="noindent">
-</p>
-<h3 class="sectionHead"><span class="titlemark">5.4   </span> <a id="x7-920005.4"></a>Examples</h3>
-<!-- l. 148 --><p class="noindent"><span class="paragraphHead"><a id="x7-93000"></a><span class="ec-lmbx-10x-x-109">The pipeline step by step.</span></span>
+<h3 class="sectionHead" id="examples3"><span class="titlemark">5.4   </span> <a id="x7-920005.4"></a>Examples</h3>
+<!-- l. 148 --><p class="noindent"><span class="paragraphHead" id="the-pipeline-step-by-step"> <a id="x7-93000"></a><span class="ec-lmbx-10x-x-109">The pipeline step by step.</span></span>
    On the five-vertex example the four steps of HAT-VIS are four lines.
 </p>
-<!-- l. 150 --><pre class="lstinputlisting" id="listing-16"><span class="label"><a id="x7-93002r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">S</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.vertex_similarity(H)</span>                         </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">weighted Jaccard</span> 
-</span><span class="label"><a id="x7-93003r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ST</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.transitive_closure(S,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">max</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">product</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">        </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">strongest chains</span> 
-</span><span class="label"><a id="x7-93004r25"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Delta</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= 1 - ST</span> 
-</span><span class="label"><a id="x7-93005r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Y</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.layout.classical_mds(Delta)</span>                  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">2-D configuration</span></span>
-   </pre>
-<!-- l. 152 --><p class="indent">   Figure <a href="#x7-93008r2">5.2</a> shows the two similarity matrices and the drawing. The Jaccard similarity
-of <!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>1</mn></mrow></msub></math> and
-<!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow></msub></math> is 1 (equal
-memberships), that of <!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
-and <!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>3</mn></mrow></msub></math> is
-<!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mn>3</mn></mrow></math> (one shared hyperedge
-out of three), that of <!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>3</mn></mrow></msub></math>
-and <!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>5</mn></mrow></msub></math>
-is <!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn></mrow></math>,
-and <!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
-and <!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>5</mn></mrow></msub></math>
+<!-- l. 150 --><pre class="lstinputlisting" id="listing-16"><span class="label"><a id="x7-93001r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">S</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.vertex_similarity(H)</span>                         </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">weighted Jaccard</span> 
+</span><span class="label"><a id="x7-93002r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ST</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.transitive_closure(S,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">max</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">product</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">        </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">strongest chains</span> 
+</span><span class="label"><a id="x7-93003r25"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Delta</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= 1 - ST</span> 
+</span><span class="label"><a id="x7-93004r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Y</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.layout.classical_mds(Delta)</span>                  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">2-D configuration</span></span>
+   </pre><p>
+   Figure <a href="#the-hatvis-pipeline-on-the-fivevertex-example">5.2</a> shows the two similarity matrices and the drawing. The Jaccard similarity
+of <!-- l. 152 --><math display="inline"><msub><mrow>v</mrow><mrow>1</mrow></msub></math> and
+<!-- l. 152 --><math display="inline"><msub><mrow>v</mrow><mrow>2</mrow></msub></math> is 1 (equal
+                                                                     
+
+                                                                     
+memberships), that of <!-- l. 152 --><math display="inline"><msub><mrow>v</mrow><mrow>1</mrow></msub></math>
+and <!-- l. 152 --><math display="inline"><msub><mrow>v</mrow><mrow>3</mrow></msub></math> is
+<!-- l. 152 --><math display="inline">1∕3</math> (one shared hyperedge
+out of three), that of <!-- l. 152 --><math display="inline"><msub><mrow>v</mrow><mrow>3</mrow></msub></math>
+and <!-- l. 152 --><math display="inline"><msub><mrow>v</mrow><mrow>5</mrow></msub></math>
+is <!-- l. 152 --><math display="inline">1∕2</math>,
+and <!-- l. 152 --><math display="inline"><msub><mrow>v</mrow><mrow>1</mrow></msub></math>
+and <!-- l. 152 --><math display="inline"><msub><mrow>v</mrow><mrow>5</mrow></msub></math>
 have similarity 0. The transitive closure raises the last value to
-<!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.167</mn> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><mn>1</mn></mrow>
-<mrow><mn>3</mn></mrow></mfrac> <mo class="MathClass-bin" stretchy="false">⋅</mo> <mfrac><mrow><mn>1</mn></mrow>
-<mrow><mn>2</mn></mrow></mfrac></mrow></math>, the
+<!-- l. 152 --><math display="inline"><mrow>0.167 = <mfrac><mrow>1</mrow>
+<mrow>3</mrow></mfrac> ⋅ <mfrac><mrow>1</mrow>
+<mrow>2</mrow></mfrac></mrow></math>, the
 value reported in the HAT-VIS paper, and leaves all others unchanged,
 because they are already the strongest chains. Classical MDS places
-<!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>1</mn></mrow></msub></math> and
-<!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow></msub></math> on the
-same point <!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mo class="MathClass-bin" stretchy="false">−</mo><mn>0.389</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>0</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>,
-<!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>3</mn></mrow></msub></math> and
-<!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>4</mn></mrow></msub></math> symmetrically
-at <!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mn>0.170</mn><mo class="MathClass-punc" stretchy="false">,</mo><mo class="MathClass-bin" stretchy="false">±</mo><mn>0.333</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>,
-and <!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>5</mn></mrow></msub></math>
-at <!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mn>0.437</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>0</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>:
+<!-- l. 152 --><math display="inline"><msub><mrow>v</mrow><mrow>1</mrow></msub></math> and
+<!-- l. 152 --><math display="inline"><msub><mrow>v</mrow><mrow>2</mrow></msub></math> on the
+same point <!-- l. 152 --><math display="inline">(−0.389,0)</math>,
+<!-- l. 152 --><math display="inline"><msub><mrow>v</mrow><mrow>3</mrow></msub></math> and
+<!-- l. 152 --><math display="inline"><msub><mrow>v</mrow><mrow>4</mrow></msub></math> symmetrically
+at <!-- l. 152 --><math display="inline">(0.170,±0.333)</math>,
+and <!-- l. 152 --><math display="inline"><msub><mrow>v</mrow><mrow>5</mrow></msub></math>
+at <!-- l. 152 --><math display="inline">(0.437,0)</math>:
 the layout has the mirror symmetry of the hypergraph, which is invariant under
-exchanging <!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>3</mn></mrow></msub></math>
-with <!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>4</mn></mrow></msub></math>
-and <!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>e</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
-with <!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>e</mi></mrow><mrow><mn>2</mn></mrow></msub></math>.
-</p>
-<figure class="figure">
-<!-- l. 154 --><p class="noindent"><img alt="Figure 5.2" class="exfig" src="figures/04_similarity/plot_14_hatvis_pipeline_1.png"/> <a id="x7-93008r2"></a>
+exchanging <!-- l. 152 --><math display="inline"><msub><mrow>v</mrow><mrow>3</mrow></msub></math>
+with <!-- l. 152 --><math display="inline"><msub><mrow>v</mrow><mrow>4</mrow></msub></math>
+and <!-- l. 152 --><math display="inline"><msub><mrow>e</mrow><mrow>1</mrow></msub></math>
+with <!-- l. 152 --><math display="inline"><msub><mrow>e</mrow><mrow>2</mrow></msub></math>.
+   </p><figure class="figure">
+<!-- l. 154 --><p class="noindent" id="the-hatvis-pipeline-on-the-fivevertex-example"><img alt="Figure 5.2" class="exfig" src="figures/04_similarity/plot_14_hatvis_pipeline_1.png"/> <a id="x7-93007r2"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.2. </span></span><span class="content"><span class="ec-lmr-10">The HAT-VIS pipeline on the five-vertex example: weighted Jaccard
 similarity (left), its max-product transitive closure (middle), and the drawing on
 the  classical  MDS  layout  with  hyperedges  as  minimum  spanning  trees  (right).</span>
-<!-- l. 154 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
+<!-- l. 154 --><math display="inline"><msub><mrow>v</mrow><mrow>1</mrow></msub></math>
 <span class="ec-lmr-10">and</span>
-<!-- l. 154 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow></msub></math>
-<span class="ec-lmr-10">have equal memberships and share a point.</span> </span></figcaption><!-- tex4ht:label?: x7-93008r2  -->
+<!-- l. 154 --><math display="inline"><msub><mrow>v</mrow><mrow>2</mrow></msub></math>
+<span class="ec-lmr-10">have equal memberships and share a point.</span> </span></figcaption><!-- tex4ht:label?: x7-93007r2  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/04_similarity/plot_14_hatvis_pipeline.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_similarity/plot_14_hatvis_pipeline.html" target="_blank" rel="noopener">Example <code>plot_14_hatvis_pipeline.py</code> in the gallery</a></p></figure>
-<!-- l. 156 --><p class="noindent"><span class="paragraphHead"><a id="x7-94000"></a><span class="ec-lmbx-10x-x-109">An autonomous electric car.</span></span>
+<!-- l. 156 --><p class="noindent"><span class="paragraphHead" id="an-autonomous-electric-car"> <a id="x7-94000"></a><span class="ec-lmbx-10x-x-109">An autonomous electric car.</span></span>
    The house of quality of the HAT-VIS case study relates eight customer
 requirements to eleven engineering specifications. The requirements are
 autonomous driving quality and reliability (CR1, importance 5), fast
@@ -434,14 +422,14 @@ classification of the vehicle (ES7), the number of seats (ES8), the type of
 brakes (ES9), airbags (ES10), and the supplementary restraint system
 (ES11). With the incidence (<a href="#x7-90006r6">5.6<!-- tex4ht:ref: eq:similarity:qfd  --></a>), the requirements are the vertices and the
 specifications the hyperedges; the script ranks both with the linear node–edge
-eigenvector centrality of Tudisco and Higham [<a id="x7-94001"></a><a href="bibliography.html#cite.0@tudisco:2021:centrality">83</a>], which is explained in
-section <a href="06-walks-connectivity-and-centrality.html#x8-1040006.2.5">6.2.5</a>.
+eigenvector centrality of Tudisco and Higham [<a id="x7-94001"></a><a id="page.150"></a><a href="#X0-tudisco_2021_centrality">83</a>], which is explained in
+section <a href="06-walks-connectivity-and-centrality.html#eigenvector-centralities">6.2.5</a>.
 </p>
-<!-- l. 158 --><pre class="lstinputlisting" id="listing-17"><span class="label"><a id="x7-94003r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">x</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y = hv.node_edge_eigenvector(H,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">linear</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x7-94004r24"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">vertex</span></span><span style="color:#008662"> <span class="ec-lmtt-9">centrality:\n"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">x.sort_values(ascending=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(4)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(4)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x7-94005r25"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">hyperedge</span></span><span style="color:#008662"> <span class="ec-lmtt-9">centrality:\n"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y.sort_values(ascending=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(4)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(4)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
-   </pre>
-<!-- l. 160 --><p class="indent">   Autonomous driving quality (CR1, centrality 0.230) and the safety system
+<!-- l. 158 --><pre class="lstinputlisting" id="listing-17"><span class="label"><a id="x7-94002r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">x</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y = hv.node_edge_eigenvector(H,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">linear</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-94003r24"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">vertex</span></span><span style="color:#008662"> <span class="ec-lmtt-9">centrality:\n"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">x.sort_values(ascending=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(4)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(4)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-94004r25"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">hyperedge</span></span><span style="color:#008662"> <span class="ec-lmtt-9">centrality:\n"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y.sort_values(ascending=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(4)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(4)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre><p>
+   Autonomous driving quality (CR1, centrality 0.230) and the safety system
 (CR8, 0.206) are the most central requirements, followed at a distance by braking
 (CR7, 0.126) and obstacle avoidance (CR4, 0.125). Among the specifications,
 sensors (ES5) and algorithms (ES6) are tied at the top (0.158), followed by
@@ -449,16 +437,15 @@ LiDAR (ES1, 0.134) and the vehicle classification (ES7, 0.114). The ranking
 agrees with the reading of the house of quality: the perception and decision
 stack serves the two most important requirements with the strongest
 relationships.
-</p>
-<!-- l. 162 --><pre class="lstinputlisting" id="listing-18"><span class="label"><a id="x7-94009r31"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fig</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">axes = plt.subplots(1, 3, figsize=(18, 5.6))</span> 
-</span><span class="label"><a id="x7-94010r32"></a></span><span style="color:#000000"><span class="ec-lmtt-9">draw_hatvis</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">H</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ax=axes[0], width_by=y, size_by=x, title=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">requirements</span></span><span style="color:#008662"> <span class="ec-lmtt-9">(vertices) and specifications"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x7-94011r33"></a></span><span style="color:#000000"><span class="ec-lmtt-9">draw_hatvis</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">H</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ax=axes[1], ego=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">CR4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">width_by=y, size_by=x, title=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ego</span></span><span style="color:#008662"> <span class="ec-lmtt-9">view of CR4 (obstacle avoidance)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x7-94012r34"></a></span><span style="color:#000000"><span class="ec-lmtt-9">draw_hatvis</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">H</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">dual</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ax=axes[2], title=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">dual</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662"> <span class="ec-lmtt-9">specifications as vertices"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   <!-- l. 162 --></p><pre class="lstinputlisting" id="listing-18"><span class="label"><a id="x7-94007r31"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fig</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">axes = plt.subplots(1, 3, figsize=(18, 5.6))</span> 
+</span><span class="label"><a id="x7-94008r32"></a></span><span style="color:#000000"><span class="ec-lmtt-9">draw_hatvis</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">H</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ax=axes[0], width_by=y, size_by=x, title=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">requirements</span></span><span style="color:#008662"> <span class="ec-lmtt-9">(vertices) and specifications"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-94009r33"></a></span><span style="color:#000000"><span class="ec-lmtt-9">draw_hatvis</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">H</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ax=axes[1], ego=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">CR4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">width_by=y, size_by=x, title=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ego</span></span><span style="color:#008662"> <span class="ec-lmtt-9">view of CR4 (obstacle avoidance)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-94010r34"></a></span><span style="color:#000000"><span class="ec-lmtt-9">draw_hatvis</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">H</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">dual</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ax=axes[2], title=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">dual</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662"> <span class="ec-lmtt-9">specifications as vertices"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre><p>
+   Figure <a href="#similarity-maps-of-an-electriccar-house-of-quality">5.3</a> shows the three views. On the similarity map autonomous driving
                                                                      
 
                                                                      
-   </pre>
-<!-- l. 164 --><p class="indent">   Figure <a href="#x7-94015r3">5.3</a> shows the three views. On the similarity map autonomous driving
 (CR1) and obstacle avoidance (CR4) form the tightest pair (transitive
 similarity 0.38, the largest in the matrix), because both rely on LiDAR,
 sensors, and algorithms. Charging (CR2), travel time (CR3), and boot
@@ -474,35 +461,33 @@ to exactly the same requirements with the same strengths, so from the
 point of view of the house of quality they are one specification, a fact
 that the matrix shows only to a careful reader and the map shows at
 once.
-</p>
-<figure class="figure">
-<!-- l. 166 --><p class="noindent"><img alt="Figure 5.3" class="exfig" src="figures/04_similarity/plot_15_electric_car_1.png"/> <a id="x7-94015r3"></a>
+   </p><figure class="figure">
+<!-- l. 166 --><p class="noindent" id="similarity-maps-of-an-electriccar-house-of-quality"><img alt="Figure 5.3" class="exfig" src="figures/04_similarity/plot_15_electric_car_1.png"/> <a id="x7-94013r3"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.3. </span></span><span class="content"><span class="ec-lmr-10">Similarity maps of the electric-car house of quality. Left: requirements
 as vertices and specifications as minimum-spanning-tree hyperedges, line widths by
 hyperedge centrality and vertex sizes by vertex centrality. Middle: the ego view of
 obstacle avoidance (CR4). Right: the dual map, in which airbags (ES10) and the
-supplementary restraint system (ES11) share a point.</span> </span></figcaption><!-- tex4ht:label?: x7-94015r3  -->
+supplementary restraint system (ES11) share a point.</span> </span></figcaption><!-- tex4ht:label?: x7-94013r3  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/04_similarity/plot_15_electric_car.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_similarity/plot_15_electric_car.html" target="_blank" rel="noopener">Example <code>plot_15_electric_car.py</code> in the gallery</a></p></figure>
-<!-- l. 168 --><p class="noindent"><span class="paragraphHead"><a id="x7-95000"></a><span class="ec-lmbx-10x-x-109">Fewer intrusions.</span></span>
+<!-- l. 168 --><p class="noindent"><span class="paragraphHead" id="fewer-intrusions"> <a id="x7-95000"></a><span class="ec-lmbx-10x-x-109">Fewer intrusions.</span></span>
    The last script compares classical MDS, Sammon mapping, and the
 membership-aware layout on the whole wire-harness space and on a fourteen-activity
 part of production line 1 (AGV loading, crimp positioning, hand-over, and two
 assembly activity types).
 </p>
-<!-- l. 170 --><pre class="lstinputlisting" id="listing-19"><span class="label"><a id="x7-95002r28"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">layouts = {</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">classical</span></span><span style="color:#008662"> <span class="ec-lmtt-9">MDS"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hv.layout_similarity(H, jitter=0.01, random_state=0),</span> 
-</span><span class="label"><a id="x7-95003r29"></a></span><span style="color:#000000">               </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Sammon</span></span><span style="color:#008662"> <span class="ec-lmtt-9">mapping"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hv.layout_similarity(H, method=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sammon</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
-<span class="label"><a id="x7-95004r30"></a></span><span style="color:#000000">               </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">membership</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">aware</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hv.layout_membership(H, random_state=0)}</span> 
-</span><span class="label"><a id="x7-95005r31"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">quality = pd.DataFrame({name: hv.layout_quality(H, pos)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, pos</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">layouts.items()}).T</span> 
-</span><span class="label"><a id="x7-95006r32"></a></span><span style="color:#000000">    </span>
+<!-- l. 170 --><pre class="lstinputlisting" id="listing-19"><span class="label"><a id="x7-95001r28"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">layouts = {</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">classical</span></span><span style="color:#008662"> <span class="ec-lmtt-9">MDS"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hv.layout_similarity(H, jitter=0.01, random_state=0),</span> 
+</span><span class="label"><a id="x7-95002r29"></a></span><span style="color:#000000">               </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Sammon</span></span><span style="color:#008662"> <span class="ec-lmtt-9">mapping"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hv.layout_similarity(H, method=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sammon</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x7-95003r30"></a></span><span style="color:#000000">               </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">membership</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">aware</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hv.layout_membership(H, random_state=0)}</span> 
+</span><span class="label"><a id="x7-95004r31"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">quality = pd.DataFrame({name: hv.layout_quality(H, pos)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, pos</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">layouts.items()}).T</span> 
+</span><span class="label"><a id="x7-95005r32"></a></span><span style="color:#000000">    </span>
    </pre>
 <div class="table">
-<!-- l. 172 --><p class="indent"> </p><figure class="float">
-<a id="x7-95007r1"></a>
+<!-- l. 172 --><p class="indent"> </p><figure class="float" id="x7-95006r1"><span id="membershipaware-layout-versus-mds-and-sammon-mapping"></span>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 5.1. </span></span><span class="content"><span class="ec-lmr-10">Membership-aware layout compared with classical MDS and Sammon
 mapping on the whole wire-harness space (31 resources, 70 activities) and on a
 fourteen-activity part of line 1. Stress is measured against the transitive Jaccard
-dissimilarities.</span> </span></figcaption><!-- tex4ht:label?: x7-95007r1  -->
+dissimilarities.</span> </span></figcaption><!-- tex4ht:label?: x7-95006r1  -->
 <div class="tabular">
 <table class="tabular" id="TBL-9"><colgroup id="TBL-9-1g"><col id="TBL-9-1"/><col id="TBL-9-2"/><col id="TBL-9-3"/><col id="TBL-9-4"/><col id="TBL-9-5"/></colgroup><tr id="TBL-9-1-" style="vertical-align:baseline;"><td class="td01" id="TBL-9-1-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">Data          </span></td><td class="td11" id="TBL-9-1-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Layout                 </span></td><td class="td11" id="TBL-9-1-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">Stress  </span></td><td class="td11" id="TBL-9-1-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">Intrusions  </span></td><td class="td10" id="TBL-9-1-5" style="text-align:right; white-space:nowrap;"> <table class="tabular" id="TBL-10"><colgroup id="TBL-10-1g"><col id="TBL-10-1"/></colgroup><tr id="TBL-10-1-" style="vertical-align:baseline;"><td class="td00" id="TBL-10-1-1" style="text-align:right; white-space:nowrap;"><span class="ec-lmr-10">Hyperedges with</span></td> </tr><tr id="TBL-10-2-" style="vertical-align:baseline;"><td class="td00" id="TBL-10-2-1" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">intrusions</span></td> </tr></table> </td>
 </tr><tr id="TBL-9-2-" style="vertical-align:baseline;"><td class="td00" id="TBL-9-2-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">whole space  </span></td><td class="td00" id="TBL-9-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">classical MDS        </span></td><td class="td00" id="TBL-9-2-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.211  </span></td><td class="td00" id="TBL-9-2-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">290  </span></td><td class="td00" id="TBL-9-2-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">60</span></td>
@@ -514,38 +499,38 @@ dissimilarities.</span> </span></figcaption><!-- tex4ht:label?: x7-95007r1  -->
 </tr></table> </div>
 </figure>
 </div>
-<!-- l. 188 --><p class="indent">   Table <a href="#x7-95007r1">5.1</a> shows the trade-off. On the whole space, classical MDS
+<!-- l. 188 --><p class="indent">   Table <a href="#membershipaware-layout-versus-mds-and-sammon-mapping">5.1</a> shows the trade-off. On the whole space, classical MDS
 crowds the many resources that share the AGV and the sensors into
 a small region and produces 290 intrusions. Sammon mapping, which
 preserves small dissimilarities better, has the lowest stress and reduces the
 intrusions to 83. The membership-aware layout accepts a stress between the
 two and reduces the number of hyperedges with an intrusion from 47 to
 27. On the line-1 part the membership-aware layout is better on both
-measures, with a single intrusion left (fig. <a href="#x7-95008r4">5.4</a>). On the production example of
-table <a href="04-node-link-and-set-views.html#x6-76007r1">4.1</a> it had the lowest stress and no intrusion at all. The projection
+measures, with a single intrusion left (fig. <a href="#membershipaware-layout-on-a-part-of-the-wireharness-space">5.4</a>). On the production example of
+table <a href="04-node-link-and-set-views.html#quality-of-six-layouts-of-the-production-example">4.1</a> it had the lowest stress and no intrusion at all. The projection
 does not create the geometry, which still comes from the similarities;
 it only resolves the conflicts that the similarity embedding leaves, and
 it is most effective when the hypergraph is not too dense for a planar
 drawing.
 </p>
 <figure class="figure">
-<!-- l. 190 --><p class="noindent"><img alt="Figure 5.4" class="exfig" src="figures/04_similarity/plot_16_membership_layout_1.png"/> <a id="x7-95008r4"></a>
+<!-- l. 190 --><p class="noindent" id="membershipaware-layout-on-a-part-of-the-wireharness-space"><img alt="Figure 5.4" class="exfig" src="figures/04_similarity/plot_16_membership_layout_1.png"/> <a id="x7-95007r4"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.4.   </span></span><span class="content"><span class="ec-lmr-10">Classical   MDS   (left),   Sammon   mapping   (middle),   and   the
 membership-aware layout (right) on a fourteen-activity part of production line 1,
-drawn with rounded hulls. The number of intrusions is given in each title.</span> </span></figcaption><!-- tex4ht:label?: x7-95008r4  -->
+drawn with rounded hulls. The number of intrusions is given in each title.</span> </span></figcaption><!-- tex4ht:label?: x7-95007r4  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/04_similarity/plot_16_membership_layout.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_similarity/plot_16_membership_layout.html" target="_blank" rel="noopener">Example <code>plot_16_membership_layout.py</code> in the gallery</a></p></figure>
-<h3 class="sectionHead"><span class="titlemark">5.5   </span> <a id="x7-960005.5"></a>Further reading</h3>
-<!-- l. 194 --><p class="noindent">The HAT-VIS paper [<a id="x7-96001"></a><a href="bibliography.html#cite.0@czvetko:2024:hatvis">1</a>] describes the MATLAB implementation and the
-electric-car case study; the QFD hypergraph is introduced in [<a id="x7-96002"></a><a href="bibliography.html#cite.0@abonyi:2022:qfd">3</a>]. Torgerson [<a id="x7-96003"></a><a href="bibliography.html#cite.0@torgerson:1952">75</a>]
-and Kruskal [<a id="x7-96004"></a><a href="bibliography.html#cite.0@kruskal:1964">60</a>] are the classical references for metric and non-metric scaling,
-Sammon [<a id="x7-96005"></a><a href="bibliography.html#cite.0@sammon:1969">76</a>] for the mapping that bears his name, and de Leeuw and Mair [<a id="x7-96006"></a><a href="bibliography.html#cite.0@deleeuw:2009:smacof">77</a>]
-for the majorization algorithm; Gansner, Koren, and North [<a id="x7-96007"></a><a href="bibliography.html#cite.0@gansner:2005:stress">78</a>] brought stress
-majorization to graph drawing and Dwyer, Koren, and Marriott [<a id="x7-96008"></a><a href="bibliography.html#cite.0@dwyer:2006:ipsep">79</a>] added
-separation constraints. Zadeh [<a id="x7-96009"></a><a href="bibliography.html#cite.0@zadeh:1971">74</a>] introduced similarity relations and their
-transitive closures. Surana, Chen, and Rajapakse [<a id="x7-96010"></a><a href="bibliography.html#cite.0@surana:2023">19</a>] and Felippe, Kirkley, and
-Battiston [<a id="x7-96011"></a><a href="bibliography.html#cite.0@felippe:2025">84</a>] compare whole hypergraphs rather than vertices, a question taken
-up in chapter <a href="12-temporal-and-comparative-analysis.html#x14-20600012">12</a>.
+<h3 class="sectionHead" id="further-reading4"><span class="titlemark">5.5   </span> <a id="x7-960005.5"></a>Further reading</h3>
+<!-- l. 194 --><p class="noindent">The HAT-VIS paper [<a id="x7-96001"></a><a id="page.160"></a><a href="#X0-czvetko_2024_hatvis">1</a>] describes the MATLAB implementation and the
+electric-car case study; the QFD hypergraph is introduced in [<a id="x7-96002"></a><a href="#X0-abonyi_2022_qfd">3</a>]. Torgerson [<a id="x7-96003"></a><a href="#X0-torgerson_1952">75</a>]
+and Kruskal [<a id="x7-96004"></a><a href="#X0-kruskal_1964">60</a>] are the classical references for metric and non-metric scaling,
+Sammon [<a id="x7-96005"></a><a href="#X0-sammon_1969">76</a>] for the mapping that bears his name, and de Leeuw and Mair [<a id="x7-96006"></a><a href="#X0-deleeuw_2009_smacof">77</a>]
+for the majorization algorithm; Gansner, Koren, and North [<a id="x7-96007"></a><a href="#X0-gansner_2005_stress">78</a>] brought stress
+majorization to graph drawing and Dwyer, Koren, and Marriott [<a id="x7-96008"></a><a href="#X0-dwyer_2006_ipsep">79</a>] added
+separation constraints. Zadeh [<a id="x7-96009"></a><a href="#X0-zadeh_1971">74</a>] introduced similarity relations and their
+transitive closures. Surana, Chen, and Rajapakse [<a id="x7-96010"></a><a href="#X0-surana_2023">19</a>] and Felippe, Kirkley, and
+Battiston [<a id="x7-96011"></a><a href="#X0-felippe_2025">84</a>] compare whole hypergraphs rather than vertices, a question taken
+up in chapter <a href="12-temporal-and-comparative-analysis.html#temporal-and-comparative-analysis">12</a>.
                                                                      
 
                                                                      

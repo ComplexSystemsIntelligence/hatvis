@@ -21,9 +21,9 @@
 <div class="layout">
 <aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-representations-and-interchange.html'><span class='num'>2</span>Representations and interchange</a></li><li><a href='03-matrix-views.html'><span class='num'>3</span>Matrix views</a></li><li><a href='04-node-link-and-set-views.html'><span class='num'>4</span>Node-link and set views</a></li><li><a href='05-similarity-based-visualization.html'><span class='num'>5</span>Similarity-based visualization</a></li><li><a href='06-walks-connectivity-and-centrality.html'><span class='num'>6</span>Walks, connectivity, and centrality</a></li><li><a href='07-clustering-and-partitioning.html'><span class='num'>7</span>Clustering and partitioning</a></li><li><a href='08-frequent-patterns-and-association-rules.html'><span class='num'>8</span>Frequent patterns and association rules</a></li><li><a href='09-higher-order-structure-and-null.html'><span class='num'>9</span>Higher-order structure and null models</a></li><li><a href='10-combinatorial-problem-solving.html'><span class='num'>10</span>Combinatorial problem solving</a></li><li><a href='11-dynamics-and-learning.html'><span class='num'>11</span>Dynamics and learning</a></li><li class='current'><a href='12-temporal-and-comparative-analysis.html'><span class='num'>12</span>Temporal and comparative analysis</a></li><li><a href='13-what-the-hypergraph-view-buys.html'><span class='num'>13</span>What the hypergraph view buys</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-migrating-from-hat-vis-hypergodot.html'><span class='num'>B</span>Migrating from HAT-VIS, HyperGodot, and other packages</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
 <main class="content">
-
+<span id="examplestemporalplotcomparingsystemspy1"></span><span id="examplestemporalplotcomparingsystemspy"></span>
 <!-- l. 1 -->
-<h2 class="chapterHead"><span class="titlemark">Chapter 12</span><br/><a id="x14-20600012"></a>Temporal and comparative analysis</h2>
+<h2 class="chapterHead" id="temporal-and-comparative-analysis"><span class="titlemark">Chapter 12</span><br/> <a id="x14-20600012"></a>Temporal and comparative analysis</h2>
 <div class="box roadmap">
 <!-- l. 3 --><p class="indent">   Hypergraphs change: teams form and dissolve, news narratives rise and fade,
 and production systems are redesigned. This chapter treats a hypergraph with
@@ -37,26 +37,26 @@ narratives of the synthetic news data and the redesign of the production system
 of HyperGodot.
 </p>
 </div>
-<h3 class="sectionHead"><span class="titlemark">12.1   </span> <a id="x14-20700012.1"></a>Problem and idea</h3>
+<h3 class="sectionHead" id="problem-and-idea11"><span class="titlemark">12.1   </span> <a id="x14-20700012.1"></a>Problem and idea</h3>
 <!-- l. 8 --><p class="noindent">A static hypergraph aggregates all groups regardless of when they occurred. For
 many questions the timing is the point. A narrative that dominates the coverage
 of one year and disappears the next, a team that keeps reforming with the same
 core, or a production step that was removed in a redesign cannot be seen in the
 aggregate. Temporal properties of group interactions differ systematically
-from those of pairs: Cencetti et al. [<a id="x14-207001"></a><a href="bibliography.html#cite.0@cencetti:2021">155</a>] found, in face-to-face contact
+from those of pairs: Cencetti et al. [<a id="x14-207001"></a><a id="page.341"></a><a href="#X0-cencetti_2021">155</a>] found, in face-to-face contact
 data, that larger groups are shorter-lived and that group composition
 changes in characteristic ways that pairwise contact networks do not
 capture.
 </p><!-- l. 10 --><p class="indent">   The idea of this chapter is to keep the time stamp as an attribute of every
-hyperedge and to derive from it three kinds of objects (fig. <a href="#x14-207002r1">12.1</a>): <span class="ec-lmri-10x-x-109">snapshots</span>, the
+hyperedge and to derive from it three kinds of objects (fig. <a href="#temporal-and-comparative-analysis1">12.1</a>): <span class="ec-lmri-10x-x-109">snapshots</span>, the
 hypergraphs of the hyperedges in one period, to which every static method
 applies; <span class="ec-lmri-10x-x-109">transitions </span>between consecutive snapshots, measured by turnover and
 persistence; and <span class="ec-lmri-10x-x-109">differences </span>between two hypergraphs, marked hyperedge by
-hyperedge. The PAOH view of section <a href="03-matrix-views.html#x5-470003.2.6">3.2.6</a> and the group-tagged drawings of
-section <a href="04-node-link-and-set-views.html#x6-690004.2.5">4.2.5</a> are the visual counterparts.
+hyperedge. The PAOH view of section <a href="03-matrix-views.html#setoriented-matrix-views">3.2.6</a> and the group-tagged drawings of
+section <a href="04-node-link-and-set-views.html#comparative-linked-and-interactive-views">4.2.5</a> are the visual counterparts.
 </p>
 <figure class="figure">
-<!-- l. 13 --><p class="noindent"><img alt="Figure 12.1" src="main_web19x.svg"/>
+<!-- l. 13 --><p class="noindent" id="temporal-and-comparative-analysis1"><img alt="Figure 12.1" src="main_web19x.svg"/>
 <a id="x14-207002r1"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.1. </span></span><span class="content"><span class="ec-lmr-10">Temporal and comparative analysis of hypergraphs. Time stamps
@@ -65,64 +65,61 @@ applies, transitions between snapshots measured by turnover and persistence, and
 differences between two versions of a system.</span>
 </span></figcaption><!-- tex4ht:label?: x14-207002r1  -->
 </figure>
-<h3 class="sectionHead"><span class="titlemark">12.2   </span> <a id="x14-20800012.2"></a>Theory</h3>
-<!-- l. 30 --><p class="noindent">
-</p>
-<h4 class="subsectionHead"><span class="titlemark">12.2.1   </span> <a id="x14-20900012.2.1"></a>Snapshots and windows</h4>
+<h3 class="sectionHead" id="theory10"><span class="titlemark">12.2   </span> <a id="x14-20800012.2"></a>Theory</h3>
+<h4 class="subsectionHead" id="snapshots-and-windows"><span class="titlemark">12.2.1   </span> <a id="x14-20900012.2.1"></a>Snapshots and windows</h4>
 <!-- l. 32 --><p class="noindent">A <span class="ec-lmri-10x-x-109">temporal hypergraph </span>assigns a time stamp
-<!-- l. 32 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>t</mi></mrow><mrow><mi>e</mi></mrow></msub></math> (a
+<!-- l. 32 --><math display="inline"><msub><mrow>t</mrow><mrow>e</mrow></msub></math> (a
 number, a date, or an ordered label such as a year) to every hyperedge; a
 repeated group at a different time is a separate hyperedge. The <span class="ec-lmri-10x-x-109">snapshot </span>at time
-<!-- l. 32 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi></math> is the partial
-hypergraph <!-- l. 32 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>H</mi></mrow><mrow><mi>t</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">(</mo><mi>V</mi><mo class="MathClass-punc" stretchy="false">,</mo><mo class="MathClass-open" stretchy="false">{</mo><mi>e</mi> <mo class="MathClass-punc" stretchy="false">:</mo> <msub><mrow><mi>t</mi></mrow><mrow><mi>e</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>t</mi><mo class="MathClass-close" stretchy="false">}</mo><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> and
-the <span class="ec-lmri-10x-x-109">window </span><!-- l. 32 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">[</mo><msub><mrow><mi>t</mi></mrow><mrow><mn>0</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>t</mi></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
-is <!-- l. 32 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>H</mi></mrow><mrow><mo class="MathClass-open" stretchy="false">[</mo><msub><mrow><mi>t</mi></mrow><mrow><mn>0</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>t</mi></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">(</mo><mi>V</mi><mo class="MathClass-punc" stretchy="false">,</mo><mo class="MathClass-open" stretchy="false">{</mo><mi>e</mi> <mo class="MathClass-punc" stretchy="false">:</mo> <msub><mrow><mi>t</mi></mrow><mrow><mn>0</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">≤</mo><msub><mrow><mi>t</mi></mrow><mrow><mi>e</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">&lt;</mo> <msub><mrow><mi>t</mi></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-close" stretchy="false">}</mo><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>;
+<!-- l. 32 --><math display="inline">t</math> is the partial
+hypergraph <!-- l. 32 --><math display="inline"><mrow><msub><mrow>H</mrow><mrow>t</mrow></msub> = (V,{e : <msub><mrow>t</mrow><mrow>e</mrow></msub> = t})</mrow></math> and
+the <span class="ec-lmri-10x-x-109">window </span><!-- l. 32 --><math display="inline"><mrow>[<msub><mrow>t</mrow><mrow>0</mrow></msub>,<msub><mrow>t</mrow><mrow>1</mrow></msub>)</mrow></math>
+is <!-- l. 32 --><math display="inline"><mrow><msub><mrow>H</mrow><mrow>[<msub><mrow>t</mrow><mrow>0</mrow></msub>,<msub><mrow>t</mrow><mrow>1</mrow></msub>)</mrow></msub> = (V,{e : <msub><mrow>t</mrow><mrow>0</mrow></msub> ≤<msub><mrow>t</mrow><mrow>e</mrow></msub> &lt; <msub><mrow>t</mrow><mrow>1</mrow></msub>})</mrow></math>;
 keeping the full vertex set makes the snapshots directly comparable. Any
 measure of the previous chapters can be computed per snapshot, giving a
 time series per vertex (degree, centrality) or per pattern (support). The
 <span class="ec-lmri-10x-x-109">aggregate </span>hypergraph merges repeated vertex sets over time and adds their
 weights.
-</p><!-- l. 34 --><p class="noindent">
+   
 </p>
-<h4 class="subsectionHead"><span class="titlemark">12.2.2   </span> <a id="x14-21000012.2.2"></a>Turnover and persistence</h4>
-<!-- l. 36 --><p class="noindent">Let <!-- l. 36 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mstyle mathvariant="script"><mi>S</mi></mstyle></mrow><mrow><mi>t</mi></mrow></msub></math>
+<h4 class="subsectionHead" id="turnover-and-persistence"><span class="titlemark">12.2.2   </span> <a id="x14-21000012.2.2"></a>Turnover and persistence</h4>
+<!-- l. 36 --><p class="noindent">Let <!-- l. 36 --><math display="inline"><msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒮</mtext></mstyle></mrow><mrow>t</mrow></msub></math>
 be the set of distinct vertex sets that occur as hyperedges in snapshot
-<!-- l. 36 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi></math>.
+<!-- l. 36 --><math display="inline">t</math>.
 Between consecutive snapshots, the <span class="ec-lmri-10x-x-109">new </span>groups are
-<!-- l. 36 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mstyle mathvariant="script"><mi>S</mi></mstyle></mrow><mrow><mi>t</mi><mo class="MathClass-bin" stretchy="false">+</mo><mn>1</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">∖</mo><msub><mrow><mstyle mathvariant="script"><mi>S</mi></mstyle></mrow><mrow><mi>t</mi></mrow></msub></mrow></math>, the <span class="ec-lmri-10x-x-109">persisting</span>
-groups <!-- l. 36 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mstyle mathvariant="script"><mi>S</mi></mstyle></mrow><mrow><mi>t</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">∩</mo><msub><mrow><mstyle mathvariant="script"><mi>S</mi></mstyle></mrow><mrow><mi>t</mi><mo class="MathClass-bin" stretchy="false">+</mo><mn>1</mn></mrow></msub></mrow></math>, and the
-<span class="ec-lmri-10x-x-109">dropped </span>groups <!-- l. 36 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mstyle mathvariant="script"><mi>S</mi></mstyle></mrow><mrow><mi>t</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">∖</mo><msub><mrow><mstyle mathvariant="script"><mi>S</mi></mstyle></mrow><mrow><mi>t</mi><mo class="MathClass-bin" stretchy="false">+</mo><mn>1</mn></mrow></msub></mrow></math>;
+<!-- l. 36 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒮</mtext></mstyle></mrow><mrow>t+1</mrow></msub> ∖<msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒮</mtext></mstyle></mrow><mrow>t</mrow></msub></mrow></math>, the <span class="ec-lmri-10x-x-109">persisting</span>
+groups <!-- l. 36 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒮</mtext></mstyle></mrow><mrow>t</mrow></msub> ∩<msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒮</mtext></mstyle></mrow><mrow>t+1</mrow></msub></mrow></math>, and the
+<span class="ec-lmri-10x-x-109">dropped </span>groups <!-- l. 36 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒮</mtext></mstyle></mrow><mrow>t</mrow></msub> ∖<msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒮</mtext></mstyle></mrow><mrow>t+1</mrow></msub></mrow></math>;
 the Jaccard similarity </p><table class="equation"><tr><td>
-<!-- l. 37 --><p class="indent">
-</p><!-- l. 37 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
-<mstyle class="label" id="x14-210001r1"></mstyle><!-- endlabel --><msub><mrow><mi>J</mi></mrow><mrow><mi>t</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><mo class="MathClass-rel" stretchy="false">|</mo><msub><mrow><mstyle mathvariant="script"><mi>S</mi></mstyle></mrow><mrow><mi>t</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">∩</mo><msub><mrow><mstyle mathvariant="script"><mi>S</mi></mstyle></mrow><mrow><mi>t</mi><mo class="MathClass-bin" stretchy="false">+</mo><mn>1</mn></mrow></msub><mo class="MathClass-rel" stretchy="false">|</mo></mrow>
-<mrow><mo class="MathClass-rel" stretchy="false">|</mo><msub><mrow><mstyle mathvariant="script"><mi>S</mi></mstyle></mrow><mrow><mi>t</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">∪</mo><msub><mrow><mstyle mathvariant="script"><mi>S</mi></mstyle></mrow><mrow><mi>t</mi><mo class="MathClass-bin" stretchy="false">+</mo><mn>1</mn></mrow></msub><mo class="MathClass-rel" stretchy="false">|</mo></mrow></mfrac>
+<!-- l. 37 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x14-210001r1"></mstyle><!-- endlabel --><msub><mrow>J</mrow><mrow>t</mrow></msub> = <mfrac><mrow>|<msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒮</mtext></mstyle></mrow><mrow>t</mrow></msub> ∩<msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒮</mtext></mstyle></mrow><mrow>t+1</mrow></msub>|</mrow>
+<mrow>|<msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒮</mtext></mstyle></mrow><mrow>t</mrow></msub> ∪<msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒮</mtext></mstyle></mrow><mrow>t+1</mrow></msub>|</mrow></mfrac>
 </mrow></math></td><td class="eq-no">(12.1)</td></tr></table>
-<!-- l. 41 --><p class="indent">   summarizes the stability of the group repertoire. For every distinct vertex set,
-its <span class="ec-lmri-10x-x-109">persistence </span>is the number of time stamps in which it occurs, with its first and
-last occurrence. Groups that persist across all periods are the stable core of
+<!-- l. 40 --><p class="noindent">summarizes the stability of the group repertoire. For every distinct vertex set, its
+<span class="ec-lmri-10x-x-109">persistence </span>is the number of time stamps in which it occurs, with its first and last
+occurrence. Groups that persist across all periods are the stable core of
 a system; groups that occur once are transient. The temporal random
-model of section <a href="09-higher-order-structure-and-null.html#x11-1560009.2.1">9.2.1</a>, in which a fraction of the hyperedges of each
+model of section <a href="09-higher-order-structure-and-null.html#random-hypergraph-models">9.2.1</a>, in which a fraction of the hyperedges of each
 step is copied from the previous one, provides a null model for these
 quantities.
-</p><!-- l. 43 --><p class="noindent">
+   
 </p>
-<h4 class="subsectionHead"><span class="titlemark">12.2.3   </span> <a id="x14-21100012.2.3"></a>Patterns over time</h4>
-<!-- l. 45 --><p class="noindent">Frequent itemsets mined per snapshot (chapter <a href="08-frequent-patterns-and-association-rules.html#x10-1360008">8</a>) show which combinations
+<h4 class="subsectionHead" id="patterns-over-time"><span class="titlemark">12.2.3   </span> <a id="x14-21100012.2.3"></a>Patterns over time</h4>
+<!-- l. 45 --><p class="noindent">Frequent itemsets mined per snapshot (chapter <a href="08-frequent-patterns-and-association-rules.html#frequent-patterns-and-association-rules">8</a>) show which combinations
 dominate each period; comparing their supports shows which combinations grow
 or decline. Because the support is relative to the snapshot, a combination can
 become more frequent in relative terms even when the number of hyperedges
 changes. For planted or labeled data the share of hyperedges with a given label
 per period (here, the share of articles that carry a given narrative) is the
 corresponding ground-truth series.
-</p><!-- l. 47 --><p class="noindent">
+   
 </p>
-<h4 class="subsectionHead"><span class="titlemark">12.2.4   </span> <a id="x14-21200012.2.4"></a>Comparing two hypergraphs</h4>
+<h4 class="subsectionHead" id="comparing-two-hypergraphs"><span class="titlemark">12.2.4   </span> <a id="x14-21200012.2.4"></a>Comparing two hypergraphs</h4>
 <!-- l. 49 --><p class="noindent">Two versions of a system, before and after a redesign, are compared hyperedge by
 hyperedge: the <span class="ec-lmri-10x-x-109">difference hypergraph </span>is the union of both, with every hyperedge
 marked as present in both versions, only in the first, or only in the second, where
 hyperedges are matched by their vertex sets. Drawn with the status as the group
-tag (section <a href="04-node-link-and-set-views.html#x6-690004.2.5">4.2.5</a>), it shows at a glance what was kept, removed, and added.
+tag (section <a href="04-node-link-and-set-views.html#comparative-linked-and-interactive-views">4.2.5</a>), it shows at a glance what was kept, removed, and added.
                                                                      
 
                                                                      
@@ -132,16 +129,16 @@ the composition of the work changes, for example between human and machine
 tasks.
 </p><!-- l. 51 --><p class="indent">   A single number for the size of the change is given by a distance between
 hypergraphs. <span class="ec-lmtt-10x-x-109">hatvis </span>provides four that look at different levels: the Jaccard distance
-<!-- l. 51 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mo class="MathClass-rel" stretchy="false">|</mo><msub><mrow><mi>E</mi></mrow><mrow><mn>1</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">∩</mo><msub><mrow><mi>E</mi></mrow><mrow><mn>2</mn></mrow></msub><mo class="MathClass-rel" stretchy="false">|</mo><mo class="MathClass-bin" stretchy="false">∕</mo><mo class="MathClass-rel" stretchy="false">|</mo><msub><mrow><mi>E</mi></mrow><mrow><mn>1</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">∪</mo><msub><mrow><mi>E</mi></mrow><mrow><mn>2</mn></mrow></msub><mo class="MathClass-rel" stretchy="false">|</mo></mrow></math> of
+<!-- l. 51 --><math display="inline"><mrow>1 −|<msub><mrow>E</mrow><mrow>1</mrow></msub> ∩<msub><mrow>E</mrow><mrow>2</mrow></msub>|∕|<msub><mrow>E</mrow><mrow>1</mrow></msub> ∪<msub><mrow>E</mrow><mrow>2</mrow></msub>|</mrow></math> of
 the sets of hyperedges (which hyperedges changed), the normalized Hamming
 distance of the clique-expansion adjacency patterns on the union of the vertex
 sets (which pairs changed), the Euclidean distance of the sorted spectra of the
 normalized Laplacians (how the global connectivity changed), and the
-<!-- l. 51 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>ℓ</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
+<!-- l. 51 --><math display="inline"><msub><mrow>ℓ</mrow><mrow>1</mrow></msub></math>
 distance of the normalized degree distributions (how the load on the vertices
-changed). Surana, Chen, and Rajapakse [<a id="x14-212001"></a><a href="bibliography.html#cite.0@surana:2023">19</a>] develop a framework of hypergraph
+changed). Surana, Chen, and Rajapakse [<a id="x14-212001"></a><a id="page.346"></a><a href="#X0-surana_2023">19</a>] develop a framework of hypergraph
 similarity measures based on graph and tensor representations, and Felippe,
-Kirkley, and Battiston [<a id="x14-212002"></a><a href="bibliography.html#cite.0@felippe:2025">84</a>] an information-theoretic one that corrects for spurious
+Kirkley, and Battiston [<a id="x14-212002"></a><a href="#X0-felippe_2025">84</a>] an information-theoretic one that corrects for spurious
 correspondences.
 </p>
 <div class="box summarybox">
@@ -164,17 +161,15 @@ correspondences.
                                                                      
      Hamming on pairs, spectral, degree).</li></ul>
 </div>
-<!-- l. 62 --><p class="noindent">
-</p>
-<h3 class="sectionHead"><span class="titlemark">12.3   </span> <a id="x14-21300012.3"></a>Using it in <span class="ec-lmtt-10x-x-109">hatvis</span></h3>
+<h3 class="sectionHead" id="using-it-in-hatvis10"><span class="titlemark">12.3   </span> <a id="x14-21300012.3"></a>Using it in <span class="ec-lmtt-10x-x-109">hatvis</span></h3>
 <div class="box apibox">
 <!-- l. 64 --><p class="noindent"><span class="ec-lmtk-10x-x-109">TemporalHypergraph(edges, times, **kwargs)</span>
-</p><dl class="description"><dt class="description">
+</p><dl class="description"><dt class="description"><a id="x14-213001x12.3"></a>
 <span class="ec-lmbx-10x-x-109">Methods</span> </dt><dd class="description">
 <!-- l. 66 --><p class="noindent"> <span class="ec-lmtt-10x-x-109">times</span>,      <span class="ec-lmtt-10x-x-109">at(t)</span>,      <span class="ec-lmtt-10x-x-109">window(start, stop)</span>,      <span class="ec-lmtt-10x-x-109">snapshots()</span>,
      <span class="ec-lmtt-10x-x-109">aggregate(how)</span>,          <span class="ec-lmtt-10x-x-109">TemporalHypergraph.from_hypergraph(H,
      time_attr)</span>.
-     </p></dd><dt class="description">
+     </p></dd><dt class="description"><a id="x14-213002x12.3"></a>
 <span class="ec-lmbx-10x-x-109">Related</span> </dt><dd class="description">
 <!-- l. 67 --><p class="noindent"> <span class="ec-lmtt-10x-x-109">temporal.turnover(T)</span>,           <span class="ec-lmtt-10x-x-109">temporal.persistence(T)</span>,
      <span class="ec-lmtt-10x-x-109">temporal.temporal_centrality(T, func)</span>,
@@ -183,18 +178,16 @@ correspondences.
      weight_name)</span>, <span class="ec-lmtt-10x-x-109">similarity.hypergraph_distance(H1, H2, kind)</span>;
      plots <span class="ec-lmtt-10x-x-109">plot_paoh(T, time="time")</span>, <span class="ec-lmtt-10x-x-109">plot_activity(T)</span>.</p></dd></dl>
 </div>
-<!-- l. 71 --><p class="noindent">
-</p>
-<h3 class="sectionHead"><span class="titlemark">12.4   </span> <a id="x14-21400012.4"></a>Examples</h3>
-<!-- l. 73 --><p class="noindent"><span class="paragraphHead"><a id="x14-215000"></a><span class="ec-lmbx-10x-x-109">Evolving narratives.</span></span>
-   The synthetic news hypergraph with 150 articles per period (section <a href="03-matrix-views.html#x5-510003.4">3.4</a>) is
+<h3 class="sectionHead" id="examples10"><span class="titlemark">12.4   </span> <a id="x14-21400012.4"></a>Examples</h3>
+<!-- l. 73 --><p class="noindent"><span class="paragraphHead" id="evolving-narratives"> <a id="x14-215000"></a><span class="ec-lmbx-10x-x-109">Evolving narratives.</span></span>
+   The synthetic news hypergraph with 150 articles per period (section <a href="03-matrix-views.html#examples1">3.4</a>) is
 analyzed period by period.
 </p>
-<!-- l. 75 --><pre class="lstinputlisting" id="listing-42"><span class="label"><a id="x14-215002r20"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">hv</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">temporal</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">turnover</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">T</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x14-215003r21"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">hv</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">temporal</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">persistence</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">T</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(5)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x14-215004r22"></a></span><span style="color:#000000"><span class="ec-lmtt-9">top</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {t: hv.frequent_itemsets(S, min_support=0.08, min_size=2).head(3)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">t, S</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">T.snapshots().items()}</span></span>
-   </pre>
-<!-- l. 77 --><p class="indent">   The repertoire of theme combinations is volatile: from 2021 to 2022, 94
+<!-- l. 75 --><pre class="lstinputlisting" id="listing-42"><span class="label"><a id="x14-215001r20"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">hv</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">temporal</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">turnover</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">T</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x14-215002r21"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">hv</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">temporal</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">persistence</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">T</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(5)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x14-215003r22"></a></span><span style="color:#000000"><span class="ec-lmtt-9">top</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {t: hv.frequent_itemsets(S, min_support=0.08, min_size=2).head(3)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">t, S</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">T.snapshots().items()}</span></span>
+   </pre><p>
+   The repertoire of theme combinations is volatile: from 2021 to 2022, 94
 combinations are new, 29 persist, and 86 are dropped (Jaccard similarity
 0.139); from 2022 to 2023 the numbers are 90, 26, and 97 (0.122). Most
 articles use a combination that occurs in one period only, which is expected
@@ -209,74 +202,71 @@ all three come from climate science; in 2023 all three come from the
 finance narrative (<span class="ec-lmcsc-10x-x-109">developing</span>–<span class="ec-lmcsc-10x-x-109">loss_damage</span>, <span class="ec-lmcsc-10x-x-109">aid</span>–<span class="ec-lmcsc-10x-x-109">loss_damage</span>,
 <span class="ec-lmcsc-10x-x-109">developing</span>–<span class="ec-lmcsc-10x-x-109">finance</span>). The ground truth confirms the shift: the share of articles
 that carry the finance narrative grows from 0.10 to 0.19 and 0.34. The activity
-plot of fig. <a href="#x14-215007r2">12.2</a> shows the same at the level of single themes: the finance and
+plot of fig. <a href="#theme-activity-over-three-periods">12.2</a> shows the same at the level of single themes: the finance and
 loss-and-damage themes grow from period to period while the energy themes
 decline.
-</p>
-<figure class="figure">
-<!-- l. 79 --><p class="noindent"><img alt="Figure 12.2" class="exfig" src="figures/11_temporal/plot_38_evolving_narratives_1.png"/> <a id="x14-215007r2"></a>
+   </p><figure class="figure">
+<!-- l. 79 --><p class="noindent" id="theme-activity-over-three-periods"><img alt="Figure 12.2" class="exfig" src="figures/11_temporal/plot_38_evolving_narratives_1.png"/> <a id="x14-215006r2"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.2. </span></span><span class="content"><span class="ec-lmr-10">Activity (number of articles) of every theme in the three periods of
-the synthetic news data; themes are ordered by narrative.</span> </span></figcaption><!-- tex4ht:label?: x14-215007r2  -->
+the synthetic news data; themes are ordered by narrative.</span> </span></figcaption><!-- tex4ht:label?: x14-215006r2  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/11_temporal/plot_38_evolving_narratives.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/11_temporal/plot_38_evolving_narratives.html" target="_blank" rel="noopener">Example <code>plot_38_evolving_narratives.py</code> in the gallery</a></p></figure>
-<!-- l. 81 --><p class="noindent"><span class="paragraphHead"><a id="x14-216000"></a><span class="ec-lmbx-10x-x-109">Comparing two versions of a production system.</span></span>
-   The HyperGodot case study [<a id="x14-216001"></a><a href="bibliography.html#cite.0@ficsor:2025:hypergodot">2</a>] suggested two changes
+<!-- l. 81 --><p class="noindent"><span class="paragraphHead" id="comparing-two-versions-of-a-production-system"> <a id="x14-216000"></a><span class="ec-lmbx-10x-x-109">Comparing two versions of a production system.</span></span>
+   The HyperGodot case study [<a id="x14-216001"></a><a id="page.351"></a><a href="#X0-ficsor_2025_hypergodot">2</a>] suggested two changes
 to the production example: dropping the final inspection
-<!-- l. 81 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>E</mi></mrow><mrow><mn>7</mn></mrow></msub></math>,
+<!-- l. 81 --><math display="inline"><msub><mrow>E</mrow><mrow>7</mrow></msub></math>,
 which duplicates the automated quality control
-<!-- l. 81 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>E</mi></mrow><mrow><mn>6</mn></mrow></msub></math>, and automating the
-manual assembly <!-- l. 81 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>E</mi></mrow><mrow><mn>5</mn></mrow></msub></math>. The
-redesigned system replaces <!-- l. 81 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>E</mi></mrow><mrow><mn>5</mn></mrow></msub></math>
-by a robotic assembly <!-- l. 81 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>E</mi></mrow><mrow><mn>5</mn><mi>r</mi></mrow></msub></math>
-performed by a new robot <!-- l. 81 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>R</mi></mrow><mrow><mn>3</mn></mrow></msub></math>
+<!-- l. 81 --><math display="inline"><msub><mrow>E</mrow><mrow>6</mrow></msub></math>, and automating the
+manual assembly <!-- l. 81 --><math display="inline"><msub><mrow>E</mrow><mrow>5</mrow></msub></math>. The
+redesigned system replaces <!-- l. 81 --><math display="inline"><msub><mrow>E</mrow><mrow>5</mrow></msub></math>
+by a robotic assembly <!-- l. 81 --><math display="inline"><msub><mrow>E</mrow><mrow>5r</mrow></msub></math>
+performed by a new robot <!-- l. 81 --><math display="inline"><msub><mrow>R</mrow><mrow>3</mrow></msub></math>
 on the same components in 18 minutes (an illustrative time).
 </p>
-<!-- l. 83 --><pre class="lstinputlisting" id="listing-43"><span class="label"><a id="x14-216003r20"></a></span><span style="color:#000000"><span class="ec-lmtt-9">after</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= before.remove_edges([</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">E7</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">E5</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">add_edges</span></span><span style="color:#000000"><span class="ec-lmtt-9">({</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">E5r</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">R3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">C2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">C3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">C4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">FP</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]},</span></span><span style="color:#000000"> <span class="ec-lmtt-9">weights=[18])</span> 
-</span><span class="label"><a id="x14-216004r21"></a></span><span style="color:#000000"><span class="ec-lmtt-9">after</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">edge_data</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">loc</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">E5r</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">task</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">group</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Robotic</span></span><span style="color:#008662"> <span class="ec-lmtt-9">assembly"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">M</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
-<span class="label"><a id="x14-216005r22"></a></span><span style="color:#000000"><span class="ec-lmtt-9">diff</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.temporal.difference(before, after, labels=(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">before</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">after</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x14-216006r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">stats</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.concat({</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">before</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hv.temporal.group_statistics(before, weight_name=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">minutes</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
-<span class="label"><a id="x14-216007r24"></a></span><span style="color:#000000">                   </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">after</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hv.temporal.group_statistics(after, weight_name=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">minutes</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">})</span></span>
-   </pre>
-<!-- l. 85 --><p class="indent">   Five tasks are kept, two are removed
-(<!-- l. 85 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>E</mi></mrow><mrow><mn>5</mn></mrow></msub></math> and
-<!-- l. 85 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>E</mi></mrow><mrow><mn>7</mn></mrow></msub></math>), and one is
-added (<!-- l. 85 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>E</mi></mrow><mrow><mn>5</mn><mi>r</mi></mrow></msub></math>).
+<!-- l. 83 --><pre class="lstinputlisting" id="listing-43"><span class="label"><a id="x14-216002r20"></a></span><span style="color:#000000"><span class="ec-lmtt-9">after</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= before.remove_edges([</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">E7</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">E5</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">add_edges</span></span><span style="color:#000000"><span class="ec-lmtt-9">({</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">E5r</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">R3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">C2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">C3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">C4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">FP</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]},</span></span><span style="color:#000000"> <span class="ec-lmtt-9">weights=[18])</span> 
+</span><span class="label"><a id="x14-216003r21"></a></span><span style="color:#000000"><span class="ec-lmtt-9">after</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">edge_data</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">loc</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">E5r</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">task</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">group</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Robotic</span></span><span style="color:#008662"> <span class="ec-lmtt-9">assembly"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">M</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x14-216004r22"></a></span><span style="color:#000000"><span class="ec-lmtt-9">diff</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.temporal.difference(before, after, labels=(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">before</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">after</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x14-216005r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">stats</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.concat({</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">before</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hv.temporal.group_statistics(before, weight_name=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">minutes</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x14-216006r24"></a></span><span style="color:#000000">                   </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">after</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hv.temporal.group_statistics(after, weight_name=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">minutes</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">})</span></span>
+   </pre><p>
+   Five tasks are kept, two are removed
+(<!-- l. 85 --><math display="inline"><msub><mrow>E</mrow><mrow>5</mrow></msub></math> and
+<!-- l. 85 --><math display="inline"><msub><mrow>E</mrow><mrow>7</mrow></msub></math>), and one is
+added (<!-- l. 85 --><math display="inline"><msub><mrow>E</mrow><mrow>5r</mrow></msub></math>).
 The human group shrinks from five tasks with 85 minutes to three tasks with 40
 minutes, while the machine group grows from two tasks with 45 minutes to three
-with 63 minutes. The difference hypergraph of fig. <a href="#x14-216014r3">12.3</a> draws the kept tasks solid
+with 63 minutes. The difference hypergraph of fig. <a href="#difference-hypergraph-of-a-redesign">12.3</a> draws the kept tasks solid
 and the removed and added ones dashed and dotted; the robotic assembly takes
 the place of the manual one at the junction of the components. The operator
-<!-- l. 85 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>W</mi></mrow><mrow><mn>4</mn></mrow></msub></math> takes
+<!-- l. 85 --><math display="inline"><msub><mrow>W</mrow><mrow>4</mrow></msub></math> takes
 part only in the two removed tasks, so the redesign frees this operator
 entirely.
-</p>
-<!-- l. 87 --><pre class="lstinputlisting" id="listing-44"><span class="label"><a id="x14-216011r29"></a></span><span style="color:#000000"><span class="ec-lmtt-9">dist</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {kind: hv.similarity.hypergraph_distance(before, after, kind)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">kind</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">jaccard</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">hamming</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">spectral</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">degree</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span>
+   <!-- l. 87 --></p><pre class="lstinputlisting" id="listing-44"><span class="label"><a id="x14-216009r29"></a></span><span style="color:#000000"><span class="ec-lmtt-9">dist</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {kind: hv.similarity.hypergraph_distance(before, after, kind)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">kind</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">jaccard</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">hamming</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">spectral</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">degree</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span>
+   </pre><p>
+   The four distances describe the redesign at four levels. The Jaccard distance
                                                                      
 
                                                                      
-   </pre>
-<!-- l. 89 --><p class="indent">   The four distances describe the redesign at four levels. The Jaccard distance
 of the hyperedge sets is 0.375 (three of eight distinct tasks changed), the
 Hamming distance of the pairwise adjacencies only 0.067 (most pairs of entities
 still work together, because the new task joins the same components), the
 spectral distance 0.094, and the degree distance 0.258, reflecting that the load
 moves from the worker to the new robot.
-</p>
-<figure class="figure">
-<!-- l. 91 --><p class="noindent"><img alt="Figure 12.3" class="exfig" src="figures/11_temporal/plot_39_comparing_systems_1.png"/> <a id="x14-216014r3"></a>
+   </p><figure class="figure">
+<!-- l. 91 --><p class="noindent" id="difference-hypergraph-of-a-redesign"><img alt="Figure 12.3" class="exfig" src="figures/11_temporal/plot_39_comparing_systems_1.png"/> <a id="x14-216012r3"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.3.  </span></span><span class="content"><span class="ec-lmr-10">Difference  hypergraph  of  the  production  example  before  and
 after  the  redesign:  tasks  kept  (solid),  removed  (dashed:  manual  assembly</span>
-<!-- l. 91 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>E</mi></mrow><mrow><mn>5</mn></mrow></msub></math><span class="ec-lmr-10">,
-final inspection </span><!-- l. 91 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>E</mi></mrow><mrow><mn>7</mn></mrow></msub></math><span class="ec-lmr-10">),
-and added (dotted: robotic assembly </span><!-- l. 91 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>E</mi></mrow><mrow><mn>5</mn><mi>r</mi></mrow></msub></math><span class="ec-lmr-10">).</span></span></figcaption><!-- tex4ht:label?: x14-216014r3  -->
+<!-- l. 91 --><math display="inline"><msub><mrow>E</mrow><mrow>5</mrow></msub></math><span class="ec-lmr-10">,
+final inspection </span><!-- l. 91 --><math display="inline"><msub><mrow>E</mrow><mrow>7</mrow></msub></math><span class="ec-lmr-10">),
+and added (dotted: robotic assembly </span><!-- l. 91 --><math display="inline"><msub><mrow>E</mrow><mrow>5r</mrow></msub></math><span class="ec-lmr-10">).</span></span></figcaption><!-- tex4ht:label?: x14-216012r3  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/11_temporal/plot_39_comparing_systems.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/11_temporal/plot_39_comparing_systems.html" target="_blank" rel="noopener">Example <code>plot_39_comparing_systems.py</code> in the gallery</a></p></figure>
-<h3 class="sectionHead"><span class="titlemark">12.5   </span> <a id="x14-21700012.5"></a>Further reading</h3>
-<!-- l. 95 --><p class="noindent">Valdivia et al. [<a id="x14-217001"></a><a href="bibliography.html#cite.0@valdivia:2021:paoh">53</a>] design the PAOH view for dynamic hypergraphs and evaluate
-it with historians and social scientists. Cencetti et al. [<a id="x14-217002"></a><a href="bibliography.html#cite.0@cencetti:2021">155</a>] analyze the temporal
-properties of group interactions in social data. Surana, Chen, and Rajapakse [<a id="x14-217003"></a><a href="bibliography.html#cite.0@surana:2023">19</a>]
-and Felippe, Kirkley, and Battiston [<a id="x14-217004"></a><a href="bibliography.html#cite.0@felippe:2025">84</a>] develop measures for comparing
-hypergraphs. Fischer et al. [<a id="x14-217005"></a><a href="bibliography.html#cite.0@fischer:2021">31</a>] survey static and dynamic hypergraph
+<h3 class="sectionHead" id="further-reading11"><span class="titlemark">12.5   </span> <a id="x14-21700012.5"></a>Further reading</h3>
+<!-- l. 95 --><p class="noindent">Valdivia et al. [<a id="x14-217001"></a><a id="page.355"></a><a href="#X0-valdivia_2021_paoh">53</a>] design the PAOH view for dynamic hypergraphs and evaluate
+it with historians and social scientists. Cencetti et al. [<a id="x14-217002"></a><a href="#X0-cencetti_2021">155</a>] analyze the temporal
+properties of group interactions in social data. Surana, Chen, and Rajapakse [<a id="x14-217003"></a><a href="#X0-surana_2023">19</a>]
+and Felippe, Kirkley, and Battiston [<a id="x14-217004"></a><a href="#X0-felippe_2025">84</a>] develop measures for comparing
+hypergraphs. Fischer et al. [<a id="x14-217005"></a><a href="#X0-fischer_2021">31</a>] survey static and dynamic hypergraph
 visualizations.
                                                                      
 

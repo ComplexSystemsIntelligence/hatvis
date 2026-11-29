@@ -23,10 +23,10 @@
 <main class="content">
 
 <!-- l. 1 -->
-<h2 class="likechapterHead"><a id="x2-1000"></a>Preface</h2>
-<p><a id="x2-1000doc"></a>
+<h2 class="likechapterHead" id="preface"> <a id="x2-1000"></a>Preface</h2>
+<p id="preface1"><a id="x2-1000doc"></a>
 <a id="Q1-2-2"></a>
-</p><!-- l. 4 --><p class="noindent">This book is about the analysis and visualization of relations that join more than
+<!-- l. 4 --></p><p class="noindent">This book is about the analysis and visualization of relations that join more than
 two things at once: a production step that needs an operator, a robot, and a
 fixture together; a customer requirement that is met only by a combination of
 engineering solutions; a news article that mentions five themes in the same
@@ -47,69 +47,74 @@ frequent patterns, motifs and null models, combinatorial problems such as
 covering and acyclicity, quality function deployment, dynamical processes
 and semi-supervised learning, and the comparison of hypergraphs over
 time.
+   
 </p>
-<!-- l. 8 --><p class="noindent"><span class="paragraphHead"><a id="x2-2000"></a><span class="ec-lmbx-10x-x-109">Who the book is for.</span></span>
+<!-- l. 8 --><p class="noindent"><span class="paragraphHead" id="who-the-book-is-for"> <a id="x2-2000"></a><span class="ec-lmbx-10x-x-109">Who the book is for.</span></span>
    It is written for engineers, data scientists, and graduate students who
 know basic graph theory and linear algebra and want to work with group
 interactions without first reading the physics, database, and data-mining
-literatures separately. The proofs are referenced rather than reproduced; the
                                                                      
 
                                                                      
+literatures separately. The proofs are referenced rather than reproduced; the
 mathematics needed is that of an undergraduate course in linear algebra and
 discrete mathematics, together with a little probability for the null models.
 Every method is stated as an algorithm, summarized in a box at the
 end of its theory section, and illustrated by a script that the reader can
 run.
+   
 </p>
-<!-- l. 10 --><p class="noindent"><span class="paragraphHead"><a id="x2-3000"></a><span class="ec-lmbx-10x-x-109">The toolbox and its predecessors.</span></span>
+<!-- l. 10 --><p class="noindent"><span class="paragraphHead" id="the-toolbox-and-its-predecessors"> <a id="x2-3000"></a><span class="ec-lmbx-10x-x-109">The toolbox and its predecessors.</span></span>
 <span class="ec-lmtt-10x-x-109">hatvis </span>grew out of two visualization tools of the authors’ group at the
-University of Pannonia. <span class="ec-lmri-10x-x-109">HAT-VIS </span>[<a id="x2-3001"></a><a href="bibliography.html#cite.0@czvetko:2024:hatvis">1</a>], written in MATLAB, introduced the
+University of Pannonia. <span class="ec-lmri-10x-x-109">HAT-VIS </span>[<a id="x2-3001"></a><a id="page.8"></a><a href="#X0-czvetko_2024_hatvis">1</a>], written in MATLAB, introduced the
 similarity-based drawing of hypergraphs: vertices are placed by multidimensional
 scaling of a weighted Jaccard similarity, the hyperedges are drawn as minimal
 spanning trees, and the incidence matrix is reordered by seriation. <span class="ec-lmri-10x-x-109">HyperGodot</span>
-[<a id="x2-3002"></a><a href="bibliography.html#cite.0@ficsor:2025:hypergodot">2</a>], built on the Godot game engine, added interactive force-directed and circular
+[<a id="x2-3002"></a><a href="#X0-ficsor_2025_hypergodot">2</a>], built on the Godot game engine, added interactive force-directed and circular
 layouts, convex-hull hyperedges with adjustable padding, and the comparison of
 several versions of a system by groups and line styles. Two applications
 of the group shaped the analysis part of the package: the hypergraph
-and network-flow formulation of quality function deployment [<a id="x2-3003"></a><a href="bibliography.html#cite.0@abonyi:2022:qfd">3</a>] and the
+and network-flow formulation of quality function deployment [<a id="x2-3003"></a><a href="#X0-abonyi_2022_qfd">3</a>] and the
 hypergraph-based analysis and design of collaborative manufacturing spaces with
-<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-walk
-centralities [<a id="x2-3004"></a><a href="bibliography.html#cite.0@nagy:2022:jms">4</a>]. <span class="ec-lmtt-10x-x-109">hatvis </span>reimplements all four in Python, places
+<!-- l. 10 --><math display="inline"><mi>s</mi></math>-walk
+centralities [<a id="x2-3004"></a><a href="#X0-nagy_2022_jms">4</a>]. <span class="ec-lmtt-10x-x-109">hatvis </span>reimplements all four in Python, places
 them next to the methods of the wider literature, adds new
 visualizations (a membership-aware layout, layout quality measures, the
-<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-profile,
+<!-- l. 10 --><math display="inline"><mi>s</mi></math>-profile,
 linked primal–dual views, an interactive HTML viewer), and exchanges data with
 HyperNetX, XGI, and Hypergraphx through the Hypergraph Interchange
 Format.
+   
 </p>
-<!-- l. 12 --><p class="noindent"><span class="paragraphHead"><a id="x2-4000"></a><span class="ec-lmbx-10x-x-109">How to run the examples.</span></span>
+<!-- l. 12 --><p class="noindent"><span class="paragraphHead" id="how-to-run-the-examples"> <a id="x2-4000"></a><span class="ec-lmbx-10x-x-109">How to run the examples.</span></span>
    The package is installed with <span class="ec-lmtt-10x-x-109">pip install hatvis</span>. The scripts that produce
 the figures are in the <span class="ec-lmtt-10x-x-109">examples/ </span>directory of the repository, grouped into folders
-by chapter, and are listed in chapter <a href="c-the-example-gallery.html#x18-256000C">C</a>. The sphinx-gallery extension renders
+by chapter, and are listed in chapter <a href="c-the-example-gallery.html#the-example-gallery">C</a>. The sphinx-gallery extension renders
 them as the online gallery of the documentation and converts them into
 Jupyter notebooks that run in Google Colab without installation. Every
-number quoted in the text was printed by one of these scripts; when a later
                                                                      
 
                                                                      
+number quoted in the text was printed by one of these scripts; when a later
 version of a dependency changes the last digit, the script, not the book, is
 authoritative.
+   
 </p>
-<!-- l. 14 --><p class="noindent"><span class="paragraphHead"><a id="x2-5000"></a><span class="ec-lmbx-10x-x-109">Data.</span></span>
+<!-- l. 14 --><p class="noindent"><span class="paragraphHead" id="data"> <a id="x2-5000"></a><span class="ec-lmbx-10x-x-109">Data.</span></span>
    The examples use five data sets shipped with the package. Two are taken
-from the published papers: the electric-vehicle house of quality of [<a id="x2-5001"></a><a href="bibliography.html#cite.0@abonyi:2022:qfd">3</a>] and the
-production example of [<a id="x2-5002"></a><a href="bibliography.html#cite.0@ficsor:2025:hypergodot">2</a>]. The wire-harness manufacturing space of [<a id="x2-5003"></a><a href="bibliography.html#cite.0@nagy:2022:jms">4</a>] is
+from the published papers: the electric-vehicle house of quality of [<a id="x2-5001"></a><a id="page.9"></a><a href="#X0-abonyi_2022_qfd">3</a>] and the
+production example of [<a id="x2-5002"></a><a href="#X0-ficsor_2025_hypergodot">2</a>]. The wire-harness manufacturing space of [<a id="x2-5003"></a><a href="#X0-nagy_2022_jms">4</a>] is
 confidential in its original form; <span class="ec-lmtt-10x-x-109">hatvis </span>contains a reconstruction with the
 same resources, the same number of activities, and the same incidences
-wherever the paper reports them, so that the analysis of chapter <a href="06-walks-connectivity-and-centrality.html#x8-970006">6</a> can be
+wherever the paper reports them, so that the analysis of chapter <a href="06-walks-connectivity-and-centrality.html#walks-connectivity-and-centrality">6</a> can be
 repeated, but its numbers are not those of the factory. The collection of news
-articles in chapters <a href="08-frequent-patterns-and-association-rules.html#x10-1360008">8</a> and <a href="12-temporal-and-comparative-analysis.html#x14-20600012">12</a> is synthetic: it is generated with planted
+articles in chapters <a href="08-frequent-patterns-and-association-rules.html#frequent-patterns-and-association-rules">8</a> and <a href="12-temporal-and-comparative-analysis.html#temporal-and-comparative-analysis">12</a> is synthetic: it is generated with planted
 narratives so that the methods can be checked against a known truth.
 The fifth set is the small three-hyperedge hypergraph used throughout
 HAT-VIS.
+   
 </p>
-<!-- l. 16 --><p class="noindent"><span class="paragraphHead"><a id="x2-6000"></a><span class="ec-lmbx-10x-x-109">Acknowledgments.</span></span>
+<!-- l. 16 --><p class="noindent"><span class="paragraphHead" id="acknowledgments"> <a id="x2-6000"></a><span class="ec-lmbx-10x-x-109">Acknowledgments.</span></span>
    This work was supported by the National Research, Development and
 Innovation Office of Hungary (NKFIH) through the OTKA K 143482 project
 <span class="ec-lmri-10x-x-109">Monitoring complex systems by goal-oriented clustering algorithms</span>. The authors
@@ -118,8 +123,8 @@ László Nagy, Tamás Ruppert, and Andreas Löcklin, co-authors of the
 manufacturing-space study, whose ideas run through several chapters. The
 interchange format and the converters would not exist without the open work of
 the HyperNetX, XGI, and Hypergraphx teams; the package rests on
-NumPy, SciPy, pandas, NetworkX, scikit-learn, and Matplotlib [<a id="x2-6001"></a><a href="bibliography.html#cite.0@harris:2020:numpy">5</a>, <a id="x2-6002"></a><a href="bibliography.html#cite.0@virtanen:2020:scipy">6</a>, <a id="x2-6003"></a><a href="bibliography.html#cite.0@mckinney:2010:pandas">7</a>, <a id="x2-6004"></a><a href="bibliography.html#cite.0@hagberg:2008:networkx">8</a>, <a id="x2-6005"></a><a href="bibliography.html#cite.0@pedregosa:2011:sklearn">9</a>,
-<a id="x2-6006"></a><a href="bibliography.html#cite.0@hunter:2007:matplotlib">10</a>].
+NumPy, SciPy, pandas, NetworkX, scikit-learn, and Matplotlib [<a id="x2-6001"></a><a href="#X0-harris_2020_numpy">5</a>, <a id="x2-6002"></a><a href="#X0-virtanen_2020_scipy">6</a>, <a id="x2-6003"></a><a href="#X0-mckinney_2010_pandas">7</a>, <a id="x2-6004"></a><a href="#X0-hagberg_2008_networkx">8</a>, <a id="x2-6005"></a><a href="#X0-pedregosa_2011_sklearn">9</a>,
+<a id="x2-6006"></a><a href="#X0-hunter_2007_matplotlib">10</a>].
 </p><!-- l. 19 --><p class="noindent">Veszprém, November 2026  János Abonyi, Tímea Czvetkó, and Attila
 Ficsor
                                                                      

@@ -23,7 +23,7 @@
 <main class="content">
 
 <!-- l. 1 -->
-<h2 class="chapterHead"><span class="titlemark">Chapter 13</span><br/><a id="x15-21800013"></a>What the hypergraph view buys</h2>
+<h2 class="chapterHead" id="what-the-hypergraph-view-buys1"><span class="titlemark">Chapter 13</span><br/> <a id="x15-21800013"></a>What the hypergraph view buys</h2>
 <div class="box roadmap">
 <!-- l. 3 --><p class="indent">   The previous chapters introduced one method at a time. This chapter steps
 back and collects what the examples have shown about the value of representing
@@ -33,116 +33,103 @@ guide from questions to methods, a workflow for a new data set, and the limits o
 the toolbox.
 </p>
 </div>
-<h3 class="sectionHead"><span class="titlemark">13.1   </span> <a id="x15-21900013.1"></a>The evidence of the examples</h3>
+<h3 class="sectionHead" id="the-evidence-of-the-examples"><span class="titlemark">13.1   </span> <a id="x15-21900013.1"></a>The evidence of the examples</h3>
 <!-- l. 8 --><p class="noindent">Every chapter contains at least one comparison between a hypergraph method
 and its pairwise or projected counterpart. Taken together, they support five
 claims.
+   
 </p>
-<!-- l. 10 --><p class="noindent"><span class="paragraphHead"><a id="x15-220000"></a><span class="ec-lmbx-10x-x-109">The incidence matrix stores what the projections lose.</span></span>
+<!-- l. 10 --><p class="noindent"><span class="paragraphHead" id="the-incidence-matrix-stores-what-the-projections-lose"> <a id="x15-220000"></a><span class="ec-lmbx-10x-x-109">The incidence matrix stores what the projections lose.</span></span>
    Two hypergraphs that differ only in whether three vertices act together or in
-pairs have identical clique expansions (section <a href="02-representations-and-interchange.html#x4-340002.5">2.5</a>); every statistic of the
+pairs have identical clique expansions (section <a href="02-representations-and-interchange.html#examples">2.5</a>); every statistic of the
 expansion is therefore blind to the difference. The conformality test of
-section <a href="02-representations-and-interchange.html#x4-210002.2.4">2.2.4</a> says when the loss is harmless, and the simpliciality measures of
-section <a href="09-higher-order-structure-and-null.html#x11-1650009.2.4">9.2.4</a> say how far a data set is from a simplicial complex: for the news
+section <a href="02-representations-and-interchange.html#what-is-lost">2.2.4</a> says when the loss is harmless, and the simpliciality measures of
+section <a href="09-higher-order-structure-and-null.html#simpliciality-and-nestedness">9.2.4</a> say how far a data set is from a simplicial complex: for the news
 data, representing the articles as a simplicial complex would have added about
 95% non-existent faces, and representing them as a graph would have destroyed
 every three-theme combination.
+   
 </p>
-<!-- l. 12 --><p class="noindent"><span class="paragraphHead"><a id="x15-221000"></a><span class="ec-lmbx-10x-x-109">Overlap strength changes the ranking of elements.</span></span>
+<!-- l. 12 --><p class="noindent"><span class="paragraphHead" id="overlap-strength-changes-the-ranking-of-elements"> <a id="x15-221000"></a><span class="ec-lmbx-10x-x-109">Overlap strength changes the ranking of elements.</span></span>
    In the wire-harness space, the crimping competence
-<!-- l. 12 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>C</mi></mrow><mrow><mn>7</mn></mrow></msub></math> ranks eleventh by
-<!-- l. 12 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-betweenness when any
+<!-- l. 12 --><math display="inline"><msub><mrow>C</mrow><mrow>7</mrow></msub></math> ranks eleventh by
                                                                      
 
                                                                      
-shared activity counts (<!-- l. 12 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn></mrow></math>)
+<!-- l. 12 --><math display="inline">s</math>-betweenness when any
+shared activity counts (<!-- l. 12 --><math display="inline">s = 1</math>)
 and second when only strong overlaps count
-(<!-- l. 12 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>2</mn></mrow></math>)
-(section <a href="06-walks-connectivity-and-centrality.html#x8-1100006.4">6.4</a>). A pairwise analysis has only the first view; the
-<!-- l. 12 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-family
-shows that <!-- l. 12 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>C</mi></mrow><mrow><mn>7</mn></mrow></msub></math>
+(<!-- l. 12 --><math display="inline">s = 2</math>)
+(section <a href="06-walks-connectivity-and-centrality.html#examples4">6.4</a>). A pairwise analysis has only the first view; the
+<!-- l. 12 --><math display="inline">s</math>-family
+shows that <!-- l. 12 --><math display="inline"><msub><mrow>C</mrow><mrow>7</mrow></msub></math>
 is the element through which the strongly overlapping crimping activities hang
 together, which is exactly what a redesign of the cells has to respect. The
-<!-- l. 12 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-component
+<!-- l. 12 --><math display="inline">s</math>-component
 profile showed in the same way that the activities are 1-connected
 with diameter 2 but split into seventeen components at
-<!-- l. 12 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>3</mn></mrow></math>: the
+<!-- l. 12 --><math display="inline">s = 3</math>: the
 system is a set of tight cells connected by weak links.
+   
 </p>
-<!-- l. 14 --><p class="noindent"><span class="paragraphHead"><a id="x15-222000"></a><span class="ec-lmbx-10x-x-109">Group-aware objectives find group-defined structure.</span></span>
+<!-- l. 14 --><p class="noindent"><span class="paragraphHead" id="groupaware-objectives-find-groupdefined-structure"> <a id="x15-222000"></a><span class="ec-lmbx-10x-x-109">Group-aware objectives find group-defined structure.</span></span>
    When communities are defined by whole hyperedges being internal, the strict
 hypergraph modularity recovers them under more noise than modularity on
 the clique expansion (an adjusted Rand index of 0.956 against 0.872 at
-<!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>p</mi></mrow><mrow><mstyle mathvariant="normal"><mi>in</mi></mstyle></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0.45</mn></mrow></math>,
-section <a href="07-clustering-and-partitioning.html#x9-1300007.4">7.4</a>), and on the manufacturing space it finds a partition of higher
-hypergraph modularity (0.419 against 0.394). The null models of section <a href="09-higher-order-structure-and-null.html#x11-1670009.4">9.4</a>
+<!-- l. 14 --><math display="inline"><mrow><msub><mrow>p</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">in</mtext></mstyle></mrow></msub> = 0.45</mrow></math>,
+section <a href="07-clustering-and-partitioning.html#examples5">7.4</a>), and on the manufacturing space it finds a partition of higher
+hypergraph modularity (0.419 against 0.394). The null models of section <a href="09-higher-order-structure-and-null.html#examples7">9.4</a>
 confirm that this modularity, and the two-node clustering of 0.183, are about
 twice what the degree and size sequences alone produce.
+   
 </p>
-<!-- l. 16 --><p class="noindent"><span class="paragraphHead"><a id="x15-223000"></a><span class="ec-lmbx-10x-x-109">Patterns are hyperedges, and hyperedges can be tested.</span></span>
+<!-- l. 16 --><p class="noindent"><span class="paragraphHead" id="patterns-are-hyperedges-and-hyperedges-can-be-tested"> <a id="x15-223000"></a><span class="ec-lmbx-10x-x-109">Patterns are hyperedges, and hyperedges can be tested.</span></span>
    Frequent itemsets, association rules, and validated groups are all hyperedges
 of derived hypergraphs. Treating them as such allowed the same drawings,
 clusterings, and statistics to be applied to them: ARHP clustering of the itemset
 hypergraph recovered the six planted narratives exactly, including one
-that the maximal itemsets captured only partially (section <a href="08-frequent-patterns-and-association-rules.html#x10-1480008.4">8.4</a>), and the
-statistical validation of section <a href="08-frequent-patterns-and-association-rules.html#x10-1460008.2.4">8.2.4</a> singled out exactly the four planted
+that the maximal itemsets captured only partially (section <a href="08-frequent-patterns-and-association-rules.html#examples6">8.4</a>), and the
+statistical validation of section <a href="08-frequent-patterns-and-association-rules.html#statistically-validated-hyperedges">8.2.4</a> singled out exactly the four planted
 groups among 300 random ones, ranking a repeated quadruple as far more
 surprising than a repeated pair although both occurred six times. The h-motif
-profile showed that the activities of the manufacturing space overlap in a
                                                                      
 
                                                                      
+profile showed that the activities of the manufacturing space overlap in a
 nested way, with loose chains of activities strongly under-represented
-(section <a href="09-higher-order-structure-and-null.html#x11-1670009.4">9.4</a>).
+(section <a href="09-higher-order-structure-and-null.html#examples7">9.4</a>).
+   
 </p>
-<!-- l. 18 --><p class="noindent"><span class="paragraphHead"><a id="x15-224000"></a><span class="ec-lmbx-10x-x-109">Group effects change the dynamics.</span></span>
+<!-- l. 18 --><p class="noindent"><span class="paragraphHead" id="group-effects-change-the-dynamics"> <a id="x15-224000"></a><span class="ec-lmbx-10x-x-109">Group effects change the dynamics.</span></span>
    When a group transmits only if all its other members are infected, the
 stationary prevalence depends on the initial seed: at the same transmission
 probability the infection died out from 5% and persisted at 42% from 40%
-(section <a href="11-dynamics-and-learning.html#x13-20000011.4">11.4</a>). Nonlinear group consensus changed the time course of agreement
+(section <a href="11-dynamics-and-learning.html#examples9">11.4</a>). Nonlinear group consensus changed the time course of agreement
 on the same hypergraph and from the same start. In a directed hypergraph the
 cost of an assembly distinguished total effort (22 time units) from makespan (19)
-because an AND-dependency waits for all its inputs (section <a href="10-combinatorial-problem-solving.html#x12-18500010.4">10.4</a>); no path in a
+because an AND-dependency waits for all its inputs (section <a href="10-combinatorial-problem-solving.html#examples8">10.4</a>); no path in a
 graph expresses this.
+   
 </p>
-<!-- l. 20 --><p class="noindent"><span class="paragraphHead"><a id="x15-225000"></a><span class="ec-lmbx-10x-x-109">Where the hypergraph was not needed.</span></span>
+<!-- l. 20 --><p class="noindent"><span class="paragraphHead" id="where-the-hypergraph-was-not-needed"> <a id="x15-225000"></a><span class="ec-lmbx-10x-x-109">Where the hypergraph was not needed.</span></span>
    The examples also show the limits. On a uniform hypergraph PageRank of
-the Zhou walk is essentially the degree (Spearman correlation 0.99, section <a href="06-walks-connectivity-and-centrality.html#x8-1100006.4">6.4</a>),
+the Zhou walk is essentially the degree (Spearman correlation 0.99, section <a href="06-walks-connectivity-and-centrality.html#examples4">6.4</a>),
 and linear diffusion and label spreading are processes on a weighted clique
-expansion (section <a href="11-dynamics-and-learning.html#x13-19400011.2.1">11.2.1</a>). When a question is answered by a pairwise statistic,
+expansion (section <a href="11-dynamics-and-learning.html#linear-diffusion-and-consensus">11.2.1</a>). When a question is answered by a pairwise statistic,
 the projection is the efficient choice; the point of the hypergraph is that the
 projection is then a deliberate decision with a known loss, not the only option the
 software offers.
-</p><!-- l. 22 --><p class="noindent">
+   
 </p>
-<h3 class="sectionHead"><span class="titlemark">13.2   </span> <a id="x15-22600013.2"></a>From questions to methods</h3>
-<!-- l. 24 --><p class="noindent">Table <a href="#x15-226001r1">13.1</a> maps typical questions to the representation, the method, and the
+<h3 class="sectionHead" id="from-questions-to-methods"><span class="titlemark">13.2   </span> <a id="x15-22600013.2"></a>From questions to methods</h3>
+<!-- l. 24 --><p class="noindent">Table <a href="#from-questions-to-methods1">13.1</a> maps typical questions to the representation, the method, and the
 function of <span class="ec-lmtt-10x-x-109">hatvis </span>that answers them.
-</p><!-- l. 27 --><p class="indent">
+</p><!-- l. 27 --><p class="indent" id="from-questions-to-methods1">
 <a id="x15-226001r1"></a>
 </p> <!-- l. 28 --><div class="longtable"> <table class="longtable" id="TBL-21"><colgroup id="TBL-21-1g"><col id="TBL-21-1"/><col id="TBL-21-2"/><col id="TBL-21-3"/><col id="TBL-21-4"/></colgroup>
-<tr id="TBL-21-1-" style="vertical-align:baseline;"><td class="td01" id="TBL-21-1-1" style="text-align:left;">
-<caption class="longtable">
-<!-- l. 28 --><p class="noindent"><span class="id"><span class="ec-lmr-9">Table 13.1: </span></span><span class="content"><span class="ec-lmr-9">From
-questions
-to
-methods:
-the
-representation,
-the
-method,
-and
-the
-</span><span class="ec-lmtt-9">hatvis
-</span><span class="ec-lmr-9">function
-for
-typical
-questions
-about
-group
-interactions.</span></span></p></caption>
-<!-- l. 29 --><p class="noindent"> </p></td>
-</tr><tr class="lt-head" id="TBL-21-3-" style="vertical-align:baseline;"><td class="td01" id="TBL-21-3-1" style="text-align:left;">
+<caption class="longtable"><span class="id"><span class="ec-lmr-9">Table 13.1: </span></span><span class="content"><span class="ec-lmr-9">From questions to methods: the representation, the method, and the </span><span class="ec-lmtt-9">hatvis
+</span><span class="ec-lmr-9">function for typical questions about group interactions.</span></span></caption>
+<tr class="lt-head" id="TBL-21-3-" style="vertical-align:baseline;"><td class="td01" id="TBL-21-3-1" style="text-align:left;">
 <!-- l. 30 --><p class="noindent"><span class="ec-lmr-9">Question</span> </p></td><td class="td11" id="TBL-21-3-2" style="text-align:left;">
 <!-- l. 30 --><p class="noindent"><span class="ec-lmr-9">Representation</span> </p></td><td class="td11" id="TBL-21-3-3" style="text-align:left;">
 <!-- l. 30 --><p class="noindent"><span class="ec-lmr-9">Method</span> </p></td><td class="td10" id="TBL-21-3-4" style="text-align:left;">
@@ -166,7 +153,7 @@ exchanged?</span> </p></td><td class="td11" id="TBL-21-16-2" style="text-align:l
  converters</span> </p></td><td class="td10" id="TBL-21-16-4" style="text-align:left;">
 <!-- l. 38 --><p class="noindent"><span class="ec-lmtt-9">io.
  write_hif
- </span><span class="ec-lmr-9">(</span><a href="02-representations-and-interchange.html#x4-150002"><span class="ec-lmr-9">2</span><!-- tex4ht:ref: ch:repr  --></a><span class="ec-lmr-9">)</span> </p></td>
+ </span><span class="ec-lmr-9">(</span><a href="02-representations-and-interchange.html#representations-and-interchange"><span class="ec-lmr-9">2</span><!-- tex4ht:ref: ch:repr  --></a><span class="ec-lmr-9">)</span> </p></td>
 </tr><tr id="TBL-21-17-" style="vertical-align:baseline;"><td class="td01" id="TBL-21-17-1" style="text-align:left;">
 <!-- l. 39 --><p class="noindent"><span class="ec-lmr-9">Does
 a
@@ -180,8 +167,8 @@ information?</span> </p></td><td class="td11" id="TBL-21-17-2" style="text-align
 <!-- l. 39 --><p class="noindent"><span class="ec-lmtt-9">problems.
  is_conformal</span><span class="ec-lmr-9">,
  </span><span class="ec-lmtt-9">simpliciality
- </span><span class="ec-lmr-9">(</span><a href="02-representations-and-interchange.html#x4-150002"><span class="ec-lmr-9">2</span><!-- tex4ht:ref: ch:repr  --></a><span class="ec-lmr-9">,</span>
-<a href="09-higher-order-structure-and-null.html#x11-1530009"><span class="ec-lmr-9">9</span><!-- tex4ht:ref: ch:higherorder  --></a><span class="ec-lmr-9">)</span> </p></td>
+ </span><span class="ec-lmr-9">(</span><a href="02-representations-and-interchange.html#representations-and-interchange"><span class="ec-lmr-9">2</span><!-- tex4ht:ref: ch:repr  --></a><span class="ec-lmr-9">,</span>
+<a href="09-higher-order-structure-and-null.html#higherorder-structure-and-null-models"><span class="ec-lmr-9">9</span><!-- tex4ht:ref: ch:higherorder  --></a><span class="ec-lmr-9">)</span> </p></td>
 </tr><tr id="TBL-21-18-" style="vertical-align:baseline;"><td class="td01" id="TBL-21-18-1" style="text-align:left;">
 <!-- l. 40 --><p class="noindent"><span class="ec-lmr-9">Which
 vertices
@@ -199,7 +186,7 @@ matrix?</span> </p></td><td class="td11" id="TBL-21-18-2" style="text-align:left
 <!-- l. 40 --><p class="noindent"><span class="ec-lmtt-9">seriate</span><span class="ec-lmr-9">,
  </span><span class="ec-lmtt-9">seriation.
  bicluster_blocks
- </span><span class="ec-lmr-9">(</span><a href="03-matrix-views.html#x5-390003"><span class="ec-lmr-9">3</span><!-- tex4ht:ref: ch:matrix  --></a><span class="ec-lmr-9">)</span> </p></td>
+ </span><span class="ec-lmr-9">(</span><a href="03-matrix-views.html#matrix-views"><span class="ec-lmr-9">3</span><!-- tex4ht:ref: ch:matrix  --></a><span class="ec-lmr-9">)</span> </p></td>
 </tr><tr id="TBL-21-19-" style="vertical-align:baseline;"><td class="td01" id="TBL-21-19-1" style="text-align:left;">
 <!-- l. 41 --><p class="noindent"><span class="ec-lmr-9">How
 can
@@ -220,8 +207,8 @@ legibly?</span> </p></td><td class="td11" id="TBL-21-19-2" style="text-align:lef
  isocontours</span> </p></td><td class="td10" id="TBL-21-19-4" style="text-align:left;">
 <!-- l. 41 --><p class="noindent"><span class="ec-lmtt-9">draw_hypergraph</span><span class="ec-lmr-9">,
  </span><span class="ec-lmtt-9">layout_membership
- </span><span class="ec-lmr-9">(</span><a href="04-node-link-and-set-views.html#x6-580004"><span class="ec-lmr-9">4</span><!-- tex4ht:ref: ch:nodelink  --></a><span class="ec-lmr-9">,</span>
-<a href="05-similarity-based-visualization.html#x7-820005"><span class="ec-lmr-9">5</span><!-- tex4ht:ref: ch:similarity  --></a><span class="ec-lmr-9">)</span> </p></td>
+ </span><span class="ec-lmr-9">(</span><a href="04-node-link-and-set-views.html#nodelink-and-set-views"><span class="ec-lmr-9">4</span><!-- tex4ht:ref: ch:nodelink  --></a><span class="ec-lmr-9">,</span>
+<a href="05-similarity-based-visualization.html#similaritybased-visualization"><span class="ec-lmr-9">5</span><!-- tex4ht:ref: ch:similarity  --></a><span class="ec-lmr-9">)</span> </p></td>
 </tr><tr id="TBL-21-20-" style="vertical-align:baseline;"><td class="td01" id="TBL-21-20-1" style="text-align:left;">
 <!-- l. 42 --><p class="noindent"><span class="ec-lmr-9">Which
 requirements
@@ -238,7 +225,7 @@ similar?</span> </p></td><td class="td11" id="TBL-21-20-2" style="text-align:lef
  MDS</span> </p></td><td class="td10" id="TBL-21-20-4" style="text-align:left;">
 <!-- l. 42 --><p class="noindent"><span class="ec-lmtt-9">vertex_similarity</span><span class="ec-lmr-9">,
  </span><span class="ec-lmtt-9">draw_hatvis
- </span><span class="ec-lmr-9">(</span><a href="05-similarity-based-visualization.html#x7-820005"><span class="ec-lmr-9">5</span><!-- tex4ht:ref: ch:similarity  --></a><span class="ec-lmr-9">)</span> </p></td>
+ </span><span class="ec-lmr-9">(</span><a href="05-similarity-based-visualization.html#similaritybased-visualization"><span class="ec-lmr-9">5</span><!-- tex4ht:ref: ch:similarity  --></a><span class="ec-lmr-9">)</span> </p></td>
 </tr><tr id="TBL-21-21-" style="vertical-align:baseline;"><td class="td01" id="TBL-21-21-1" style="text-align:left;">
 <!-- l. 43 --><p class="noindent"><span class="ec-lmr-9">How
 strongly
@@ -251,16 +238,16 @@ which
 elements
 are
 critical?</span> </p></td><td class="td11" id="TBL-21-21-2" style="text-align:left;">
-<!-- l. 43 --><p class="noindent"><!-- l. 43 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-line
+<!-- l. 43 --><p class="noindent"><!-- l. 43 --><math display="inline">s</math><span class="ec-lmr-9">-line
  graphs</span> </p></td><td class="td11" id="TBL-21-21-3" style="text-align:left;">
-<!-- l. 43 --><p class="noindent"><!-- l. 43 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-components,</span>
-<!-- l. 43 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-betweenness,
+<!-- l. 43 --><p class="noindent"><!-- l. 43 --><math display="inline">s</math><span class="ec-lmr-9">-components,</span>
+<!-- l. 43 --><math display="inline">s</math><span class="ec-lmr-9">-betweenness,
  averages
  over</span>
-<!-- l. 43 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math> </p></td><td class="td10" id="TBL-21-21-4" style="text-align:left;">
+<!-- l. 43 --><math display="inline">s</math> </p></td><td class="td10" id="TBL-21-21-4" style="text-align:left;">
 <!-- l. 43 --><p class="noindent"><span class="ec-lmtt-9">s_component_profile</span><span class="ec-lmr-9">,
  </span><span class="ec-lmtt-9">s_centrality_table
- </span><span class="ec-lmr-9">(</span><a href="06-walks-connectivity-and-centrality.html#x8-970006"><span class="ec-lmr-9">6</span><!-- tex4ht:ref: ch:structure  --></a><span class="ec-lmr-9">)</span> </p></td>
+ </span><span class="ec-lmr-9">(</span><a href="06-walks-connectivity-and-centrality.html#walks-connectivity-and-centrality"><span class="ec-lmr-9">6</span><!-- tex4ht:ref: ch:structure  --></a><span class="ec-lmr-9">)</span> </p></td>
 </tr><tr id="TBL-21-22-" style="vertical-align:baseline;"><td class="td01" id="TBL-21-22-1" style="text-align:left;">
 <!-- l. 44 --><p class="noindent"><span class="ec-lmr-9">Which
 vertices
@@ -283,7 +270,7 @@ members?</span> </p></td><td class="td11" id="TBL-21-22-2" style="text-align:lef
 <!-- l. 44 --><p class="noindent"><span class="ec-lmtt-9">z_eigenvector</span><span class="ec-lmr-9">,
  </span><span class="ec-lmtt-9">node_edge_eigenvector</span><span class="ec-lmr-9">,
  </span><span class="ec-lmtt-9">hypercoreness
- </span><span class="ec-lmr-9">(</span><a href="06-walks-connectivity-and-centrality.html#x8-970006"><span class="ec-lmr-9">6</span><!-- tex4ht:ref: ch:structure  --></a><span class="ec-lmr-9">)</span> </p></td>
+ </span><span class="ec-lmr-9">(</span><a href="06-walks-connectivity-and-centrality.html#walks-connectivity-and-centrality"><span class="ec-lmr-9">6</span><!-- tex4ht:ref: ch:structure  --></a><span class="ec-lmr-9">)</span> </p></td>
 </tr><tr id="TBL-21-23-" style="vertical-align:baseline;"><td class="td01" id="TBL-21-23-1" style="text-align:left;">
 <!-- l. 45 --><p class="noindent"><span class="ec-lmr-9">Which
 communities
@@ -299,7 +286,7 @@ exist?</span> </p></td><td class="td11" id="TBL-21-23-2" style="text-align:left;
  co-clustering</span> </p></td><td class="td10" id="TBL-21-23-4" style="text-align:left;">
 <!-- l. 45 --><p class="noindent"><span class="ec-lmtt-9">hypergraph_louvain</span><span class="ec-lmr-9">,
  </span><span class="ec-lmtt-9">spectral_coclustering
- </span><span class="ec-lmr-9">(</span><a href="07-clustering-and-partitioning.html#x9-1160007"><span class="ec-lmr-9">7</span><!-- tex4ht:ref: ch:clustering  --></a><span class="ec-lmr-9">)</span> </p></td>
+ </span><span class="ec-lmr-9">(</span><a href="07-clustering-and-partitioning.html#clustering-and-partitioning"><span class="ec-lmr-9">7</span><!-- tex4ht:ref: ch:clustering  --></a><span class="ec-lmr-9">)</span> </p></td>
 </tr><tr id="TBL-21-24-" style="vertical-align:baseline;"><td class="td01" id="TBL-21-24-1" style="text-align:left;">
 <!-- l. 46 --><p class="noindent"><span class="ec-lmr-9">How
 to
@@ -314,7 +301,7 @@ cut?</span> </p></td><td class="td11" id="TBL-21-24-2" style="text-align:left;">
  cut</span> </p></td><td class="td10" id="TBL-21-24-4" style="text-align:left;">
 <!-- l. 46 --><p class="noindent"><span class="ec-lmtt-9">partition.
  fm_bisection
- </span><span class="ec-lmr-9">(</span><a href="07-clustering-and-partitioning.html#x9-1160007"><span class="ec-lmr-9">7</span><!-- tex4ht:ref: ch:clustering  --></a><span class="ec-lmr-9">)</span> </p></td>
+ </span><span class="ec-lmr-9">(</span><a href="07-clustering-and-partitioning.html#clustering-and-partitioning"><span class="ec-lmr-9">7</span><!-- tex4ht:ref: ch:clustering  --></a><span class="ec-lmr-9">)</span> </p></td>
 </tr><tr id="TBL-21-25-" style="vertical-align:baseline;"><td class="td01" id="TBL-21-25-1" style="text-align:left;">
 <!-- l. 47 --><p class="noindent"><span class="ec-lmr-9">Which
 combinations
@@ -331,7 +318,7 @@ others?</span> </p></td><td class="td11" id="TBL-21-25-2" style="text-align:left
  ARHP</span> </p></td><td class="td10" id="TBL-21-25-4" style="text-align:left;">
 <!-- l. 47 --><p class="noindent"><span class="ec-lmtt-9">frequent_itemsets</span><span class="ec-lmr-9">,
  </span><span class="ec-lmtt-9">association_rules
- </span><span class="ec-lmr-9">(</span><a href="08-frequent-patterns-and-association-rules.html#x10-1360008"><span class="ec-lmr-9">8</span><!-- tex4ht:ref: ch:patterns  --></a><span class="ec-lmr-9">)</span> </p></td>
+ </span><span class="ec-lmr-9">(</span><a href="08-frequent-patterns-and-association-rules.html#frequent-patterns-and-association-rules"><span class="ec-lmr-9">8</span><!-- tex4ht:ref: ch:patterns  --></a><span class="ec-lmr-9">)</span> </p></td>
 </tr><tr id="TBL-21-26-" style="vertical-align:baseline;"><td class="td01" id="TBL-21-26-1" style="text-align:left;">
 <!-- l. 48 --><p class="noindent"><span class="ec-lmr-9">Is
 a
@@ -346,7 +333,7 @@ significant?</span> </p></td><td class="td11" id="TBL-21-26-2" style="text-align
  test</span> </p></td><td class="td10" id="TBL-21-26-4" style="text-align:left;">
 <!-- l. 48 --><p class="noindent"><span class="ec-lmtt-9">patterns.
  validated_hyperedges
- </span><span class="ec-lmr-9">(</span><a href="08-frequent-patterns-and-association-rules.html#x10-1360008"><span class="ec-lmr-9">8</span><!-- tex4ht:ref: ch:patterns  --></a><span class="ec-lmr-9">)</span> </p></td>
+ </span><span class="ec-lmr-9">(</span><a href="08-frequent-patterns-and-association-rules.html#frequent-patterns-and-association-rules"><span class="ec-lmr-9">8</span><!-- tex4ht:ref: ch:patterns  --></a><span class="ec-lmr-9">)</span> </p></td>
 </tr><tr id="TBL-21-27-" style="vertical-align:baseline;"><td class="td01" id="TBL-21-27-1" style="text-align:left;">
 <!-- l. 49 --><p class="noindent"><span class="ec-lmr-9">Is
 a
@@ -364,7 +351,7 @@ chance?</span> </p></td><td class="td11" id="TBL-21-27-2" style="text-align:left
  configuration_model</span><span class="ec-lmr-9">,
  </span><span class="ec-lmtt-9">motifs.
  motif_zscores
- </span><span class="ec-lmr-9">(</span><a href="09-higher-order-structure-and-null.html#x11-1530009"><span class="ec-lmr-9">9</span><!-- tex4ht:ref: ch:higherorder  --></a><span class="ec-lmr-9">)</span> </p></td>
+ </span><span class="ec-lmr-9">(</span><a href="09-higher-order-structure-and-null.html#higherorder-structure-and-null-models"><span class="ec-lmr-9">9</span><!-- tex4ht:ref: ch:higherorder  --></a><span class="ec-lmr-9">)</span> </p></td>
 </tr><tr id="TBL-21-28-" style="vertical-align:baseline;"><td class="td01" id="TBL-21-28-1" style="text-align:left;">
 <!-- l. 50 --><p class="noindent"><span class="ec-lmr-9">What
 must
@@ -381,7 +368,7 @@ covered?</span> </p></td><td class="td11" id="TBL-21-28-2" style="text-align:lef
  transversals</span> </p></td><td class="td10" id="TBL-21-28-4" style="text-align:left;">
 <!-- l. 50 --><p class="noindent"><span class="ec-lmtt-9">problems.
  hitting_set
- </span><span class="ec-lmr-9">(</span><a href="10-combinatorial-problem-solving.html#x12-17200010"><span class="ec-lmr-9">10</span><!-- tex4ht:ref: ch:problems  --></a><span class="ec-lmr-9">)</span> </p></td>
+ </span><span class="ec-lmr-9">(</span><a href="10-combinatorial-problem-solving.html#combinatorial-problem-solving"><span class="ec-lmr-9">10</span><!-- tex4ht:ref: ch:problems  --></a><span class="ec-lmr-9">)</span> </p></td>
 </tr><tr id="TBL-21-29-" style="vertical-align:baseline;"><td class="td01" id="TBL-21-29-1" style="text-align:left;">
 <!-- l. 51 --><p class="noindent"><span class="ec-lmr-9">Can
 tables
@@ -396,7 +383,7 @@ efficiently?</span> </p></td><td class="td11" id="TBL-21-29-2" style="text-align
  tree</span> </p></td><td class="td10" id="TBL-21-29-4" style="text-align:left;">
 <!-- l. 51 --><p class="noindent"><span class="ec-lmtt-9">problems.
  join_tree
- </span><span class="ec-lmr-9">(</span><a href="10-combinatorial-problem-solving.html#x12-17200010"><span class="ec-lmr-9">10</span><!-- tex4ht:ref: ch:problems  --></a><span class="ec-lmr-9">)</span> </p></td>
+ </span><span class="ec-lmr-9">(</span><a href="10-combinatorial-problem-solving.html#combinatorial-problem-solving"><span class="ec-lmr-9">10</span><!-- tex4ht:ref: ch:problems  --></a><span class="ec-lmr-9">)</span> </p></td>
 </tr><tr id="TBL-21-30-" style="vertical-align:baseline;"><td class="td01" id="TBL-21-30-1" style="text-align:left;">
 <!-- l. 52 --><p class="noindent"><span class="ec-lmr-9">What
 can
@@ -411,7 +398,7 @@ cost?</span> </p></td><td class="td11" id="TBL-21-30-2" style="text-align:left;"
  hyperpaths</span> </p></td><td class="td10" id="TBL-21-30-4" style="text-align:left;">
 <!-- l. 52 --><p class="noindent"><span class="ec-lmtt-9">problems.
  shortest_hyperpaths
- </span><span class="ec-lmr-9">(</span><a href="10-combinatorial-problem-solving.html#x12-17200010"><span class="ec-lmr-9">10</span><!-- tex4ht:ref: ch:problems  --></a><span class="ec-lmr-9">)</span> </p></td>
+ </span><span class="ec-lmr-9">(</span><a href="10-combinatorial-problem-solving.html#combinatorial-problem-solving"><span class="ec-lmr-9">10</span><!-- tex4ht:ref: ch:problems  --></a><span class="ec-lmr-9">)</span> </p></td>
 </tr><tr id="TBL-21-31-" style="vertical-align:baseline;"><td class="td01" id="TBL-21-31-1" style="text-align:left;">
 <!-- l. 53 --><p class="noindent"><span class="ec-lmr-9">Which
 specifications
@@ -426,7 +413,7 @@ develop?</span> </p></td><td class="td11" id="TBL-21-31-2" style="text-align:lef
  centrality</span> </p></td><td class="td10" id="TBL-21-31-4" style="text-align:left;">
 <!-- l. 53 --><p class="noindent"><span class="ec-lmtt-9">qfd.
  qfd_select
- </span><span class="ec-lmr-9">(</span><a href="10-combinatorial-problem-solving.html#x12-17200010"><span class="ec-lmr-9">10</span><!-- tex4ht:ref: ch:problems  --></a><span class="ec-lmr-9">)</span> </p></td>
+ </span><span class="ec-lmr-9">(</span><a href="10-combinatorial-problem-solving.html#combinatorial-problem-solving"><span class="ec-lmr-9">10</span><!-- tex4ht:ref: ch:problems  --></a><span class="ec-lmr-9">)</span> </p></td>
 </tr><tr id="TBL-21-32-" style="vertical-align:baseline;"><td class="td01" id="TBL-21-32-1" style="text-align:left;">
 <!-- l. 54 --><p class="noindent"><span class="ec-lmr-9">How
 do
@@ -441,7 +428,7 @@ behave?</span> </p></td><td class="td11" id="TBL-21-32-2" style="text-align:left
  threshold
  contagion</span> </p></td><td class="td10" id="TBL-21-32-4" style="text-align:left;">
 <!-- l. 54 --><p class="noindent"><span class="ec-lmtt-9">dynamics.*
- </span><span class="ec-lmr-9">(</span><a href="11-dynamics-and-learning.html#x13-19100011"><span class="ec-lmr-9">11</span><!-- tex4ht:ref: ch:dynamics  --></a><span class="ec-lmr-9">)</span> </p></td>
+ </span><span class="ec-lmr-9">(</span><a href="11-dynamics-and-learning.html#dynamics-and-learning"><span class="ec-lmr-9">11</span><!-- tex4ht:ref: ch:dynamics  --></a><span class="ec-lmr-9">)</span> </p></td>
 </tr><tr id="TBL-21-33-" style="vertical-align:baseline;"><td class="td01" id="TBL-21-33-1" style="text-align:left;">
 <!-- l. 55 --><p class="noindent"><span class="ec-lmr-9">How
 to
@@ -460,7 +447,7 @@ groups?</span> </p></td><td class="td11" id="TBL-21-33-2" style="text-align:left
  HGNN,
  scores</span> </p></td><td class="td10" id="TBL-21-33-4" style="text-align:left;">
 <!-- l. 55 --><p class="noindent"><span class="ec-lmtt-9">learning.*
- </span><span class="ec-lmr-9">(</span><a href="11-dynamics-and-learning.html#x13-19100011"><span class="ec-lmr-9">11</span><!-- tex4ht:ref: ch:dynamics  --></a><span class="ec-lmr-9">)</span> </p></td>
+ </span><span class="ec-lmr-9">(</span><a href="11-dynamics-and-learning.html#dynamics-and-learning"><span class="ec-lmr-9">11</span><!-- tex4ht:ref: ch:dynamics  --></a><span class="ec-lmr-9">)</span> </p></td>
 </tr><tr class="lt-last" id="TBL-21-34-" style="vertical-align:baseline;"><td class="td01" id="TBL-21-34-1" style="text-align:left;">
 <!-- l. 56 --><p class="noindent"><span class="ec-lmr-9">How
 does
@@ -473,14 +460,11 @@ change?</span> </p></td><td class="td11" id="TBL-21-34-2" style="text-align:left
  persistence,
  distances</span> </p></td><td class="td10" id="TBL-21-34-4" style="text-align:left;">
 <!-- l. 56 --><p class="noindent"><span class="ec-lmtt-9">temporal.*
- </span><span class="ec-lmr-9">(</span><a href="12-temporal-and-comparative-analysis.html#x14-20600012"><span class="ec-lmr-9">12</span><!-- tex4ht:ref: ch:temporal  --></a><span class="ec-lmr-9">)</span> </p></td>
+ </span><span class="ec-lmr-9">(</span><a href="12-temporal-and-comparative-analysis.html#temporal-and-comparative-analysis"><span class="ec-lmr-9">12</span><!-- tex4ht:ref: ch:temporal  --></a><span class="ec-lmr-9">)</span> </p></td>
 </tr>
-
 </table></div>
-<!-- l. 59 --><p class="nopar">
-</p>
-<h3 class="sectionHead"><span class="titlemark">13.3   </span> <a id="x15-22700013.3"></a>A workflow for a new data set</h3>
-<!-- l. 61 --><p class="nopar">Figure <a href="#x15-227001r1">13.1</a> summarizes the order in which the methods of the book are usually
+<h3 class="sectionHead" id="a-workflow-for-a-new-data-set"><span class="titlemark">13.3   </span> <a id="x15-22700013.3"></a>A workflow for a new data set</h3>
+<!-- l. 61 --><p class="nopar">Figure <a href="#a-workflow-for-hypergraph-analysis">13.1</a> summarizes the order in which the methods of the book are usually
 applied to a new data set. The first steps decide whether the hypergraph is the
 right representation at all (are there genuine groups, are they nested or
 downward closed, are there duplicates and equivalent vertices). The middle steps
@@ -489,7 +473,7 @@ The last steps answer the substantive question and communicate the
 result.
 </p>
 <figure class="figure">
-<!-- l. 64 --><p class="noindent"><img alt="Figure 13.1" src="main_web20x.svg"/>
+<!-- l. 64 --><p class="noindent" id="a-workflow-for-hypergraph-analysis"><img alt="Figure 13.1" src="main_web20x.svg"/>
 <a id="x15-227001r1"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 13.1. </span></span><span class="content"><span class="ec-lmr-10">A workflow for the hypergraph analysis of a new data set. The
@@ -498,7 +482,7 @@ or  downward-closed  families,  a  graph  or  a  simplicial  complex  is  the  b
 representation.</span>
 </span></figcaption><!-- tex4ht:label?: x15-227001r1  -->
 </figure>
-<h3 class="sectionHead"><span class="titlemark">13.4   </span> <a id="x15-22800013.4"></a>Limits and outlook</h3>
+<h3 class="sectionHead" id="limits-and-outlook"><span class="titlemark">13.4   </span> <a id="x15-22800013.4"></a>Limits and outlook</h3>
 <!-- l. 84 --><p class="nopar"><span class="ec-lmtt-10x-x-109">hatvis </span>is designed for hypergraphs that can be inspected: up to a few thousand
 vertices and hyperedges for the drawings, and up to tens of thousands of
 incidences for the analyses, most of which work with sparse matrices. Several
@@ -506,16 +490,16 @@ methods are exponential in the worst case (minimal transversals, Property B,
 simplicial closure) or cubic in the number of vertices (the transitive closure of
 similarities, classical MDS), and the tensor centralities are restricted to uniform
 hypergraphs. For much larger data the converters and the HIF interchange of
-section <a href="02-representations-and-interchange.html#x4-270002.3">2.3</a> hand the data to packages built for scale, and the results come back
+section <a href="02-representations-and-interchange.html#interchange">2.3</a> hand the data to packages built for scale, and the results come back
 by label.
 </p><!-- l. 86 --><p class="indent">   Three directions of current research will shape the next versions.
 Visualization of large hypergraphs relies increasingly on simplification that
-preserves topological structure [<a id="x15-228001"></a><a href="bibliography.html#cite.0@oliver:2024:scalable">69</a>, <a id="x15-228002"></a><a href="bibliography.html#cite.0@oliver:2025:structure">70</a>, <a id="x15-228003"></a><a href="bibliography.html#cite.0@zhou:2023:topological">71</a>], which fits the separation of layout
+preserves topological structure [<a id="x15-228001"></a><a id="page.366"></a><a href="#X0-oliver_2024_scalable">69</a>, <a id="x15-228002"></a><a href="#X0-oliver_2025_structure">70</a>, <a id="x15-228003"></a><a href="#X0-zhou_2023_topological">71</a>], which fits the separation of layout
 and hyperedge style used here. Statistical inference on hypergraphs, from
-generative community models [<a id="x15-228004"></a><a href="bibliography.html#cite.0@chodrow:2021:sciadv">98</a>, <a id="x15-228005"></a><a href="bibliography.html#cite.0@ruggeri:2023">104</a>] to the validation of groups [<a id="x15-228006"></a><a href="bibliography.html#cite.0@musciotto:2021">118</a>] and
-information-theoretic comparison [<a id="x15-228007"></a><a href="bibliography.html#cite.0@felippe:2025">84</a>], is moving from heuristics to principled
-models. Learning on hypergraphs [<a id="x15-228008"></a><a href="bibliography.html#cite.0@kim:2024:hnnsurvey">150</a>, <a id="x15-228009"></a><a href="bibliography.html#cite.0@antelmi:2023">151</a>] is turning the propagation operators
-of section <a href="11-dynamics-and-learning.html#x13-19700011.2.4">11.2.4</a> into trainable architectures. The interchange format [<a id="x15-228010"></a><a href="bibliography.html#cite.0@coll:2025:hif">26</a>] is what
+generative community models [<a id="x15-228004"></a><a href="#X0-chodrow_2021_sciadv">98</a>, <a id="x15-228005"></a><a href="#X0-ruggeri_2023">104</a>] to the validation of groups [<a id="x15-228006"></a><a href="#X0-musciotto_2021">118</a>] and
+information-theoretic comparison [<a id="x15-228007"></a><a href="#X0-felippe_2025">84</a>], is moving from heuristics to principled
+models. Learning on hypergraphs [<a id="x15-228008"></a><a href="#X0-kim_2024_hnnsurvey">150</a>, <a id="x15-228009"></a><a href="#X0-antelmi_2023">151</a>] is turning the propagation operators
+of section <a href="11-dynamics-and-learning.html#semisupervised-learning">11.2.4</a> into trainable architectures. The interchange format [<a id="x15-228010"></a><a href="#X0-coll_2025_hif">26</a>] is what
 makes it possible to combine these developments across packages, and <span class="ec-lmtt-10x-x-109">hatvis</span>
 will follow it.
                                                                      

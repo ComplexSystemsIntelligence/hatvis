@@ -23,17 +23,18 @@
 <main class="content">
 
 <!-- l. 1 -->
-<h2 class="appendixHead"><span class="titlemark">Appendix A</span><br/><a id="x16-229000A"></a>API reference</h2>
+<h2 class="appendixHead" id="api-reference"><span class="titlemark">Appendix A</span><br/> <a id="x16-229000A"></a>API reference</h2>
 <!-- l. 3 --><p class="nopar">This appendix lists every public class and function of <span class="ec-lmtt-10x-x-109">hatvis</span>, module by module,
 with the first sentence of its docstring. The lists are generated from the
 <span class="ec-lmtt-10x-x-109">__all__ </span>attribute of each module by <span class="ec-lmtt-10x-x-109">book/build_api_appendix.py</span>,
 so they are complete by construction; the full signatures, parameters,
 and attributes are in the online documentation and in the docstrings
 (<span class="ec-lmtt-10x-x-109">help(hatvis.layout.layout_membership)</span>). The conventions shared by all
-functions are described in section <a href="01-introduction.html#x3-120001.5">1.5</a>, and the notation of the docstrings is that
-of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
+functions are described in section <a href="01-introduction.html#conventions-of-the-package">1.5</a>, and the notation of the docstrings is that
+of table <a href="01-introduction.html#notation1">1.2</a>.
+   
 </p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.1   </span></span> <a id="x16-230000A.1"></a><span class="ec-lmtt-9">hatvis.core</span><span class="ec-lmr-9">: Hypergraph data structures</span></h3>
+<h3 class="sectionHead" id="hatviscore"><span class="titlemark"><span class="ec-lmr-9">A.1   </span></span> <a id="x16-230000A.1"></a><span class="ec-lmtt-9">hatvis.core</span><span class="ec-lmr-9">: Hypergraph data structures</span></h3>
 <!-- l. 9 --><p class="nopar">
 <a id="x16-230001r1"></a></p>
 <!-- l. 10 --><div class="longtable"> <table class="longtable" id="TBL-22"><colgroup id="TBL-22-1g"><col id="TBL-22-1"/><col id="TBL-22-2"/><col id="TBL-22-3"/></colgroup>
@@ -54,7 +55,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
   hypergraph:
   every
   hyperarc</span>
-<!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>e</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">(</mo><mi>T</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>e</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="thinspace" width="0.17em"></mspace><mi>H</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>e</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+<!-- l. 14 --><math display="inline"><mrow>e = (T(e),<mspace class="thinspace" width="0.17em"></mspace>H(e))</mrow></math>
 <span class="ec-lmr-9">has
   a
   tail
@@ -79,9 +80,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 </tr>
 
 </table></div>
-<!-- l. 18 --><p class="nopar">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.2   </span></span> <a id="x16-231000A.2"></a><span class="ec-lmtt-9">hatvis.representations</span><span class="ec-lmr-9">: Expansions, matrices, and tensors</span></h3>
+<h3 class="sectionHead" id="hatvisrepresentations"><span class="titlemark"><span class="ec-lmr-9">A.2   </span></span> <a id="x16-231000A.2"></a><span class="ec-lmtt-9">hatvis.representations</span><span class="ec-lmr-9">: Expansions, matrices, and tensors</span></h3>
 <!-- l. 19 --><p class="nopar">
 <a id="x16-231001r2"></a></p>
 <!-- l. 20 --><div class="longtable"> <table class="longtable" id="TBL-23"><colgroup id="TBL-23-1g"><col id="TBL-23-1"/><col id="TBL-23-2"/><col id="TBL-23-3"/></colgroup>
@@ -124,9 +123,9 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 </tr><tr id="TBL-23-17-" style="vertical-align:baseline;"><td class="td01" id="TBL-23-17-1" style="text-align:left;">
 <!-- l. 26 --><p class="noindent"><span class="ec-lmtt-9">line_graph</span> </p></td><td class="td11" id="TBL-23-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-17-3" style="text-align:left;">
 <!-- l. 26 --><p class="noindent"><span class="ec-lmr-9">The</span>
-<!-- l. 26 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-line
+<!-- l. 26 --><math display="inline">s</math><span class="ec-lmr-9">-line
   graph</span>
-<!-- l. 26 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>L</mi></mrow><mrow><mi>s</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>H</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+<!-- l. 26 --><math display="inline"><mrow><msub><mrow>L</mrow><mrow>s</mrow></msub>(H)</mrow></math>
 <span class="ec-lmr-9">of
   the
   hyperedges
@@ -136,7 +135,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
   2020)</span> </p></td>
 </tr><tr id="TBL-23-18-" style="vertical-align:baseline;"><td class="td01" id="TBL-23-18-1" style="text-align:left;">
 <!-- l. 27 --><p class="noindent"><span class="ec-lmtt-9">s_line_graph</span> </p></td><td class="td11" id="TBL-23-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-18-3" style="text-align:left;">
-<!-- l. 27 --><p class="noindent"><!-- l. 27 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-line
+<!-- l. 27 --><p class="noindent"><!-- l. 27 --><math display="inline">s</math><span class="ec-lmr-9">-line
   graph
   of
   the
@@ -151,8 +150,8 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 <!-- l. 28 --><p class="noindent"><span class="ec-lmr-9">Hyperedge
   intersection
   sizes</span>
-<!-- l. 28 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-rel" stretchy="false">|</mo><mi>e</mi> <mo class="MathClass-bin" stretchy="false">∩</mo><mi>f</mi><mo class="MathClass-rel" stretchy="false">|</mo><mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mo class="MathClass-open" stretchy="false">(</mo><msup><mrow><mstyle mathvariant="bold"><mi>B</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi>B</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow>
-<mi mathvariant="italic">ef</mi></mrow></msub></mrow></math>
+<!-- l. 28 --><math display="inline"><mrow>|e ∩f|= <msub><mrow>(<msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle>)</mrow><mrow>
+ef</mrow></msub></mrow></math>
 <span class="ec-lmr-9">(diagonal:
   sizes)</span> </p></td>
 </tr><tr id="TBL-23-20-" style="vertical-align:baseline;"><td class="td01" id="TBL-23-20-1" style="text-align:left;">
@@ -161,8 +160,8 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
   of
   shared
   hyperedges</span>
-<!-- l. 29 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>B</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>B</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow>
-<mi mathvariant="italic">ij</mi></mrow></msub></math>
+<!-- l. 29 --><math display="inline"><msub><mrow>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup>)</mrow><mrow>
+ij</mrow></msub></math>
 <span class="ec-lmr-9">(diagonal:
   degrees)</span> </p></td>
 </tr><tr id="TBL-23-21-" style="vertical-align:baseline;"><td class="td01" id="TBL-23-21-1" style="text-align:left;">
@@ -172,14 +171,14 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
   matrices
   (vertex
   space,</span>
-<!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi> <mo class="MathClass-bin" stretchy="false">×</mo><mi>n</mi></mrow></math><span class="ec-lmr-9">)</span> </p> </td>
+<!-- l. 30 --><math display="inline">n ×n</math><span class="ec-lmr-9">)</span> </p> </td>
 </tr><tr id="TBL-23-22-" style="vertical-align:baseline;"><td class="td01" id="TBL-23-22-1" style="text-align:left;">
 <!-- l. 31 --><p class="noindent"><span class="ec-lmtt-9">adjacency_tensor</span> </p></td><td class="td11" id="TBL-23-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-22-3" style="text-align:left;">
 <!-- l. 31 --><p class="noindent"><span class="ec-lmr-9">Adjacency
   tensor
   of
   a</span>
-<!-- l. 31 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math><span class="ec-lmr-9">-uniform
+<!-- l. 31 --><math display="inline">k</math><span class="ec-lmr-9">-uniform
   hypergraph
   (Cooper
   and
@@ -190,7 +189,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 <!-- l. 32 --><p class="noindent"><span class="ec-lmr-9">Diagonal
   degree
   tensor</span>
-<!-- l. 32 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="script"><mi>D</mi></mstyle></math>
+<!-- l. 32 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle></math>
 <span class="ec-lmr-9">(d_i
   on
   the
@@ -203,7 +202,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 <!-- l. 33 --><p class="noindent"><span class="ec-lmtt-9">laplacian_tensor</span> </p></td><td class="td11" id="TBL-23-24-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-24-3" style="text-align:left;">
 <!-- l. 33 --><p class="noindent"><span class="ec-lmr-9">Laplacian
   tensor</span>
-<!-- l. 33 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="script"><mi>L</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="script"><mi>D</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="script"><mi>A</mi></mstyle></mrow></math>
+<!-- l. 33 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">L</mtext></mstyle> = <mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle> −<mstyle mathvariant="script"><mtext mathvariant="script">𝒜</mtext></mstyle></mrow></math>
 <span class="ec-lmr-9">of
   a
   uniform
@@ -215,10 +214,10 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 <!-- l. 34 --><p class="noindent"><span class="ec-lmtt-9">tensor_apply</span> </p></td><td class="td11" id="TBL-23-25-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-25-3" style="text-align:left;">
 <!-- l. 34 --><p class="noindent"><span class="ec-lmr-9">Tensor–vector
   product</span>
-<!-- l. 34 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="script"><mi>A</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msup><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow>
-<mi>i</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow> <mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>
-<mi>e</mi><mo class="MathClass-rel" stretchy="false">∋</mo><mi>i</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><msub><mrow><mo> ∏</mo><!-- nolimits --></mrow><mrow>
-<mi>j</mi><mo class="MathClass-rel" stretchy="false">∈</mo><mi>e</mi><mo class="MathClass-bin" stretchy="false">∖</mo><mi>i</mi></mrow></msub><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></math></p></td>
+<!-- l. 34 --><math display="inline"><mrow><msub><mrow>(<mstyle mathvariant="script"><mtext mathvariant="script">𝒜</mtext></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>k−1</mrow></msup>)</mrow><mrow>
+i</mrow></msub> =<msub><mrow> ∑<!-- nolimits --></mrow><mrow>
+e∋i</mrow></msub><msub><mrow>w</mrow><mrow>e</mrow></msub><msub><mrow> ∏<!-- nolimits --></mrow><mrow>
+j∈e∖i</mrow></msub><msub><mrow>x</mrow><mrow>j</mrow></msub></mrow></math></p></td>
 </tr><tr id="TBL-23-26-" style="vertical-align:baseline;"><td class="td01" id="TBL-23-26-1" style="text-align:left;">
 <!-- l. 35 --><p class="noindent"><span class="ec-lmtt-9">uniform_layers</span> </p></td><td class="td11" id="TBL-23-26-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-26-3" style="text-align:left;">
 <!-- l. 35 --><p class="noindent"><span class="ec-lmr-9">Split
@@ -296,9 +295,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 </tr>
 
 </table></div>
-<!-- l. 42 --><p class="nopar">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.3   </span></span> <a id="x16-232000A.3"></a><span class="ec-lmtt-9">hatvis.io</span><span class="ec-lmr-9">: Interchange formats and converters</span></h3>
+<h3 class="sectionHead" id="hatvisio"><span class="titlemark"><span class="ec-lmr-9">A.3   </span></span> <a id="x16-232000A.3"></a><span class="ec-lmtt-9">hatvis.io</span><span class="ec-lmr-9">: Interchange formats and converters</span></h3>
 <!-- l. 43 --><p class="nopar">
 <a id="x16-232001r3"></a></p>
 <!-- l. 44 --><div class="longtable"> <table class="longtable" id="TBL-24"><colgroup id="TBL-24-1g"><col id="TBL-24-1"/><col id="TBL-24-2"/><col id="TBL-24-3"/></colgroup>
@@ -536,9 +533,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 </tr>
 
 </table></div>
-<!-- l. 70 --><p class="nopar">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.4   </span></span> <a id="x16-233000A.4"></a><span class="ec-lmtt-9">hatvis.similarity</span><span class="ec-lmr-9">: Vertex and hyperedge similarity</span></h3>
+<h3 class="sectionHead" id="hatvissimilarity"><span class="titlemark"><span class="ec-lmr-9">A.4   </span></span> <a id="x16-233000A.4"></a><span class="ec-lmtt-9">hatvis.similarity</span><span class="ec-lmr-9">: Vertex and hyperedge similarity</span></h3>
 <!-- l. 71 --><p class="nopar">
 <a id="x16-233001r4"></a></p>
 <!-- l. 72 --><div class="longtable"> <table class="longtable" id="TBL-25"><colgroup id="TBL-25-1g"><col id="TBL-25-1"/><col id="TBL-25-2"/><col id="TBL-25-3"/></colgroup>
@@ -551,7 +546,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 <!-- l. 75 --><p class="noindent"><span class="ec-lmr-9">Vertex
   similarity
   matrix</span>
-<!-- l. 75 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>S</mi></mstyle></math>
+<!-- l. 75 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></math>
 <span class="ec-lmr-9">(rows
   and
   columns
@@ -583,7 +578,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 <!-- l. 78 --><p class="noindent"><span class="ec-lmtt-9">dissimilarity</span> </p></td><td class="td11" id="TBL-25-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-25-17-3" style="text-align:left;">
 <!-- l. 78 --><p class="noindent"><span class="ec-lmr-9">Dissimilarity
   matrix</span>
-<!-- l. 78 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Δ</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mn>1</mn></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>S</mi></mstyle></mrow></math>
+<!-- l. 78 --><math display="inline"><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Δ</mi></mstyle> = <mstyle mathvariant="bold"><mtext mathvariant="bold">1</mtext></mstyle> −<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></mrow></math>
 <span class="ec-lmr-9">used
   by
   the
@@ -610,9 +605,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 </tr>
 
 </table></div>
-<!-- l. 83 --><p class="nopar">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.5   </span></span> <a id="x16-234000A.5"></a><span class="ec-lmtt-9">hatvis.metrics</span><span class="ec-lmr-9">: Structural statistics and s-walks</span></h3>
+<h3 class="sectionHead" id="hatvismetrics"><span class="titlemark"><span class="ec-lmr-9">A.5   </span></span> <a id="x16-234000A.5"></a><span class="ec-lmtt-9">hatvis.metrics</span><span class="ec-lmr-9">: Structural statistics and s-walks</span></h3>
 <!-- l. 84 --><p class="nopar">
 <a id="x16-234001r5"></a></p>
 <!-- l. 85 --><div class="longtable"> <table class="longtable" id="TBL-26"><colgroup id="TBL-26-1g"><col id="TBL-26-1"/><col id="TBL-26-2"/><col id="TBL-26-3"/></colgroup>
@@ -644,7 +637,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 <!-- l. 90 --><p class="noindent"><span class="ec-lmtt-9">intersection_distribution</span> </p></td><td class="td11" id="TBL-26-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-16-3" style="text-align:left;">
 <!-- l. 90 --><p class="noindent"><span class="ec-lmr-9">Distribution
   of</span>
-<!-- l. 90 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-rel" stretchy="false">|</mo><mi>e</mi> <mo class="MathClass-bin" stretchy="false">∩</mo><mi>f</mi><mo class="MathClass-rel" stretchy="false">|</mo></mrow></math>
+<!-- l. 90 --><math display="inline">|e ∩f|</math>
 <span class="ec-lmr-9">over
   unordered
   pairs
@@ -658,18 +651,17 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 </tr><tr id="TBL-26-17-" style="vertical-align:baseline;"><td class="td01" id="TBL-26-17-1" style="text-align:left;">
 <!-- l. 91 --><p class="noindent"><span class="ec-lmtt-9">s_connected_components</span> </p></td><td class="td11" id="TBL-26-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-17-3" style="text-align:left;">
 <!-- l. 91 --><p class="noindent"><span class="ec-lmr-9">The</span>
-<!-- l. 91 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-connected
+<!-- l. 91 --><math display="inline">s</math><span class="ec-lmr-9">-connected
   components</span> </p></td>
 </tr><tr id="TBL-26-18-" style="vertical-align:baseline;"><td class="td01" id="TBL-26-18-1" style="text-align:left;">
-<!-- l. 92 --><p class="noindent"><span class="ec-lmtt-9">is_s_connected</span> </p></td><td class="td11" id="TBL-26-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-18-3" style="text-align:left;">
-<!-- l. 93 --><p class="noindent"> </p></td>
+<!-- l. 92 --><p class="noindent"><span class="ec-lmtt-9">is_s_connected</span> </p></td><td class="td11" id="TBL-26-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-18-3" style="text-align:left;"> <!-- l. 93 --><p class="noindent"> </p></td>
 </tr><tr id="TBL-26-19-" style="vertical-align:baseline;"><td class="td01" id="TBL-26-19-1" style="text-align:left;">
 <!-- l. 93 --><p class="noindent"><span class="ec-lmtt-9">s_distance</span> </p></td><td class="td11" id="TBL-26-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-19-3" style="text-align:left;">
 <!-- l. 93 --><p class="noindent"><span class="ec-lmr-9">Length
   of
   the
   shortest</span>
-<!-- l. 93 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-walk
+<!-- l. 93 --><math display="inline">s</math><span class="ec-lmr-9">-walk
   between
   two
   hyperedges
@@ -681,7 +673,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 </tr><tr id="TBL-26-20-" style="vertical-align:baseline;"><td class="td01" id="TBL-26-20-1" style="text-align:left;">
 <!-- l. 94 --><p class="noindent"><span class="ec-lmtt-9">s_distance_matrix</span> </p></td><td class="td11" id="TBL-26-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-20-3" style="text-align:left;">
 <!-- l. 94 --><p class="noindent"><span class="ec-lmr-9">All-pairs</span>
-<!-- l. 94 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-distances
+<!-- l. 94 --><math display="inline">s</math><span class="ec-lmr-9">-distances
   (inf
   for
   unreachable
@@ -690,21 +682,21 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 <!-- l. 95 --><p class="noindent"><span class="ec-lmtt-9">s_diameter</span> </p></td><td class="td11" id="TBL-26-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-21-3" style="text-align:left;">
 <!-- l. 95 --><p class="noindent"><span class="ec-lmr-9">Largest
   finite</span>
-<!-- l. 95 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-distance
+<!-- l. 95 --><math display="inline">s</math><span class="ec-lmr-9">-distance
   (inf
   if
   the
   hypergraph
   is
   not</span>
-<!-- l. 95 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-connected)</span> </p> </td>
+<!-- l. 95 --><math display="inline">s</math><span class="ec-lmr-9">-connected)</span> </p> </td>
 </tr><tr id="TBL-26-22-" style="vertical-align:baseline;"><td class="td01" id="TBL-26-22-1" style="text-align:left;">
 <!-- l. 96 --><p class="noindent"><span class="ec-lmtt-9">s_component_profile</span> </p></td><td class="td11" id="TBL-26-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-22-3" style="text-align:left;">
 <!-- l. 96 --><p class="noindent"><span class="ec-lmr-9">How
   connectivity
   changes
   with</span>
-<!-- l. 96 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">:
+<!-- l. 96 --><math display="inline">s</math><span class="ec-lmr-9">:
   number
   of
   components,
@@ -790,8 +782,8 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
   the
   normalized
   Laplacian,</span>
-<!-- l. 103 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>
-<mi>k</mi></mrow></msub><msub><mrow><mi>λ</mi></mrow><mrow><mi>k</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">∕</mo><mi>n</mi><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mtext class="qopname">log</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --> </mrow><mrow><mn>2</mn></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>λ</mi></mrow><mrow><mi>k</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">∕</mo><mi>n</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math><span class="ec-lmr-9">,
+<!-- l. 103 --><math display="inline"><mrow> −<msub><mrow>∑<!-- nolimits --></mrow><mrow>
+k</mrow></msub><msub><mrow>λ</mrow><mrow>k</mrow></msub>∕n<mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub>(<msub><mrow>λ</mrow><mrow>k</mrow></msub>∕n)</mrow></math><span class="ec-lmr-9">,
   a
   basis-free
   measure
@@ -801,9 +793,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 </tr>
 
 </table></div>
-<!-- l. 106 --><p class="nopar">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.6   </span></span> <a id="x16-235000A.6"></a><span class="ec-lmtt-9">hatvis.centrality</span><span class="ec-lmr-9">: Centrality measures</span></h3>
+<h3 class="sectionHead" id="hatviscentrality"><span class="titlemark"><span class="ec-lmr-9">A.6   </span></span> <a id="x16-235000A.6"></a><span class="ec-lmtt-9">hatvis.centrality</span><span class="ec-lmr-9">: Centrality measures</span></h3>
 <!-- l. 107 --><p class="nopar">
 <a id="x16-235001r6"></a></p>
 <!-- l. 108 --><div class="longtable"> <table class="longtable" id="TBL-27"><colgroup id="TBL-27-1g"><col id="TBL-27-1"/><col id="TBL-27-2"/><col id="TBL-27-3"/></colgroup>
@@ -833,8 +823,8 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
   of
   a
   hyperedge:</span>
-<!-- l. 112 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><msub><mrow> <mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>
-<mi>i</mi></mrow></msub><msub><mrow><mi>b</mi></mrow><mrow><mi mathvariant="italic">ie</mi></mrow></msub></mrow></math>
+<!-- l. 112 --><math display="inline"><mrow><msub><mrow>w</mrow><mrow>e</mrow></msub><msub><mrow> ∑<!-- nolimits --></mrow><mrow>
+i</mrow></msub><msub><mrow>b</mrow><mrow>ie</mrow></msub></mrow></math>
 <span class="ec-lmr-9">(size
   for
   an
@@ -843,7 +833,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 </tr><tr id="TBL-27-16-" style="vertical-align:baseline;"><td class="td01" id="TBL-27-16-1" style="text-align:left;">
 <!-- l. 113 --><p class="noindent"><span class="ec-lmtt-9">s_betweenness</span> </p></td><td class="td11" id="TBL-27-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-16-3" style="text-align:left;">
 <!-- l. 113 --><p class="noindent"><span class="ec-lmr-9">The</span>
-<!-- l. 113 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-betweenness
+<!-- l. 113 --><math display="inline">s</math><span class="ec-lmr-9">-betweenness
   centrality
   (Aksoy
   et
@@ -852,11 +842,11 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 </tr><tr id="TBL-27-17-" style="vertical-align:baseline;"><td class="td01" id="TBL-27-17-1" style="text-align:left;">
 <!-- l. 114 --><p class="noindent"><span class="ec-lmtt-9">s_closeness</span> </p></td><td class="td11" id="TBL-27-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-17-3" style="text-align:left;">
 <!-- l. 114 --><p class="noindent"><span class="ec-lmr-9">The</span>
-<!-- l. 114 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-closeness
+<!-- l. 114 --><math display="inline">s</math><span class="ec-lmr-9">-closeness
   centrality:
   reciprocal
   mean</span>
-<!-- l. 114 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-distance
+<!-- l. 114 --><math display="inline">s</math><span class="ec-lmr-9">-distance
   to
   the
   reachable
@@ -864,44 +854,44 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 </tr><tr id="TBL-27-18-" style="vertical-align:baseline;"><td class="td01" id="TBL-27-18-1" style="text-align:left;">
 <!-- l. 115 --><p class="noindent"><span class="ec-lmtt-9">s_harmonic_closeness</span> </p></td><td class="td11" id="TBL-27-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-18-3" style="text-align:left;">
 <!-- l. 115 --><p class="noindent"><span class="ec-lmr-9">Harmonic</span>
-<!-- l. 115 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-closeness:</span>
-<!-- l. 115 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="italic">HC</mi><msub><mrow><mi>C</mi></mrow><mrow><mi>s</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>e</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><mn>1</mn></mrow>
-<mrow><mo class="MathClass-rel" stretchy="false">|</mo><msub><mrow><mi>E</mi></mrow><mrow><mi>s</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">|</mo><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></mfrac><msub><mrow> <mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>
-<mi>f</mi><mo class="MathClass-rel" stretchy="false">∈</mo><msub><mrow><mi>E</mi></mrow><mrow><mi>s</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mi>f</mi><mo class="MathClass-rel" stretchy="false">≠</mo><mi>e</mi></mrow></msub><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><msub><mrow><mi>d</mi></mrow><mrow><mi>s</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>e</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>f</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math><span class="ec-lmr-9">,
+<!-- l. 115 --><math display="inline">s</math><span class="ec-lmr-9">-closeness:</span>
+<!-- l. 115 --><math display="inline"><mrow>HC<msub><mrow>C</mrow><mrow>s</mrow></msub>(e) =    <mfrac><mrow>1</mrow>
+<mrow>|<msub><mrow>E</mrow><mrow>s</mrow></msub>|−1</mrow></mfrac><msub><mrow> ∑<!-- nolimits --></mrow><mrow>
+f∈<msub><mrow>E</mrow><mrow>s</mrow></msub>,f≠e</mrow></msub>1∕<msub><mrow>d</mrow><mrow>s</mrow></msub>(e,f)</mrow></math><span class="ec-lmr-9">,
   with</span>
-<!-- l. 115 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>E</mi></mrow><mrow><mi>s</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">{</mo><mi>e</mi> <mo class="MathClass-punc" stretchy="false">:</mo> <mo class="MathClass-rel" stretchy="false">|</mo><mi>e</mi><mo class="MathClass-rel" stretchy="false">|</mo><mo class="MathClass-rel" stretchy="false">≥</mo><mi>s</mi><mo class="MathClass-close" stretchy="false">}</mo></mrow></math>
+<!-- l. 115 --><math display="inline"><mrow><msub><mrow>E</mrow><mrow>s</mrow></msub> = {e : |e|≥s}</mrow></math>
 <span class="ec-lmr-9">(unreachable
   pairs</span> </p></td>
 </tr><tr id="TBL-27-19-" style="vertical-align:baseline;"><td class="td01" id="TBL-27-19-1" style="text-align:left;">
 <!-- l. 116 --><p class="noindent"><span class="ec-lmtt-9">s_eigenvector</span> </p></td><td class="td11" id="TBL-27-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-19-3" style="text-align:left;">
 <!-- l. 116 --><p class="noindent"><span class="ec-lmr-9">The</span>
-<!-- l. 116 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-eigenvector
+<!-- l. 116 --><math display="inline">s</math><span class="ec-lmr-9">-eigenvector
   centrality:
   principal
   eigenvector
   of
   the</span>
-<!-- l. 116 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-line
+<!-- l. 116 --><math display="inline">s</math><span class="ec-lmr-9">-line
   graph</span> </p></td>
 </tr><tr id="TBL-27-20-" style="vertical-align:baseline;"><td class="td01" id="TBL-27-20-1" style="text-align:left;">
 <!-- l. 117 --><p class="noindent"><span class="ec-lmtt-9">average_s_centrality</span> </p></td><td class="td11" id="TBL-27-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-20-3" style="text-align:left;">
 <!-- l. 117 --><p class="noindent"><span class="ec-lmr-9">Average
   of
   an</span>
-<!-- l. 117 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-centrality
+<!-- l. 117 --><math display="inline">s</math><span class="ec-lmr-9">-centrality
   over</span>
-<!-- l. 117 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mi>…</mi><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>s</mi></mrow><mrow><mtext class="qopname">max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo></mrow></msub></mrow></math></p></td>
+<!-- l. 117 --><math display="inline"><mrow>s = 1,…,<msub><mrow>s</mrow><mrow>max</mrow></msub></mrow></math></p></td>
 </tr><tr id="TBL-27-21-" style="vertical-align:baseline;"><td class="td01" id="TBL-27-21-1" style="text-align:left;">
 <!-- l. 118 --><p class="noindent"><span class="ec-lmtt-9">s_centrality_table</span> </p></td><td class="td11" id="TBL-27-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-21-3" style="text-align:left;">
 <!-- l. 118 --><p class="noindent"><span class="ec-lmr-9">Table
   of</span>
-<!-- l. 118 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-betweenness
+<!-- l. 118 --><math display="inline">s</math><span class="ec-lmr-9">-betweenness
   and
   harmonic</span>
-<!-- l. 118 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-closeness
+<!-- l. 118 --><math display="inline">s</math><span class="ec-lmr-9">-closeness
   for
   several</span>
-<!-- l. 118 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>
+<!-- l. 118 --><math display="inline">s</math>
 <span class="ec-lmr-9">values</span> </p></td>
 </tr><tr id="TBL-27-22-" style="vertical-align:baseline;"><td class="td01" id="TBL-27-22-1" style="text-align:left;">
 <!-- l. 119 --><p class="noindent"><span class="ec-lmtt-9">clique_eigenvector</span> </p></td><td class="td11" id="TBL-27-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-22-3" style="text-align:left;">
@@ -914,7 +904,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
   Perron
   vector
   of</span>
-<!-- l. 119 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>A</mi></mstyle></math></p></td>
+<!-- l. 119 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></math></p></td>
 </tr><tr id="TBL-27-23-" style="vertical-align:baseline;"><td class="td01" id="TBL-27-23-1" style="text-align:left;">
 <!-- l. 120 --><p class="noindent"><span class="ec-lmtt-9">z_eigenvector</span> </p></td><td class="td11" id="TBL-27-23-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-23-3" style="text-align:left;">
 <!-- l. 120 --><p class="noindent"><span class="ec-lmr-9">Z-eigenvector
@@ -963,7 +953,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
   numbers
   of
   the</span>
-<!-- l. 124 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>m</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math><span class="ec-lmr-9">-hyper-core
+<!-- l. 124 --><math display="inline">(k,m)</math><span class="ec-lmr-9">-hyper-core
   decomposition
   (Mancastroppa
   et
@@ -972,8 +962,8 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 </tr><tr class="lt-last" id="TBL-27-28-" style="vertical-align:baseline;"><td class="td01" id="TBL-27-28-1" style="text-align:left;">
 <!-- l. 125 --><p class="noindent"><span class="ec-lmtt-9">hypercoreness</span> </p></td><td class="td11" id="TBL-27-28-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-28-3" style="text-align:left;">
 <!-- l. 125 --><p class="noindent"><span class="ec-lmr-9">Hyper-coreness</span>
-<!-- l. 125 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>i</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow> <mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>
-<mi>m</mi></mrow></msub><msub><mrow><mi>C</mi></mrow><mrow><mi>m</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>i</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-bin" stretchy="false">∕</mo><msub><mrow><mi>k</mi></mrow><mrow><mtext class="qopname">max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>m</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+<!-- l. 125 --><math display="inline"><mrow>R(i) =<msub><mrow> ∑<!-- nolimits --></mrow><mrow>
+m</mrow></msub><msub><mrow>C</mrow><mrow>m</mrow></msub>(i)∕<msub><mrow>k</mrow><mrow>max</mrow></msub>(m)</mrow></math>
 <span class="ec-lmr-9">(Mancastroppa
   et
   al.
@@ -981,9 +971,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 </tr>
 
 </table></div>
-<!-- l. 128 --><p class="nopar">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.7   </span></span> <a id="x16-236000A.7"></a><span class="ec-lmtt-9">hatvis.spectral</span><span class="ec-lmr-9">: Random walks and spectral methods</span></h3>
+<h3 class="sectionHead" id="hatvisspectral"><span class="titlemark"><span class="ec-lmr-9">A.7   </span></span> <a id="x16-236000A.7"></a><span class="ec-lmtt-9">hatvis.spectral</span><span class="ec-lmr-9">: Random walks and spectral methods</span></h3>
 <!-- l. 129 --><p class="nopar">
 <a id="x16-236001r7"></a></p>
 <!-- l. 130 --><div class="longtable"> <table class="longtable" id="TBL-28"><colgroup id="TBL-28-1g"><col id="TBL-28-1"/><col id="TBL-28-2"/><col id="TBL-28-3"/></colgroup>
@@ -1007,7 +995,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 <!-- l. 134 --><p class="noindent"><span class="ec-lmtt-9">stationary_distribution</span> </p></td><td class="td11" id="TBL-28-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-28-15-3" style="text-align:left;">
 <!-- l. 134 --><p class="noindent"><span class="ec-lmr-9">Stationary
   distribution</span>
-<!-- l. 134 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>π</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>π</mi></mstyle><mstyle mathvariant="bold"><mi>P</mi></mstyle></mrow></math>
+<!-- l. 134 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛑</mtext></mstyle> = <mstyle mathvariant="bold"><mtext mathvariant="bold">𝛑</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle></mrow></math>
 <span class="ec-lmr-9">of
   a
   random
@@ -1067,9 +1055,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 </tr>
 
 </table></div>
-<!-- l. 141 --><p class="nopar">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.8   </span></span> <a id="x16-237000A.8"></a><span class="ec-lmtt-9">hatvis.community</span><span class="ec-lmr-9">: Modularity and community detection</span></h3>
+<h3 class="sectionHead" id="hatviscommunity"><span class="titlemark"><span class="ec-lmr-9">A.8   </span></span> <a id="x16-237000A.8"></a><span class="ec-lmtt-9">hatvis.community</span><span class="ec-lmr-9">: Modularity and community detection</span></h3>
 <!-- l. 142 --><p class="nopar">
 <a id="x16-237001r8"></a></p>
 <!-- l. 143 --><div class="longtable"> <table class="longtable" id="TBL-29"><colgroup id="TBL-29-1g"><col id="TBL-29-1"/><col id="TBL-29-2"/><col id="TBL-29-3"/></colgroup>
@@ -1166,9 +1152,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 </tr>
 
 </table></div>
-<!-- l. 156 --><p class="nopar">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.9   </span></span> <a id="x16-238000A.9"></a><span class="ec-lmtt-9">hatvis.partition</span><span class="ec-lmr-9">: Hypergraph partitioning</span></h3>
+<h3 class="sectionHead" id="hatvispartition"><span class="titlemark"><span class="ec-lmr-9">A.9   </span></span> <a id="x16-238000A.9"></a><span class="ec-lmtt-9">hatvis.partition</span><span class="ec-lmr-9">: Hypergraph partitioning</span></h3>
 <!-- l. 157 --><p class="nopar">
 <a id="x16-238001r9"></a></p>
 <!-- l. 158 --><div class="longtable"> <table class="longtable" id="TBL-30"><colgroup id="TBL-30-1g"><col id="TBL-30-1"/><col id="TBL-30-2"/><col id="TBL-30-3"/></colgroup>
@@ -1192,7 +1176,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
   a
   vertex
   set</span>
-<!-- l. 162 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>S</mi></math>
+<!-- l. 162 --><math display="inline">S</math>
 <span class="ec-lmr-9">(Zhou
   et
   al.
@@ -1211,7 +1195,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
   1982)</span> </p></td>
 </tr><tr class="lt-last" id="TBL-30-17-" style="vertical-align:baseline;"><td class="td01" id="TBL-30-17-1" style="text-align:left;">
 <!-- l. 164 --><p class="noindent"><span class="ec-lmtt-9">recursive_bisection</span> </p></td><td class="td11" id="TBL-30-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-30-17-3" style="text-align:left;">
-<!-- l. 164 --><p class="noindent"><!-- l. 164 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math><span class="ec-lmr-9">-way
+<!-- l. 164 --><p class="noindent"><!-- l. 164 --><math display="inline">k</math><span class="ec-lmr-9">-way
   partition
   by
   recursive
@@ -1228,9 +1212,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 </tr>
 
 </table></div>
-<!-- l. 167 --><p class="nopar">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.10   </span></span> <a id="x16-239000A.10"></a><span class="ec-lmtt-9">hatvis.patterns</span><span class="ec-lmr-9">: Frequent patterns and association rules</span></h3>
+<h3 class="sectionHead" id="hatvispatterns"><span class="titlemark"><span class="ec-lmr-9">A.10   </span></span> <a id="x16-239000A.10"></a><span class="ec-lmtt-9">hatvis.patterns</span><span class="ec-lmr-9">: Frequent patterns and association rules</span></h3>
 <!-- l. 168 --><p class="nopar">
 <a id="x16-239001r10"></a></p>
 <!-- l. 169 --><div class="longtable"> <table class="longtable" id="TBL-31"><colgroup id="TBL-31-1g"><col id="TBL-31-1"/><col id="TBL-31-2"/><col id="TBL-31-3"/></colgroup>
@@ -1295,7 +1277,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 <!-- l. 177 --><p class="noindent"><span class="ec-lmtt-9">association_rules</span> </p></td><td class="td11" id="TBL-31-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-31-19-3" style="text-align:left;">
 <!-- l. 177 --><p class="noindent"><span class="ec-lmr-9">Association
   rules</span>
-<!-- l. 177 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi> <mo class="MathClass-rel" stretchy="false">⇒</mo><mi>C</mi></mrow></math>
+<!-- l. 177 --><math display="inline">A ⇒C</math>
 <span class="ec-lmr-9">from
   a
   table
@@ -1377,9 +1359,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 </tr>
 
 </table></div>
-<!-- l. 186 --><p class="nopar">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.11   </span></span> <a id="x16-240000A.11"></a><span class="ec-lmtt-9">hatvis.motifs</span><span class="ec-lmr-9">: Higher-order motifs</span></h3>
+<h3 class="sectionHead" id="hatvismotifs"><span class="titlemark"><span class="ec-lmr-9">A.11   </span></span> <a id="x16-240000A.11"></a><span class="ec-lmtt-9">hatvis.motifs</span><span class="ec-lmr-9">: Higher-order motifs</span></h3>
 <!-- l. 187 --><p class="nopar">
 <a id="x16-240001r11"></a></p>
 <!-- l. 188 --><div class="longtable"> <table class="longtable" id="TBL-32"><colgroup id="TBL-32-1g"><col id="TBL-32-1"/><col id="TBL-32-2"/><col id="TBL-32-3"/></colgroup>
@@ -1448,9 +1428,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 </tr>
 
 </table></div>
-<!-- l. 198 --><p class="nopar">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.12   </span></span> <a id="x16-241000A.12"></a><span class="ec-lmtt-9">hatvis.models</span><span class="ec-lmr-9">: Random hypergraph models</span></h3>
+<h3 class="sectionHead" id="hatvismodels"><span class="titlemark"><span class="ec-lmr-9">A.12   </span></span> <a id="x16-241000A.12"></a><span class="ec-lmtt-9">hatvis.models</span><span class="ec-lmr-9">: Random hypergraph models</span></h3>
 <!-- l. 199 --><p class="nopar">
 <a id="x16-241001r12"></a></p>
 <!-- l. 200 --><div class="longtable"> <table class="longtable" id="TBL-33"><colgroup id="TBL-33-1g"><col id="TBL-33-1"/><col id="TBL-33-2"/><col id="TBL-33-3"/></colgroup>
@@ -1543,9 +1521,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 </tr>
 
 </table></div>
-<!-- l. 211 --><p class="nopar">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.13   </span></span> <a id="x16-242000A.13"></a><span class="ec-lmtt-9">hatvis.problems</span><span class="ec-lmr-9">: Combinatorial problems</span></h3>
+<h3 class="sectionHead" id="hatvisproblems"><span class="titlemark"><span class="ec-lmr-9">A.13   </span></span> <a id="x16-242000A.13"></a><span class="ec-lmtt-9">hatvis.problems</span><span class="ec-lmr-9">: Combinatorial problems</span></h3>
 <!-- l. 212 --><p class="nopar">
 <a id="x16-242001r13"></a></p>
 <!-- l. 213 --><div class="longtable"> <table class="longtable" id="TBL-34"><colgroup id="TBL-34-1g"><col id="TBL-34-1"/><col id="TBL-34-2"/><col id="TBL-34-3"/></colgroup>
@@ -1617,7 +1593,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
   transversal
   (blocker)
   hypergraph</span>
-<!-- l. 221 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="italic">Tr</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>H</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+<!-- l. 221 --><math display="inline">Tr(H)</math>
 <span class="ec-lmr-9">of
   the
   minimal
@@ -1667,7 +1643,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
   the
   hypergraph
   is</span>
-<!-- l. 226 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>α</mi></math><span class="ec-lmr-9">-acyclic
+<!-- l. 226 --><math display="inline">α</math><span class="ec-lmr-9">-acyclic
   (see
   gyo_reduction)</span> </p></td>
 </tr><tr id="TBL-34-25-" style="vertical-align:baseline;"><td class="td01" id="TBL-34-25-1" style="text-align:left;">
@@ -1676,7 +1652,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
   tree
   of
   an</span>
-<!-- l. 227 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>α</mi></math><span class="ec-lmr-9">-acyclic
+<!-- l. 227 --><math display="inline">α</math><span class="ec-lmr-9">-acyclic
   hypergraph</span> </p></td>
 </tr><tr id="TBL-34-26-" style="vertical-align:baseline;"><td class="td01" id="TBL-34-26-1" style="text-align:left;">
 <!-- l. 228 --><p class="noindent"><span class="ec-lmtt-9">is_conformal</span> </p></td><td class="td11" id="TBL-34-26-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-34-26-3" style="text-align:left;">
@@ -1732,9 +1708,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 </tr>
 
 </table></div>
-<!-- l. 234 --><p class="nopar">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.14   </span></span> <a id="x16-243000A.14"></a><span class="ec-lmtt-9">hatvis.qfd</span><span class="ec-lmr-9">: Quality function deployment</span></h3>
+<h3 class="sectionHead" id="hatvisqfd"><span class="titlemark"><span class="ec-lmr-9">A.14   </span></span> <a id="x16-243000A.14"></a><span class="ec-lmtt-9">hatvis.qfd</span><span class="ec-lmr-9">: Quality function deployment</span></h3>
 <!-- l. 235 --><p class="nopar">
 <a id="x16-243001r14"></a></p>
 <!-- l. 236 --><div class="longtable"> <table class="longtable" id="TBL-35"><colgroup id="TBL-35-1g"><col id="TBL-35-1"/><col id="TBL-35-2"/><col id="TBL-35-3"/></colgroup>
@@ -1817,17 +1791,15 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
   QFD
   technical
   importance</span>
-<!-- l. 244 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>t</mi></mrow><mrow><mi>k</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow> <mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>
-<mi>i</mi></mrow></msub><msub><mrow><mi>λ</mi></mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>a</mi></mrow><mrow><mi mathvariant="italic">ik</mi></mrow></msub></mrow></math>
+<!-- l. 244 --><math display="inline"><mrow><msub><mrow>t</mrow><mrow>k</mrow></msub> =<msub><mrow> ∑<!-- nolimits --></mrow><mrow>
+i</mrow></msub><msub><mrow>λ</mrow><mrow>i</mrow></msub><msub><mrow>a</mrow><mrow>ik</mrow></msub></mrow></math>
 <span class="ec-lmr-9">of
   every
   parameter</span> </p></td>
 </tr>
 
 </table></div>
-<!-- l. 247 --><p class="nopar">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.15   </span></span> <a id="x16-244000A.15"></a><span class="ec-lmtt-9">hatvis.dynamics</span><span class="ec-lmr-9">: Dynamical processes</span></h3>
+<h3 class="sectionHead" id="hatvisdynamics"><span class="titlemark"><span class="ec-lmr-9">A.15   </span></span> <a id="x16-244000A.15"></a><span class="ec-lmtt-9">hatvis.dynamics</span><span class="ec-lmr-9">: Dynamical processes</span></h3>
 <!-- l. 248 --><p class="nopar">
 <a id="x16-244001r15"></a></p>
 <!-- l. 249 --><div class="longtable"> <table class="longtable" id="TBL-36"><colgroup id="TBL-36-1g"><col id="TBL-36-1"/><col id="TBL-36-2"/><col id="TBL-36-3"/></colgroup>
@@ -1839,7 +1811,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 <!-- l. 252 --><p class="noindent"><span class="ec-lmtt-9">diffusion</span> </p></td><td class="td11" id="TBL-36-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-36-14-3" style="text-align:left;">
 <!-- l. 252 --><p class="noindent"><span class="ec-lmr-9">Linear
   diffusion</span>
-<!-- l. 252 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mo accent="true">˙</mo></mover> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>L</mi></mstyle><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow></math>
+<!-- l. 252 --><math display="inline"><mrow><mover accent="true"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mo accent="true">˙</mo></mover> = −<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐋</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow></math>
 <span class="ec-lmr-9">with
   a
   hypergraph
@@ -1884,9 +1856,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 </tr>
 
 </table></div>
-<!-- l. 258 --><p class="nopar">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.16   </span></span> <a id="x16-245000A.16"></a><span class="ec-lmtt-9">hatvis.learning</span><span class="ec-lmr-9">: Semi-supervised learning and prediction</span></h3>
+<h3 class="sectionHead" id="hatvislearning"><span class="titlemark"><span class="ec-lmr-9">A.16   </span></span> <a id="x16-245000A.16"></a><span class="ec-lmtt-9">hatvis.learning</span><span class="ec-lmr-9">: Semi-supervised learning and prediction</span></h3>
 <!-- l. 259 --><p class="nopar">
 <a id="x16-245001r16"></a></p>
 <!-- l. 260 --><div class="longtable"> <table class="longtable" id="TBL-37"><colgroup id="TBL-37-1g"><col id="TBL-37-1"/><col id="TBL-37-2"/><col id="TBL-37-3"/></colgroup>
@@ -1918,7 +1888,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 <!-- l. 265 --><p class="noindent"><span class="ec-lmr-9">Propagate
   vertex
   features,</span>
-<!-- l. 265 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>X</mi></mstyle> <mo class="MathClass-rel" stretchy="false">←</mo><msup><mrow><mstyle mathvariant="bold"><mi>Θ</mi></mstyle></mrow><mrow><mi>K</mi></mrow></msup><mstyle mathvariant="bold"><mi>X</mi></mstyle></mrow></math>
+<!-- l. 265 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle> ←<msup><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Θ</mi></mstyle></mrow><mrow>K</mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow></math>
 <span class="ec-lmr-9">(HGNN
   operator,
   linear)</span> </p></td>
@@ -1963,9 +1933,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 </tr>
 
 </table></div>
-<!-- l. 271 --><p class="nopar">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.17   </span></span> <a id="x16-246000A.17"></a><span class="ec-lmtt-9">hatvis.temporal</span><span class="ec-lmr-9">: Temporal and comparative analysis</span></h3>
+<h3 class="sectionHead" id="hatvistemporal"><span class="titlemark"><span class="ec-lmr-9">A.17   </span></span> <a id="x16-246000A.17"></a><span class="ec-lmtt-9">hatvis.temporal</span><span class="ec-lmr-9">: Temporal and comparative analysis</span></h3>
 <!-- l. 272 --><p class="nopar">
 <a id="x16-246001r17"></a></p>
 <!-- l. 273 --><div class="longtable"> <table class="longtable" id="TBL-38"><colgroup id="TBL-38-1g"><col id="TBL-38-1"/><col id="TBL-38-2"/><col id="TBL-38-3"/></colgroup>
@@ -2051,9 +2019,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 </tr>
 
 </table></div>
-<!-- l. 283 --><p class="nopar">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.18   </span></span> <a id="x16-247000A.18"></a><span class="ec-lmtt-9">hatvis.seriation</span><span class="ec-lmr-9">: Seriation and biclustering</span></h3>
+<h3 class="sectionHead" id="hatvisseriation"><span class="titlemark"><span class="ec-lmr-9">A.18   </span></span> <a id="x16-247000A.18"></a><span class="ec-lmtt-9">hatvis.seriation</span><span class="ec-lmr-9">: Seriation and biclustering</span></h3>
 <!-- l. 284 --><p class="nopar">
 <a id="x16-247001r18"></a></p>
 <!-- l. 285 --><div class="longtable"> <table class="longtable" id="TBL-39"><colgroup id="TBL-39-1g"><col id="TBL-39-1"/><col id="TBL-39-2"/><col id="TBL-39-3"/></colgroup>
@@ -2140,9 +2106,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 </tr>
 
 </table></div>
-<!-- l. 296 --><p class="nopar">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.19   </span></span> <a id="x16-248000A.19"></a><span class="ec-lmtt-9">hatvis.layout</span><span class="ec-lmr-9">: Layout algorithms</span></h3>
+<h3 class="sectionHead" id="hatvislayout"><span class="titlemark"><span class="ec-lmr-9">A.19   </span></span> <a id="x16-248000A.19"></a><span class="ec-lmtt-9">hatvis.layout</span><span class="ec-lmr-9">: Layout algorithms</span></h3>
 <!-- l. 297 --><p class="nopar">
 <a id="x16-248001r19"></a></p>
 <!-- l. 298 --><div class="longtable"> <table class="longtable" id="TBL-40"><colgroup id="TBL-40-1g"><col id="TBL-40-1"/><col id="TBL-40-2"/><col id="TBL-40-3"/></colgroup>
@@ -2307,9 +2271,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 </tr>
 
 </table></div>
-<!-- l. 316 --><p class="nopar">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.20   </span></span> <a id="x16-249000A.20"></a><span class="ec-lmtt-9">hatvis.interactive</span><span class="ec-lmr-9">: Interactive viewer</span></h3>
+<h3 class="sectionHead" id="hatvisinteractive"><span class="titlemark"><span class="ec-lmr-9">A.20   </span></span> <a id="x16-249000A.20"></a><span class="ec-lmtt-9">hatvis.interactive</span><span class="ec-lmr-9">: Interactive viewer</span></h3>
 <!-- l. 317 --><p class="nopar">
 <a id="x16-249001r20"></a></p>
 <!-- l. 318 --><div class="longtable"> <table class="longtable" id="TBL-41"><colgroup id="TBL-41-1g"><col id="TBL-41-1"/><col id="TBL-41-2"/><col id="TBL-41-3"/></colgroup>
@@ -2336,9 +2298,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 </tr>
 
 </table></div>
-<!-- l. 324 --><p class="nopar">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.21   </span></span> <a id="x16-250000A.21"></a><span class="ec-lmtt-9">hatvis.datasets</span><span class="ec-lmr-9">: Data sets</span></h3>
+<h3 class="sectionHead" id="hatvisdatasets"><span class="titlemark"><span class="ec-lmr-9">A.21   </span></span> <a id="x16-250000A.21"></a><span class="ec-lmtt-9">hatvis.datasets</span><span class="ec-lmr-9">: Data sets</span></h3>
 <!-- l. 325 --><p class="nopar">
 <a id="x16-250001r21"></a></p>
 <!-- l. 326 --><div class="longtable"> <table class="longtable" id="TBL-42"><colgroup id="TBL-42-1g"><col id="TBL-42-1"/><col id="TBL-42-2"/><col id="TBL-42-3"/></colgroup>
@@ -2436,9 +2396,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 </tr>
 
 </table></div>
-<!-- l. 338 --><p class="nopar">
-</p>
-<h3 class="sectionHead"><span class="titlemark"><span class="ec-lmr-9">A.22   </span></span> <a id="x16-251000A.22"></a><span class="ec-lmtt-9">hatvis.plotting</span><span class="ec-lmr-9">: Plotting</span></h3>
+<h3 class="sectionHead" id="hatvisplotting"><span class="titlemark"><span class="ec-lmr-9">A.22   </span></span> <a id="x16-251000A.22"></a><span class="ec-lmtt-9">hatvis.plotting</span><span class="ec-lmr-9">: Plotting</span></h3>
 <!-- l. 339 --><p class="nopar">
 <a id="x16-251001r22"></a></p>
 <!-- l. 340 --><div class="longtable"> <table class="longtable" id="TBL-43"><colgroup id="TBL-43-1g"><col id="TBL-43-1"/><col id="TBL-43-2"/><col id="TBL-43-3"/></colgroup>
@@ -2454,7 +2412,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
   hyperedge
   or
   group</span>
-<!-- l. 343 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math>
+<!-- l. 343 --><math display="inline">i</math>
 <span class="ec-lmr-9">always
   gets
   </span><span class="ec-lmtt-9">PALETTE[i]</span> </p></td>
@@ -2565,18 +2523,18 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 </tr><tr id="TBL-43-25-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-25-1" style="text-align:left;">
 <!-- l. 354 --><p class="noindent"><span class="ec-lmtt-9">draw_line_graph</span> </p></td><td class="td11" id="TBL-43-25-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-25-3" style="text-align:left;">
 <!-- l. 354 --><p class="noindent"><span class="ec-lmr-9">The</span>
-<!-- l. 354 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-line
+<!-- l. 354 --><math display="inline">s</math><span class="ec-lmr-9">-line
   graph:
   hyperedges
   as
   nodes
   (size
   ~</span>
-<!-- l. 354 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-rel" stretchy="false">|</mo><mi>e</mi><mo class="MathClass-rel" stretchy="false">|</mo></mrow></math><span class="ec-lmr-9">),
+<!-- l. 354 --><math display="inline">|e|</math><span class="ec-lmr-9">),
   links
   width
   ~</span>
-<!-- l. 354 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-rel" stretchy="false">|</mo><mi>e</mi> <mo class="MathClass-bin" stretchy="false">∩</mo><mi>f</mi><mo class="MathClass-rel" stretchy="false">|</mo></mrow></math></p></td>
+<!-- l. 354 --><math display="inline">|e ∩f|</math></p></td>
 </tr><tr id="TBL-43-26-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-26-1" style="text-align:left;">
 <!-- l. 355 --><p class="noindent"><span class="ec-lmtt-9">draw_circular</span> </p></td><td class="td11" id="TBL-43-26-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-26-3" style="text-align:left;">
 <!-- l. 355 --><p class="noindent"><span class="ec-lmr-9">Circular
@@ -2706,7 +2664,7 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
   the
   overlap
   threshold</span>
-<!-- l. 364 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>
+<!-- l. 364 --><math display="inline">s</math>
 <span class="ec-lmr-9">grows</span> </p></td>
 </tr><tr id="TBL-43-36-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-36-1" style="text-align:left;">
 <!-- l. 365 --><p class="noindent"><span class="ec-lmtt-9">plot_ranking</span> </p></td><td class="td11" id="TBL-43-36-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-36-3" style="text-align:left;">
@@ -2767,14 +2725,14 @@ of table <a href="01-introduction.html#x3-11001r2">1.2</a>.
 </tr><tr id="TBL-43-40-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-40-1" style="text-align:left;">
 <!-- l. 369 --><p class="noindent"><span class="ec-lmtt-9">plot_s_walks</span> </p></td><td class="td11" id="TBL-43-40-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-40-3" style="text-align:left;">
 <!-- l. 369 --><p class="noindent"><span class="ec-lmr-9">Side-by-side</span>
-<!-- l. 369 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-line
+<!-- l. 369 --><math display="inline">s</math><span class="ec-lmr-9">-line
   graphs
   of
   the
   vertices
   for
   several</span>
-<!-- l. 369 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>
+<!-- l. 369 --><math display="inline">s</math>
 <span class="ec-lmr-9">(cf</span> </p></td>
 </tr><tr id="TBL-43-41-" style="vertical-align:baseline;"><td class="td01" id="TBL-43-41-1" style="text-align:left;">
 <!-- l. 370 --><p class="noindent"><span class="ec-lmtt-9">convex_hull</span> </p></td><td class="td11" id="TBL-43-41-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-43-41-3" style="text-align:left;">

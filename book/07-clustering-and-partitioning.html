@@ -21,9 +21,9 @@
 <div class="layout">
 <aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-representations-and-interchange.html'><span class='num'>2</span>Representations and interchange</a></li><li><a href='03-matrix-views.html'><span class='num'>3</span>Matrix views</a></li><li><a href='04-node-link-and-set-views.html'><span class='num'>4</span>Node-link and set views</a></li><li><a href='05-similarity-based-visualization.html'><span class='num'>5</span>Similarity-based visualization</a></li><li><a href='06-walks-connectivity-and-centrality.html'><span class='num'>6</span>Walks, connectivity, and centrality</a></li><li class='current'><a href='07-clustering-and-partitioning.html'><span class='num'>7</span>Clustering and partitioning</a></li><li><a href='08-frequent-patterns-and-association-rules.html'><span class='num'>8</span>Frequent patterns and association rules</a></li><li><a href='09-higher-order-structure-and-null.html'><span class='num'>9</span>Higher-order structure and null models</a></li><li><a href='10-combinatorial-problem-solving.html'><span class='num'>10</span>Combinatorial problem solving</a></li><li><a href='11-dynamics-and-learning.html'><span class='num'>11</span>Dynamics and learning</a></li><li><a href='12-temporal-and-comparative-analysis.html'><span class='num'>12</span>Temporal and comparative analysis</a></li><li><a href='13-what-the-hypergraph-view-buys.html'><span class='num'>13</span>What the hypergraph view buys</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-migrating-from-hat-vis-hypergodot.html'><span class='num'>B</span>Migrating from HAT-VIS, HyperGodot, and other packages</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
 <main class="content">
-
+<span id="examplesclusteringplotcoclusteringpy"></span><span id="examplesclusteringplotpartitioningpy"></span><span id="examplesclusteringplotcellformationpy"></span>
 <!-- l. 1 -->
-<h2 class="chapterHead"><span class="titlemark">Chapter 7</span><br/><a id="x9-1160007"></a>Clustering and partitioning</h2>
+<h2 class="chapterHead" id="clustering-and-partitioning"><span class="titlemark">Chapter 7</span><br/> <a id="x9-1160007"></a>Clustering and partitioning</h2>
 <div class="box roadmap">
 <!-- l. 3 --><p class="indent">   Grouping the vertices of a hypergraph, its hyperedges, or both at once is
 the most common analysis after centrality: communities of co-authors,
@@ -41,29 +41,28 @@ communities, form manufacturing cells, and separate the narratives of the news
 data.
 </p>
 </div>
-<h3 class="sectionHead"><span class="titlemark">7.1   </span> <a id="x9-1170007.1"></a>Problem and idea</h3>
+<h3 class="sectionHead" id="problem-and-idea6"><span class="titlemark">7.1   </span> <a id="x9-1170007.1"></a>Problem and idea</h3>
 <!-- l. 8 --><p class="noindent">A community is a set of vertices that interact more among themselves
 than with the rest. For a graph, “interact” means “share an edge”; for a
 hypergraph, it means “share a hyperedge”, and the question is how a
 hyperedge that is split between two communities should be counted.
 Consider a meeting of four people, two from each of two departments
-(fig. <a href="#x9-117001r1">7.1</a>). In the clique expansion the meeting becomes six pairs, four
+(fig. <a href="#a-split-group-counted-as-a-hyperedge-and-as-pairs">7.1</a>). In the clique expansion the meeting becomes six pairs, four
 of which cross the department boundary, so the split costs four. As a
 hyperedge it is one meeting that involves both departments, so the split
 costs one. Larger groups make the difference larger: a hyperedge of size
-<!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math> split evenly
-contributes <!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mi>k</mi></mrow><mrow><mn>2</mn></mrow></msup><mo class="MathClass-bin" stretchy="false">∕</mo><mn>4</mn></mrow></math>
+<!-- l. 8 --><math display="inline">k</math> split evenly
+contributes <!-- l. 8 --><math display="inline"><mrow><msup><mrow>k</mrow><mrow>2</mrow></msup>∕4</mrow></math>
 crossing pairs but one crossing hyperedge. A graph objective therefore
 penalizes splitting a large group much more than splitting a small one,
 while a hypergraph objective treats every group as a unit, whatever its
-size.
                                                                      
 
                                                                      
+size.
 </p>
 <figure class="figure">
-<!-- l. 11 --><p class="noindent"><img alt="Figure 7.1" src="main_web11x.svg"/>
-<a id="x9-117001r1"></a>
+<!-- l. 11 --><p class="noindent" id="a-split-group-counted-as-a-hyperedge-and-as-pairs"><img alt="Figure 7.1" src="main_web11x.svg"/> <a id="x9-117001r1"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.1. </span></span><span class="content"><span class="ec-lmr-10">A group of four vertices split evenly between two communities. As a
 hyperedge it is one crossing interaction (left); in the clique expansion it becomes
@@ -79,79 +78,76 @@ two chips, a task that requires resources of two cells), the hypergraph objectiv
 is. The idea of this chapter is to make the choice explicit: every method below
 states which representation and which counting it uses, and <span class="ec-lmtt-10x-x-109">hatvis </span>provides
 methods of both kinds so that the reader can choose by the cost model rather
-than by the software at hand [<a id="x9-117002"></a><a href="bibliography.html#cite.0@veldt:2022">95</a>].
+than by the software at hand [<a id="x9-117002"></a><a id="page.203"></a><a href="#X0-veldt_2022">95</a>].
+   
 </p>
-<h3 class="sectionHead"><span class="titlemark">7.2   </span> <a id="x9-1180007.2"></a>Theory</h3>
-<!-- l. 42 --><p class="noindent">
-</p>
-<h4 class="subsectionHead"><span class="titlemark">7.2.1   </span> <a id="x9-1190007.2.1"></a>Modularity</h4>
-<!-- l. 44 --><p class="noindent">The modularity of a partition <!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>σ</mi></mstyle></math>
+<h3 class="sectionHead" id="theory5"><span class="titlemark">7.2   </span> <a id="x9-1180007.2"></a>Theory</h3>
+<h4 class="subsectionHead" id="modularity"><span class="titlemark">7.2.1   </span> <a id="x9-1190007.2.1"></a>Modularity</h4>
+<!-- l. 44 --><p class="noindent">The modularity of a partition <!-- l. 44 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛔</mtext></mstyle></math>
 of a graph compares the weight of the edges inside the communities with the
-weight expected in a random graph with the same degrees [<a id="x9-119001"></a><a href="bibliography.html#cite.0@newman:2006">96</a>]: </p><table class="equation"><tr><td>
-<!-- l. 45 --><p class="indent">
-</p><!-- l. 45 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
-<mstyle class="label" id="x9-119002r1"></mstyle><!-- endlabel --><msub><mrow><mi>Q</mi></mrow><mrow><mi>G</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><mn>1</mn></mrow>
-<mrow><mn>2</mn><mi>M</mi></mrow></mfrac><msub><mrow><mo>∑</mo>
-</mrow><mrow><mi>i</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>j</mi></mrow></msub><mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix"> (</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msub><mrow><mi>a</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><mi>γ</mi><mfrac><mrow><msub><mrow><mi>k</mi></mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>k</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow>
-<mrow><mn>2</mn><mi>M</mi></mrow></mfrac> <mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix"> )</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mspace class="thinspace" width="0.17em"></mspace><mo class="MathClass-open" stretchy="false">[</mo><msub><mrow><mi>σ</mi></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>σ</mi></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-close" stretchy="false">]</mo><mo class="MathClass-punc" stretchy="false">,</mo>
+weight expected in a random graph with the same degrees [<a id="x9-119001"></a><a href="#X0-newman_2006">96</a>]: </p><table class="equation"><tr><td>
+<!-- l. 45 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x9-119002r1"></mstyle><!-- endlabel --><msub><mrow>Q</mrow><mrow>G</mrow></msub> =   <mfrac><mrow>1</mrow>
+<mrow>2M</mrow></mfrac><msub><mrow>∑
+   </mrow><mrow>i,j</mrow></msub><mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msub><mrow>a</mrow><mrow>ij</mrow></msub> −γ<mfrac><mrow><msub><mrow>k</mrow><mrow>i</mrow></msub><msub><mrow>k</mrow><mrow>j</mrow></msub></mrow>
+<mrow>2M</mrow></mfrac> <mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mspace class="thinspace" width="0.17em"></mspace>[<msub><mrow>σ</mrow><mrow>i</mrow></msub> = <msub><mrow>σ</mrow><mrow>j</mrow></msub>],
 </mrow></math></td><td class="eq-no">(7.1)</td></tr></table>
-<!-- l. 49 --><p class="indent">   with degrees <!-- l. 49 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>k</mi></mrow><mrow><mi>i</mi></mrow></msub></math>,
-total weight <!-- l. 49 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>M</mi></math>,
-and resolution <!-- l. 49 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>γ</mi></math>.
+<!-- l. 48 --><p class="noindent">with degrees <!-- l. 49 --><math display="inline"><msub><mrow>k</mrow><mrow>i</mrow></msub></math>,
+total weight <!-- l. 49 --><math display="inline">M</math>,
+and resolution <!-- l. 49 --><math display="inline">γ</math>.
+Applied to the clique expansion (<a href="02-representations-and-interchange.html#x4-19002r2">2.2<!-- tex4ht:ref: eq:repr:clique  --></a>), it is the standard way of clustering a
                                                                      
 
                                                                      
-Applied to the clique expansion (<a href="02-representations-and-interchange.html#x4-19002r2">2.2<!-- tex4ht:ref: eq:repr:clique  --></a>), it is the standard way of clustering a
 hypergraph with graph tools, and it inherits the quadratic weighting of large
 hyperedges described above.
-</p><!-- l. 51 --><p class="indent">   Kamiński et al. [<a id="x9-119003"></a><a href="bibliography.html#cite.0@kaminski:2019">97</a>] defined modularity directly on the hypergraph. In their
+</p><!-- l. 51 --><p class="indent">   Kamiński et al. [<a id="x9-119003"></a><a id="page.204"></a><a href="#X0-kaminski_2019">97</a>] defined modularity directly on the hypergraph. In their
 <span class="ec-lmri-10x-x-109">strict </span>version a hyperedge counts as internal only if all its vertices are in the
 same community, and the expected number of internal hyperedges of size
-<!-- l. 51 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>
+<!-- l. 51 --><math display="inline">k</math>
 is computed from a random hypergraph that preserves the
 degrees, in which the probability that a hyperedge of size
-<!-- l. 51 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math> falls entirely
-into community <!-- l. 51 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>A</mi></mrow><mrow><mi>c</mi></mrow></msub></math>
-is <!-- l. 51 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mo class="MathClass-open" stretchy="false">(</mo><mtext class="qopname">vol</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><msub><mrow><mi>A</mi></mrow><mrow><mi>c</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">∕</mo><mtext class="qopname">vol</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mi>V</mi> <mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mi>k</mi></mrow></msup></math>,
-with <!-- l. 51 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname">vol</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mi>A</mi> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow><mtext class="qopname"> ∑</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo>
-<!-- nolimits --></mrow><mrow><mi>i</mi><mo class="MathClass-rel" stretchy="false">∈</mo><mi>A</mi></mrow></msub><msub><mrow><mi>d</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math>:
+<!-- l. 51 --><math display="inline">k</math> falls entirely
+into community <!-- l. 51 --><math display="inline"><msub><mrow>A</mrow><mrow>c</mrow></msub></math>
+is <!-- l. 51 --><math display="inline"><msup><mrow>(vol<!-- nolimits --><msub><mrow>A</mrow><mrow>c</mrow></msub>∕vol<!-- nolimits -->V )</mrow><mrow>k</mrow></msup></math>,
+with <!-- l. 51 --><math display="inline"><mrow>vol<!-- nolimits -->A =<msub><mrow> ∑
+  <!-- nolimits --></mrow><mrow>i∈A</mrow></msub><msub><mrow>d</mrow><mrow>i</mrow></msub></mrow></math>:
 </p><table class="equation"><tr><td>
-<!-- l. 52 --><p class="indent">
-</p><!-- l. 52 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
-<mstyle class="label" id="x9-119004r2"></mstyle><!-- endlabel --><msub><mrow><mi>Q</mi></mrow><mrow><mi>H</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><mn>1</mn></mrow>
-<mrow><mi>W</mi></mrow></mfrac><msub><mrow><mo>∑</mo>
-</mrow><mrow><mi>k</mi><mo class="MathClass-rel" stretchy="false">≥</mo><mn>2</mn></mrow></msub><mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix"> [</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msub><mrow><mo> ∑</mo>
-</mrow><mrow><mi>e</mi><mo class="MathClass-rel" stretchy="false">∈</mo><msub><mrow><mi>E</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><mo class="MathClass-open" stretchy="false">[</mo><mi>e</mi> <mo class="MathClass-rel" stretchy="false">⊆</mo><msub><mrow><mi>A</mi></mrow><mrow><mi>σ</mi></mrow></msub><mo class="MathClass-close" stretchy="false">]</mo><mspace class="thickpace" width="0.28em"></mspace> <mo class="MathClass-bin" stretchy="false">−</mo><mspace class="thickpace" width="0.28em"></mspace><mi>γ</mi><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>W</mi></mrow><mrow><mi>k</mi></mrow></msub><msub><mrow><mo> ∑</mo>
-</mrow><mrow><mi>c</mi></mrow></msub><mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix"> (</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mfrac><mrow><mtext class="qopname"> vol</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><msub><mrow><mi>A</mi></mrow><mrow><mi>c</mi></mrow></msub></mrow>
-<mrow><mtext class="qopname"> vol</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mi>V</mi> </mrow></mfrac><msup><mrow> <mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix"> )</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle></mrow><mrow><mi>k</mi></mrow></msup><mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix"> ]</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mo class="MathClass-punc" stretchy="false">,</mo>
+<!-- l. 52 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x9-119004r2"></mstyle><!-- endlabel --><msub><mrow>Q</mrow><mrow>H</mrow></msub> =  <mfrac><mrow>1</mrow>
+<mrow>W</mrow></mfrac><msub><mrow>∑
+   </mrow><mrow>k≥2</mrow></msub><mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">[</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><msub><mrow> ∑
+   </mrow><mrow>e∈<msub><mrow>E</mrow><mrow>k</mrow></msub></mrow></msub><msub><mrow>w</mrow><mrow>e</mrow></msub><mspace class="thinspace" width="0.17em"></mspace>[e ⊆<msub><mrow>A</mrow><mrow>σ</mrow></msub>]<mspace class="thickpace" width="0.28em"></mspace> −<mspace class="thickpace" width="0.28em"></mspace>γ<mspace class="thinspace" width="0.17em"></mspace><msub><mrow>W</mrow><mrow>k</mrow></msub><msub><mrow> ∑
+   </mrow><mrow>c</mrow></msub><mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mfrac><mrow> vol<!-- nolimits --><msub><mrow>A</mrow><mrow>c</mrow></msub></mrow>
+<mrow> vol<!-- nolimits -->V </mrow></mfrac><msup><mrow> <mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle></mrow><mrow>k</mrow></msup><mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">]</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle>,
 </mrow></math></td><td class="eq-no">(7.2)</td></tr></table>
-<!-- l. 56 --><p class="indent">   where <!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>E</mi></mrow><mrow><mi>k</mi></mrow></msub></math> are the
-hyperedges of size <!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>,
-<!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>W</mi></mrow><mrow><mi>k</mi></mrow></msub></math> their total
-weight, <!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>W</mi> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow> <mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
-<!-- nolimits --></mrow><mrow><mi>k</mi></mrow></msub><msub><mrow><mi>W</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow></math>, and
-<!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">[</mo><mi>e</mi> <mo class="MathClass-rel" stretchy="false">⊆</mo><msub><mrow><mi>A</mi></mrow><mrow><mi>σ</mi></mrow></msub><mo class="MathClass-close" stretchy="false">]</mo></mrow></math> indicates that
-<!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>e</mi></math> lies inside one
-community. For a graph (<!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>k</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>2</mn></mrow></math>
+<!-- l. 55 --><p class="noindent">where <!-- l. 56 --><math display="inline"><msub><mrow>E</mrow><mrow>k</mrow></msub></math> are the
+hyperedges of size <!-- l. 56 --><math display="inline">k</math>,
+<!-- l. 56 --><math display="inline"><msub><mrow>W</mrow><mrow>k</mrow></msub></math> their total
+weight, <!-- l. 56 --><math display="inline"><mrow>W =<msub><mrow> ∑
+  <!-- nolimits --></mrow><mrow>k</mrow></msub><msub><mrow>W</mrow><mrow>k</mrow></msub></mrow></math>, and
+<!-- l. 56 --><math display="inline"><mrow>[e ⊆<msub><mrow>A</mrow><mrow>σ</mrow></msub>]</mrow></math> indicates that
+<!-- l. 56 --><math display="inline">e</math> lies inside one
+community. For a graph (<!-- l. 56 --><math display="inline">k = 2</math>
 only) the expression reduces to the usual modularity up to the treatment of
-self-loops. Chodrow, Veldt, and Benson [<a id="x9-119005"></a><a href="bibliography.html#cite.0@chodrow:2021:sciadv">98</a>] derived an <span class="ec-lmri-10x-x-109">all-or-nothing </span>modularity
+self-loops. Chodrow, Veldt, and Benson [<a id="x9-119005"></a><a href="#X0-chodrow_2021_sciadv">98</a>] derived an <span class="ec-lmri-10x-x-109">all-or-nothing </span>modularity
 of the same structure as the maximum-likelihood objective of a degree-corrected
 hypergraph stochastic block model in which a hyperedge is more likely
 when all its members are in one community; in their objective each size
-<!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math> has
+<!-- l. 56 --><math display="inline">k</math> has
+its own weight, estimated from the data, which lets the model learn whether
+large groups tend to be homogeneous. Both objectives are <span class="ec-lmri-10x-x-109">all-or-nothing</span>: a
                                                                      
 
                                                                      
-its own weight, estimated from the data, which lets the model learn whether
-large groups tend to be homogeneous. Both objectives are <span class="ec-lmri-10x-x-109">all-or-nothing</span>: a
 hyperedge with one member outside the community earns nothing. This is the
 right model for interactions that require the whole group, and it is the reason
 why these objectives prefer coarse partitions that keep large hyperedges
 intact.
-</p><!-- l. 58 --><p class="noindent">
+   
 </p>
-<h4 class="subsectionHead"><span class="titlemark">7.2.2   </span> <a id="x9-1200007.2.2"></a>Maximizing hypergraph modularity</h4>
-<!-- l. 60 --><p class="noindent">The Louvain method [<a id="x9-120001"></a><a href="bibliography.html#cite.0@blondel:2008">99</a>] maximizes graph modularity by moving single vertices
+<h4 class="subsectionHead" id="maximizing-hypergraph-modularity"><span class="titlemark">7.2.2   </span> <a id="x9-1200007.2.2"></a>Maximizing hypergraph modularity</h4>
+<!-- l. 60 --><p class="noindent">The Louvain method [<a id="x9-120001"></a><a id="page.205"></a><a href="#X0-blondel_2008">99</a>] maximizes graph modularity by moving single vertices
 to the neighboring community with the largest gain and then aggregating
 communities into super-vertices. Under the strict objective (<a href="#x9-119004r2">7.2<!-- tex4ht:ref: eq:clustering:strictq  --></a>) single-vertex
 moves from a singleton start rarely pay off, because a hyperedge becomes internal
@@ -161,111 +157,111 @@ from the Louvain partition of the clique expansion, which already groups
 vertices that share many hyperedges, then alternates exact local moves
 and greedy merges of communities, both evaluated with the hypergraph
 objective, until neither improves it. The merge step follows the agglomerative
-scheme considered for hypergraph modularity by Kamiński et al. [<a id="x9-120002"></a><a href="bibliography.html#cite.0@kaminski:2019">97</a>];
-Kumar et al. [<a id="x9-120003"></a><a href="bibliography.html#cite.0@kumar:2020:irmm">100</a>] proposed a different route, iteratively reweighting the
+scheme considered for hypergraph modularity by Kamiński et al. [<a id="x9-120002"></a><a href="#X0-kaminski_2019">97</a>];
+Kumar et al. [<a id="x9-120003"></a><a href="#X0-kumar_2020_irmm">100</a>] proposed a different route, iteratively reweighting the
 clique expansion so that graph Louvain approximates the hypergraph
 objective.
 </p>
-<p><img alt="Algorithm" class="algobox" src="main_web12x.svg"/><a id="x9-120004r1"></a><a id="x9-120005r5"></a><a id="x9-120006r1"></a><a id="x9-120007r2"></a><a id="x9-120008r3"></a><a id="x9-120009r4"></a><a id="x9-120010r5"></a><a id="x9-120011r6"></a><a id="x9-120012r7"></a><a id="x9-120013r8"></a><a id="x9-120014r9"></a>
-</p><!-- l. 81 --><p class="noindent">
-</p>
-<h4 class="subsectionHead"><span class="titlemark">7.2.3   </span> <a id="x9-1210007.2.3"></a>Other community methods</h4>
-<!-- l. 83 --><p class="noindent"><span class="paragraphHead"><a id="x9-122000"></a><span class="ec-lmbx-10x-x-109">Louvain on projections.</span></span>
+<p><img alt="Algorithm\special {t4ht^+}" class="algobox" src="main_web12x.svg"/><a id="x9-120004r1"></a><a id="x9-120005r5"></a><a id="x9-120006r1"></a><a id="x9-120007r2"></a><a id="x9-120008r3"></a><a id="x9-120009r4"></a><a id="x9-120010r5"></a><a id="x9-120011r6"></a><a id="x9-120012r7"></a><a id="x9-120013r8"></a><a id="x9-120014r9"></a>
+</p><h4 class="subsectionHead" id="other-community-methods"><span class="titlemark">7.2.3   </span> <a id="x9-1210007.2.3"></a>Other community methods</h4>
+<!-- l. 83 --><p class="noindent"><span class="paragraphHead" id="louvain-on-projections"> <a id="x9-122000"></a><span class="ec-lmbx-10x-x-109">Louvain on projections.</span></span>
    Louvain on the clique expansion groups vertices; Louvain on the weighted
-<!-- l. 83 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math>-line
-graph groups hyperedges, which is how Nagy et al. [<a id="x9-122001"></a><a href="bibliography.html#cite.0@nagy:2022:jms">4</a>] found activity-based
+<!-- l. 83 --><math display="inline">s</math>-line
+graph groups hyperedges, which is how Nagy et al. [<a id="x9-122001"></a><a id="page.206"></a><a href="#X0-nagy_2022_jms">4</a>] found activity-based
 modules of a manufacturing space in addition to resource-based ones. Both are
 fast and robust; they optimize graph modularity of the chosen projection, not
 (<a href="#x9-119004r2">7.2<!-- tex4ht:ref: eq:clustering:strictq  --></a>).
+   
 </p>
-<!-- l. 85 --><p class="noindent"><span class="paragraphHead"><a id="x9-123000"></a><span class="ec-lmbx-10x-x-109">Label propagation.</span></span>
-   The label propagation algorithm of Raghavan et al. [<a id="x9-123001"></a><a href="bibliography.html#cite.0@raghavan:2007">101</a>] lets
+<!-- l. 85 --><p class="noindent"><span class="paragraphHead" id="label-propagation"> <a id="x9-123000"></a><span class="ec-lmbx-10x-x-109">Label propagation.</span></span>
+   The label propagation algorithm of Raghavan et al. [<a id="x9-123001"></a><a href="#X0-raghavan_2007">101</a>] lets
+                                                                     
+
+                                                                     
 every vertex adopt the most frequent label among its neighbors. On a
 hypergraph <span class="ec-lmtt-10x-x-109">hatvis </span>propagates through the incidences: every hyperedge
 adopts the weighted majority label of its members, then every vertex
 adopts the weighted majority label of its hyperedges, with weights
-<!-- l. 85 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><msub><mrow><mi>b</mi></mrow><mrow><mi mathvariant="italic">ie</mi></mrow></msub></mrow></math> and
+<!-- l. 85 --><math display="inline"><mrow><msub><mrow>w</mrow><mrow>e</mrow></msub><msub><mrow>b</mrow><mrow>ie</mrow></msub></mrow></math> and
 random tie-breaking, until the labels are stable. It needs no parameter and runs
 in linear time per sweep, but it is sensitive to noise and tends to merge
 communities when many hyperedges cross them.
+   
 </p>
-<!-- l. 87 --><p class="noindent"><span class="paragraphHead"><a id="x9-124000"></a><span class="ec-lmbx-10x-x-109">Spectral clustering.</span></span>
-   Zhou et al. [<a id="x9-124001"></a><a href="bibliography.html#cite.0@zhou:2006:nips">35</a>] generalized the normalized cut to hypergraphs. For a vertex set
-<!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>S</mi></math> with
-complement <!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>S</mi></mrow><mrow><mi>c</mi></mrow></msup></math>,
+<!-- l. 87 --><p class="noindent"><span class="paragraphHead" id="spectral-clustering"> <a id="x9-124000"></a><span class="ec-lmbx-10x-x-109">Spectral clustering.</span></span>
+   Zhou et al. [<a id="x9-124001"></a><a id="page.207"></a><a href="#X0-zhou_2006_nips">35</a>] generalized the normalized cut to hypergraphs. For a vertex set
+<!-- l. 87 --><math display="inline">S</math> with
+complement <!-- l. 87 --><math display="inline"><msup><mrow>S</mrow><mrow>c</mrow></msup></math>,
 </p><table class="equation"><tr><td>
-<!-- l. 88 --><p class="indent">
-</p><!-- l. 88 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
-<mstyle class="label" id="x9-124002r3"></mstyle><!-- endlabel --><mstyle mathvariant="normal"><mi>Ncut</mi></mstyle><mo class="MathClass-open" stretchy="false">(</mo><mi>S</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo><mtext class="qopname"> vol</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mi mathvariant="italic">∂S</mi><mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix"> (</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle> <mfrac><mrow><mn>1</mn></mrow>
-<mrow><mtext class="qopname">vol</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mi>S</mi></mrow></mfrac> <mo class="MathClass-bin" stretchy="false">+</mo> <mfrac><mrow><mn>1</mn></mrow>
-<mrow><mtext class="qopname">vol</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><msup><mrow><mi>S</mi></mrow><mrow><mi>c</mi></mrow></msup></mrow></mfrac><mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix"> )</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><mtext class="qopname">vol</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mi mathvariant="italic">∂S</mi> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow><mo> ∑</mo>
-</mrow><mrow><mi>e</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><mfrac><mrow><mo class="MathClass-rel" stretchy="false">|</mo><mi>e</mi> <mo class="MathClass-bin" stretchy="false">∩</mo><mi>S</mi><mo class="MathClass-rel" stretchy="false">|</mo><mspace class="thinspace" width="0.17em"></mspace><mo class="MathClass-rel" stretchy="false">|</mo><mi>e</mi> <mo class="MathClass-bin" stretchy="false">∩</mo><msup><mrow><mi>S</mi></mrow><mrow><mi>c</mi></mrow></msup><mo class="MathClass-rel" stretchy="false">|</mo></mrow>
-<mrow><mo class="MathClass-rel" stretchy="false">|</mo><mi>e</mi><mo class="MathClass-rel" stretchy="false">|</mo></mrow></mfrac> <mo class="MathClass-punc" stretchy="false">,</mo>
+<!-- l. 88 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x9-124002r3"></mstyle><!-- endlabel --><mstyle mathvariant="normal"><mtext mathvariant="normal">Ncut</mtext></mstyle>(S) = vol<!-- nolimits -->∂S<mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">(</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle> <mfrac><mrow>1</mrow>
+<mrow>vol<!-- nolimits -->S</mrow></mfrac> +    <mfrac><mrow>1</mrow>
+<mrow>vol<!-- nolimits --><msup><mrow>S</mrow><mrow>c</mrow></msup></mrow></mfrac><mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix">)</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle>,<mspace class="qquad" width="2em"></mspace>vol<!-- nolimits -->∂S =<msub><mrow> ∑
+   </mrow><mrow>e</mrow></msub><msub><mrow>w</mrow><mrow>e</mrow></msub><mfrac><mrow>|e ∩S|<mspace class="thinspace" width="0.17em"></mspace>|e ∩<msup><mrow>S</mrow><mrow>c</mrow></msup>|</mrow>
+<mrow>|e|</mrow></mfrac>    ,
 </mrow></math></td><td class="eq-no">(7.3)</td></tr></table>
-<!-- l. 93 --><p class="indent">   where a hyperedge contributes in proportion to the number of
+<!-- l. 92 --><p class="noindent">where a hyperedge contributes in proportion to the number of
 member pairs it splits, normalized by its size. The relaxed problem
 is solved by the eigenvectors of the normalized Laplacian (<a href="02-representations-and-interchange.html#x4-25001r4">2.4<!-- tex4ht:ref: eq:repr:zhou  --></a>); for
-<!-- l. 93 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math> communities the
-rows of the <!-- l. 93 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math> leading
-eigenvectors of <!-- l. 93 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mrow><mstyle mathvariant="bold"><mi>D</mi></mstyle></mrow><mrow><mi>v</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn></mrow></msubsup><mstyle mathvariant="bold"><mi>B</mi></mstyle><mstyle mathvariant="bold"><mi>W</mi></mstyle><msubsup><mrow><mstyle mathvariant="bold"><mi>D</mi></mstyle></mrow><mrow><mi>e</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msubsup><msup><mrow><mstyle mathvariant="bold"><mi>B</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><msubsup><mrow><mstyle mathvariant="bold"><mi>D</mi></mstyle></mrow><mrow><mi>v</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn></mrow></msubsup></mrow></math>
+<!-- l. 93 --><math display="inline">k</math> communities the
+rows of the <!-- l. 93 --><math display="inline">k</math> leading
+eigenvectors of <!-- l. 93 --><math display="inline"><mrow><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>v</mrow><mrow>−1∕2</mrow></msubsup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>e</mrow><mrow>−1</mrow></msubsup><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐁</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle></mrow><mrow>v</mrow><mrow>−1∕2</mrow></msubsup></mrow></math>
 are normalized to unit length and clustered with
-<!-- l. 93 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>-means
+<!-- l. 93 --><math display="inline">k</math>-means
+[<a id="x9-124003"></a><a href="#X0-ng_2002_spectral">102</a>]. Spectral clustering needs the number of communities and fails on disconnected
+hypergraphs (each component produces a zero eigenvalue), but it is deterministic up to
+the <!-- l. 93 --><math display="inline">k</math>-means
+start and uses global information.
                                                                      
 
                                                                      
-[<a id="x9-124003"></a><a href="bibliography.html#cite.0@ng:2002:spectral">102</a>]. Spectral clustering needs the number of communities and fails on disconnected
-hypergraphs (each component produces a zero eigenvalue), but it is deterministic up to
-the <!-- l. 93 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>-means
-start and uses global information.
+   
 </p>
-<!-- l. 95 --><p class="noindent"><span class="paragraphHead"><a id="x9-125000"></a><span class="ec-lmbx-10x-x-109">Co-clustering of vertices and hyperedges.</span></span>
+<!-- l. 95 --><p class="noindent"><span class="paragraphHead" id="coclustering-of-vertices-and-hyperedges"> <a id="x9-125000"></a><span class="ec-lmbx-10x-x-109">Co-clustering of vertices and hyperedges.</span></span>
 <a id="x9-125000doc"></a>
-   Spectral co-clustering [<a id="x9-125001"></a><a href="bibliography.html#cite.0@dhillon:2001">51</a>] (section <a href="03-matrix-views.html#x5-460003.2.5">3.2.5</a>) assigns vertices and hyperedges jointly
-to <!-- l. 95 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>
+   Spectral co-clustering [<a id="x9-125001"></a><a id="page.208"></a><a href="#X0-dhillon_2001">51</a>] (section <a href="03-matrix-views.html#biclusters">3.2.5</a>) assigns vertices and hyperedges jointly
+to <!-- l. 95 --><math display="inline">k</math>
 groups by bipartite spectral partitioning of the incidence matrix (<a href="03-matrix-views.html#x5-46002r5">3.5<!-- tex4ht:ref: eq:matrix:coclust  --></a>). It answers
 a different question from the vertex methods: not only which vertices belong
 together, but also which hyperedges define each group. For a document collection
 the co-clusters are topics with their documents, for a manufacturing space
 resource cells with their activities.
+   
 </p>
-<!-- l. 97 --><p class="noindent"><span class="paragraphHead"><a id="x9-126000"></a><span class="ec-lmbx-10x-x-109">Statistical models.</span></span>
+<!-- l. 97 --><p class="noindent"><span class="paragraphHead" id="statistical-models"> <a id="x9-126000"></a><span class="ec-lmbx-10x-x-109">Statistical models.</span></span>
    Generative models infer communities with uncertainty and allow overlapping
 memberships. Beyond the stochastic block model behind the all-or-nothing
-modularity [<a id="x9-126001"></a><a href="bibliography.html#cite.0@chodrow:2021:sciadv">98</a>], Contisciani, Battiston, and De Bacco [<a id="x9-126002"></a><a href="bibliography.html#cite.0@contisciani:2022">103</a>] and Ruggeri et
-al. [<a id="x9-126003"></a><a href="bibliography.html#cite.0@ruggeri:2023">104</a>] fit mixed-membership models that scale to very large hypergraphs;
-Hypergraphx [<a id="x9-126004"></a><a href="bibliography.html#cite.0@lotito:2023:hgx">23</a>] implements several of them, and the converters of section <a href="02-representations-and-interchange.html#x4-270002.3">2.3</a>
+modularity [<a id="x9-126001"></a><a href="#X0-chodrow_2021_sciadv">98</a>], Contisciani, Battiston, and De Bacco [<a id="x9-126002"></a><a href="#X0-contisciani_2022">103</a>] and Ruggeri et
+al. [<a id="x9-126003"></a><a href="#X0-ruggeri_2023">104</a>] fit mixed-membership models that scale to very large hypergraphs;
+Hypergraphx [<a id="x9-126004"></a><a href="#X0-lotito_2023_hgx">23</a>] implements several of them, and the converters of section <a href="02-representations-and-interchange.html#interchange">2.3</a>
 make them available for <span class="ec-lmtt-10x-x-109">hatvis </span>hypergraphs.
-</p><!-- l. 99 --><p class="noindent">
+   
 </p>
-<h4 class="subsectionHead"><span class="titlemark">7.2.4   </span> <a id="x9-1270007.2.4"></a>Balanced partitioning</h4>
-<!-- l. 101 --><p class="noindent">Partitioning asks for <!-- l. 101 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>
+<h4 class="subsectionHead" id="balanced-partitioning"><span class="titlemark">7.2.4   </span> <a id="x9-1270007.2.4"></a>Balanced partitioning</h4>
+<!-- l. 101 --><p class="noindent">Partitioning asks for <!-- l. 101 --><math display="inline">k</math>
 blocks of nearly equal size that cut as little as possible. It is the classical
 hypergraph problem of VLSI design, where vertices are cells, hyperedges are nets,
 and blocks are chips or regions, and it is used in parallel computing to distribute
-data with little communication [<a id="x9-127001"></a><a href="bibliography.html#cite.0@karypis:1999">105</a>, <a id="x9-127002"></a><a href="bibliography.html#cite.0@schlag:2023">106</a>]. For a partition into blocks
-<!-- l. 101 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>V</mi> </mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mi>…</mi><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>V</mi> </mrow><mrow><mi>k</mi></mrow></msub></mrow></math>, let
-                                                                     
-
-                                                                     
-<!-- l. 101 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>λ</mi></mrow><mrow><mi>e</mi></mrow></msub></math> be the number of
-blocks that hyperedge <!-- l. 101 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>e</mi></math>
+data with little communication [<a id="x9-127001"></a><a href="#X0-karypis_1999">105</a>, <a id="x9-127002"></a><a href="#X0-schlag_2023">106</a>]. For a partition into blocks
+<!-- l. 101 --><math display="inline"><mrow><msub><mrow>V </mrow><mrow>1</mrow></msub>,…,<msub><mrow>V </mrow><mrow>k</mrow></msub></mrow></math>, let
+<!-- l. 101 --><math display="inline"><msub><mrow>λ</mrow><mrow>e</mrow></msub></math> be the number of
+blocks that hyperedge <!-- l. 101 --><math display="inline">e</math>
 touches. Three cost functions are standard: </p><table class="equation"><tr><td>
-<!-- l. 102 --><p class="indent">
-</p><!-- l. 102 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
-<mstyle class="label" id="x9-127003r4"></mstyle><!-- endlabel --><mstyle class="text"><mtext>cut-net</mtext></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow><mo> ∑</mo>
-</mrow><mrow><mi>e</mi><mo class="MathClass-punc" stretchy="false">:</mo><msub><mrow><mi>λ</mi></mrow><mrow><mi>e</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">&gt;</mo><mn>1</mn></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><mstyle class="text"><mtext>connectivity</mtext></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow><mo> ∑</mo>
-</mrow><mrow><mi>e</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>λ</mi></mrow><mrow><mi>e</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><mstyle class="text"><mtext>SOED</mtext></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow><mo> ∑</mo>
-</mrow><mrow><mi>e</mi><mo class="MathClass-punc" stretchy="false">:</mo><msub><mrow><mi>λ</mi></mrow><mrow><mi>e</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">&gt;</mo><mn>1</mn></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi>e</mi></mrow></msub><msub><mrow><mi>λ</mi></mrow><mrow><mi>e</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">.</mo>
+<!-- l. 102 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x9-127003r4"></mstyle><!-- endlabel --><mstyle class="text"><mtext>cut-net</mtext></mstyle> =<msub><mrow> ∑
+   </mrow><mrow>e:<msub><mrow>λ</mrow><mrow>e</mrow></msub>&gt;1</mrow></msub><msub><mrow>w</mrow><mrow>e</mrow></msub>,<mspace class="qquad" width="2em"></mspace><mstyle class="text"><mtext>connectivity</mtext></mstyle>−1 =<msub><mrow> ∑
+   </mrow><mrow>e</mrow></msub><msub><mrow>w</mrow><mrow>e</mrow></msub>(<msub><mrow>λ</mrow><mrow>e</mrow></msub>−1),<mspace class="qquad" width="2em"></mspace><mstyle class="text"><mtext>SOED</mtext></mstyle> =<msub><mrow> ∑
+   </mrow><mrow>e:<msub><mrow>λ</mrow><mrow>e</mrow></msub>&gt;1</mrow></msub><msub><mrow>w</mrow><mrow>e</mrow></msub><msub><mrow>λ</mrow><mrow>e</mrow></msub>.
 </mrow></math></td><td class="eq-no">(7.4)</td></tr></table>
-<!-- l. 108 --><p class="indent">   The cut-net counts every split hyperedge once; the connectivity metric counts
+<!-- l. 107 --><p class="noindent">The cut-net counts every split hyperedge once; the connectivity metric counts
 how many additional blocks each hyperedge reaches, which is the communication
 volume when every block holding a member must receive the data of
 the net; the sum of external degrees (SOED) is the sum of the two. For
-<!-- l. 108 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>k</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>2</mn></mrow></math>
+<!-- l. 108 --><math display="inline">k = 2</math>
 all three coincide up to a factor. The balance constraint requires
-<!-- l. 108 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-rel" stretchy="false">|</mo><msub><mrow><mi>V</mi> </mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">|</mo><mo class="MathClass-rel" stretchy="false">≤</mo><mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn> <mo class="MathClass-bin" stretchy="false">+</mo> <mi>𝜀</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-open" stretchy="false">⌈</mo><mi>n</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>k</mi><mo class="MathClass-close" stretchy="false">⌉</mo></mrow></math>.
-Finding an optimal balanced partition is NP-hard [<a id="x9-127004"></a><a href="bibliography.html#cite.0@karp:1972">107</a>].
-</p><!-- l. 110 --><p class="indent">   The <span class="ec-lmri-10x-x-109">Fiduccia–Mattheyses </span>(FM) heuristic [<a id="x9-127005"></a><a href="bibliography.html#cite.0@fiduccia:1982">108</a>] improves a bisection by
+<!-- l. 108 --><math display="inline"><mrow>|<msub><mrow>V </mrow><mrow>j</mrow></msub>|≤(1 + 𝜀)⌈n∕k⌉</mrow></math>.
+Finding an optimal balanced partition is NP-hard [<a id="x9-127004"></a><a id="page.209"></a><a href="#X0-karp_1972">107</a>].
+</p><!-- l. 110 --><p class="indent">   The <span class="ec-lmri-10x-x-109">Fiduccia–Mattheyses </span>(FM) heuristic [<a id="x9-127005"></a><a href="#X0-fiduccia_1982">108</a>] improves a bisection by
 moving single vertices between the two blocks. In each pass every vertex is moved
 exactly once, always the vertex whose move gives the largest decrease
 of the cut among those allowed by the balance constraint, even if the
@@ -274,24 +270,24 @@ of members each hyperedge has in each block. At the end of the pass
 the sequence of moves is rolled back to the prefix with the smallest cut.
 Accepting negative gains inside a pass lets FM escape local minima, and the
 gain buckets make a pass run in time linear in the number of incidences.
-Multilevel partitioners such as hMETIS [<a id="x9-127006"></a><a href="bibliography.html#cite.0@karypis:1999">105</a>] and KaHyPar [<a id="x9-127007"></a><a href="bibliography.html#cite.0@schlag:2023">106</a>] coarsen
+Multilevel partitioners such as hMETIS [<a id="x9-127006"></a><a href="#X0-karypis_1999">105</a>] and KaHyPar [<a id="x9-127007"></a><a href="#X0-schlag_2023">106</a>] coarsen
 the hypergraph, partition the coarsest level, and refine with FM on the
 way back; <span class="ec-lmtt-10x-x-109">hatvis </span>implements the flat multi-start FM (algorithm <a href="#x9-127008r2">7.2</a>),
 sufficient for hypergraphs up to tens of thousands of incidences, and obtains
-<!-- l. 110 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>-way
+<!-- l. 110 --><math display="inline">k</math>-way
 partitions by recursive bisection.
 </p>
-<p><img alt="Algorithm" class="algobox" src="main_web13x.svg"/><a id="x9-127008r2"></a><a id="x9-127009r6"></a><a id="x9-127010r1"></a><a id="x9-127011r2"></a><a id="x9-127012r3"></a><a id="x9-127013r4"></a><a id="x9-127014r5"></a><a id="x9-127015r6"></a><a id="x9-127016r7"></a><a id="x9-127017r8"></a><a id="x9-127018r9"></a>
-</p><!-- l. 130 --><p class="indent">   The normalized cut (<a href="#x9-124002r3">7.3<!-- tex4ht:ref: eq:clustering:ncut  --></a>) offers a different balance: it does not fix the block sizes
+<p><img alt="Algorithm\special {t4ht^+}" class="algobox" src="main_web13x.svg"/><a id="x9-127008r2"></a><a id="x9-127009r6"></a><a id="x9-127010r1"></a><a id="x9-127011r2"></a><a id="x9-127012r3"></a><a id="x9-127013r4"></a><a id="x9-127014r5"></a><a id="x9-127015r6"></a><a id="x9-127016r7"></a><a id="x9-127017r8"></a><a id="x9-127018r9"></a>
+<!-- l. 130 --></p><p class="indent">   The normalized cut (<a href="#x9-124002r3">7.3<!-- tex4ht:ref: eq:clustering:ncut  --></a>) offers a different balance: it does not fix the block sizes
 but divides the cut by the volumes, so that cutting off a small piece is expensive.
 The sign of the Fiedler vector of the normalized Laplacian is its spectral relaxation
-for <!-- l. 130 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>k</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>2</mn></mrow></math>
-[<a id="x9-127019"></a><a href="bibliography.html#cite.0@zhou:2006:nips">35</a>].
-</p><!-- l. 132 --><p class="noindent">
+for <!-- l. 130 --><math display="inline">k = 2</math>
+[<a id="x9-127019"></a><a id="page.210"></a><a href="#X0-zhou_2006_nips">35</a>].
+   
 </p>
-<h4 class="subsectionHead"><span class="titlemark">7.2.5   </span> <a id="x9-1280007.2.5"></a>Comparing partitions</h4>
+<h4 class="subsectionHead" id="comparing-partitions"><span class="titlemark">7.2.5   </span> <a id="x9-1280007.2.5"></a>Comparing partitions</h4>
 <!-- l. 134 --><p class="noindent">When a ground truth is known, as in the synthetic examples, partitions are
-compared with the <span class="ec-lmri-10x-x-109">adjusted Rand index </span>(ARI) of Hubert and Arabie [<a id="x9-128001"></a><a href="bibliography.html#cite.0@hubert:1985">109</a>]: the
+compared with the <span class="ec-lmri-10x-x-109">adjusted Rand index </span>(ARI) of Hubert and Arabie [<a id="x9-128001"></a><a href="#X0-hubert_1985">109</a>]: the
 fraction of vertex pairs on which two partitions agree (together in both or apart
 in both), corrected for the agreement expected by chance. It is 1 for identical
 partitions, close to 0 for independent ones, and does not depend on the labels or
@@ -301,8 +297,8 @@ the number of communities.
 <!-- l. 136 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Clustering and partitioning</span>
 </p>
 <ul class="itemize1">
-<li class="itemize">A split hyperedge of size <!-- l. 138 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>
-     costs one unit in a hypergraph objective and up to <!-- l. 138 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mi>k</mi></mrow><mrow><mn>2</mn></mrow></msup><mo class="MathClass-bin" stretchy="false">∕</mo><mn>4</mn></mrow></math>
+<li class="itemize">A split hyperedge of size <!-- l. 138 --><math display="inline">k</math>
+     costs one unit in a hypergraph objective and up to <!-- l. 138 --><math display="inline"><mrow><msup><mrow>k</mrow><mrow>2</mrow></msup>∕4</mrow></math>
      pairs in the clique expansion; choose by the cost model.
      </li>
 <li class="itemize">Strict   hypergraph   modularity   (<a href="#x9-119004r2">7.2<!-- tex4ht:ref: eq:clustering:strictq  --></a>)   (Kamiński   et   al.)   and
@@ -315,25 +311,20 @@ the number of communities.
      with the normalized hypergraph cut (<a href="#x9-124002r3">7.3<!-- tex4ht:ref: eq:clustering:ncut  --></a>), spectral co-clustering of
      vertices and hyperedges.
      </li>
-<li class="itemize">Partitioning: cut-net, connectivity<!-- l. 141 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></math>,
+<li class="itemize">Partitioning: cut-net, connectivity<!-- l. 141 --><math display="inline"> −1</math>,
      SOED (<a href="#x9-127003r4">7.4<!-- tex4ht:ref: eq:clustering:cuts  --></a>) under a balance constraint; multi-start Fiduccia–Mattheyses,
      recursive bisection; remove isolated vertices before spectral bisection.
      </li>
 <li class="itemize">Evaluation: modularity, cut metrics, adjusted Rand index.</li></ul>
 </div>
-<!-- l. 146 --><p class="noindent">
-</p>
-<h3 class="sectionHead"><span class="titlemark">7.3   </span> <a id="x9-1290007.3"></a>Using it in <span class="ec-lmtt-10x-x-109">hatvis</span></h3>
+<h3 class="sectionHead" id="using-it-in-hatvis5"><span class="titlemark">7.3   </span> <a id="x9-1290007.3"></a>Using it in <span class="ec-lmtt-10x-x-109">hatvis</span></h3>
 <div class="box apibox">
 <!-- l. 148 --><p class="noindent"><span class="ec-lmtk-10x-x-109">hypergraph_louvain(H, resolution=1.0, init="clique", random_state=None,
-                                                                     
-
-                                                                     
 max_rounds=20)</span>
-</p><dl class="description"><dt class="description">
+</p><dl class="description"><dt class="description"><a id="x9-129001x7.3"></a>
 <span class="ec-lmbx-10x-x-109">Returns</span> </dt><dd class="description">
-<!-- l. 150 --><p class="noindent"> a partition (<span class="ec-lmtt-10x-x-109">Series </span>of community labels <!-- l. 150 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><mi>…</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>k</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></math>).
-     </p></dd><dt class="description">
+<!-- l. 150 --><p class="noindent"> a partition (<span class="ec-lmtt-10x-x-109">Series</span>of community labels <!-- l. 150 --><math display="inline">0,…,k −1</math>).
+     </p></dd><dt class="description"><a id="x9-129002x7.3"></a>
 <span class="ec-lmbx-10x-x-109">Related</span> </dt><dd class="description">
 <!-- l. 151 --><p class="noindent"> <span class="ec-lmtt-10x-x-109">modularity(H, partition, resolution)</span>
      (strict hypergraph modularity), <span class="ec-lmtt-10x-x-109">graph_modularity(H, partition)</span>,
@@ -345,48 +336,45 @@ max_rounds=20)</span>
 <div class="box apibox">
 <!-- l. 155 --><p class="noindent"><span class="ec-lmtk-10x-x-109">partition.fm_bisection(H, imbalance=0.03, n_starts=10, max_passes=20,
 random_state=None)</span>
-</p><dl class="description"><dt class="description">
+</p><dl class="description"><dt class="description"><a id="x9-129003x7.3"></a>
 <span class="ec-lmbx-10x-x-109">Returns</span> </dt><dd class="description">
 <!-- l. 157 --><p class="noindent"> a two-block partition.
-     </p></dd><dt class="description">
+     </p></dd><dt class="description"><a id="x9-129004x7.3"></a>
 <span class="ec-lmbx-10x-x-109">Related</span> </dt><dd class="description">
 <!-- l. 158 --><p class="noindent"> <span class="ec-lmtt-10x-x-109">partition.recursive_bisection(H, n_blocks)</span>, <span class="ec-lmtt-10x-x-109">partition.cut_metrics(H,
-     partition) </span>(cut-net, connectivity<!-- l. 158 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></math>,
+     partition)</span>(cut-net, connectivity<!-- l. 158 --><math display="inline"> −1</math>,
      SOED, number of blocks, imbalance), <span class="ec-lmtt-10x-x-109">partition.normalized_cut(H,
      subset)</span>, <span class="ec-lmtt-10x-x-109">spectral.fiedler_vector(H)</span>.</p></dd></dl>
 </div>
-<!-- l. 162 --><p class="noindent">
-</p>
-<h3 class="sectionHead"><span class="titlemark">7.4   </span> <a id="x9-1300007.4"></a>Examples</h3>
-<!-- l. 164 --><p class="noindent"><span class="paragraphHead"><a id="x9-131000"></a><span class="ec-lmbx-10x-x-109">Planted communities.</span></span>
+<h3 class="sectionHead" id="examples5"><span class="titlemark">7.4   </span> <a id="x9-1300007.4"></a>Examples</h3>
+<!-- l. 164 --><p class="noindent"><span class="paragraphHead" id="planted-communities"> <a id="x9-131000"></a><span class="ec-lmbx-10x-x-109">Planted communities.</span></span>
+   A hypergraph stochastic block model (section <a href="09-higher-order-structure-and-null.html#random-hypergraph-models">9.2.1</a>) with 120 vertices in four
+equal communities and 300 hyperedges of sizes 2 to 5 is generated for decreasing
                                                                      
 
                                                                      
-   A hypergraph stochastic block model (section <a href="09-higher-order-structure-and-null.html#x11-1560009.2.1">9.2.1</a>) with 120 vertices in four
-equal communities and 300 hyperedges of sizes 2 to 5 is generated for decreasing
-shares <!-- l. 164 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>p</mi></mrow><mrow><mstyle mathvariant="normal"><mi>in</mi></mstyle></mrow></msub></math>
+shares <!-- l. 164 --><math display="inline"><msub><mrow>p</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">in</mtext></mstyle></mrow></msub></math>
 of intra-community hyperedges; the remaining hyperedges draw their members
 from the whole vertex set. Four methods are compared by the ARI against the
 planted partition.
 </p>
-<!-- l. 166 --><pre class="lstinputlisting" id="listing-24"><span class="label"><a id="x9-131002r24"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">methods = {</span> 
-</span><span class="label"><a id="x9-131003r25"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">hypergraph</span></span><span style="color:#008662"> <span class="ec-lmtt-9">Louvain"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hv.hypergraph_louvain(H, random_state=0),</span> 
-</span><span class="label"><a id="x9-131004r26"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">clique</span></span><span style="color:#008662"> <span class="ec-lmtt-9">Louvain"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hv.louvain(H, random_state=0),</span> 
-</span><span class="label"><a id="x9-131005r27"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">spectral</span></span><span style="color:#008662"> <span class="ec-lmtt-9">(Zhou)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hv.spectral_clustering(H, 4, random_state=0),</span> 
-</span><span class="label"><a id="x9-131006r28"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">label</span></span><span style="color:#008662"> <span class="ec-lmtt-9">propagation"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hv.label_propagation(H, random_state=0),</span> 
-</span><span class="label"><a id="x9-131007r29"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">}</span> 
-</span><span class="label"><a id="x9-131008r30"></a></span><span style="color:#000000">    </span>
+<!-- l. 166 --><pre class="lstinputlisting" id="listing-24"><span class="label"><a id="x9-131001r24"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">methods = {</span> 
+</span><span class="label"><a id="x9-131002r25"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">hypergraph</span></span><span style="color:#008662"> <span class="ec-lmtt-9">Louvain"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hv.hypergraph_louvain(H, random_state=0),</span> 
+</span><span class="label"><a id="x9-131003r26"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">clique</span></span><span style="color:#008662"> <span class="ec-lmtt-9">Louvain"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hv.louvain(H, random_state=0),</span> 
+</span><span class="label"><a id="x9-131004r27"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">spectral</span></span><span style="color:#008662"> <span class="ec-lmtt-9">(Zhou)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hv.spectral_clustering(H, 4, random_state=0),</span> 
+</span><span class="label"><a id="x9-131005r28"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">label</span></span><span style="color:#008662"> <span class="ec-lmtt-9">propagation"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hv.label_propagation(H, random_state=0),</span> 
+</span><span class="label"><a id="x9-131006r29"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">}</span> 
+</span><span class="label"><a id="x9-131007r30"></a></span><span style="color:#000000">    </span>
    </pre>
 <div class="table">
-<!-- l. 168 --><p class="indent"> </p><figure class="float">
-<a id="x9-131009r1"></a>
+<!-- l. 168 --><p class="indent"> </p><figure class="float" id="x9-131008r1"><span id="recovery-of-planted-communities"></span>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 7.1.   </span></span><span class="content"><span class="ec-lmr-10">Adjusted   Rand   index   of   four   community   detection   methods
 on   a   planted-partition   hypergraph   (120   vertices,   four   communities,   300
 hyperedges   of   sizes   2–5)   as   the   share   of   intra-community   hyperedges</span>
-<!-- l. 169 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>p</mi></mrow><mrow><mstyle mathvariant="normal"><mi>in</mi></mstyle></mrow></msub></math>
-<span class="ec-lmr-10">decreases.</span> </span></figcaption><!-- tex4ht:label?: x9-131009r1  -->
+<!-- l. 169 --><math display="inline"><msub><mrow>p</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">in</mtext></mstyle></mrow></msub></math>
+<span class="ec-lmr-10">decreases.</span> </span></figcaption><!-- tex4ht:label?: x9-131008r1  -->
 <div class="tabular">
-<table class="tabular" id="TBL-12"><colgroup id="TBL-12-1g"><col id="TBL-12-1"/><col id="TBL-12-2"/><col id="TBL-12-3"/><col id="TBL-12-4"/><col id="TBL-12-5"/></colgroup><tr id="TBL-12-1-" style="vertical-align:baseline;"><td class="td01" id="TBL-12-1-1" style="text-align:left; white-space:nowrap;"><!-- l. 173 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>p</mi></mrow><mrow><mstyle mathvariant="normal"><mi>in</mi></mstyle></mrow></msub></math> </td><td class="td11" id="TBL-12-1-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">hypergraph Louvain  </span></td><td class="td11" id="TBL-12-1-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">clique Louvain  </span></td><td class="td11" id="TBL-12-1-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">spectral (Zhou)  </span></td><td class="td10" id="TBL-12-1-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">label propagation</span></td>
+<table class="tabular" id="TBL-12"><colgroup id="TBL-12-1g"><col id="TBL-12-1"/><col id="TBL-12-2"/><col id="TBL-12-3"/><col id="TBL-12-4"/><col id="TBL-12-5"/></colgroup><tr id="TBL-12-1-" style="vertical-align:baseline;"><td class="td01" id="TBL-12-1-1" style="text-align:left; white-space:nowrap;"><!-- l. 173 --><math display="inline"><msub><mrow>p</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">in</mtext></mstyle></mrow></msub></math> </td><td class="td11" id="TBL-12-1-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">hypergraph Louvain  </span></td><td class="td11" id="TBL-12-1-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">clique Louvain  </span></td><td class="td11" id="TBL-12-1-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">spectral (Zhou)  </span></td><td class="td10" id="TBL-12-1-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">label propagation</span></td>
 </tr><tr id="TBL-12-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-12-2-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">0.90                                                                                                         </span></td><td class="td11" id="TBL-12-2-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.000  </span></td><td class="td11" id="TBL-12-2-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.000  </span></td><td class="td11" id="TBL-12-2-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.000  </span></td><td class="td10" id="TBL-12-2-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.000</span></td></tr><tr id="TBL-12-3-" style="vertical-align:baseline;"><td class="td01" id="TBL-12-3-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">0.75 </span></td><td class="td11" id="TBL-12-3-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.000 </span></td><td class="td11" id="TBL-12-3-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.000 </span></td><td class="td11" id="TBL-12-3-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.000 </span></td><td class="td10" id="TBL-12-3-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.978</span></td>
 </tr><tr id="TBL-12-4-" style="vertical-align:baseline;"><td class="td01" id="TBL-12-4-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">0.60                                                                                                         </span></td><td class="td11" id="TBL-12-4-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.000  </span></td><td class="td11" id="TBL-12-4-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.000  </span></td><td class="td11" id="TBL-12-4-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.978  </span></td><td class="td10" id="TBL-12-4-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.548</span></td>
 </tr><tr id="TBL-12-5-" style="vertical-align:baseline;"><td class="td01" id="TBL-12-5-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">0.45                                                                                                         </span></td><td class="td11" id="TBL-12-5-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.956  </span></td><td class="td11" id="TBL-12-5-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.872  </span></td><td class="td11" id="TBL-12-5-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.869  </span></td><td class="td10" id="TBL-12-5-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.380</span></td>
@@ -395,38 +383,38 @@ hyperedges   of   sizes   2–5)   as   the   share   of   intra-community   hyp
 </figure>
 </div>
 <!-- l. 183 --><p class="indent">   All methods recover the communities when most hyperedges
-are internal (table <a href="#x9-131009r1">7.1</a>, fig. <a href="#x9-131010r2">7.2</a>). Label propagation degrades first: at
-<!-- l. 183 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>p</mi></mrow><mrow><mstyle mathvariant="normal"><mi>in</mi></mstyle></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0.6</mn></mrow></math> it has
+are internal (table <a href="#recovery-of-planted-communities">7.1</a>, fig. <a href="#recovery-of-planted-communities-as-noise-increases">7.2</a>). Label propagation degrades first: at
+<!-- l. 183 --><math display="inline"><mrow><msub><mrow>p</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">in</mtext></mstyle></mrow></msub> = 0.6</mrow></math> it has
 merged communities, and at 0.3 it returns a single one. The interesting regime is
-<!-- l. 183 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>p</mi></mrow><mrow><mstyle mathvariant="normal"><mi>in</mi></mstyle></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0.45</mn></mrow></math>, where
+<!-- l. 183 --><math display="inline"><mrow><msub><mrow>p</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">in</mtext></mstyle></mrow></msub> = 0.45</mrow></math>, where
 more than half of the hyperedges are random: hypergraph Louvain still reaches
 an ARI of 0.956, while clique Louvain and spectral clustering fall to about 0.87.
 In this model the planted structure is defined by whole hyperedges being internal,
 which is exactly what the strict modularity counts, whereas the clique expansion
 dilutes it with the many crossing pairs of the large random hyperedges. At
-<!-- l. 183 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>p</mi></mrow><mrow><mstyle mathvariant="normal"><mi>in</mi></mstyle></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0.3</mn></mrow></math> no
+<!-- l. 183 --><math display="inline"><mrow><msub><mrow>p</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">in</mtext></mstyle></mrow></msub> = 0.3</mrow></math> no
 method finds the structure; the three modularity- and spectrum-based
 methods are equally weak there, and the strict objective, which needs
 internal hyperedges to reward a community, is slightly worse than the clique
 expansion.
 </p>
 <figure class="figure">
-<!-- l. 185 --><p class="noindent"><img alt="Figure 7.2" class="exfig" src="figures/06_clustering/plot_21_planted_communities_1.png"/> <a id="x9-131010r2"></a>
+<!-- l. 185 --><p class="noindent" id="recovery-of-planted-communities-as-noise-increases"><img alt="Figure 7.2" class="exfig" src="figures/06_clustering/plot_21_planted_communities_1.png"/> <a id="x9-131009r2"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.2. </span></span><span class="content"><span class="ec-lmr-10">Adjusted Rand index of four community detection methods against
 the planted partition as the share of intra-community hyperedges decreases (values
-in table </span><a href="#x9-131009r1"><span class="ec-lmr-10">7.1</span></a><span class="ec-lmr-10">).</span> </span></figcaption><!-- tex4ht:label?: x9-131010r2  -->
+in table </span><a href="#recovery-of-planted-communities"><span class="ec-lmr-10">7.1</span></a><span class="ec-lmr-10">).</span> </span></figcaption><!-- tex4ht:label?: x9-131009r2  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/06_clustering/plot_21_planted_communities.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_clustering/plot_21_planted_communities.html" target="_blank" rel="noopener">Example <code>plot_21_planted_communities.py</code> in the gallery</a></p></figure>
-<!-- l. 187 --><p class="noindent"><span class="paragraphHead"><a id="x9-132000"></a><span class="ec-lmbx-10x-x-109">Forming manufacturing cells.</span></span>
-   Following Nagy et al. [<a id="x9-132001"></a><a href="bibliography.html#cite.0@nagy:2022:jms">4</a>], the activities of the wire-harness space are
+<!-- l. 187 --><p class="noindent"><span class="paragraphHead" id="forming-manufacturing-cells"> <a id="x9-132000"></a><span class="ec-lmbx-10x-x-109">Forming manufacturing cells.</span></span>
+   Following Nagy et al. [<a id="x9-132001"></a><a id="page.219"></a><a href="#X0-nagy_2022_jms">4</a>], the activities of the wire-harness space are
 grouped by Louvain on their line graph and the resources by hypergraph
 Louvain.
 </p>
-<!-- l. 189 --><pre class="lstinputlisting" id="listing-25"><span class="label"><a id="x9-132003r19"></a></span><span style="color:#000000"><span class="ec-lmtt-9">act</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.louvain(H, target=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">edges</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">random_state=0)</span> 
-</span><span class="label"><a id="x9-132004r20"></a></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.hypergraph_louvain(H, random_state=0)</span> 
-</span><span class="label"><a id="x9-132005r21"></a></span><span style="color:#000000"><span class="ec-lmtt-9">res_clique</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.louvain(H, random_state=0)</span></span>
-   </pre>
-<!-- l. 191 --><p class="indent">   The activities fall into three communities of 24, 24, and 22. The first contains
+<!-- l. 189 --><pre class="lstinputlisting" id="listing-25"><span class="label"><a id="x9-132002r19"></a></span><span style="color:#000000"><span class="ec-lmtt-9">act</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.louvain(H, target=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">edges</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">random_state=0)</span> 
+</span><span class="label"><a id="x9-132003r20"></a></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.hypergraph_louvain(H, random_state=0)</span> 
+</span><span class="label"><a id="x9-132004r21"></a></span><span style="color:#000000"><span class="ec-lmtt-9">res_clique</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hv.louvain(H, random_state=0)</span></span>
+   </pre><p>
+   The activities fall into three communities of 24, 24, and 22. The first contains
 all transport and handling between stations (buffer handling, hand-overs, and
 most AGV loading); the second the twenty crimping activities together with four
 assembly activities; the third the remaining sixteen assembly activities with six
@@ -434,30 +422,30 @@ AGV loading steps. Each community contains activities of both lines in equal
 numbers, so the modules are functional, not line-based: the two lines are copies of
 each other, and what distinguishes activities is the kind of work, not where
 it happens. The resources form three communities: the transport pair
-<!-- l. 191 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">{</mo><msub><mrow><mi>O</mi></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>C</mi></mrow><mrow><mn>8</mn></mrow></msub><mo class="MathClass-close" stretchy="false">}</mo></mrow></math>
+<!-- l. 191 --><math display="inline"><mrow>{<msub><mrow>O</mrow><mrow>1</mrow></msub>,<msub><mrow>C</mrow><mrow>8</mrow></msub>}</mrow></math>
 (the operator and the competence of AGV loading); a community of
 fifteen resources with all four crimping machines, the crimping competence
-<!-- l. 191 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>C</mi></mrow><mrow><mn>7</mn></mrow></msub></math>, the
-robots <!-- l. 191 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>R</mi></mrow><mrow><mn>2</mn></mrow></msub></math>
-and <!-- l. 191 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>R</mi></mrow><mrow><mn>5</mn></mrow></msub></math>, the
-operators <!-- l. 191 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>O</mi></mrow><mrow><mn>2</mn></mrow></msub></math>
-and <!-- l. 191 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>O</mi></mrow><mrow><mn>5</mn></mrow></msub></math>,
+<!-- l. 191 --><math display="inline"><msub><mrow>C</mrow><mrow>7</mrow></msub></math>, the
+robots <!-- l. 191 --><math display="inline"><msub><mrow>R</mrow><mrow>2</mrow></msub></math>
+and <!-- l. 191 --><math display="inline"><msub><mrow>R</mrow><mrow>5</mrow></msub></math>, the
+operators <!-- l. 191 --><math display="inline"><msub><mrow>O</mrow><mrow>2</mrow></msub></math>
+and <!-- l. 191 --><math display="inline"><msub><mrow>O</mrow><mrow>5</mrow></msub></math>,
 the three screwdrivers with the screw-fastening competence
-<!-- l. 191 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>C</mi></mrow><mrow><mn>6</mn></mrow></msub></math>, and the
-sensors <!-- l. 191 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>S</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
-and <!-- l. 191 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>S</mi></mrow><mrow><mn>3</mn></mrow></msub></math>;
+<!-- l. 191 --><math display="inline"><msub><mrow>C</mrow><mrow>6</mrow></msub></math>, and the
+sensors <!-- l. 191 --><math display="inline"><msub><mrow>S</mrow><mrow>1</mrow></msub></math>
+and <!-- l. 191 --><math display="inline"><msub><mrow>S</mrow><mrow>3</mrow></msub></math>;
 and a community of fourteen resources with the other operators and robots, the AGV,
-the tools <!-- l. 191 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>E</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
-and <!-- l. 191 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>E</mi></mrow><mrow><mn>6</mn></mrow></msub></math>, the
-competences <!-- l. 191 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>C</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
-and <!-- l. 191 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>C</mi></mrow><mrow><mn>3</mn></mrow></msub></math>, and
-the sensor <!-- l. 191 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>S</mi></mrow><mrow><mn>2</mn></mrow></msub></math>.
+the tools <!-- l. 191 --><math display="inline"><msub><mrow>E</mrow><mrow>1</mrow></msub></math>
+and <!-- l. 191 --><math display="inline"><msub><mrow>E</mrow><mrow>6</mrow></msub></math>, the
+competences <!-- l. 191 --><math display="inline"><msub><mrow>C</mrow><mrow>1</mrow></msub></math>
+and <!-- l. 191 --><math display="inline"><msub><mrow>C</mrow><mrow>3</mrow></msub></math>, and
                                                                      
 
                                                                      
+the sensor <!-- l. 191 --><math display="inline"><msub><mrow>S</mrow><mrow>2</mrow></msub></math>.
 The strict modularity of the hypergraph Louvain partition is 0.419, higher than
 the 0.394 of the clique Louvain partition evaluated with the same objective.
-Figure <a href="#x9-132008r3">7.3</a> shows the incidence matrix ordered by the two partitions, in
+Figure <a href="#manufacturing-cells-of-the-wireharness-space">7.3</a> shows the incidence matrix ordered by the two partitions, in
 which the cells appear as blocks, and the clique expansion colored by the
 resource communities. The AGV itself does not stay with the transport pair:
 it takes part in more activities than any operator, and the objective
@@ -466,31 +454,30 @@ activities. The partition is a proposal, not a design; it shows which groupings
 keep the most activities inside one cell and which resources (here the
 sensors and the screwdrivers) would have to be shared between cells in any
 division.
-</p>
-<figure class="figure">
-<!-- l. 193 --><p class="noindent"><img alt="Figure 7.3" class="exfig" src="figures/06_clustering/plot_22_cell_formation_1.png"/> <a id="x9-132008r3"></a>
+   </p><figure class="figure">
+<!-- l. 193 --><p class="noindent" id="manufacturing-cells-of-the-wireharness-space"><img alt="Figure 7.3" class="exfig" src="figures/06_clustering/plot_22_cell_formation_1.png"/> <a id="x9-132007r3"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.3. </span></span><span class="content"><span class="ec-lmr-10">Manufacturing cells of the wire-harness space. Left: the incidence
 matrix with resources and activities ordered by their communities (orange lines
 separate the communities). Right: the clique expansion of the resources colored by
-the hypergraph Louvain communities.</span> </span></figcaption><!-- tex4ht:label?: x9-132008r3  -->
+the hypergraph Louvain communities.</span> </span></figcaption><!-- tex4ht:label?: x9-132007r3  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/06_clustering/plot_22_cell_formation.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_clustering/plot_22_cell_formation.html" target="_blank" rel="noopener">Example <code>plot_22_cell_formation.py</code> in the gallery</a></p></figure>
-<!-- l. 195 --><p class="noindent"><span class="paragraphHead"><a id="x9-133000"></a><span class="ec-lmbx-10x-x-109">Balanced partitioning.</span></span>
+<!-- l. 195 --><p class="noindent"><span class="paragraphHead" id="balanced-partitioning1"> <a id="x9-133000"></a><span class="ec-lmbx-10x-x-109">Balanced partitioning.</span></span>
    A planted two-block hypergraph with 80 vertices and 200 hyperedges of sizes 2
-to 4 (<!-- l. 195 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>p</mi></mrow><mrow><mstyle mathvariant="normal"><mi>in</mi></mstyle></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0.85</mn></mrow></math>)
+to 4 (<!-- l. 195 --><math display="inline"><mrow><msub><mrow>p</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">in</mtext></mstyle></mrow></msub> = 0.85</mrow></math>)
 is bisected by multi-start FM, by the sign of the Fiedler vector, and at
 random.
 </p>
-<!-- l. 197 --><pre class="lstinputlisting" id="listing-26"><span class="label"><a id="x9-133002r22"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fm</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= partition.fm_bisection(H, imbalance=0.05, n_starts=10, random_state=0)</span> 
-</span><span class="label"><a id="x9-133003r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Hc</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= H.remove_isolated()</span>                            </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">an isolated vertex would get its own block</span> 
-</span><span class="label"><a id="x9-133004r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fiedler</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= (hv.spectral.fiedler_vector(Hc) &gt; 0).astype(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">int</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">reindex</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">H</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">nodes</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">fill_value=0)</span> 
-</span><span class="label"><a id="x9-133005r25"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rnd</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.Series(np.random.default_rng(0).permutation([0, 1] * 40), index=H.nodes)</span> 
-</span><span class="label"><a id="x9-133006r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame({name: partition.cut_metrics(H, p)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, p</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span> 
-<span class="label"><a id="x9-133007r27"></a></span><span style="color:#000000">                      <span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">FM</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">fm,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Fiedler</span></span><span style="color:#008662"> <span class="ec-lmtt-9">sign"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">fiedler,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">random</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">rnd,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">planted</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">truth}.items()}).T</span> 
-</span><span class="label"><a id="x9-133008r28"></a></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">normalized</span></span><span style="color:#008662"> <span class="ec-lmtt-9">cut"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [partition.normalized_cut(H, p.index[p == 0])</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">p</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(fm, fiedler, rnd, truth)]</span></span>
-   </pre>
-<!-- l. 199 --><p class="indent">   FM and the Fiedler bisection both find the planted partition exactly: cut-net and
-connectivity<!-- l. 199 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></math>
+<!-- l. 197 --><pre class="lstinputlisting" id="listing-26"><span class="label"><a id="x9-133001r22"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fm</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= partition.fm_bisection(H, imbalance=0.05, n_starts=10, random_state=0)</span> 
+</span><span class="label"><a id="x9-133002r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Hc</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= H.remove_isolated()</span>                            </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">an isolated vertex would get its own block</span> 
+</span><span class="label"><a id="x9-133003r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fiedler</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= (hv.spectral.fiedler_vector(Hc) &gt; 0).astype(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">int</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">reindex</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">H</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">nodes</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">fill_value=0)</span> 
+</span><span class="label"><a id="x9-133004r25"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rnd</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.Series(np.random.default_rng(0).permutation([0, 1] * 40), index=H.nodes)</span> 
+</span><span class="label"><a id="x9-133005r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame({name: partition.cut_metrics(H, p)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, p</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span> 
+<span class="label"><a id="x9-133006r27"></a></span><span style="color:#000000">                      <span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">FM</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">fm,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Fiedler</span></span><span style="color:#008662"> <span class="ec-lmtt-9">sign"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">fiedler,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">random</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">rnd,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">planted</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">truth}.items()}).T</span> 
+</span><span class="label"><a id="x9-133007r28"></a></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">normalized</span></span><span style="color:#008662"> <span class="ec-lmtt-9">cut"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [partition.normalized_cut(H, p.index[p == 0])</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">p</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(fm, fiedler, rnd, truth)]</span></span>
+   </pre><p>
+   FM and the Fiedler bisection both find the planted partition exactly: cut-net and
+connectivity<!-- l. 199 --><math display="inline"> −1</math>
 of 25, normalized cut 0.121, perfect balance; the random bisection cuts
 146 hyperedges. The hypergraph has one isolated vertex, and the script
 removes it before computing the Fiedler vector. Without that step the
@@ -500,54 +487,52 @@ block and the other 79 in the other: a cut of zero with an imbalance of
 0.975, a degenerate solution that the normalized cut avoids only when the
 hypergraph is connected. FM, which enforces the balance explicitly, is immune
 to this. Recursive bisection into four blocks cuts 108 hyperedges with
-connectivity<!-- l. 199 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></math>
+connectivity<!-- l. 199 --><math display="inline"> −1</math>
 of 115 at 5% imbalance; since only two blocks are planted, the second level has to
 cut through communities, and the cost rises accordingly.
+   </p><figure class="figure">
+<!-- l. 201 --><p class="noindent" id="cut-values-of-four-bisections"><img alt="Figure 7.4" class="exfig" src="figures/06_clustering/plot_23_partitioning_1.png"/> <a id="x9-133010r4"></a>
 </p>
-<figure class="figure">
-<!-- l. 201 --><p class="noindent"><img alt="Figure 7.4" class="exfig" src="figures/06_clustering/plot_23_partitioning_1.png"/> <a id="x9-133011r4"></a>
-</p>
-<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.4. </span></span><span class="content"><span class="ec-lmr-10">Cut-net and connectivity</span><!-- l. 201 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></math>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.4. </span></span><span class="content"><span class="ec-lmr-10">Cut-net and connectivity</span><!-- l. 201 --><math display="inline"> −1</math>
 <span class="ec-lmr-10">of    four    bisections    of    a    planted    two-block    hypergraph:    multi-start
 Fiduccia–Mattheyses, the sign of the Fiedler vector, a random balanced bisection,
-and the planted partition.</span> </span></figcaption><!-- tex4ht:label?: x9-133011r4  -->
+and the planted partition.</span> </span></figcaption><!-- tex4ht:label?: x9-133010r4  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/06_clustering/plot_23_partitioning.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_clustering/plot_23_partitioning.html" target="_blank" rel="noopener">Example <code>plot_23_partitioning.py</code> in the gallery</a></p></figure>
-<!-- l. 203 --><p class="noindent"><span class="paragraphHead"><a id="x9-134000"></a><span class="ec-lmbx-10x-x-109">Co-clustering the news data.</span></span>
+<!-- l. 203 --><p class="noindent"><span class="paragraphHead" id="coclustering-the-news-data"> <a id="x9-134000"></a><span class="ec-lmbx-10x-x-109">Co-clustering the news data.</span></span>
    Spectral co-clustering of the incidence matrix of 180 synthetic articles (60
 per period) into six co-clusters groups themes with the articles that use
 them.
 </p>
-<!-- l. 205 --><pre class="lstinputlisting" id="listing-27"><span class="label"><a id="x9-134002r21"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rl</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cl = hv.spectral_coclustering(T, n_clusters=6, random_state=0)</span> 
-</span><span class="label"><a id="x9-134003r22"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">list</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">rl</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">sort_values</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">kind</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">stable</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x9-134004r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">cols</span></span><span style="color:#000000"> <span class="ec-lmtt-9">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">list</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">cl</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">sort_values</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">kind</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">stable</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
-   </pre>
-<!-- l. 207 --><p class="indent">   The cross-tabulation of the theme co-clusters against the planted narratives is
+<!-- l. 205 --><pre class="lstinputlisting" id="listing-27"><span class="label"><a id="x9-134001r21"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rl</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cl = hv.spectral_coclustering(T, n_clusters=6, random_state=0)</span> 
+</span><span class="label"><a id="x9-134002r22"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">list</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">rl</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">sort_values</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">kind</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">stable</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x9-134003r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">cols</span></span><span style="color:#000000"> <span class="ec-lmtt-9">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">list</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">cl</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">sort_values</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">kind</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">stable</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre><p>
+   The cross-tabulation of the theme co-clusters against the planted narratives is
 a near-permutation: climate science, policy, society, and energy each form
 a co-cluster of exactly their four themes, and the finance and impacts
 themes share one co-cluster. The sixth co-cluster has no themes of its
 own; its 24 articles are mostly mixtures of the climate narrative with
 another one, which the method sets apart from the single-narrative articles.
-Ordering the incidence matrix by the co-clusters (fig. <a href="#x9-134007r5">7.5</a>) shows the
+Ordering the incidence matrix by the co-clusters (fig. <a href="#coclusters-of-themes-and-articles">7.5</a>) shows the
 narratives as dense blocks, with the two-narrative articles as the off-diagonal
 entries.
-</p>
-<figure class="figure">
-<!-- l. 209 --><p class="noindent"><img alt="Figure 7.5" class="exfig" src="figures/06_clustering/plot_24_coclustering_1.png"/> <a id="x9-134007r5"></a>
+   </p><figure class="figure">
+<!-- l. 209 --><p class="noindent" id="coclusters-of-themes-and-articles"><img alt="Figure 7.5" class="exfig" src="figures/06_clustering/plot_24_coclustering_1.png"/> <a id="x9-134006r5"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.5. </span></span><span class="content"><span class="ec-lmr-10">The incidence matrix of 180 synthetic news articles (columns) and 24
 themes (rows) ordered by spectral co-clustering; orange lines separate the theme
-co-clusters.</span> </span></figcaption><!-- tex4ht:label?: x9-134007r5  -->
+co-clusters.</span> </span></figcaption><!-- tex4ht:label?: x9-134006r5  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/hatvis/blob/gh-pages/notebooks/auto_examples/06_clustering/plot_24_coclustering.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_clustering/plot_24_coclustering.html" target="_blank" rel="noopener">Example <code>plot_24_coclustering.py</code> in the gallery</a></p></figure>
-<h3 class="sectionHead"><span class="titlemark">7.5   </span> <a id="x9-1350007.5"></a>Further reading</h3>
-<!-- l. 213 --><p class="noindent">Kamiński et al. [<a id="x9-135001"></a><a href="bibliography.html#cite.0@kaminski:2019">97</a>] define hypergraph modularity and discuss its strict and
-weaker variants; Chodrow, Veldt, and Benson [<a id="x9-135002"></a><a href="bibliography.html#cite.0@chodrow:2021:sciadv">98</a>] derive the all-or-nothing
+<h3 class="sectionHead" id="further-reading6"><span class="titlemark">7.5   </span> <a id="x9-1350007.5"></a>Further reading</h3>
+<!-- l. 213 --><p class="noindent">Kamiński et al. [<a id="x9-135001"></a><a id="page.229"></a><a href="#X0-kaminski_2019">97</a>] define hypergraph modularity and discuss its strict and
+weaker variants; Chodrow, Veldt, and Benson [<a id="x9-135002"></a><a href="#X0-chodrow_2021_sciadv">98</a>] derive the all-or-nothing
 modularity from a stochastic block model and give a Louvain algorithm for it;
-Kumar et al. [<a id="x9-135003"></a><a href="bibliography.html#cite.0@kumar:2020:irmm">100</a>] approximate it by reweighting the clique expansion. Veldt,
-Benson, and Kleinberg [<a id="x9-135004"></a><a href="bibliography.html#cite.0@veldt:2022">95</a>] unify hypergraph cut objectives through splitting
+Kumar et al. [<a id="x9-135003"></a><a href="#X0-kumar_2020_irmm">100</a>] approximate it by reweighting the clique expansion. Veldt,
+Benson, and Kleinberg [<a id="x9-135004"></a><a href="#X0-veldt_2022">95</a>] unify hypergraph cut objectives through splitting
 functions and show when they can be reduced to graph cuts. Contisciani et
-al. [<a id="x9-135005"></a><a href="bibliography.html#cite.0@contisciani:2022">103</a>] and Ruggeri et al. [<a id="x9-135006"></a><a href="bibliography.html#cite.0@ruggeri:2023">104</a>] develop scalable mixed-membership
-models. For partitioning, Karypis et al. [<a id="x9-135007"></a><a href="bibliography.html#cite.0@karypis:1999">105</a>] describe the multilevel
-paradigm of hMETIS and Schlag et al. [<a id="x9-135008"></a><a href="bibliography.html#cite.0@schlag:2023">106</a>] the state-of-the-art KaHyPar
+al. [<a id="x9-135005"></a><a href="#X0-contisciani_2022">103</a>] and Ruggeri et al. [<a id="x9-135006"></a><a href="#X0-ruggeri_2023">104</a>] develop scalable mixed-membership
+models. For partitioning, Karypis et al. [<a id="x9-135007"></a><a href="#X0-karypis_1999">105</a>] describe the multilevel
+paradigm of hMETIS and Schlag et al. [<a id="x9-135008"></a><a href="#X0-schlag_2023">106</a>] the state-of-the-art KaHyPar
 framework.
                                                                      
 

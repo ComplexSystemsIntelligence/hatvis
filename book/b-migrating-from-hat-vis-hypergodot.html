@@ -23,7 +23,7 @@
 <main class="content">
 
 <!-- l. 1 -->
-<h2 class="appendixHead"><span class="titlemark">Appendix B</span><br/><a id="x17-252000B"></a>Migrating from HAT-VIS, HyperGodot, and other packages</h2>
+<h2 class="appendixHead" id="migrating-from-hatvis-hypergodot-and-other-packages"><span class="titlemark">Appendix B</span><br/> <a id="x17-252000B"></a>Migrating from HAT-VIS, HyperGodot, and other packages</h2>
 <div class="box roadmap">
 <!-- l. 3 --><p class="indent">   This appendix is for readers who know the MATLAB scripts of HAT-VIS, the
 HyperGodot viewer, or one of the Python packages HyperNetX, XGI, and
@@ -31,72 +31,71 @@ Hypergraphx. It maps their functions and settings to <span class="ec-lmtt-10x-x-
 chapter where each method is explained.
 </p>
 </div>
-<h3 class="sectionHead"><span class="titlemark">B.1   </span> <a id="x17-253000B.1"></a>HAT-VIS</h3>
-<!-- l. 8 --><p class="nopar">The HAT-VIS distribution [<a id="x17-253001"></a><a href="bibliography.html#cite.0@czvetko:2024:hatvis">1</a>] consists of MATLAB scripts that build a
-<span class="ec-lmtt-10x-x-109">Hypergraph </span>object of HAT [<a id="x17-253002"></a><a href="bibliography.html#cite.0@pickard:2023:hat">18</a>] from an incidence matrix, reorder the matrix,
+<h3 class="sectionHead" id="hatvis"><span class="titlemark">B.1   </span> <a id="x17-253000B.1"></a>HAT-VIS</h3>
+<!-- l. 8 --><p class="nopar">The HAT-VIS distribution [<a id="x17-253001"></a><a id="page.433"></a><a href="#X0-czvetko_2024_hatvis">1</a>] consists of MATLAB scripts that build a
+<span class="ec-lmtt-10x-x-109">Hypergraph </span>object of HAT [<a id="x17-253002"></a><a href="#X0-pickard_2023_hat">18</a>] from an incidence matrix, reorder the matrix,
 compute the similarity of the vertices, embed it with <span class="ec-lmtt-10x-x-109">cmdscale</span>, and draw the
-hyperedges. Table <a href="#x17-253003r1">B.1</a> gives the <span class="ec-lmtt-10x-x-109">hatvis </span>counterpart of every step. Two details
+hyperedges. Table <a href="#hatvis-script-steps-and-their-hatvis-counterparts">B.1</a> gives the <span class="ec-lmtt-10x-x-109">hatvis </span>counterpart of every step. Two details
 matter when results are compared. The electric-car script embeds the
 dissimilarity of the <span class="ec-lmri-10x-x-109">transitive </span>similarity (<span class="ec-lmtt-10x-x-109">D=1-simOT</span>), which is the default
 of <span class="ec-lmtt-10x-x-109">layout_similarity</span>; the mini example embeds the plain similarity
 (<span class="ec-lmtt-10x-x-109">D=1-simO</span>), which corresponds to <span class="ec-lmtt-10x-x-109">transitive=False</span>. The hyperedge
 trees of both scripts are minimum spanning trees on the dissimilarities
-<!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>s</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub></mrow></math> of
+<!-- l. 8 --><math display="inline"><mrow>1 −<msub><mrow>s</mrow><mrow>ij</mrow></msub></mrow></math> of
 the plain similarity, as in <span class="ec-lmtt-10x-x-109">draw_hatvis</span>.
 </p>
 <div class="table">
-<!-- l. 10 --><p class="indent"> </p><figure class="float">
-<a id="x17-253003r1"></a>
+<!-- l. 10 --><p class="indent"> </p><figure class="float" id="x17-253003r1"><span id="hatvis-script-steps-and-their-hatvis-counterparts"></span>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table B.1. </span></span><span class="content"><span class="ec-lmr-10">HAT-VIS script steps and their </span><span class="ec-lmtt-10">hatvis </span><span class="ec-lmr-10">counterparts.</span> </span></figcaption><!-- tex4ht:label?: x17-253003r1  -->
 <div class="tabular">
 <table class="tabular" id="TBL-44"><colgroup id="TBL-44-1g"><col id="TBL-44-1"/><col id="TBL-44-2"/><col id="TBL-44-3"/></colgroup><tr id="TBL-44-1-" style="vertical-align:baseline;"><td class="td01" id="TBL-44-1-1" style="text-align:left;"><!-- l. 14 --><p class="noindent"><span class="ec-lmr-9">HAT-VIS
 (MATLAB)</span> </p></td><td class="td11" id="TBL-44-1-2" style="text-align:left;"> <!-- l. 14 --><p class="noindent"><span class="ec-lmtt-9">hatvis</span> </p></td><td class="td10" id="TBL-44-1-3" style="text-align:left;"> <!-- l. 14 --><p class="noindent"><span class="ec-lmr-9">Chapter</span> </p></td>
 </tr><tr id="TBL-44-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-44-2-1" style="text-align:left;"><!-- l. 15 --><p class="noindent"><span class="ec-lmtt-9">Hypergraph(’IM’,
-IM)</span> </p></td><td class="td11" id="TBL-44-2-2" style="text-align:left;"> <!-- l. 15 --><p class="noindent"><span class="ec-lmtt-9">Hypergraph.from_incidence(IM)</span> </p></td><td class="td10" id="TBL-44-2-3" style="text-align:left;"> <!-- l. 15 --><p class="noindent"><a href="02-representations-and-interchange.html#x4-150002"><span class="ec-lmr-9">2</span><!-- tex4ht:ref: ch:repr  --></a> </p></td>
+IM)</span> </p></td><td class="td11" id="TBL-44-2-2" style="text-align:left;"> <!-- l. 15 --><p class="noindent"><span class="ec-lmtt-9">Hypergraph.from_incidence(IM)</span> </p></td><td class="td10" id="TBL-44-2-3" style="text-align:left;"> <!-- l. 15 --><p class="noindent"><a href="02-representations-and-interchange.html#representations-and-interchange"><span class="ec-lmr-9">2</span><!-- tex4ht:ref: ch:repr  --></a> </p></td>
 </tr><tr id="TBL-44-3-" style="vertical-align:baseline;"><td class="td01" id="TBL-44-3-1" style="text-align:left;"><!-- l. 16 --><p class="noindent"><span class="ec-lmtt-9">HAT.uniformErdosRenyi(v,
 e,
 k)</span> </p></td><td class="td11" id="TBL-44-3-2" style="text-align:left;"> <!-- l. 16 --><p class="noindent"><span class="ec-lmtt-9">models.uniform_random(n,
  m,
- k)</span> </p></td><td class="td10" id="TBL-44-3-3" style="text-align:left;"> <!-- l. 16 --><p class="noindent"><a href="09-higher-order-structure-and-null.html#x11-1530009"><span class="ec-lmr-9">9</span><!-- tex4ht:ref: ch:higherorder  --></a> </p></td>
+ k)</span> </p></td><td class="td10" id="TBL-44-3-3" style="text-align:left;"> <!-- l. 16 --><p class="noindent"><a href="09-higher-order-structure-and-null.html#higherorder-structure-and-null-models"><span class="ec-lmr-9">9</span><!-- tex4ht:ref: ch:higherorder  --></a> </p></td>
 </tr><tr id="TBL-44-4-" style="vertical-align:baseline;"><td class="td01" id="TBL-44-4-1" style="text-align:left;"><!-- l. 17 --><p class="noindent"><span class="ec-lmtt-9">adjTensor</span><span class="ec-lmr-9">,
 </span><span class="ec-lmtt-9">degreeTensor</span><span class="ec-lmr-9">,
 </span><span class="ec-lmtt-9">laplacianTensor</span> </p></td><td class="td11" id="TBL-44-4-2" style="text-align:left;"> <!-- l. 17 --><p class="noindent"><span class="ec-lmtt-9">adjacency_tensor</span><span class="ec-lmr-9">,
   </span><span class="ec-lmtt-9">degree_tensor</span><span class="ec-lmr-9">,
-  </span><span class="ec-lmtt-9">laplacian_tensor</span> </p></td><td class="td10" id="TBL-44-4-3" style="text-align:left;"> <!-- l. 17 --><p class="noindent"><a href="02-representations-and-interchange.html#x4-150002"><span class="ec-lmr-9">2</span><!-- tex4ht:ref: ch:repr  --></a> </p></td>
+  </span><span class="ec-lmtt-9">laplacian_tensor</span> </p></td><td class="td10" id="TBL-44-4-3" style="text-align:left;"> <!-- l. 17 --><p class="noindent"><a href="02-representations-and-interchange.html#representations-and-interchange"><span class="ec-lmr-9">2</span><!-- tex4ht:ref: ch:repr  --></a> </p></td>
 </tr><tr id="TBL-44-5-" style="vertical-align:baseline;"><td class="td01" id="TBL-44-5-1" style="text-align:left;"><!-- l. 18 --><p class="noindent"><span class="ec-lmtt-9">cliqueGraph</span><span class="ec-lmr-9">,
 </span><span class="ec-lmtt-9">starGraph</span> </p></td><td class="td11" id="TBL-44-5-2" style="text-align:left;"> <!-- l. 18 --><p class="noindent"><span class="ec-lmtt-9">clique_expansion</span><span class="ec-lmr-9">,
-  </span><span class="ec-lmtt-9">star_expansion</span> </p></td><td class="td10" id="TBL-44-5-3" style="text-align:left;"> <!-- l. 18 --><p class="noindent"><a href="02-representations-and-interchange.html#x4-150002"><span class="ec-lmr-9">2</span><!-- tex4ht:ref: ch:repr  --></a> </p></td>
+  </span><span class="ec-lmtt-9">star_expansion</span> </p></td><td class="td10" id="TBL-44-5-3" style="text-align:left;"> <!-- l. 18 --><p class="noindent"><a href="02-representations-and-interchange.html#representations-and-interchange"><span class="ec-lmr-9">2</span><!-- tex4ht:ref: ch:repr  --></a> </p></td>
 </tr><tr id="TBL-44-6-" style="vertical-align:baseline;"><td class="td01" id="TBL-44-6-1" style="text-align:left;"><!-- l. 19 --><p class="noindent"><span class="ec-lmr-9">barycentric
 sorting
 loops,
 </span><span class="ec-lmtt-9">spy(IM(x,y))</span> </p></td><td class="td11" id="TBL-44-6-2" style="text-align:left;"> <!-- l. 19 --><p class="noindent"><span class="ec-lmtt-9">seriate(H,
  "barycentric")</span><span class="ec-lmr-9">,
-  </span><span class="ec-lmtt-9">plot_incidence(H)</span> </p></td><td class="td10" id="TBL-44-6-3" style="text-align:left;"> <!-- l. 19 --><p class="noindent"><a href="03-matrix-views.html#x5-390003"><span class="ec-lmr-9">3</span><!-- tex4ht:ref: ch:matrix  --></a> </p></td>
+  </span><span class="ec-lmtt-9">plot_incidence(H)</span> </p></td><td class="td10" id="TBL-44-6-3" style="text-align:left;"> <!-- l. 19 --><p class="noindent"><a href="03-matrix-views.html#matrix-views"><span class="ec-lmr-9">3</span><!-- tex4ht:ref: ch:matrix  --></a> </p></td>
 </tr><tr id="TBL-44-7-" style="vertical-align:baseline;"><td class="td01" id="TBL-44-7-1" style="text-align:left;"><!-- l. 20 --><p class="noindent"><span class="ec-lmtt-9">simO
 </span><span class="ec-lmr-9">(weighted
 Jaccard
-loop)</span> </p></td><td class="td11" id="TBL-44-7-2" style="text-align:left;"> <!-- l. 20 --><p class="noindent"><span class="ec-lmtt-9">vertex_similarity(H)</span> </p></td><td class="td10" id="TBL-44-7-3" style="text-align:left;"> <!-- l. 20 --><p class="noindent"><a href="05-similarity-based-visualization.html#x7-820005"><span class="ec-lmr-9">5</span><!-- tex4ht:ref: ch:similarity  --></a> </p></td>
+loop)</span> </p></td><td class="td11" id="TBL-44-7-2" style="text-align:left;"> <!-- l. 20 --><p class="noindent"><span class="ec-lmtt-9">vertex_similarity(H)</span> </p></td><td class="td10" id="TBL-44-7-3" style="text-align:left;"> <!-- l. 20 --><p class="noindent"><a href="05-similarity-based-visualization.html#similaritybased-visualization"><span class="ec-lmr-9">5</span><!-- tex4ht:ref: ch:similarity  --></a> </p></td>
 </tr><tr id="TBL-44-8-" style="vertical-align:baseline;"><td class="td01" id="TBL-44-8-1" style="text-align:left;"><!-- l. 21 --><p class="noindent"><span class="ec-lmtt-9">simOT
 </span><span class="ec-lmr-9">(max-product
 loop)</span> </p></td><td class="td11" id="TBL-44-8-2" style="text-align:left;"> <!-- l. 21 --><p class="noindent"><span class="ec-lmtt-9">transitive_closure(S,
  "max-product")</span><span class="ec-lmr-9">,
   </span><span class="ec-lmtt-9">vertex_similarity(H,
- transitive=True)</span> </p></td><td class="td10" id="TBL-44-8-3" style="text-align:left;"> <!-- l. 21 --><p class="noindent"><a href="05-similarity-based-visualization.html#x7-820005"><span class="ec-lmr-9">5</span><!-- tex4ht:ref: ch:similarity  --></a> </p></td>
+ transitive=True)</span> </p></td><td class="td10" id="TBL-44-8-3" style="text-align:left;"> <!-- l. 21 --><p class="noindent"><a href="05-similarity-based-visualization.html#similaritybased-visualization"><span class="ec-lmr-9">5</span><!-- tex4ht:ref: ch:similarity  --></a> </p></td>
 </tr><tr id="TBL-44-9-" style="vertical-align:baseline;"><td class="td01" id="TBL-44-9-1" style="text-align:left;"><!-- l. 22 --><p class="noindent"><span class="ec-lmtt-9">cmdscale(D,
 2)</span> </p></td><td class="td11" id="TBL-44-9-2" style="text-align:left;"> <!-- l. 22 --><p class="noindent"><span class="ec-lmtt-9">layout.classical_mds(D)</span><span class="ec-lmr-9">,
-  </span><span class="ec-lmtt-9">layout_similarity(H)</span> </p></td><td class="td10" id="TBL-44-9-3" style="text-align:left;"> <!-- l. 22 --><p class="noindent"><a href="05-similarity-based-visualization.html#x7-820005"><span class="ec-lmr-9">5</span><!-- tex4ht:ref: ch:similarity  --></a> </p></td>
+  </span><span class="ec-lmtt-9">layout_similarity(H)</span> </p></td><td class="td10" id="TBL-44-9-3" style="text-align:left;"> <!-- l. 22 --><p class="noindent"><a href="05-similarity-based-visualization.html#similaritybased-visualization"><span class="ec-lmr-9">5</span><!-- tex4ht:ref: ch:similarity  --></a> </p></td>
 </tr><tr id="TBL-44-10-" style="vertical-align:baseline;"><td class="td01" id="TBL-44-10-1" style="text-align:left;"><!-- l. 23 --><p class="noindent"><span class="ec-lmr-9">MST
 of
 the
 members
 per
 hyperedge</span> </p></td><td class="td11" id="TBL-44-10-2" style="text-align:left;"> <!-- l. 23 --><p class="noindent"><span class="ec-lmtt-9">draw_hatvis(H,
- mode="mst")</span> </p></td><td class="td10" id="TBL-44-10-3" style="text-align:left;"> <!-- l. 23 --><p class="noindent"><a href="05-similarity-based-visualization.html#x7-820005"><span class="ec-lmr-9">5</span><!-- tex4ht:ref: ch:similarity  --></a> </p></td>
+ mode="mst")</span> </p></td><td class="td10" id="TBL-44-10-3" style="text-align:left;"> <!-- l. 23 --><p class="noindent"><a href="05-similarity-based-visualization.html#similaritybased-visualization"><span class="ec-lmr-9">5</span><!-- tex4ht:ref: ch:similarity  --></a> </p></td>
 </tr><tr id="TBL-44-11-" style="vertical-align:baseline;"><td class="td01" id="TBL-44-11-1" style="text-align:left;"><!-- l. 24 --><p class="noindent"><span class="ec-lmr-9">bounding
 ellipses,
 convex
 hulls</span> </p></td><td class="td11" id="TBL-44-11-2" style="text-align:left;"> <!-- l. 24 --><p class="noindent"><span class="ec-lmtt-9">draw_hypergraph(H,
- style="ellipse"|"hull")</span> </p></td><td class="td10" id="TBL-44-11-3" style="text-align:left;"> <!-- l. 24 --><p class="noindent"><a href="04-node-link-and-set-views.html#x6-580004"><span class="ec-lmr-9">4</span><!-- tex4ht:ref: ch:nodelink  --></a> </p></td>
+ style="ellipse"|"hull")</span> </p></td><td class="td10" id="TBL-44-11-3" style="text-align:left;"> <!-- l. 24 --><p class="noindent"><a href="04-node-link-and-set-views.html#nodelink-and-set-views"><span class="ec-lmr-9">4</span><!-- tex4ht:ref: ch:nodelink  --></a> </p></td>
 </tr><tr id="TBL-44-12-" style="vertical-align:baseline;"><td class="td01" id="TBL-44-12-1" style="text-align:left;"><!-- l. 25 --><p class="noindent"><span class="ec-lmtt-9">xlsread
 </span><span class="ec-lmr-9">of
 the
@@ -106,21 +105,20 @@ quality;
 </span><span class="ec-lmtt-9">A.*w</span> </p></td><td class="td11" id="TBL-44-12-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmtt-9">io.read_incidence_excel</span><span class="ec-lmr-9">,
   </span><span class="ec-lmtt-9">qfd.qfd_hypergraph(R,
  importance)</span><span class="ec-lmr-9">,
-  </span><span class="ec-lmtt-9">datasets.load_electric_car_qfd()</span> </p></td><td class="td10" id="TBL-44-12-3" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><a href="05-similarity-based-visualization.html#x7-820005"><span class="ec-lmr-9">5</span><!-- tex4ht:ref: ch:similarity  --></a> </p></td>
+  </span><span class="ec-lmtt-9">datasets.load_electric_car_qfd()</span> </p></td><td class="td10" id="TBL-44-12-3" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><a href="05-similarity-based-visualization.html#similaritybased-visualization"><span class="ec-lmr-9">5</span><!-- tex4ht:ref: ch:similarity  --></a> </p></td>
 </tr></table> </div>
 </figure>
 </div>
-<h3 class="sectionHead"><span class="titlemark">B.2   </span> <a id="x17-254000B.2"></a>HyperGodot</h3>
-<!-- l. 32 --><p class="nopar">HyperGodot [<a id="x17-254001"></a><a href="bibliography.html#cite.0@ficsor:2025:hypergodot">2</a>] is an interactive application; its settings correspond to
-arguments of the <span class="ec-lmtt-10x-x-109">hatvis </span>layout and drawing functions (table <a href="#x17-254002r2">B.2</a>). The
+<h3 class="sectionHead" id="hypergodot"><span class="titlemark">B.2   </span> <a id="x17-254000B.2"></a>HyperGodot</h3>
+<!-- l. 32 --><p class="nopar">HyperGodot [<a id="x17-254001"></a><a id="page.436"></a><a href="#X0-ficsor_2025_hypergodot">2</a>] is an interactive application; its settings correspond to
+arguments of the <span class="ec-lmtt-10x-x-109">hatvis </span>layout and drawing functions (table <a href="#hypergodot-features-and-their-hatvis-counterparts">B.2</a>). The
 input files are read and written unchanged, and <span class="ec-lmtt-10x-x-109">to_html </span>provides an
 interactive view in the browser with dragging, zooming, the vertex filter, group
 toggles, layout switching, adjustable padding and smoothness, and SVG
 export.
 </p>
 <div class="table">
-<!-- l. 34 --><p class="indent"> </p><figure class="float">
-<a id="x17-254002r2"></a>
+<!-- l. 34 --><p class="indent"> </p><figure class="float" id="x17-254002r2"><span id="hypergodot-features-and-their-hatvis-counterparts"></span>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table B.2. </span></span><span class="content"><span class="ec-lmr-10">HyperGodot features and their </span><span class="ec-lmtt-10">hatvis </span><span class="ec-lmr-10">counterparts.</span> </span></figcaption><!-- tex4ht:label?: x17-254002r2  -->
 <div class="tabular">
 <table class="tabular" id="TBL-45"><colgroup id="TBL-45-1g"><col id="TBL-45-1"/><col id="TBL-45-2"/><col id="TBL-45-3"/></colgroup><tr id="TBL-45-1-" style="vertical-align:baseline;"><td class="td01" id="TBL-45-1-1" style="text-align:left;"><!-- l. 38 --><p class="noindent"><span class="ec-lmr-9">HyperGodot</span> </p></td><td class="td11" id="TBL-45-1-2" style="text-align:left;"> <!-- l. 38 --><p class="noindent"><span class="ec-lmtt-9">hatvis</span> </p></td><td class="td10" id="TBL-45-1-3" style="text-align:left;"> <!-- l. 38 --><p class="noindent"><span class="ec-lmr-9">Chapter</span> </p></td>
@@ -131,7 +129,7 @@ with
 </span><span class="ec-lmr-9">and
 </span><span class="ec-lmtt-9">#GROUP
 </span><span class="ec-lmr-9">tags</span> </p></td><td class="td11" id="TBL-45-2-2" style="text-align:left;"> <!-- l. 39 --><p class="noindent"><span class="ec-lmtt-9">io.read_hypergodot</span><span class="ec-lmr-9">,
-  </span><span class="ec-lmtt-9">io.write_hypergodot</span> </p></td><td class="td10" id="TBL-45-2-3" style="text-align:left;"> <!-- l. 39 --><p class="noindent"><a href="02-representations-and-interchange.html#x4-150002"><span class="ec-lmr-9">2</span><!-- tex4ht:ref: ch:repr  --></a> </p></td>
+  </span><span class="ec-lmtt-9">io.write_hypergodot</span> </p></td><td class="td10" id="TBL-45-2-3" style="text-align:left;"> <!-- l. 39 --><p class="noindent"><a href="02-representations-and-interchange.html#representations-and-interchange"><span class="ec-lmr-9">2</span><!-- tex4ht:ref: ch:repr  --></a> </p></td>
 </tr><tr id="TBL-45-3-" style="vertical-align:baseline;"><td class="td01" id="TBL-45-3-1" style="text-align:left;"><!-- l. 40 --><p class="noindent"><span class="ec-lmr-9">force-directed
 layout
 (iterations,
@@ -140,59 +138,58 @@ spring
 length)</span> </p></td><td class="td11" id="TBL-45-3-2" style="text-align:left;"> <!-- l. 40 --><p class="noindent"><span class="ec-lmtt-9">layout_force(H,
  iterations=500,
  repulsion=250,
- spring_length=30)</span> </p></td><td class="td10" id="TBL-45-3-3" style="text-align:left;"> <!-- l. 40 --><p class="noindent"><a href="04-node-link-and-set-views.html#x6-580004"><span class="ec-lmr-9">4</span><!-- tex4ht:ref: ch:nodelink  --></a> </p></td>
+ spring_length=30)</span> </p></td><td class="td10" id="TBL-45-3-3" style="text-align:left;"> <!-- l. 40 --><p class="noindent"><a href="04-node-link-and-set-views.html#nodelink-and-set-views"><span class="ec-lmr-9">4</span><!-- tex4ht:ref: ch:nodelink  --></a> </p></td>
 </tr><tr id="TBL-45-4-" style="vertical-align:baseline;"><td class="td01" id="TBL-45-4-1" style="text-align:left;"><!-- l. 41 --><p class="noindent"><span class="ec-lmr-9">circular
 and
 radial
 layouts</span> </p></td><td class="td11" id="TBL-45-4-2" style="text-align:left;"> <!-- l. 41 --><p class="noindent"><span class="ec-lmtt-9">layout_circular</span><span class="ec-lmr-9">,
-  </span><span class="ec-lmtt-9">layout_radial</span> </p></td><td class="td10" id="TBL-45-4-3" style="text-align:left;"> <!-- l. 41 --><p class="noindent"><a href="04-node-link-and-set-views.html#x6-580004"><span class="ec-lmr-9">4</span><!-- tex4ht:ref: ch:nodelink  --></a> </p></td>
+  </span><span class="ec-lmtt-9">layout_radial</span> </p></td><td class="td10" id="TBL-45-4-3" style="text-align:left;"> <!-- l. 41 --><p class="noindent"><a href="04-node-link-and-set-views.html#nodelink-and-set-views"><span class="ec-lmr-9">4</span><!-- tex4ht:ref: ch:nodelink  --></a> </p></td>
 </tr><tr id="TBL-45-5-" style="vertical-align:baseline;"><td class="td01" id="TBL-45-5-1" style="text-align:left;"><!-- l. 42 --><p class="noindent"><span class="ec-lmr-9">convex-hull
 hyperedges
 with
 padding</span> </p></td><td class="td11" id="TBL-45-5-2" style="text-align:left;"> <!-- l. 42 --><p class="noindent"><span class="ec-lmtt-9">draw_hypergraph(H,
  style="hull",
  pad,
- pad_step)</span> </p></td><td class="td10" id="TBL-45-5-3" style="text-align:left;"> <!-- l. 42 --><p class="noindent"><a href="04-node-link-and-set-views.html#x6-580004"><span class="ec-lmr-9">4</span><!-- tex4ht:ref: ch:nodelink  --></a> </p></td>
+ pad_step)</span> </p></td><td class="td10" id="TBL-45-5-3" style="text-align:left;"> <!-- l. 42 --><p class="noindent"><a href="04-node-link-and-set-views.html#nodelink-and-set-views"><span class="ec-lmr-9">4</span><!-- tex4ht:ref: ch:nodelink  --></a> </p></td>
 </tr><tr id="TBL-45-6-" style="vertical-align:baseline;"><td class="td01" id="TBL-45-6-1" style="text-align:left;"><!-- l. 43 --><p class="noindent"><span class="ec-lmr-9">groups
 shown
 by
 line
 styles</span> </p></td><td class="td11" id="TBL-45-6-2" style="text-align:left;"> <!-- l. 43 --><p class="noindent"><span class="ec-lmtt-9">draw_hypergraph(H,
- group="group")</span> </p></td><td class="td10" id="TBL-45-6-3" style="text-align:left;"> <!-- l. 43 --><p class="noindent"><a href="04-node-link-and-set-views.html#x6-580004"><span class="ec-lmr-9">4</span><!-- tex4ht:ref: ch:nodelink  --></a> </p></td>
+ group="group")</span> </p></td><td class="td10" id="TBL-45-6-3" style="text-align:left;"> <!-- l. 43 --><p class="noindent"><a href="04-node-link-and-set-views.html#nodelink-and-set-views"><span class="ec-lmr-9">4</span><!-- tex4ht:ref: ch:nodelink  --></a> </p></td>
 </tr><tr id="TBL-45-7-" style="vertical-align:baseline;"><td class="td01" id="TBL-45-7-1" style="text-align:left;"><!-- l. 44 --><p class="noindent"><span class="ec-lmr-9">line
 widths
 by
 weight</span> </p></td><td class="td11" id="TBL-45-7-2" style="text-align:left;"> <!-- l. 44 --><p class="noindent"><span class="ec-lmtt-9">draw_hypergraph(H,
- width_by="weight")</span> </p></td><td class="td10" id="TBL-45-7-3" style="text-align:left;"> <!-- l. 44 --><p class="noindent"><a href="04-node-link-and-set-views.html#x6-580004"><span class="ec-lmr-9">4</span><!-- tex4ht:ref: ch:nodelink  --></a> </p></td>
+ width_by="weight")</span> </p></td><td class="td10" id="TBL-45-7-3" style="text-align:left;"> <!-- l. 44 --><p class="noindent"><a href="04-node-link-and-set-views.html#nodelink-and-set-views"><span class="ec-lmr-9">4</span><!-- tex4ht:ref: ch:nodelink  --></a> </p></td>
 </tr><tr id="TBL-45-8-" style="vertical-align:baseline;"><td class="td01" id="TBL-45-8-1" style="text-align:left;"><!-- l. 45 --><p class="noindent"><span class="ec-lmr-9">vertex
 filter</span> </p></td><td class="td11" id="TBL-45-8-2" style="text-align:left;"> <!-- l. 45 --><p class="noindent"><span class="ec-lmtt-9">draw_hypergraph(H,
- highlight=v)</span> </p></td><td class="td10" id="TBL-45-8-3" style="text-align:left;"> <!-- l. 45 --><p class="noindent"><a href="04-node-link-and-set-views.html#x6-580004"><span class="ec-lmr-9">4</span><!-- tex4ht:ref: ch:nodelink  --></a> </p></td>
+ highlight=v)</span> </p></td><td class="td10" id="TBL-45-8-3" style="text-align:left;"> <!-- l. 45 --><p class="noindent"><a href="04-node-link-and-set-views.html#nodelink-and-set-views"><span class="ec-lmr-9">4</span><!-- tex4ht:ref: ch:nodelink  --></a> </p></td>
 </tr><tr id="TBL-45-9-" style="vertical-align:baseline;"><td class="td01" id="TBL-45-9-1" style="text-align:left;"><!-- l. 46 --><p class="noindent"><span class="ec-lmr-9">interactive
 window,
 image
 export</span> </p></td><td class="td11" id="TBL-45-9-2" style="text-align:left;"> <!-- l. 46 --><p class="noindent"><span class="ec-lmtt-9">to_html(H,
  path)</span><span class="ec-lmr-9">;
   Matplotlib
-  </span><span class="ec-lmtt-9">savefig</span> </p></td><td class="td10" id="TBL-45-9-3" style="text-align:left;"> <!-- l. 46 --><p class="noindent"><a href="04-node-link-and-set-views.html#x6-580004"><span class="ec-lmr-9">4</span><!-- tex4ht:ref: ch:nodelink  --></a> </p></td>
+  </span><span class="ec-lmtt-9">savefig</span> </p></td><td class="td10" id="TBL-45-9-3" style="text-align:left;"> <!-- l. 46 --><p class="noindent"><a href="04-node-link-and-set-views.html#nodelink-and-set-views"><span class="ec-lmr-9">4</span><!-- tex4ht:ref: ch:nodelink  --></a> </p></td>
 </tr><tr id="TBL-45-10-" style="vertical-align:baseline;"><td class="td01" id="TBL-45-10-1" style="text-align:left;"><!-- l. 47 --><p class="noindent"><span class="ec-lmr-9">comparison
 of
 system
 variants</span> </p></td><td class="td11" id="TBL-45-10-2" style="text-align:left;"> <!-- l. 47 --><p class="noindent"><span class="ec-lmtt-9">temporal.difference</span><span class="ec-lmr-9">,
-  </span><span class="ec-lmtt-9">temporal.group_statistics</span> </p></td><td class="td10" id="TBL-45-10-3" style="text-align:left;"> <!-- l. 47 --><p class="noindent"><a href="12-temporal-and-comparative-analysis.html#x14-20600012"><span class="ec-lmr-9">12</span><!-- tex4ht:ref: ch:temporal  --></a> </p></td>
+  </span><span class="ec-lmtt-9">temporal.group_statistics</span> </p></td><td class="td10" id="TBL-45-10-3" style="text-align:left;"> <!-- l. 47 --><p class="noindent"><a href="12-temporal-and-comparative-analysis.html#temporal-and-comparative-analysis"><span class="ec-lmr-9">12</span><!-- tex4ht:ref: ch:temporal  --></a> </p></td>
 </tr></table> </div>
 </figure>
 </div>
-<h3 class="sectionHead"><span class="titlemark">B.3   </span> <a id="x17-255000B.3"></a>HyperNetX, XGI, and Hypergraphx</h3>
+<h3 class="sectionHead" id="hypernetx-xgi-and-hypergraphx"><span class="titlemark">B.3   </span> <a id="x17-255000B.3"></a>HyperNetX, XGI, and Hypergraphx</h3>
 <!-- l. 54 --><p class="nopar">The three Python packages are reached through converters and through the
-Hypergraph Interchange Format (section <a href="02-representations-and-interchange.html#x4-270002.3">2.3</a>). Table <a href="#x17-255001r3">B.3</a> lists the conversions
+Hypergraph Interchange Format (section <a href="02-representations-and-interchange.html#interchange">2.3</a>). Table <a href="#interoperation-with-hypernetx-xgi-and-hypergraphx">B.3</a> lists the conversions
 and the <span class="ec-lmtt-10x-x-109">hatvis </span>functions that correspond to frequently used concepts of these
 packages; the names of the functions in the other packages change between
 versions, so the table refers to the concepts and the chapters rather than to their
 exact spelling.
 </p>
 <div class="table">
-<!-- l. 56 --><p class="indent"> </p><figure class="float">
-<a id="x17-255001r3"></a>
+<!-- l. 56 --><p class="indent"> </p><figure class="float" id="x17-255001r3"><span id="interoperation-with-hypernetx-xgi-and-hypergraphx"></span>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table B.3. </span></span><span class="content"><span class="ec-lmr-10">Interoperation with HyperNetX, XGI, and Hypergraphx.</span> </span></figcaption><!-- tex4ht:label?: x17-255001r3  -->
 <div class="tabular">
 <table class="tabular" id="TBL-46"><colgroup id="TBL-46-1g"><col id="TBL-46-1"/><col id="TBL-46-2"/><col id="TBL-46-3"/></colgroup><tr id="TBL-46-1-" style="vertical-align:baseline;"><td class="td01" id="TBL-46-1-1" style="text-align:left;"><!-- l. 60 --><p class="noindent"><span class="ec-lmr-9">Concept
@@ -200,31 +197,31 @@ or
 object</span> </p></td><td class="td11" id="TBL-46-1-2" style="text-align:left;"> <!-- l. 60 --><p class="noindent"><span class="ec-lmtt-9">hatvis</span> </p></td><td class="td10" id="TBL-46-1-3" style="text-align:left;"> <!-- l. 60 --><p class="noindent"><span class="ec-lmr-9">Chapter</span> </p></td>
 </tr><tr id="TBL-46-2-" style="vertical-align:baseline;"><td class="td01" id="TBL-46-2-1" style="text-align:left;"><!-- l. 61 --><p class="noindent"><span class="ec-lmr-9">HyperNetX
 hypergraph</span> </p></td><td class="td11" id="TBL-46-2-2" style="text-align:left;"> <!-- l. 61 --><p class="noindent"><span class="ec-lmtt-9">io.to_hypernetx(H)</span><span class="ec-lmr-9">,
-  </span><span class="ec-lmtt-9">io.from_hypernetx(h)</span> </p></td><td class="td10" id="TBL-46-2-3" style="text-align:left;"> <!-- l. 61 --><p class="noindent"><a href="02-representations-and-interchange.html#x4-150002"><span class="ec-lmr-9">2</span><!-- tex4ht:ref: ch:repr  --></a> </p></td>
+  </span><span class="ec-lmtt-9">io.from_hypernetx(h)</span> </p></td><td class="td10" id="TBL-46-2-3" style="text-align:left;"> <!-- l. 61 --><p class="noindent"><a href="02-representations-and-interchange.html#representations-and-interchange"><span class="ec-lmr-9">2</span><!-- tex4ht:ref: ch:repr  --></a> </p></td>
 </tr><tr id="TBL-46-3-" style="vertical-align:baseline;"><td class="td01" id="TBL-46-3-1" style="text-align:left;"><!-- l. 62 --><p class="noindent"><span class="ec-lmr-9">XGI
 hypergraph</span> </p></td><td class="td11" id="TBL-46-3-2" style="text-align:left;"> <!-- l. 62 --><p class="noindent"><span class="ec-lmtt-9">io.to_xgi(H)</span><span class="ec-lmr-9">,
-  </span><span class="ec-lmtt-9">io.from_xgi(h)</span> </p></td><td class="td10" id="TBL-46-3-3" style="text-align:left;"> <!-- l. 62 --><p class="noindent"><a href="02-representations-and-interchange.html#x4-150002"><span class="ec-lmr-9">2</span><!-- tex4ht:ref: ch:repr  --></a> </p></td>
+  </span><span class="ec-lmtt-9">io.from_xgi(h)</span> </p></td><td class="td10" id="TBL-46-3-3" style="text-align:left;"> <!-- l. 62 --><p class="noindent"><a href="02-representations-and-interchange.html#representations-and-interchange"><span class="ec-lmr-9">2</span><!-- tex4ht:ref: ch:repr  --></a> </p></td>
 </tr><tr id="TBL-46-4-" style="vertical-align:baseline;"><td class="td01" id="TBL-46-4-1" style="text-align:left;"><!-- l. 63 --><p class="noindent"><span class="ec-lmr-9">Hypergraphx
 hypergraph</span> </p></td><td class="td11" id="TBL-46-4-2" style="text-align:left;"> <!-- l. 63 --><p class="noindent"><span class="ec-lmtt-9">io.to_hypergraphx(H)</span><span class="ec-lmr-9">,
-  </span><span class="ec-lmtt-9">io.from_hypergraphx(h)</span> </p></td><td class="td10" id="TBL-46-4-3" style="text-align:left;"> <!-- l. 63 --><p class="noindent"><a href="02-representations-and-interchange.html#x4-150002"><span class="ec-lmr-9">2</span><!-- tex4ht:ref: ch:repr  --></a> </p></td>
+  </span><span class="ec-lmtt-9">io.from_hypergraphx(h)</span> </p></td><td class="td10" id="TBL-46-4-3" style="text-align:left;"> <!-- l. 63 --><p class="noindent"><a href="02-representations-and-interchange.html#representations-and-interchange"><span class="ec-lmr-9">2</span><!-- tex4ht:ref: ch:repr  --></a> </p></td>
 </tr><tr id="TBL-46-5-" style="vertical-align:baseline;"><td class="td01" id="TBL-46-5-1" style="text-align:left;"><!-- l. 64 --><p class="noindent"><span class="ec-lmr-9">HIF
 file
 (all
 three)</span> </p></td><td class="td11" id="TBL-46-5-2" style="text-align:left;"> <!-- l. 64 --><p class="noindent"><span class="ec-lmtt-9">io.write_hif</span><span class="ec-lmr-9">,
-  </span><span class="ec-lmtt-9">io.read_hif</span> </p></td><td class="td10" id="TBL-46-5-3" style="text-align:left;"> <!-- l. 64 --><p class="noindent"><a href="02-representations-and-interchange.html#x4-150002"><span class="ec-lmr-9">2</span><!-- tex4ht:ref: ch:repr  --></a> </p></td>
-</tr><tr id="TBL-46-6-" style="vertical-align:baseline;"><td class="td01" id="TBL-46-6-1" style="text-align:left;"><!-- l. 65 --><p class="noindent"><!-- l. 65 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-line
+  </span><span class="ec-lmtt-9">io.read_hif</span> </p></td><td class="td10" id="TBL-46-5-3" style="text-align:left;"> <!-- l. 64 --><p class="noindent"><a href="02-representations-and-interchange.html#representations-and-interchange"><span class="ec-lmr-9">2</span><!-- tex4ht:ref: ch:repr  --></a> </p></td>
+</tr><tr id="TBL-46-6-" style="vertical-align:baseline;"><td class="td01" id="TBL-46-6-1" style="text-align:left;"><!-- l. 65 --><p class="noindent"><!-- l. 65 --><math display="inline">s</math><span class="ec-lmr-9">-line
 graphs,</span>
-<!-- l. 65 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-components,</span>
-<!-- l. 65 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-distance</span> </p> </td><td class="td11" id="TBL-46-6-2" style="text-align:left;"> <!-- l. 65 --><p class="noindent"><span class="ec-lmtt-9">s_line_graph</span><span class="ec-lmr-9">,
+<!-- l. 65 --><math display="inline">s</math><span class="ec-lmr-9">-components,</span>
+<!-- l. 65 --><math display="inline">s</math><span class="ec-lmr-9">-distance</span> </p> </td><td class="td11" id="TBL-46-6-2" style="text-align:left;"> <!-- l. 65 --><p class="noindent"><span class="ec-lmtt-9">s_line_graph</span><span class="ec-lmr-9">,
   </span><span class="ec-lmtt-9">s_connected_components</span><span class="ec-lmr-9">,
-  </span><span class="ec-lmtt-9">s_distance</span> </p></td><td class="td10" id="TBL-46-6-3" style="text-align:left;"> <!-- l. 65 --><p class="noindent"><a href="06-walks-connectivity-and-centrality.html#x8-970006"><span class="ec-lmr-9">6</span><!-- tex4ht:ref: ch:structure  --></a> </p></td>
-</tr><tr id="TBL-46-7-" style="vertical-align:baseline;"><td class="td01" id="TBL-46-7-1" style="text-align:left;"><!-- l. 66 --><p class="noindent"><!-- l. 66 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-betweenness,</span>
-<!-- l. 66 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi></math><span class="ec-lmr-9">-closeness</span> </p> </td><td class="td11" id="TBL-46-7-2" style="text-align:left;"> <!-- l. 66 --><p class="noindent"><span class="ec-lmtt-9">s_betweenness</span><span class="ec-lmr-9">,
+  </span><span class="ec-lmtt-9">s_distance</span> </p></td><td class="td10" id="TBL-46-6-3" style="text-align:left;"> <!-- l. 65 --><p class="noindent"><a href="06-walks-connectivity-and-centrality.html#walks-connectivity-and-centrality"><span class="ec-lmr-9">6</span><!-- tex4ht:ref: ch:structure  --></a> </p></td>
+</tr><tr id="TBL-46-7-" style="vertical-align:baseline;"><td class="td01" id="TBL-46-7-1" style="text-align:left;"><!-- l. 66 --><p class="noindent"><!-- l. 66 --><math display="inline">s</math><span class="ec-lmr-9">-betweenness,</span>
+<!-- l. 66 --><math display="inline">s</math><span class="ec-lmr-9">-closeness</span> </p> </td><td class="td11" id="TBL-46-7-2" style="text-align:left;"> <!-- l. 66 --><p class="noindent"><span class="ec-lmtt-9">s_betweenness</span><span class="ec-lmr-9">,
   </span><span class="ec-lmtt-9">s_closeness</span><span class="ec-lmr-9">,
-  </span><span class="ec-lmtt-9">s_harmonic_closeness</span> </p></td><td class="td10" id="TBL-46-7-3" style="text-align:left;"> <!-- l. 66 --><p class="noindent"><a href="06-walks-connectivity-and-centrality.html#x8-970006"><span class="ec-lmr-9">6</span><!-- tex4ht:ref: ch:structure  --></a> </p></td>
+  </span><span class="ec-lmtt-9">s_harmonic_closeness</span> </p></td><td class="td10" id="TBL-46-7-3" style="text-align:left;"> <!-- l. 66 --><p class="noindent"><a href="06-walks-connectivity-and-centrality.html#walks-connectivity-and-centrality"><span class="ec-lmr-9">6</span><!-- tex4ht:ref: ch:structure  --></a> </p></td>
 </tr><tr id="TBL-46-8-" style="vertical-align:baseline;"><td class="td01" id="TBL-46-8-1" style="text-align:left;"><!-- l. 67 --><p class="noindent"><span class="ec-lmr-9">clustering
 coefficients</span> </p></td><td class="td11" id="TBL-46-8-2" style="text-align:left;"> <!-- l. 67 --><p class="noindent"><span class="ec-lmtt-9">metrics.two_node_clustering</span><span class="ec-lmr-9">,
-  </span><span class="ec-lmtt-9">metrics.clique_clustering</span> </p></td><td class="td10" id="TBL-46-8-3" style="text-align:left;"> <!-- l. 67 --><p class="noindent"><a href="09-higher-order-structure-and-null.html#x11-1530009"><span class="ec-lmr-9">9</span><!-- tex4ht:ref: ch:higherorder  --></a> </p></td>
+  </span><span class="ec-lmtt-9">metrics.clique_clustering</span> </p></td><td class="td10" id="TBL-46-8-3" style="text-align:left;"> <!-- l. 67 --><p class="noindent"><a href="09-higher-order-structure-and-null.html#higherorder-structure-and-null-models"><span class="ec-lmr-9">9</span><!-- tex4ht:ref: ch:higherorder  --></a> </p></td>
 </tr><tr id="TBL-46-9-" style="vertical-align:baseline;"><td class="td01" id="TBL-46-9-1" style="text-align:left;"><!-- l. 68 --><p class="noindent"><span class="ec-lmr-9">CEC,
 ZEC,
 HEC,
@@ -232,19 +229,19 @@ node–edge
 centralities</span> </p></td><td class="td11" id="TBL-46-9-2" style="text-align:left;"> <!-- l. 68 --><p class="noindent"><span class="ec-lmtt-9">clique_eigenvector</span><span class="ec-lmr-9">,
   </span><span class="ec-lmtt-9">z_eigenvector</span><span class="ec-lmr-9">,
   </span><span class="ec-lmtt-9">h_eigenvector</span><span class="ec-lmr-9">,
-  </span><span class="ec-lmtt-9">node_edge_eigenvector</span> </p></td><td class="td10" id="TBL-46-9-3" style="text-align:left;"> <!-- l. 68 --><p class="noindent"><a href="06-walks-connectivity-and-centrality.html#x8-970006"><span class="ec-lmr-9">6</span><!-- tex4ht:ref: ch:structure  --></a> </p></td>
+  </span><span class="ec-lmtt-9">node_edge_eigenvector</span> </p></td><td class="td10" id="TBL-46-9-3" style="text-align:left;"> <!-- l. 68 --><p class="noindent"><a href="06-walks-connectivity-and-centrality.html#walks-connectivity-and-centrality"><span class="ec-lmr-9">6</span><!-- tex4ht:ref: ch:structure  --></a> </p></td>
 </tr><tr id="TBL-46-10-" style="vertical-align:baseline;"><td class="td01" id="TBL-46-10-1" style="text-align:left;"><!-- l. 69 --><p class="noindent"><span class="ec-lmr-9">motifs</span> </p></td><td class="td11" id="TBL-46-10-2" style="text-align:left;"> <!-- l. 69 --><p class="noindent"><span class="ec-lmtt-9">motifs.h_motifs</span><span class="ec-lmr-9">,
   </span><span class="ec-lmtt-9">motifs.node_motifs</span><span class="ec-lmr-9">,
-  </span><span class="ec-lmtt-9">motifs.motif_zscores</span> </p></td><td class="td10" id="TBL-46-10-3" style="text-align:left;"> <!-- l. 69 --><p class="noindent"><a href="09-higher-order-structure-and-null.html#x11-1530009"><span class="ec-lmr-9">9</span><!-- tex4ht:ref: ch:higherorder  --></a> </p></td>
+  </span><span class="ec-lmtt-9">motifs.motif_zscores</span> </p></td><td class="td10" id="TBL-46-10-3" style="text-align:left;"> <!-- l. 69 --><p class="noindent"><a href="09-higher-order-structure-and-null.html#higherorder-structure-and-null-models"><span class="ec-lmr-9">9</span><!-- tex4ht:ref: ch:higherorder  --></a> </p></td>
 </tr><tr id="TBL-46-11-" style="vertical-align:baseline;"><td class="td01" id="TBL-46-11-1" style="text-align:left;"><!-- l. 70 --><p class="noindent"><span class="ec-lmr-9">statistically
 validated
-hyperedges</span> </p></td><td class="td11" id="TBL-46-11-2" style="text-align:left;"> <!-- l. 70 --><p class="noindent"><span class="ec-lmtt-9">patterns.validated_hyperedges</span> </p></td><td class="td10" id="TBL-46-11-3" style="text-align:left;"> <!-- l. 70 --><p class="noindent"><a href="08-frequent-patterns-and-association-rules.html#x10-1360008"><span class="ec-lmr-9">8</span><!-- tex4ht:ref: ch:patterns  --></a> </p></td>
+hyperedges</span> </p></td><td class="td11" id="TBL-46-11-2" style="text-align:left;"> <!-- l. 70 --><p class="noindent"><span class="ec-lmtt-9">patterns.validated_hyperedges</span> </p></td><td class="td10" id="TBL-46-11-3" style="text-align:left;"> <!-- l. 70 --><p class="noindent"><a href="08-frequent-patterns-and-association-rules.html#frequent-patterns-and-association-rules"><span class="ec-lmr-9">8</span><!-- tex4ht:ref: ch:patterns  --></a> </p></td>
 </tr><tr id="TBL-46-12-" style="vertical-align:baseline;"><td class="td01" id="TBL-46-12-1" style="text-align:left;"><!-- l. 71 --><p class="noindent"><span class="ec-lmr-9">configuration
-model</span> </p></td><td class="td11" id="TBL-46-12-2" style="text-align:left;"> <!-- l. 71 --><p class="noindent"><span class="ec-lmtt-9">models.configuration_model</span> </p></td><td class="td10" id="TBL-46-12-3" style="text-align:left;"> <!-- l. 71 --><p class="noindent"><a href="09-higher-order-structure-and-null.html#x11-1530009"><span class="ec-lmr-9">9</span><!-- tex4ht:ref: ch:higherorder  --></a> </p></td>
-</tr><tr id="TBL-46-13-" style="vertical-align:baseline;"><td class="td01" id="TBL-46-13-1" style="text-align:left;"><!-- l. 72 --><p class="noindent"><span class="ec-lmr-9">simpliciality</span> </p></td><td class="td11" id="TBL-46-13-2" style="text-align:left;"> <!-- l. 72 --><p class="noindent"><span class="ec-lmtt-9">simpliciality</span> </p></td><td class="td10" id="TBL-46-13-3" style="text-align:left;"> <!-- l. 72 --><p class="noindent"><a href="09-higher-order-structure-and-null.html#x11-1530009"><span class="ec-lmr-9">9</span><!-- tex4ht:ref: ch:higherorder  --></a> </p></td>
+model</span> </p></td><td class="td11" id="TBL-46-12-2" style="text-align:left;"> <!-- l. 71 --><p class="noindent"><span class="ec-lmtt-9">models.configuration_model</span> </p></td><td class="td10" id="TBL-46-12-3" style="text-align:left;"> <!-- l. 71 --><p class="noindent"><a href="09-higher-order-structure-and-null.html#higherorder-structure-and-null-models"><span class="ec-lmr-9">9</span><!-- tex4ht:ref: ch:higherorder  --></a> </p></td>
+</tr><tr id="TBL-46-13-" style="vertical-align:baseline;"><td class="td01" id="TBL-46-13-1" style="text-align:left;"><!-- l. 72 --><p class="noindent"><span class="ec-lmr-9">simpliciality</span> </p></td><td class="td11" id="TBL-46-13-2" style="text-align:left;"> <!-- l. 72 --><p class="noindent"><span class="ec-lmtt-9">simpliciality</span> </p></td><td class="td10" id="TBL-46-13-3" style="text-align:left;"> <!-- l. 72 --><p class="noindent"><a href="09-higher-order-structure-and-null.html#higherorder-structure-and-null-models"><span class="ec-lmr-9">9</span><!-- tex4ht:ref: ch:higherorder  --></a> </p></td>
 </tr><tr id="TBL-46-14-" style="vertical-align:baseline;"><td class="td01" id="TBL-46-14-1" style="text-align:left;"><!-- l. 73 --><p class="noindent"><span class="ec-lmr-9">drawing</span> </p></td><td class="td11" id="TBL-46-14-2" style="text-align:left;"> <!-- l. 73 --><p class="noindent"><span class="ec-lmtt-9">draw_hypergraph</span><span class="ec-lmr-9">,
   </span><span class="ec-lmtt-9">draw_hatvis</span><span class="ec-lmr-9">,
-  </span><span class="ec-lmtt-9">to_html</span> </p></td><td class="td10" id="TBL-46-14-3" style="text-align:left;"> <!-- l. 73 --><p class="noindent"><a href="04-node-link-and-set-views.html#x6-580004"><span class="ec-lmr-9">4</span><!-- tex4ht:ref: ch:nodelink  --></a> </p></td>
+  </span><span class="ec-lmtt-9">to_html</span> </p></td><td class="td10" id="TBL-46-14-3" style="text-align:left;"> <!-- l. 73 --><p class="noindent"><a href="04-node-link-and-set-views.html#nodelink-and-set-views"><span class="ec-lmr-9">4</span><!-- tex4ht:ref: ch:nodelink  --></a> </p></td>
 </tr></table> </div>
 </figure>
 </div>
