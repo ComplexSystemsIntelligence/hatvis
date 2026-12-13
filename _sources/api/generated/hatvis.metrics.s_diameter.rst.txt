@@ -1,0 +1,12 @@
+﻿hatvis.metrics.s\_diameter
+==========================
+
+.. currentmodule:: hatvis.metrics
+
+.. autofunction:: s_diameter
+
+.. include:: hatvis.metrics.s_diameter.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿hatvis.partition.cut\_metrics
+=============================
+
+.. currentmodule:: hatvis.partition
+
+.. autofunction:: cut_metrics
+
+.. include:: hatvis.partition.cut_metrics.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

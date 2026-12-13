@@ -1,0 +1,12 @@
+﻿hatvis.centrality.pagerank
+==========================
+
+.. currentmodule:: hatvis.centrality
+
+.. autofunction:: pagerank
+
+.. include:: hatvis.centrality.pagerank.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

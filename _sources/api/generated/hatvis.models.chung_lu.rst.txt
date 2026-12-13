@@ -1,0 +1,12 @@
+﻿hatvis.models.chung\_lu
+=======================
+
+.. currentmodule:: hatvis.models
+
+.. autofunction:: chung_lu
+
+.. include:: hatvis.models.chung_lu.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

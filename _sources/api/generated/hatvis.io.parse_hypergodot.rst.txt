@@ -1,0 +1,12 @@
+﻿hatvis.io.parse\_hypergodot
+===========================
+
+.. currentmodule:: hatvis.io
+
+.. autofunction:: parse_hypergodot
+
+.. include:: hatvis.io.parse_hypergodot.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

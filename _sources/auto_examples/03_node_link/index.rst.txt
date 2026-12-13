@@ -1,0 +1,122 @@
+
+
+.. _sphx_glr_auto_examples_03_node_link:
+
+Node-link and set views
+-----------------------
+
+Layouts, hyperedge styles, groups, primal-dual views and the interactive viewer (chapter 4).
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The HAT-VIS similarity layout places similar vertices close to each other; the HyperGodot force-directed layout balances centroid springs and repulsion; the membership-aware layout of hatvis keeps the similarity geometry but pushes non-members out of hyperedge discs; the circular, spectral and bipartite layouts are classical alternatives. The layout quality table reports the stress against the similarity distances and the number of intrusions (non-members inside a hull).">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_node_link/images/thumb/sphx_glr_plot_09_layouts_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_node_link/plot_09_layouts`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Six layouts of the same hypergraph</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="With fixed vertex positions, hyperedges can be drawn as padded convex hulls (HyperGodot), rounded hulls, implicit isocontours that avoid non-members (Bubble Sets style), minimum-volume ellipses (as in the HAT-VIS scripts), filled polygons (XGI style), stars from a hub node (star expansion) or minimum spanning trees (HAT-VIS).">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_node_link/images/thumb/sphx_glr_plot_10_hyperedge_styles_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_node_link/plot_10_hyperedge_styles`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Seven ways to draw a hyperedge</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="HyperGodot introduced group tags to overlay hypergraphs. In the cyber-physical production example every task is tagged H (human) or M (machine); line styles distinguish the groups, line widths show the processing times and vertex sizes the number of tasks of an entity.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_node_link/images/thumb/sphx_glr_plot_11_groups_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_node_link/plot_11_groups`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Comparing groups: human and machine work</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Reading a hypergraph together with its dual helps to switch between the two roles of the elements: in the production example an entity is a vertex of several tasks, and in the dual it becomes the hyperedge of those tasks. In the linked views (after Qu et al. 2022) the color of a hyperedge in one view is the color of the corresponding vertex in the other.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_node_link/images/thumb/sphx_glr_plot_12_primal_dual_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_node_link/plot_12_primal_dual`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Linked primal and dual views</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The circular drawing puts the vertices on a circle in seriated order and draws every hyperedge as a hub with curved spokes. hv.to_html writes a self-contained HTML page with draggable vertices, recomputed hulls, layout switching, group toggles and SVG export — the browser successor of the HyperGodot interface.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_node_link/images/thumb/sphx_glr_plot_13_circular_and_interactive_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_node_link/plot_13_circular_and_interactive`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Circular drawing and the interactive HTML viewer</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/03_node_link/plot_09_layouts
+   /auto_examples/03_node_link/plot_10_hyperedge_styles
+   /auto_examples/03_node_link/plot_11_groups
+   /auto_examples/03_node_link/plot_12_primal_dual
+   /auto_examples/03_node_link/plot_13_circular_and_interactive
+

@@ -1,0 +1,12 @@
+﻿hatvis.representations.line\_graph
+==================================
+
+.. currentmodule:: hatvis.representations
+
+.. autofunction:: line_graph
+
+.. include:: hatvis.representations.line_graph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿hatvis.representations.laplacian
+================================
+
+.. currentmodule:: hatvis.representations
+
+.. autofunction:: laplacian
+
+.. include:: hatvis.representations.laplacian.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

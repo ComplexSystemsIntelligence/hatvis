@@ -1,0 +1,12 @@
+﻿hatvis.datasets.icms\_example
+=============================
+
+.. currentmodule:: hatvis.datasets
+
+.. autofunction:: icms_example
+
+.. include:: hatvis.datasets.icms_example.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

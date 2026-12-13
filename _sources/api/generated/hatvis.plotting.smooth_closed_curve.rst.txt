@@ -1,0 +1,12 @@
+﻿hatvis.plotting.smooth\_closed\_curve
+=====================================
+
+.. currentmodule:: hatvis.plotting
+
+.. autofunction:: smooth_closed_curve
+
+.. include:: hatvis.plotting.smooth_closed_curve.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

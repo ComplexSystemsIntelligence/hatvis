@@ -1,0 +1,12 @@
+﻿hatvis.problems.join\_tree
+==========================
+
+.. currentmodule:: hatvis.problems
+
+.. autofunction:: join_tree
+
+.. include:: hatvis.problems.join_tree.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

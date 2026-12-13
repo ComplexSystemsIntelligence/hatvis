@@ -1,0 +1,12 @@
+﻿hatvis.plotting.isocontour
+==========================
+
+.. currentmodule:: hatvis.plotting
+
+.. autofunction:: isocontour
+
+.. include:: hatvis.plotting.isocontour.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

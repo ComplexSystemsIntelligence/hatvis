@@ -1,0 +1,104 @@
+
+
+.. _sphx_glr_auto_examples_09_problems:
+
+Combinatorial problem solving
+-----------------------------
+
+Covering, transversals, acyclicity, directed hyperpaths and quality function deployment (chapter 10).
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Which resources must be monitored so that every activity involves at least one monitored resource? This is a minimum hitting set (transversal) of the activity hyperedges. Which activities must be observed so that every resource is seen at least once? That is a minimum set cover. Both are solved exactly by integer programming and approximately by the greedy rule; the minimal transversals of a small sub-system are enumerated with Berge&#x27;s algorithm.">
+
+.. only:: html
+
+  .. image:: /auto_examples/09_problems/images/thumb/sphx_glr_plot_31_sensor_placement_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_problems/plot_31_sensor_placement`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Covering and hitting: minimal monitoring sets</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A hypergraph is \alpha-acyclic if the GYO reduction (removing ear vertices and contained hyperedges) empties it. Acyclic hypergraphs have join trees: the hyperedges can be arranged in a tree in which the hyperedges that contain a vertex form a subtree. Join trees make joins of relational tables and inference on graphical models efficient; the 3-cycle of pairs is the smallest non-acyclic example.">
+
+.. only:: html
+
+  .. image:: /auto_examples/09_problems/images/thumb/sphx_glr_plot_32_acyclicity_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_problems/plot_32_acyclicity`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Acyclic hypergraphs and join trees</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An assembly step needs all its input parts — an AND dependency that ordinary graphs cannot express. Modelled as a directed hypergraph (tail = inputs, head = outputs), B-reachability tells which products can be made from the available parts, and minimum B-hyperpaths give the total effort (sum over all sub-assemblies) or the makespan with parallel preparation (max).">
+
+.. only:: html
+
+  .. image:: /auto_examples/09_problems/images/thumb/sphx_glr_plot_33_directed_assembly_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_problems/plot_33_directed_assembly`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Directed hypergraphs: assembly feasibility and cost</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Abonyi and Czvetkó (2022) compared three readings of a house of quality: mixed-integer linear programming that maximizes the satisfaction of the requirements under a budget, a minimum-cost assignment (network flow) model that meets every requirement at the lowest cost, and the hypergraph view that ranks the specifications by centrality. The three are applied to the electric car house of quality with illustrative development costs.">
+
+.. only:: html
+
+  .. image:: /auto_examples/09_problems/images/thumb/sphx_glr_plot_34_qfd_optimization_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_problems/plot_34_qfd_optimization`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">QFD: which specifications should be developed?</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/09_problems/plot_31_sensor_placement
+   /auto_examples/09_problems/plot_32_acyclicity
+   /auto_examples/09_problems/plot_33_directed_assembly
+   /auto_examples/09_problems/plot_34_qfd_optimization
+

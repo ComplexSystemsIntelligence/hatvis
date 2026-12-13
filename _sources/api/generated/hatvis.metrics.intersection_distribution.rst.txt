@@ -1,0 +1,12 @@
+﻿hatvis.metrics.intersection\_distribution
+=========================================
+
+.. currentmodule:: hatvis.metrics
+
+.. autofunction:: intersection_distribution
+
+.. include:: hatvis.metrics.intersection_distribution.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

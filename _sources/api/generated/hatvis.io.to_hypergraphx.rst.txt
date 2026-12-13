@@ -1,0 +1,12 @@
+﻿hatvis.io.to\_hypergraphx
+=========================
+
+.. currentmodule:: hatvis.io
+
+.. autofunction:: to_hypergraphx
+
+.. include:: hatvis.io.to_hypergraphx.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

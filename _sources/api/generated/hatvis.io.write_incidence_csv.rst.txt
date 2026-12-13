@@ -1,0 +1,12 @@
+﻿hatvis.io.write\_incidence\_csv
+===============================
+
+.. currentmodule:: hatvis.io
+
+.. autofunction:: write_incidence_csv
+
+.. include:: hatvis.io.write_incidence_csv.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

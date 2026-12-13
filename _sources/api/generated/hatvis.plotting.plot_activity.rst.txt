@@ -1,0 +1,12 @@
+﻿hatvis.plotting.plot\_activity
+==============================
+
+.. currentmodule:: hatvis.plotting
+
+.. autofunction:: plot_activity
+
+.. include:: hatvis.plotting.plot_activity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

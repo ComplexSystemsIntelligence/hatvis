@@ -1,0 +1,12 @@
+﻿hatvis.community.graph\_modularity
+==================================
+
+.. currentmodule:: hatvis.community
+
+.. autofunction:: graph_modularity
+
+.. include:: hatvis.community.graph_modularity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://complexsystemsintelligence.github.io/hatvis/book/</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/hatvis/book/preface.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/hatvis/book/01-introduction.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/hatvis/book/02-representations-and-interchange.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/hatvis/book/03-matrix-views.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/hatvis/book/04-node-link-and-set-views.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/hatvis/book/05-similarity-based-visualization.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/hatvis/book/06-walks-connectivity-and-centrality.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/hatvis/book/07-clustering-and-partitioning.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/hatvis/book/08-frequent-patterns-and-association-rules.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/hatvis/book/09-higher-order-structure-and-null.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/hatvis/book/10-combinatorial-problem-solving.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/hatvis/book/11-dynamics-and-learning.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/hatvis/book/12-temporal-and-comparative-analysis.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/hatvis/book/13-what-the-hypergraph-view-buys.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/hatvis/book/a-api-reference.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/hatvis/book/b-migrating-from-hat-vis-hypergodot.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/hatvis/book/c-the-example-gallery.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/hatvis/book/bibliography.html</loc></url>
+</urlset>

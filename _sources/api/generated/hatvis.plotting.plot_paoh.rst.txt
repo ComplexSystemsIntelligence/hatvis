@@ -1,0 +1,12 @@
+﻿hatvis.plotting.plot\_paoh
+==========================
+
+.. currentmodule:: hatvis.plotting
+
+.. autofunction:: plot_paoh
+
+.. include:: hatvis.plotting.plot_paoh.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

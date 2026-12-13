@@ -1,0 +1,86 @@
+
+
+.. _sphx_glr_auto_examples_08_higher_order:
+
+Higher-order structure and null models
+--------------------------------------
+
+h-motifs, simpliciality and randomized reference hypergraphs (chapter 9).
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The 26 h-motifs (Lee et al. 2020) classify how three connected hyperedges overlap. Counting them in the wire harness space and comparing with degree- and size-preserving randomizations (configuration model) gives a significance profile: patterns of nested and chained activities are over-represented with respect to chance.">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_higher_order/images/thumb/sphx_glr_plot_28_h_motifs_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_higher_order/plot_28_h_motifs`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">h-motifs and their significance</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Simpliciality (Landry, Young and Eikmeier 2024) measures how close a hypergraph is to a simplicial complex, in which every subset of a hyperedge is itself a hyperedge. A simplicial complex, a random hypergraph and a hypergraph of frequent itemsets (downward closed by construction) are compared; node motifs of order three show the same contrast at the local level.">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_higher_order/images/thumb/sphx_glr_plot_29_simpliciality_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_higher_order/plot_29_simpliciality`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Simpliciality and nestedness: hypergraph or simplicial complex?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The configuration model keeps every vertex degree and hyperedge size; the random model keeps only the sizes. Comparing clustering, assortativity, modularity of the best partition and the number of 2-components of the wire harness space with 30 samples of each null model shows which properties are explained by the degree and size sequences alone.">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_higher_order/images/thumb/sphx_glr_plot_30_null_models_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_higher_order/plot_30_null_models`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Null models: what is structure and what is chance?</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/08_higher_order/plot_28_h_motifs
+   /auto_examples/08_higher_order/plot_29_simpliciality
+   /auto_examples/08_higher_order/plot_30_null_models
+

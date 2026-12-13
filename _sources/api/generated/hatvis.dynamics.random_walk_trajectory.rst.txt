@@ -1,0 +1,12 @@
+﻿hatvis.dynamics.random\_walk\_trajectory
+========================================
+
+.. currentmodule:: hatvis.dynamics
+
+.. autofunction:: random_walk_trajectory
+
+.. include:: hatvis.dynamics.random_walk_trajectory.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

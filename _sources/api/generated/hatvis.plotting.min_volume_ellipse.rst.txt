@@ -1,0 +1,12 @@
+﻿hatvis.plotting.min\_volume\_ellipse
+====================================
+
+.. currentmodule:: hatvis.plotting
+
+.. autofunction:: min_volume_ellipse
+
+.. include:: hatvis.plotting.min_volume_ellipse.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿hatvis.plotting.polygon\_area
+=============================
+
+.. currentmodule:: hatvis.plotting
+
+.. autofunction:: polygon_area
+
+.. include:: hatvis.plotting.polygon_area.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿hatvis.learning.hgnn\_features
+==============================
+
+.. currentmodule:: hatvis.learning
+
+.. autofunction:: hgnn_features
+
+.. include:: hatvis.learning.hgnn_features.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

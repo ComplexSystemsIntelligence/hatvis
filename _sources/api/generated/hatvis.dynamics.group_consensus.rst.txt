@@ -1,0 +1,12 @@
+﻿hatvis.dynamics.group\_consensus
+================================
+
+.. currentmodule:: hatvis.dynamics
+
+.. autofunction:: group_consensus
+
+.. include:: hatvis.dynamics.group_consensus.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

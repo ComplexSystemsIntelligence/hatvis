@@ -1,0 +1,12 @@
+﻿hatvis.io.from\_hypernetx
+=========================
+
+.. currentmodule:: hatvis.io
+
+.. autofunction:: from_hypernetx
+
+.. include:: hatvis.io.from_hypernetx.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

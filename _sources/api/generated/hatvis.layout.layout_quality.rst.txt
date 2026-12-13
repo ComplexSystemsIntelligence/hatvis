@@ -1,0 +1,12 @@
+﻿hatvis.layout.layout\_quality
+=============================
+
+.. currentmodule:: hatvis.layout
+
+.. autofunction:: layout_quality
+
+.. include:: hatvis.layout.layout_quality.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

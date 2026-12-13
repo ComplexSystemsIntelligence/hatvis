@@ -1,0 +1,12 @@
+﻿hatvis.layout.layout\_spectral
+==============================
+
+.. currentmodule:: hatvis.layout
+
+.. autofunction:: layout_spectral
+
+.. include:: hatvis.layout.layout_spectral.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

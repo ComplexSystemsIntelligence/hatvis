@@ -1,0 +1,12 @@
+﻿hatvis.motifs.motif\_zscores
+============================
+
+.. currentmodule:: hatvis.motifs
+
+.. autofunction:: motif_zscores
+
+.. include:: hatvis.motifs.motif_zscores.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿hatvis.learning.hyperedge\_score
+================================
+
+.. currentmodule:: hatvis.learning
+
+.. autofunction:: hyperedge_score
+
+.. include:: hatvis.learning.hyperedge_score.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

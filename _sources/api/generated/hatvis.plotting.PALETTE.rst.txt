@@ -1,0 +1,6 @@
+﻿hatvis.plotting.PALETTE
+=======================
+
+.. currentmodule:: hatvis.plotting
+
+.. autodata:: PALETTE

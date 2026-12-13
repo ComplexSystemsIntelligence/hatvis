@@ -1,0 +1,980 @@
+:orphan:
+
+Example gallery
+===============
+
+Every script runs on its own (``python plot_xx.py``), uses ``random_state=0``
+where randomness is involved, prints the numbers quoted in the book and draws
+the figures of the book.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Representations and interchange
+-------------------------------
+
+Incidence matrices, expansions, line graphs, Laplacians and the interchange with other packages (book chapter 2).
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A hypergraph H=(V,E) consists of vertices and hyperedges, where every hyperedge is an arbitrary subset of the vertices. This script builds the five-vertex example of the HAT-VIS paper, prints its incidence matrix \mathbf{B}, the dual hypergraph H^* (incidence \mathbf{B}^\mathsf{T}) and the basic statistics, and draws the two views side by side.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_representations/images/thumb/sphx_glr_plot_01_quickstart_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_representations/plot_01_quickstart`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A first hypergraph: incidence matrix, dual and degrees</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two different hypergraphs can have the same clique expansion: a single three-vertex hyperedge and a triangle of three pairwise hyperedges both project to the same triangle graph. The star expansion (bipartite graph) and the incidence matrix keep the difference; conformality tells whether a hypergraph can be recovered from its clique expansion.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_representations/images/thumb/sphx_glr_plot_02_projection_loss_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_representations/plot_02_projection_loss`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">What the clique expansion forgets</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The same hypergraph seen through four graphs — clique expansion, star expansion, 1-line graph and 2-line graph — and through the spectra of three Laplacians. The example is the cyber-physical production system of the HyperGodot paper: 15 entities and 7 tasks.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_representations/images/thumb/sphx_glr_plot_03_expansions_and_spectra_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_representations/plot_03_expansions_and_spectra`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Expansions, line graphs and Laplacian spectra</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="hatvis reads and writes the Hypergraph Interchange Format (HIF), the text format of HyperGodot, SPMF itemsets, CSV and Excel incidence data, and converts to and from HyperNetX, XGI and Hypergraphx. A round trip through every format must give back the same hypergraph.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_representations/images/thumb/sphx_glr_plot_04_interchange_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_representations/plot_04_interchange`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Interchange: HIF, HyperGodot files and other Python libraries</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Matrix views
+------------
+
+Seriated incidence matrices, biclusters, PAOH and UpSet views (chapter 3).
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The incidence matrix of the wire harness manufacturing space (31 resources, 70 activities) is unreadable in its original order. The iterative barycentric seriation of HAT-VIS, correspondence analysis and hierarchical clustering with optimal leaf ordering reorder rows and columns so that co-occurring resources and activities form blocks. The Moore stress (lower is better) and the bond energy (higher is better) quantify the improvement.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_matrix_views/images/thumb/sphx_glr_plot_05_seriation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_matrix_views/plot_05_seriation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Seriation of the incidence matrix</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Spectral co-clustering finds groups of resources that are used together by groups of activities. Outlined on the seriated incidence matrix (activities in rows, as in the figure of Nagy et al. 2022), the blocks correspond to the transport (AGV) activities, the crimping stations and the assembly stations. Vertex labels are colored by resource type.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_matrix_views/images/thumb/sphx_glr_plot_06_biclusters_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_matrix_views/plot_06_biclusters`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Biclusters of the manufacturing space</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The Parallel Aggregated Ordered Hypergraph view (Valdivia et al. 2021) draws vertices as rows and hyperedges as vertical segments, grouped by time. Here a sample of synthetic news articles is shown: each article is a hyperedge of themes, and the three periods reveal how the mix of narratives changes.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_matrix_views/images/thumb/sphx_glr_plot_07_paoh_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_matrix_views/plot_07_paoh`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">PAOH: a dynamic hypergraph without clutter</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="UpSet plots (Lex et al. 2014) list set intersections as columns of a dot matrix with bar charts. Applied to a hypergraph of frequent itemsets, every column is a combination of themes and its bar is the support.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_matrix_views/images/thumb/sphx_glr_plot_08_upset_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_matrix_views/plot_08_upset`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">UpSet view of frequent theme combinations</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Node-link and set views
+-----------------------
+
+Layouts, hyperedge styles, groups, primal-dual views and the interactive viewer (chapter 4).
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The HAT-VIS similarity layout places similar vertices close to each other; the HyperGodot force-directed layout balances centroid springs and repulsion; the membership-aware layout of hatvis keeps the similarity geometry but pushes non-members out of hyperedge discs; the circular, spectral and bipartite layouts are classical alternatives. The layout quality table reports the stress against the similarity distances and the number of intrusions (non-members inside a hull).">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_node_link/images/thumb/sphx_glr_plot_09_layouts_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_node_link/plot_09_layouts`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Six layouts of the same hypergraph</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="With fixed vertex positions, hyperedges can be drawn as padded convex hulls (HyperGodot), rounded hulls, implicit isocontours that avoid non-members (Bubble Sets style), minimum-volume ellipses (as in the HAT-VIS scripts), filled polygons (XGI style), stars from a hub node (star expansion) or minimum spanning trees (HAT-VIS).">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_node_link/images/thumb/sphx_glr_plot_10_hyperedge_styles_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_node_link/plot_10_hyperedge_styles`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Seven ways to draw a hyperedge</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="HyperGodot introduced group tags to overlay hypergraphs. In the cyber-physical production example every task is tagged H (human) or M (machine); line styles distinguish the groups, line widths show the processing times and vertex sizes the number of tasks of an entity.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_node_link/images/thumb/sphx_glr_plot_11_groups_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_node_link/plot_11_groups`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Comparing groups: human and machine work</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Reading a hypergraph together with its dual helps to switch between the two roles of the elements: in the production example an entity is a vertex of several tasks, and in the dual it becomes the hyperedge of those tasks. In the linked views (after Qu et al. 2022) the color of a hyperedge in one view is the color of the corresponding vertex in the other.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_node_link/images/thumb/sphx_glr_plot_12_primal_dual_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_node_link/plot_12_primal_dual`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Linked primal and dual views</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The circular drawing puts the vertices on a circle in seriated order and draws every hyperedge as a hub with curved spokes. hv.to_html writes a self-contained HTML page with draggable vertices, recomputed hulls, layout switching, group toggles and SVG export — the browser successor of the HyperGodot interface.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_node_link/images/thumb/sphx_glr_plot_13_circular_and_interactive_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_node_link/plot_13_circular_and_interactive`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Circular drawing and the interactive HTML viewer</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Similarity-based visualization
+------------------------------
+
+The HAT-VIS pipeline, the electric-car case study and the membership-aware layout (chapter 5).
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="HAT-VIS computes (1) the weighted Jaccard similarity of the vertices, (2) its max-product transitive closure, (3) the dissimilarity \boldsymbol{\Delta}=\mathbf{1}-\mathbf{S} and (4) a classical MDS configuration; hyperedges are drawn as minimum spanning trees of their members. On the five-vertex example the transitive similarity of v_1 and v_5 is 1/3\cdot1/2=0.167, as in the paper.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_similarity/images/thumb/sphx_glr_plot_14_hatvis_pipeline_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_similarity/plot_14_hatvis_pipeline`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The HAT-VIS pipeline step by step</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The house of quality of the HAT-VIS case study relates eight customer requirements (CR) to eleven engineering specifications (ES). As in the HAT-VIS paper, the requirements are the vertices, the specifications the hyperedges, and the incidence values are relationship scores multiplied by the importance ratings. Line widths show the hyperedge centrality, vertex sizes the vertex centrality (here: the linear node–edge eigenvector centralities of Tudisco and Higham 2021).">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_similarity/images/thumb/sphx_glr_plot_15_electric_car_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_similarity/plot_15_electric_car`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">HAT-VIS case study: developing an autonomous electric car</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The similarity layout gives meaningful positions but hulls drawn around hyperedges often contain foreign vertices. The membership-aware layout of hatvis alternates a stress-majorization step towards the similarity distances with a projection that moves non-members out of the hyperedge discs, and keeps the iterate with the fewest intrusions. It is compared with classical MDS and Sammon mapping on the whole wire harness space and on a 14-activity part of production line 1.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_similarity/images/thumb/sphx_glr_plot_16_membership_layout_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_similarity/plot_16_membership_layout`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Membership-aware layout: similarity with fewer intrusions</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Walks, connectivity and centrality
+----------------------------------
+
+s-walks, s-centralities, eigenvector centralities and hyper-cores (chapter 6).
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two hyperedges are s-adjacent if they share at least s vertices. As s grows, the s-line graph thins out and only strongly overlapping groups remain connected. The s-profile of hatvis shows the s-connected component of every activity of the wire harness space for s=1,\dots,4, and the vertex s-line graphs show the resources that share at least one or two activities.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_structure/images/thumb/sphx_glr_plot_17_s_walks_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_structure/plot_17_s_walks`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">s-walks: how strongly are hyperedges connected?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Nagy et al. (2022) ranked the elements of the intelligent collaborative manufacturing space by the s-betweenness and s-closeness of the vertices, averaged over several s. The same analysis on the reconstructed benchmark identifies the sensors and the crimping competence as the most central elements, and shows how the ranking changes from s=1 to s=2.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_structure/images/thumb/sphx_glr_plot_18_wire_harness_centrality_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_structure/plot_18_wire_harness_centrality`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Critical elements of the manufacturing space</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Degree, clique-expansion eigenvector (CEC), Z- and H-eigenvector (ZEC, HEC) centralities (Benson 2019), the nonlinear node–edge centralities of Tudisco and Higham (2021), PageRank and hyper-coreness (Mancastroppa et al. 2023) rank the vertices of a 3-uniform hypergraph. Their Spearman correlations show where they agree and where the higher-order definitions differ.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_structure/images/thumb/sphx_glr_plot_19_centrality_family_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_structure/plot_19_centrality_family`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A family of hypergraph centralities</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The (k,m)-hyper-core keeps the vertices that belong to at least k hyperedges with at least m members inside the core (Mancastroppa et al. 2023). The core numbers for growing m and the resulting hyper-coreness reveal a densely interacting nucleus in a synthetic hypergraph with a planted core.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_structure/images/thumb/sphx_glr_plot_20_hypercores_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_structure/plot_20_hypercores`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Hyper-cores</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Clustering and partitioning
+---------------------------
+
+Hypergraph modularity, Louvain, spectral methods, co-clustering and bisection (chapter 7).
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A hypergraph stochastic block model with four communities is clustered by the Louvain-type maximization of the strict hypergraph modularity, by Louvain on the clique expansion, by spectral clustering with the hypergraph Laplacian and by label propagation. The adjusted Rand index (ARI) against the planted partition is reported as the share of intra-community hyperedges p_\mathrm{in} decreases.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_clustering/images/thumb/sphx_glr_plot_21_planted_communities_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_clustering/plot_21_planted_communities`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Community detection on a planted-partition hypergraph</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Following Nagy et al. (2022), communities of the activities (hyperedges) and of the resources (vertices) suggest how the production could be divided into cells. Louvain on the line graph groups the activities; hypergraph Louvain and Louvain on the clique expansion group the resources. The drawing colors the resources by their community.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_clustering/images/thumb/sphx_glr_plot_22_cell_formation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_clustering/plot_22_cell_formation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Forming manufacturing cells from the hypergraph</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Fiduccia–Mattheyses refinement minimizes the number of cut hyperedges under a balance constraint. A planted two-block hypergraph is split by multi-start FM, by the sign of the Fiedler vector of the normalized Laplacian and at random; the cut-net, connectivity−1 and normalized-cut values compare the results. Recursive bisection gives a four-way partition.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_clustering/images/thumb/sphx_glr_plot_23_partitioning_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_clustering/plot_23_partitioning`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Balanced partitioning and normalized cuts</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Spectral co-clustering (Dhillon 2001) clusters the rows and columns of the incidence matrix at the same time. On the synthetic news data it groups themes with the articles that use them; ordering the matrix by the co-clusters exposes the narratives as dense blocks.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_clustering/images/thumb/sphx_glr_plot_24_coclustering_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_clustering/plot_24_coclustering`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Co-clustering vertices and hyperedges</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Frequent patterns and association rules
+---------------------------------------
+
+Itemset hypergraphs, rule hyperarcs and statistically validated hyperedges (chapter 8).
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Frequent theme combinations of the news articles form a weighted hypergraph: every frequent itemset is a hyperedge, its support the weight. Eclat and Apriori give identical results; closed and maximal itemsets compress the pattern set, and the inclusion lattice (Hasse diagram) of the closed itemsets shows how the combinations nest.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_patterns/images/thumb/sphx_glr_plot_25_itemset_hypergraph_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_patterns/plot_25_itemset_hypergraph`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Frequent itemsets as a hypergraph</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Rules A\Rightarrow C are hyperarcs from the antecedent to the consequent set. Their confidence, lift and Zhang&#x27;s metric quantify the strength of the association; the weights of association-rule hypergraph partitioning (Han et al. 1997) turn the frequent itemsets into a weighted hypergraph whose clusters group mutually predictive themes.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_patterns/images/thumb/sphx_glr_plot_26_association_rules_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_patterns/plot_26_association_rules`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Association rules as a directed hypergraph</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Frequent is not the same as significant: groups of very active vertices co-occur often by chance. Testing every observed group against the iterated hypergeometric null model (after Musciotto et al. 2021) keeps only the over-expressed hyperedges. A planted set of repeated groups among random noise is recovered.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_patterns/images/thumb/sphx_glr_plot_27_validated_hyperedges_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_patterns/plot_27_validated_hyperedges`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Statistically validated hyperedges</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Higher-order structure and null models
+--------------------------------------
+
+h-motifs, simpliciality and randomized reference hypergraphs (chapter 9).
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The 26 h-motifs (Lee et al. 2020) classify how three connected hyperedges overlap. Counting them in the wire harness space and comparing with degree- and size-preserving randomizations (configuration model) gives a significance profile: patterns of nested and chained activities are over-represented with respect to chance.">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_higher_order/images/thumb/sphx_glr_plot_28_h_motifs_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_higher_order/plot_28_h_motifs`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">h-motifs and their significance</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Simpliciality (Landry, Young and Eikmeier 2024) measures how close a hypergraph is to a simplicial complex, in which every subset of a hyperedge is itself a hyperedge. A simplicial complex, a random hypergraph and a hypergraph of frequent itemsets (downward closed by construction) are compared; node motifs of order three show the same contrast at the local level.">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_higher_order/images/thumb/sphx_glr_plot_29_simpliciality_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_higher_order/plot_29_simpliciality`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Simpliciality and nestedness: hypergraph or simplicial complex?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The configuration model keeps every vertex degree and hyperedge size; the random model keeps only the sizes. Comparing clustering, assortativity, modularity of the best partition and the number of 2-components of the wire harness space with 30 samples of each null model shows which properties are explained by the degree and size sequences alone.">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_higher_order/images/thumb/sphx_glr_plot_30_null_models_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_higher_order/plot_30_null_models`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Null models: what is structure and what is chance?</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Combinatorial problem solving
+-----------------------------
+
+Covering, transversals, acyclicity, directed hyperpaths and quality function deployment (chapter 10).
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Which resources must be monitored so that every activity involves at least one monitored resource? This is a minimum hitting set (transversal) of the activity hyperedges. Which activities must be observed so that every resource is seen at least once? That is a minimum set cover. Both are solved exactly by integer programming and approximately by the greedy rule; the minimal transversals of a small sub-system are enumerated with Berge&#x27;s algorithm.">
+
+.. only:: html
+
+  .. image:: /auto_examples/09_problems/images/thumb/sphx_glr_plot_31_sensor_placement_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_problems/plot_31_sensor_placement`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Covering and hitting: minimal monitoring sets</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A hypergraph is \alpha-acyclic if the GYO reduction (removing ear vertices and contained hyperedges) empties it. Acyclic hypergraphs have join trees: the hyperedges can be arranged in a tree in which the hyperedges that contain a vertex form a subtree. Join trees make joins of relational tables and inference on graphical models efficient; the 3-cycle of pairs is the smallest non-acyclic example.">
+
+.. only:: html
+
+  .. image:: /auto_examples/09_problems/images/thumb/sphx_glr_plot_32_acyclicity_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_problems/plot_32_acyclicity`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Acyclic hypergraphs and join trees</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An assembly step needs all its input parts — an AND dependency that ordinary graphs cannot express. Modelled as a directed hypergraph (tail = inputs, head = outputs), B-reachability tells which products can be made from the available parts, and minimum B-hyperpaths give the total effort (sum over all sub-assemblies) or the makespan with parallel preparation (max).">
+
+.. only:: html
+
+  .. image:: /auto_examples/09_problems/images/thumb/sphx_glr_plot_33_directed_assembly_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_problems/plot_33_directed_assembly`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Directed hypergraphs: assembly feasibility and cost</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Abonyi and Czvetkó (2022) compared three readings of a house of quality: mixed-integer linear programming that maximizes the satisfaction of the requirements under a budget, a minimum-cost assignment (network flow) model that meets every requirement at the lowest cost, and the hypergraph view that ranks the specifications by centrality. The three are applied to the electric car house of quality with illustrative development costs.">
+
+.. only:: html
+
+  .. image:: /auto_examples/09_problems/images/thumb/sphx_glr_plot_34_qfd_optimization_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_problems/plot_34_qfd_optimization`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">QFD: which specifications should be developed?</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Dynamics and learning
+---------------------
+
+Diffusion, group consensus, threshold contagion, label spreading, HGNN and hyperedge prediction (chapter 11).
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Linear diffusion with the random-walk Laplacian averages opinions inside every hyperedge. In the nonlinear group consensus model the pull of a group depends on how much its other members agree: with \lambda&lt;0 coherent groups are more persuasive. On a planted-partition hypergraph the spread of opinions decays at different speeds.">
+
+.. only:: html
+
+  .. image:: /auto_examples/10_dynamics_learning/images/thumb/sphx_glr_plot_35_diffusion_consensus_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/10_dynamics_learning/plot_35_diffusion_consensus`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Diffusion and group consensus</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In threshold SIS contagion a group transmits the infection only if a fraction \theta of its other members is infected. Pairwise-like spreading (\theta small) has a smooth dependence on the infection probability; for \theta=1 (simplicial contagion) the final prevalence depends on the initial seed and the transition becomes abrupt.">
+
+.. only:: html
+
+  .. image:: /auto_examples/10_dynamics_learning/images/thumb/sphx_glr_plot_36_contagion_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/10_dynamics_learning/plot_36_contagion`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Threshold contagion through groups</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="With labels for only a few vertices, hypergraph label spreading (Zhou et al. 2006), the same with class mass normalization, and a simplified hypergraph neural network (HGNN propagation followed by logistic regression) classify the rest. The accuracy is shown against the fraction of labeled vertices. Hiding hyperedges and scoring them against random vertex sets measures how predictable the higher-order structure is.">
+
+.. only:: html
+
+  .. image:: /auto_examples/10_dynamics_learning/images/thumb/sphx_glr_plot_37_learning_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/10_dynamics_learning/plot_37_learning`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Semi-supervised learning and hyperedge prediction</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Temporal and comparative analysis
+---------------------------------
+
+Evolving news narratives and the comparison of two system designs (chapter 12).
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The synthetic news hypergraph has three periods. Snapshot turnover, persistence of theme combinations, vertex activity over time and the frequent itemsets per period show how the narratives change — the questions that the hypergraph analysis of climate-change news coverage asks.">
+
+.. only:: html
+
+  .. image:: /auto_examples/11_temporal/images/thumb/sphx_glr_plot_38_evolving_narratives_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/11_temporal/plot_38_evolving_narratives`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Evolving narratives in a temporal hypergraph</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The suggestions of the HyperGodot case study — drop the redundant final inspection (E7) and automate the manual assembly (E5) — define a redesigned system. The difference hypergraph marks the hyperedges kept, removed and added; group statistics compare human and machine work before and after.">
+
+.. only:: html
+
+  .. image:: /auto_examples/11_temporal/images/thumb/sphx_glr_plot_39_comparing_systems_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/11_temporal/plot_39_comparing_systems`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Comparing two versions of a production system</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+   :includehidden:
+
+
+   /auto_examples/01_representations/index.rst
+   /auto_examples/02_matrix_views/index.rst
+   /auto_examples/03_node_link/index.rst
+   /auto_examples/04_similarity/index.rst
+   /auto_examples/05_structure/index.rst
+   /auto_examples/06_clustering/index.rst
+   /auto_examples/07_patterns/index.rst
+   /auto_examples/08_higher_order/index.rst
+   /auto_examples/09_problems/index.rst
+   /auto_examples/10_dynamics_learning/index.rst
+   /auto_examples/11_temporal/index.rst
+
+
+.. only:: html
+
+  .. container:: sphx-glr-footer sphx-glr-footer-gallery
+
+    .. container:: sphx-glr-download sphx-glr-download-python
+
+      :download:`Download all examples in Python source code: auto_examples_python.zip </auto_examples/auto_examples_python.zip>`
+
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
+
+      :download:`Download all examples in Jupyter notebooks: auto_examples_jupyter.zip </auto_examples/auto_examples_jupyter.zip>`
+
+
+.. only:: html
+
+ .. rst-class:: sphx-glr-signature
+
+    `Gallery generated by Sphinx-Gallery <https://sphinx-gallery.github.io>`_

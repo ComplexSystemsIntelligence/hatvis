@@ -1,0 +1,12 @@
+﻿hatvis.centrality.hypercore\_numbers
+====================================
+
+.. currentmodule:: hatvis.centrality
+
+.. autofunction:: hypercore_numbers
+
+.. include:: hatvis.centrality.hypercore_numbers.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

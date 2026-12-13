@@ -1,0 +1,104 @@
+
+
+.. _sphx_glr_auto_examples_06_clustering:
+
+Clustering and partitioning
+---------------------------
+
+Hypergraph modularity, Louvain, spectral methods, co-clustering and bisection (chapter 7).
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A hypergraph stochastic block model with four communities is clustered by the Louvain-type maximization of the strict hypergraph modularity, by Louvain on the clique expansion, by spectral clustering with the hypergraph Laplacian and by label propagation. The adjusted Rand index (ARI) against the planted partition is reported as the share of intra-community hyperedges p_\mathrm{in} decreases.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_clustering/images/thumb/sphx_glr_plot_21_planted_communities_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_clustering/plot_21_planted_communities`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Community detection on a planted-partition hypergraph</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Following Nagy et al. (2022), communities of the activities (hyperedges) and of the resources (vertices) suggest how the production could be divided into cells. Louvain on the line graph groups the activities; hypergraph Louvain and Louvain on the clique expansion group the resources. The drawing colors the resources by their community.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_clustering/images/thumb/sphx_glr_plot_22_cell_formation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_clustering/plot_22_cell_formation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Forming manufacturing cells from the hypergraph</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Fiduccia–Mattheyses refinement minimizes the number of cut hyperedges under a balance constraint. A planted two-block hypergraph is split by multi-start FM, by the sign of the Fiedler vector of the normalized Laplacian and at random; the cut-net, connectivity−1 and normalized-cut values compare the results. Recursive bisection gives a four-way partition.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_clustering/images/thumb/sphx_glr_plot_23_partitioning_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_clustering/plot_23_partitioning`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Balanced partitioning and normalized cuts</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Spectral co-clustering (Dhillon 2001) clusters the rows and columns of the incidence matrix at the same time. On the synthetic news data it groups themes with the articles that use them; ordering the matrix by the co-clusters exposes the narratives as dense blocks.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_clustering/images/thumb/sphx_glr_plot_24_coclustering_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_clustering/plot_24_coclustering`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Co-clustering vertices and hyperedges</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/06_clustering/plot_21_planted_communities
+   /auto_examples/06_clustering/plot_22_cell_formation
+   /auto_examples/06_clustering/plot_23_partitioning
+   /auto_examples/06_clustering/plot_24_coclustering
+

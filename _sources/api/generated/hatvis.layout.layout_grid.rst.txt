@@ -1,0 +1,12 @@
+﻿hatvis.layout.layout\_grid
+==========================
+
+.. currentmodule:: hatvis.layout
+
+.. autofunction:: layout_grid
+
+.. include:: hatvis.layout.layout_grid.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

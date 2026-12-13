@@ -1,0 +1,12 @@
+﻿hatvis.spectral.stationary\_distribution
+========================================
+
+.. currentmodule:: hatvis.spectral
+
+.. autofunction:: stationary_distribution
+
+.. include:: hatvis.spectral.stationary_distribution.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

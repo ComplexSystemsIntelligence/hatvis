@@ -1,0 +1,12 @@
+﻿hatvis.io.from\_bipartite
+=========================
+
+.. currentmodule:: hatvis.io
+
+.. autofunction:: from_bipartite
+
+.. include:: hatvis.io.from_bipartite.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

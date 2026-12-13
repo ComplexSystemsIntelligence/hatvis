@@ -1,0 +1,12 @@
+﻿hatvis.centrality.clique\_eigenvector
+=====================================
+
+.. currentmodule:: hatvis.centrality
+
+.. autofunction:: clique_eigenvector
+
+.. include:: hatvis.centrality.clique_eigenvector.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

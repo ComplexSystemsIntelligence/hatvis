@@ -1,0 +1,12 @@
+﻿hatvis.plotting.plot\_house\_of\_quality
+========================================
+
+.. currentmodule:: hatvis.plotting
+
+.. autofunction:: plot_house_of_quality
+
+.. include:: hatvis.plotting.plot_house_of_quality.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

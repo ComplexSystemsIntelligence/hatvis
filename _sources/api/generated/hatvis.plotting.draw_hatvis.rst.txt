@@ -1,0 +1,12 @@
+﻿hatvis.plotting.draw\_hatvis
+============================
+
+.. currentmodule:: hatvis.plotting
+
+.. autofunction:: draw_hatvis
+
+.. include:: hatvis.plotting.draw_hatvis.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

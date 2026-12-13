@@ -1,0 +1,12 @@
+﻿hatvis.representations.adjacency\_tensor
+========================================
+
+.. currentmodule:: hatvis.representations
+
+.. autofunction:: adjacency_tensor
+
+.. include:: hatvis.representations.adjacency_tensor.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

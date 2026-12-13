@@ -1,0 +1,12 @@
+﻿hatvis.plotting.plot\_ranking
+=============================
+
+.. currentmodule:: hatvis.plotting
+
+.. autofunction:: plot_ranking
+
+.. include:: hatvis.plotting.plot_ranking.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

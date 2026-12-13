@@ -1,0 +1,12 @@
+﻿hatvis.representations.clique\_adjacency
+========================================
+
+.. currentmodule:: hatvis.representations
+
+.. autofunction:: clique_adjacency
+
+.. include:: hatvis.representations.clique_adjacency.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

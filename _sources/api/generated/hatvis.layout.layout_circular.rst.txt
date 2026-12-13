@@ -1,0 +1,12 @@
+﻿hatvis.layout.layout\_circular
+==============================
+
+.. currentmodule:: hatvis.layout
+
+.. autofunction:: layout_circular
+
+.. include:: hatvis.layout.layout_circular.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>
