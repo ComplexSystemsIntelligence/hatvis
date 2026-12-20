@@ -144,6 +144,7 @@ SCHOLAR_META = f"""<meta name="citation_title" content="{TITLE}: {SUBTITLE}" />
 <meta name="citation_publisher" content="University of Pannonia, Complex Systems Intelligence" />
 <meta name="citation_language" content="en" />
 <meta name="citation_pdf_url" content="https://complexsystemsintelligence.github.io/hatvis/hatvis-book.pdf" />
+<meta name="citation_doi" content="10.5281/zenodo.24639205" />
 <meta name="citation_abstract_html_url" content="{BASE}" />
 <meta name="citation_keywords" content="hypergraph; hypergraph visualization; higher-order networks; s-walks; hypergraph clustering; frequent itemsets; quality function deployment; Python" />
 <meta name="DC.rights" content="CC BY 4.0" />
