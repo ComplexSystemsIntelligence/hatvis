@@ -57,6 +57,10 @@ Repository = "https://github.com/ComplexSystemsIntelligence/hatvis"
 Issues = "https://github.com/ComplexSystemsIntelligence/hatvis/issues"
 Changelog = "https://github.com/ComplexSystemsIntelligence/hatvis/blob/main/CHANGELOG.md"
 "Book (PDF)" = "https://complexsystemsintelligence.github.io/hatvis/hatvis-book.pdf"
+"Book (online)" = "https://complexsystemsintelligence.github.io/hatvis/book/"
+Citation = "https://complexsystemsintelligence.github.io/hatvis/citing.html"
+DOI = "https://doi.org/10.5281/zenodo.24639205"
+"Choosing a package" = "https://complexsystemsintelligence.github.io/hatvis/choosing.html"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/hatvis"]

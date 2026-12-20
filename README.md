@@ -7,7 +7,7 @@
 [![book](https://img.shields.io/badge/book-PDF%20%7C%20EPUB%20%7C%20web-285780)](https://complexsystemsintelligence.github.io/hatvis/book.html)
 [![PyPI](https://img.shields.io/pypi/v/hatvis.svg)](https://pypi.org/project/hatvis/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/ComplexSystemsIntelligence/hatvis/blob/main/LICENSE)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24639206.svg)](https://doi.org/10.5281/zenodo.24639206)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24639205.svg)](https://doi.org/10.5281/zenodo.24639205)
 
 **hatvis** is a Python toolbox for the analysis and visualization of
 hypergraphs, the natural model of interactions that join more than two
@@ -24,6 +24,8 @@ useful methods of the wider literature, from s-walk centralities and
 hypergraph modularity to h-motifs, validated hyperedges and hypergraph neural
 networks. Data move to and from HyperNetX, XGI and Hypergraphx through
 converters and the Hypergraph Interchange Format (HIF).
+
+How does hatvis compare with other packages for hypergraph analysis? See [choosing a package](https://complexsystemsintelligence.github.io/hatvis/choosing.html).
 
 | Module | Contents |
 |---|---|
