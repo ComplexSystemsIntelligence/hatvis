@@ -1,0 +1,12 @@
+﻿hatvis.plotting.draw\_clique
+============================
+
+.. currentmodule:: hatvis.plotting
+
+.. autofunction:: draw_clique
+
+.. include:: hatvis.plotting.draw_clique.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

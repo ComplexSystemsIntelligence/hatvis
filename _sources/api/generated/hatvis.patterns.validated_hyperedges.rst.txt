@@ -1,0 +1,12 @@
+﻿hatvis.patterns.validated\_hyperedges
+=====================================
+
+.. currentmodule:: hatvis.patterns
+
+.. autofunction:: validated_hyperedges
+
+.. include:: hatvis.patterns.validated_hyperedges.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

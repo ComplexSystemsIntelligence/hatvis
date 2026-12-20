@@ -1,0 +1,12 @@
+﻿hatvis.io.read\_incidence\_excel
+================================
+
+.. currentmodule:: hatvis.io
+
+.. autofunction:: read_incidence_excel
+
+.. include:: hatvis.io.read_incidence_excel.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

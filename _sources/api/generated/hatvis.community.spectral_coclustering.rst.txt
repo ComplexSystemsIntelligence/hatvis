@@ -1,0 +1,12 @@
+﻿hatvis.community.spectral\_coclustering
+=======================================
+
+.. currentmodule:: hatvis.community
+
+.. autofunction:: spectral_coclustering
+
+.. include:: hatvis.community.spectral_coclustering.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

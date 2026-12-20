@@ -1,0 +1,12 @@
+﻿hatvis.partition.recursive\_bisection
+=====================================
+
+.. currentmodule:: hatvis.partition
+
+.. autofunction:: recursive_bisection
+
+.. include:: hatvis.partition.recursive_bisection.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

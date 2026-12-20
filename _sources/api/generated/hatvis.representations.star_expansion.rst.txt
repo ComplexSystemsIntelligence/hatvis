@@ -1,0 +1,12 @@
+﻿hatvis.representations.star\_expansion
+======================================
+
+.. currentmodule:: hatvis.representations
+
+.. autofunction:: star_expansion
+
+.. include:: hatvis.representations.star_expansion.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

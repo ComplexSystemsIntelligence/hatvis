@@ -1,0 +1,12 @@
+﻿hatvis.plotting.ellipse\_points
+===============================
+
+.. currentmodule:: hatvis.plotting
+
+.. autofunction:: ellipse_points
+
+.. include:: hatvis.plotting.ellipse_points.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿hatvis.seriation.barycentric\_order
+===================================
+
+.. currentmodule:: hatvis.seriation
+
+.. autofunction:: barycentric_order
+
+.. include:: hatvis.seriation.barycentric_order.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

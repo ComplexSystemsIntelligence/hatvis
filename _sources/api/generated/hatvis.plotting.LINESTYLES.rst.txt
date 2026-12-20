@@ -1,0 +1,6 @@
+﻿hatvis.plotting.LINESTYLES
+==========================
+
+.. currentmodule:: hatvis.plotting
+
+.. autodata:: LINESTYLES

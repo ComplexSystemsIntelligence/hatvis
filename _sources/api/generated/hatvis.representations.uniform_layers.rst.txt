@@ -1,0 +1,12 @@
+﻿hatvis.representations.uniform\_layers
+======================================
+
+.. currentmodule:: hatvis.representations
+
+.. autofunction:: uniform_layers
+
+.. include:: hatvis.representations.uniform_layers.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

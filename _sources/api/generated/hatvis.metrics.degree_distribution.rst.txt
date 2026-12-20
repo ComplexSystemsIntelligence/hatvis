@@ -1,0 +1,12 @@
+﻿hatvis.metrics.degree\_distribution
+===================================
+
+.. currentmodule:: hatvis.metrics
+
+.. autofunction:: degree_distribution
+
+.. include:: hatvis.metrics.degree_distribution.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

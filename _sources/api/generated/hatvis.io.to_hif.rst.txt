@@ -1,0 +1,12 @@
+﻿hatvis.io.to\_hif
+=================
+
+.. currentmodule:: hatvis.io
+
+.. autofunction:: to_hif
+
+.. include:: hatvis.io.to_hif.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿hatvis.problems.shortest\_hyperpaths
+====================================
+
+.. currentmodule:: hatvis.problems
+
+.. autofunction:: shortest_hyperpaths
+
+.. include:: hatvis.problems.shortest_hyperpaths.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

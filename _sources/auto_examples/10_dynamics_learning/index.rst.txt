@@ -1,0 +1,86 @@
+
+
+.. _sphx_glr_auto_examples_10_dynamics_learning:
+
+Dynamics and learning
+---------------------
+
+Diffusion, group consensus, threshold contagion, label spreading, HGNN and hyperedge prediction (chapter 11).
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Linear diffusion with the random-walk Laplacian averages opinions inside every hyperedge. In the nonlinear group consensus model the pull of a group depends on how much its other members agree: with \lambda&lt;0 coherent groups are more persuasive. On a planted-partition hypergraph the spread of opinions decays at different speeds.">
+
+.. only:: html
+
+  .. image:: /auto_examples/10_dynamics_learning/images/thumb/sphx_glr_plot_35_diffusion_consensus_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/10_dynamics_learning/plot_35_diffusion_consensus`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Diffusion and group consensus</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In threshold SIS contagion a group transmits the infection only if a fraction \theta of its other members is infected. Pairwise-like spreading (\theta small) has a smooth dependence on the infection probability; for \theta=1 (simplicial contagion) the final prevalence depends on the initial seed and the transition becomes abrupt.">
+
+.. only:: html
+
+  .. image:: /auto_examples/10_dynamics_learning/images/thumb/sphx_glr_plot_36_contagion_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/10_dynamics_learning/plot_36_contagion`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Threshold contagion through groups</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="With labels for only a few vertices, hypergraph label spreading (Zhou et al. 2006), the same with class mass normalization, and a simplified hypergraph neural network (HGNN propagation followed by logistic regression) classify the rest. The accuracy is shown against the fraction of labeled vertices. Hiding hyperedges and scoring them against random vertex sets measures how predictable the higher-order structure is.">
+
+.. only:: html
+
+  .. image:: /auto_examples/10_dynamics_learning/images/thumb/sphx_glr_plot_37_learning_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/10_dynamics_learning/plot_37_learning`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Semi-supervised learning and hyperedge prediction</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/10_dynamics_learning/plot_35_diffusion_consensus
+   /auto_examples/10_dynamics_learning/plot_36_contagion
+   /auto_examples/10_dynamics_learning/plot_37_learning
+

@@ -1,0 +1,12 @@
+﻿hatvis.plotting.draw\_line\_graph
+=================================
+
+.. currentmodule:: hatvis.plotting
+
+.. autofunction:: draw_line_graph
+
+.. include:: hatvis.plotting.draw_line_graph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

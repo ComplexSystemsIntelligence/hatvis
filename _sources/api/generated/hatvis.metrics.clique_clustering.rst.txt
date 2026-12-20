@@ -1,0 +1,12 @@
+﻿hatvis.metrics.clique\_clustering
+=================================
+
+.. currentmodule:: hatvis.metrics
+
+.. autofunction:: clique_clustering
+
+.. include:: hatvis.metrics.clique_clustering.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

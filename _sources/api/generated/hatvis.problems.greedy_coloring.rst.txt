@@ -1,0 +1,12 @@
+﻿hatvis.problems.greedy\_coloring
+================================
+
+.. currentmodule:: hatvis.problems
+
+.. autofunction:: greedy_coloring
+
+.. include:: hatvis.problems.greedy_coloring.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

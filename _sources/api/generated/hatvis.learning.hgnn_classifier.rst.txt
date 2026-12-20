@@ -1,0 +1,12 @@
+﻿hatvis.learning.hgnn\_classifier
+================================
+
+.. currentmodule:: hatvis.learning
+
+.. autofunction:: hgnn_classifier
+
+.. include:: hatvis.learning.hgnn_classifier.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

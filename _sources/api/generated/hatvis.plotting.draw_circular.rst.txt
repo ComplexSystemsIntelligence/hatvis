@@ -1,0 +1,12 @@
+﻿hatvis.plotting.draw\_circular
+==============================
+
+.. currentmodule:: hatvis.plotting
+
+.. autofunction:: draw_circular
+
+.. include:: hatvis.plotting.draw_circular.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿hatvis.qfd.qfd\_select
+======================
+
+.. currentmodule:: hatvis.qfd
+
+.. autofunction:: qfd_select
+
+.. include:: hatvis.qfd.qfd_select.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿hatvis.seriation.hierarchical\_order
+====================================
+
+.. currentmodule:: hatvis.seriation
+
+.. autofunction:: hierarchical_order
+
+.. include:: hatvis.seriation.hierarchical_order.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

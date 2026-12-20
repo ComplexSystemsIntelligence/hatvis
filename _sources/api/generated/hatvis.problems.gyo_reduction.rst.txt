@@ -1,0 +1,12 @@
+﻿hatvis.problems.gyo\_reduction
+==============================
+
+.. currentmodule:: hatvis.problems
+
+.. autofunction:: gyo_reduction
+
+.. include:: hatvis.problems.gyo_reduction.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿hatvis.patterns.association\_rules
+==================================
+
+.. currentmodule:: hatvis.patterns
+
+.. autofunction:: association_rules
+
+.. include:: hatvis.patterns.association_rules.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

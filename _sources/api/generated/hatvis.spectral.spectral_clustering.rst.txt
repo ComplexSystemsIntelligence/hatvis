@@ -1,0 +1,12 @@
+﻿hatvis.spectral.spectral\_clustering
+====================================
+
+.. currentmodule:: hatvis.spectral
+
+.. autofunction:: spectral_clustering
+
+.. include:: hatvis.spectral.spectral_clustering.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

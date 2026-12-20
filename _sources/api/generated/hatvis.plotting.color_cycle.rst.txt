@@ -1,0 +1,12 @@
+﻿hatvis.plotting.color\_cycle
+============================
+
+.. currentmodule:: hatvis.plotting
+
+.. autofunction:: color_cycle
+
+.. include:: hatvis.plotting.color_cycle.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

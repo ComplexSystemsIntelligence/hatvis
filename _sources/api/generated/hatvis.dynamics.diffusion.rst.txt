@@ -1,0 +1,12 @@
+﻿hatvis.dynamics.diffusion
+=========================
+
+.. currentmodule:: hatvis.dynamics
+
+.. autofunction:: diffusion
+
+.. include:: hatvis.dynamics.diffusion.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

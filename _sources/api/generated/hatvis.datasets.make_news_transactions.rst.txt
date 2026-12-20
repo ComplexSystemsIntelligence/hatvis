@@ -1,0 +1,12 @@
+﻿hatvis.datasets.make\_news\_transactions
+========================================
+
+.. currentmodule:: hatvis.datasets
+
+.. autofunction:: make_news_transactions
+
+.. include:: hatvis.datasets.make_news_transactions.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

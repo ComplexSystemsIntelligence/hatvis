@@ -1,0 +1,12 @@
+﻿hatvis.io.to\_networkx\_bipartite
+=================================
+
+.. currentmodule:: hatvis.io
+
+.. autofunction:: to_networkx_bipartite
+
+.. include:: hatvis.io.to_networkx_bipartite.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

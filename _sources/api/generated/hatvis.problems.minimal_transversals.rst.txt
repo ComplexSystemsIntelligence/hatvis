@@ -1,0 +1,12 @@
+﻿hatvis.problems.minimal\_transversals
+=====================================
+
+.. currentmodule:: hatvis.problems
+
+.. autofunction:: minimal_transversals
+
+.. include:: hatvis.problems.minimal_transversals.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

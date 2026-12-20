@@ -1,0 +1,12 @@
+﻿hatvis.problems.greedy\_hitting\_set
+====================================
+
+.. currentmodule:: hatvis.problems
+
+.. autofunction:: greedy_hitting_set
+
+.. include:: hatvis.problems.greedy_hitting_set.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿hatvis.similarity.edge\_similarity
+==================================
+
+.. currentmodule:: hatvis.similarity
+
+.. autofunction:: edge_similarity
+
+.. include:: hatvis.similarity.edge_similarity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿hatvis.centrality.z\_eigenvector
+================================
+
+.. currentmodule:: hatvis.centrality
+
+.. autofunction:: z_eigenvector
+
+.. include:: hatvis.centrality.z_eigenvector.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

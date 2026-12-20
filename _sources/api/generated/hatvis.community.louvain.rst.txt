@@ -1,0 +1,12 @@
+﻿hatvis.community.louvain
+========================
+
+.. currentmodule:: hatvis.community
+
+.. autofunction:: louvain
+
+.. include:: hatvis.community.louvain.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

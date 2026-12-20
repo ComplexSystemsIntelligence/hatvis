@@ -1,0 +1,12 @@
+﻿hatvis.layout.normalize\_layout
+===============================
+
+.. currentmodule:: hatvis.layout
+
+.. autofunction:: normalize_layout
+
+.. include:: hatvis.layout.normalize_layout.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿hatvis.datasets.load\_electric\_car\_qfd
+========================================
+
+.. currentmodule:: hatvis.datasets
+
+.. autofunction:: load_electric_car_qfd
+
+.. include:: hatvis.datasets.load_electric_car_qfd.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

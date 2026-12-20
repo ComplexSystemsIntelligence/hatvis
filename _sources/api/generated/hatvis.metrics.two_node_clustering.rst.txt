@@ -1,0 +1,12 @@
+﻿hatvis.metrics.two\_node\_clustering
+====================================
+
+.. currentmodule:: hatvis.metrics
+
+.. autofunction:: two_node_clustering
+
+.. include:: hatvis.metrics.two_node_clustering.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

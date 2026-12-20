@@ -1,0 +1,6 @@
+﻿hatvis.plotting.MARKERS
+=======================
+
+.. currentmodule:: hatvis.plotting
+
+.. autodata:: MARKERS

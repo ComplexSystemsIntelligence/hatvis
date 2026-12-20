@@ -1,0 +1,12 @@
+﻿hatvis.qfd.technical\_importance
+================================
+
+.. currentmodule:: hatvis.qfd
+
+.. autofunction:: technical_importance
+
+.. include:: hatvis.qfd.technical_importance.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>
